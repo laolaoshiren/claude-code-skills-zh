@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌏 中文专属 Claude Code Skills 专题合集：去 AI 味、国内平台与本地化（26 项精选） | Claude Code Skills 中文精选集</title>
+<meta name="description" content="面向中文开发者与创作者的 26 个「中文专属」Claude Code / Codex / Cursor Skills 精选专题：涵盖中文去 AI 味（Humanizer-zh、shuorenhua、speak-human-tw）、电商与社媒内容审校、微信小程序与前端规范、中文教育及命理/决策推演。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://claude-skills.bt199.com/c/chinese/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="🌏 中文专属 Claude Code Skills 专题合集（26 项精选）">
+<meta property="og:description" content="中文原生产物与本地化 Skills 聚合：去 AI 味写作、国内电商视觉 SOP、小程序工作流、C2PA 媒体核验与中文知识图谱。">
+<meta property="og:url" content="https://claude-skills.bt199.com/c/chinese/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="中文专属 Claude Code Skills 专题合集">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🌏 中文专属 Claude Code Skills 专题合集（26 项精选）">
+<meta name="twitter:description" content="中文原生产物与本地化 Skills 聚合：去 AI 味写作、国内电商视觉 SOP、小程序工作流、C2PA 媒体核验与中文知识图谱。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：朱砂红 + 琥珀暖金 */
+  :root {
+    --accent: #e11d48;
+    --accent2: #fb7185;
+    --cyan: #f59e0b;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #e11d48, #fb7185);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 113, 133, 0.45);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.18) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.12) 0%, transparent 50%);
+  }
+  .cat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cat-search {
+    flex: 1 1 260px;
+    background: rgba(10, 10, 15, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .cat-search:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .cat-toggle-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.74);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cat-toggle-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cat-toggle-btn.is-active {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .group-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.68);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .group-pill:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .group-pill.is-active {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .cat-status {
+    font-size: 0.84rem;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cat-card {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .cat-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+  .cat-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cat-title-link {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .cat-title-link:hover {
+    color: var(--cyan);
+  }
+  .cat-stars {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    background: rgba(253, 203, 110, 0.1);
+    border: 1px solid rgba(253, 203, 110, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .cat-desc {
+    font-size: 0.87rem;
+    color: var(--text2);
+    line-height: 1.62;
+  }
+  .cat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cat-group-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text3);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .cat-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-detail-btn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .cat-gh-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "中文专属 Claude Code Skills 精选专题 (claude-code-skills-zh)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/c/chinese/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh",
+  "description": "面向中文开发者与创作者的 26 个「中文专属」Claude Code / Codex / Cursor Skills 精选专题：涵盖中文去 AI 味（Humanizer-zh、shuorenhua、speak-human-tw）、电商与社媒内容审校、微信小程序与前端规范、中文教育及命理/决策推演。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选目录分类",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🌏 中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "「🌏 中文专属」和「📣 平台运营」两个分类有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「🌏 中文专属」是本仓的核心差异化阵地，优先收录专门围绕中文语境、中文写作习惯、简繁体本地化或中文垂直生态设计的原生项目（不拿纯英文项目凑数）；「📣 平台运营」则聚合公众号、小红书、飞书、企微以及海外 SEO/GEO 广告运营等更偏平台流量与办公渠道的工具。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "去 AI 味场景下，Humanizer-zh、shuorenhua 和 speak-human-tw 该怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "简体中文日常快速去套话可直接用 <code>Humanizer-zh<\/code>（23.7K⭐）；如果需要在改写前锁定关键数字/事实并区分口语/专栏/汇报等档位，<code>shuorenhua<\/code> 更稳妥；撰写繁体中文（台湾地区用语与标点习惯）则优先选择 <code>speak-human-tw<\/code>。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么把海外高星英文 Skill 变成顺手的中文专属工作流？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "推荐先安装本仓原创的 <code>skill-translator<\/code>：它会自动锁定 YAML frontmatter 键名、CLI 参数与代码块不被翻坏，提前做安全命令与 Windows PowerShell/GBK 兼容性预检，并生成中文触发词与汇报结构。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这些中文专属技能支持 Codex、Cursor 或 OpenClaw 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "绝大多数基于 <code>SKILL.md<\/code> 开放标准的仓库都同时兼容 Claude Code、Codex、Cursor、Gemini CLI 与 OpenClaw。具体客户端安装路径（如 <code>~/.claude/skills/<\/code>、<code>~/.codex/skills/<\/code> 或 <code>.cursor/skills/<\/code>）可在首页安装指南一键复制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "收录门槛和 Star 有关吗？为什么有些 0–30⭐ 的中文技能也被收录了？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本仓按 <code>docs/MAINTENANCE.md<\/code> 严格以「真实可复用资产 + 清晰安装路径 + 中文场景价值」为准，不唯 Star 论。像 <code>socialmedia-gpthalf<\/code>（含 86 项本地单测与完整中文文档）或 <code>miniprogram-skills<\/code>（含微信小程序真机与 DevTools 脚本）虽处于早期，但解决了高频中文痛点，因此经人工核验后收录。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选目录分类</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">🌏 中文专属</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🌏 本仓差异化阵地</span>
+        <span class="pill pill-green">🇨🇳 26 项中文原生/本地化精选</span>
+        <span class="pill pill-cyan">Claude Code / Codex / Cursor / OpenClaw</span>
+      </div>
+      <h1><span class="accent-text">🌏 中文专属</span> Claude Code Skills 专题合集</h1>
+      <p class="hero-lead">收录 26 个专门针对中文语境、中文写作规律与国内生态痛点打磨的精选 Skills——不拿英文机翻凑数，覆盖中文去 AI 味改写、电商与社媒内容核验、微信小程序/中后台前端规范、教育陪学以及繁体本地化。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item"><div class="metric-label">本分类收录</div><div class="metric-value is-star">26 项精选</div></div>
+        <div class="metric-item"><div class="metric-label">覆盖子场景</div><div class="metric-value is-cyan">4 大中文垂直领域</div></div>
+        <div class="metric-item"><div class="metric-label">代表高星项目</div><div class="metric-value ">Humanizer-zh (23.7K⭐)</div></div>
+        <div class="metric-item"><div class="metric-label">原创中文配套</div><div class="metric-value ">skill-translator 等 22 项</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (26 项)</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-中文专属" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
+        <a href="/#cat-chinese" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#explorer">交互式筛选 (26 项)</a>
+      <a href="#highlights">四大场景对比</a>
+      <a href="#install">跨平台安装</a>
+      <a href="#boundaries">隐私与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="explorer">
+      <h2>🔍 中文专属技能场景筛选与速查台</h2>
+      <p class="section-intro">按中文写作本地化、国内内容与电商、中文工程治理、教程决策四大场景筛选，或输入「去AI味」「小程序」「电商」「繁体」实时过滤：</p>
+
+      <div class="cat-toolbar">
+        <input type="search" id="cat-search" class="cat-search" placeholder="搜索中文专属技能（如 Humanizer、电商、小程序、飞书、繁体、C2PA）..." aria-label="搜索当前分类技能" autocomplete="off">
+        <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">🇨🇳 仅看中文文档</button>
+        <button type="button" id="cat-detail-btn" class="cat-toggle-btn" aria-pressed="false">📖 仅看已出中文详解页</button>
+      </div>
+
+      <div class="group-pills" id="cat-group-pills" role="tablist" aria-label="子场景筛选"></div>
+
+      <div class="cat-status">
+        <span id="cat-status-text" aria-live="polite"></span>
+        <button type="button" id="cat-reset-btn" class="cat-toggle-btn" hidden>重置筛选</button>
+      </div>
+
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <section class="section-card" id="highlights">
+      <h2>🎯 中文专属四大场景选型指南</h2>
+      <p class="section-intro">同类工具往往在语气边界、简繁体规则或外部 API 依赖上差异很大，安装前先按下面四个维度对照：</p>
+      <div class="grid-2">
+        <div class="info-box is-good"><h3>✍️ 中文去 AI 味：别用同一套规则改写代码和日志</h3><p><code>op7418/Humanizer-zh</code>（23.7K⭐）适合快速去除常见中文 AI 腔；<code>MrGeDiao/shuorenhua</code>（2.8K⭐）按发布场景分档并先锁定事实再改语气，明确禁止套用到代码/日志/配置输出；繁体用户可选 <code>Raymondhou0917/speak-human-tw</code>（1.2K⭐）。</p></div>
+        <div class="info-box "><h3>🛍️ 电商与社媒：证据账本与 C2PA 来源核验</h3><p><code>ecommerce-visual-copywriting-skill</code>（1.5K⭐）把零散商品资料整理成带四级证据账本的电商主图/详情页执行卡；<code>yuzhang-zhong/socialmedia-gpthalf</code>（MIT，86 单测）则聚焦小红书/微博/知乎的 C2PA 来源核验与中文套话排查。</p></div>
+        <div class="info-box "><h3>🛠️ 中文工程与小程序：真机/DevTools 闭环</h3><p><code>Sun-sunshine06/miniprogram-skills</code>（30⭐）把微信小程序 DevTools 诊断、脚手架校验与 GUI 冒烟做成 6 个可复用技能；<code>oil-oil/oil-frontend</code>（147⭐）聚焦中文中后台前端重构规范且采用显式启用策略。</p></div>
+        <div class="info-box "><h3>📚 教程、教育与跨 Agent 汉化底座</h3><p>新手可配合 <code>liyupi/ai-guide</code>（22.4K⭐）建立整体认知；想把海外英文高星 Skill 无损搬进中文环境，建议直接搭配本仓原创 <a href='/skills/skill-translator/'>skill-translator</a> 与 <a href='/skills/zh-readme/'>zh-readme</a>。</p></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 跨平台安装与防坑入口</h2>
+      <p class="section-intro">安装本仓原创中文配套技能或第三方精选 Skill，建议优先按需单装，避免整包加载占满上下文窗口：</p>
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 A：npx skills 按需单装</h3>
+            <span class="pill pill-cyan">跨 Claude Code / Codex / Cursor</span>
+          </div>
+          <p class="os-note">先安装本仓与中文语境最常用的原创技能（如 <code>skill-translator</code>、<code>zh-readme</code>、<code>zh-code-reviewer</code>），或将任意 GitHub 仓传入 <code>npx skills add</code>：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">推荐命令</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-npx">📋 复制</button>
+            </div>
+            <pre id="cmd-npx"><code>npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+npx skills add feichanggege/ecommerce-visual-copywriting-skill
+npx skills add zhuyep/shiji-tongjian-decisions --skill shiji-tongjian-decisions</code></pre>
+          </div>
+        </div>
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 B：Windows PowerShell 5.1+ / macOS 安装</h3>
+            <span class="pill pill-green">零依赖本地目录复制</span>
+          </div>
+          <p class="os-note">Windows 10/11 原生 PowerShell 5.1+ 复制本仓全部 22 个原创中文技能到用户目录：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win">📋 复制</button>
+            </div>
+            <pre id="cmd-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills\"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、许可与安全提醒</h2>
+      <div class="callout callout-amber"><div class="callout-title">⚠️ 外部凭证与隐私保护边界</div><ul class="prose-list"><li><strong>先本地离线、后显式外发</strong>：例如 <code>socialmedia-gpthalf</code> 文本分析完全离线，可选外部图片检测需显式 <code>--allow-external</code> 逐张授权；<code>antonailog/skills</code> 中仅 <code>wechat-publisher</code>、<code>lark-export</code> 等少数技能需要公众号/OSS/飞书凭证。</li><li><strong>教育与个人数据脱敏</strong>：使用 <code>hermes-edu-skills</code> 处理学生作业或错题资料时需注意隐私保护，最终教学/医学/法律专业结论仍需人工复核。</li></ul></div>
+      <div class="callout callout-cyan"><div class="callout-title">🔒 授权范围与非通用限制</div><ul class="prose-list"><li><strong>安全与逆向子技能</strong>：<code>kc_ai_skills</code> 中的 CTF/逆向技能仅限自有或已书面授权目标；所有从社区安装的新 Skill，建议先用 <a href='/skills/skill-translator/'>skill-translator</a> 或 <a href='/skills/security-audit/'>security-audit</a> 静态过一遍。</li><li><strong>避免误改技术文本</strong>：中文去 AI 味技能仅用于自然语言文章、公号推文或产品文案，切勿对代码注释、API 契约、报错原文或配置文件执行润色。</li></ul></div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item"><h3>Q1：「🌏 中文专属」和「📣 平台运营」两个分类有什么区别？</h3><p>「🌏 中文专属」是本仓的核心差异化阵地，优先收录专门围绕中文语境、中文写作习惯、简繁体本地化或中文垂直生态设计的原生项目（不拿纯英文项目凑数）；「📣 平台运营」则聚合公众号、小红书、飞书、企微以及海外 SEO/GEO 广告运营等更偏平台流量与办公渠道的工具。</p></article>
+        <article class="faq-item"><h3>Q2：去 AI 味场景下，Humanizer-zh、shuorenhua 和 speak-human-tw 该怎么选？</h3><p>简体中文日常快速去套话可直接用 <code>Humanizer-zh</code>（23.7K⭐）；如果需要在改写前锁定关键数字/事实并区分口语/专栏/汇报等档位，<code>shuorenhua</code> 更稳妥；撰写繁体中文（台湾地区用语与标点习惯）则优先选择 <code>speak-human-tw</code>。</p></article>
+        <article class="faq-item"><h3>Q3：怎么把海外高星英文 Skill 变成顺手的中文专属工作流？</h3><p>推荐先安装本仓原创的 <code>skill-translator</code>：它会自动锁定 YAML frontmatter 键名、CLI 参数与代码块不被翻坏，提前做安全命令与 Windows PowerShell/GBK 兼容性预检，并生成中文触发词与汇报结构。</p></article>
+        <article class="faq-item"><h3>Q4：这些中文专属技能支持 Codex、Cursor 或 OpenClaw 吗？</h3><p>绝大多数基于 <code>SKILL.md</code> 开放标准的仓库都同时兼容 Claude Code、Codex、Cursor、Gemini CLI 与 OpenClaw。具体客户端安装路径（如 <code>~/.claude/skills/</code>、<code>~/.codex/skills/</code> 或 <code>.cursor/skills/</code>）可在首页安装指南一键复制。</p></article>
+        <article class="faq-item"><h3>Q5：收录门槛和 Star 有关吗？为什么有些 0–30⭐ 的中文技能也被收录了？</h3><p>本仓按 <code>docs/MAINTENANCE.md</code> 严格以「真实可复用资产 + 清晰安装路径 + 中文场景价值」为准，不唯 Star 论。像 <code>socialmedia-gpthalf</code>（含 86 项本地单测与完整中文文档）或 <code>miniprogram-skills</code>（含微信小程序真机与 DevTools 脚本）虽处于早期，但解决了高频中文痛点，因此经人工核验后收录。</p></article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关分类与精选详解</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/ecommerce-visual-copywriting/"><div><span class="related-tag">🛍️ 电商 SOP · 1.5K+ ⭐</span><h3>ecommerce-visual-copywriting</h3><p>四级证据账本与电商主图/详情页执行卡深度拆解。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/skills/skill-translator/"><div><span class="related-tag">🎁 本仓原创 · 王牌技能</span><h3>skill-translator</h3><p>英文 SKILL.md 无损汉化与安全、Windows/GBK 预检器。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/c/platform/"><div><span class="related-tag">📣 关联专题 · 126 项</span><h3>平台运营与自媒体专题</h3><p>公众号、小红书、飞书、企微与 Notion/Obsidian 全链路汇总。</p></div><span class="related-go">前往查看 →</span></a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>收录口径与版权说明：</strong>本专题聚合页数据同步自 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/README.md" target="_blank" rel="noopener noreferrer">claude-code-skills-zh/README.md</a>，所有第三方项目均经人工核验真实资产后收录并归各自原作者与原仓库开源许可所有。发现失效链接或想推荐新项目，欢迎前往 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var ITEMS = [{"name":"oil-frontend","stars":"147","desc":"中文前端 Agent 规范 Skill：统一产品界面、数据状态、组件组织、样式归属和迁移验证，适合复杂中后台前端重构；采用显式启用策略，不处理纯构建、部署、安全或后端任务","url":"https://github.com/oil-oil/oil-frontend","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"Humanizer-zh","stars":"23.7K+","desc":"消除中文 AI 写作痕迹","url":"https://github.com/op7418/Humanizer-zh","zhDoc":false,"detailUrl":"","group":"localization"},{"name":"shuorenhua","stars":"2.8K+","desc":"中文优先的去 AI 味改写 Skill：按发布场景分档，先锁定事实再处理语气，支持 Claude Code / Codex / Cursor / OpenClaw；代码、日志、配置和命令输出不应套用该 Skill","url":"https://github.com/MrGeDiao/shuorenhua","zhDoc":false,"detailUrl":"","group":"localization"},{"name":"web-access","stars":"9.5K+","desc":"给 Claude Code 装上完整联网能力：三层通道调度 + 浏览器 CDP","url":"https://github.com/eze-is/web-access","zhDoc":false,"detailUrl":"","group":"content"},{"name":"awesome-agent-skills","stars":"670","desc":"🇨🇳 精选 AI Agent Skills 列表，适配 Cursor / Claude Code / GitHub Copilot","url":"https://github.com/JackyST0/awesome-agent-skills","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"awesome-openclaw-skills-zh","stars":"67","desc":"OpenClaw Skills 中文翻译与分类目录：整理 5,494 个社区技能、30 个中文分类和安装说明，并明确提示安装前进行安全审查","url":"https://github.com/Rito-w/awesome-openclaw-skills-zh","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"luban-skill","stars":"968","desc":"🔧 鲁班 Agent Skill 打磨工作坊：把能用的 Skill 打磨成能被装、能传播、能验证、能进化的公共资产","url":"https://github.com/LearnPrompt/luban-skill","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"compass-skills","stars":"774","desc":"🧭 司南：个性化 AI 任务总控 Skills 系统，面向中文用户的 Agent 任务编排","url":"https://github.com/dongshuyan/compass-skills","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"chubbyguan/chubbyskills","stars":"1.3K+","desc":"中文全渠道内容采集（抖音/B站/小红书/公众号）","url":"https://github.com/chubbyguan/chubbyskills","zhDoc":false,"detailUrl":"","group":"content"},{"name":"mingze21/bazi-ziwei-skill","stars":"30","desc":"八字 + 紫微斗数算法排盘 Skill：不依赖 LLM 猜测，三种分析模式，一键生成水墨风 HTML 命盘海报，兼容 Claude / Codex / Cursor","url":"https://github.com/mingze21/bazi-ziwei-skill","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"lan1177/interview-prep","stars":"106","desc":"产品/运营岗位面试准备文档生成器","url":"https://github.com/lan1177/interview-prep","zhDoc":false,"detailUrl":"","group":"content"},{"name":"ziwei-doushu","stars":"17","desc":"🔮 紫微斗数命盘排盘与解读：中州派为宗，融合三合/飞星/钦天/河洛四大学派，支持十二宫分析、四化追踪、大限流年、45种格局识别，基于 MCP 的专业命理 Claude Code Skill","url":"https://github.com/Linden-TR/ziwei-doushu-skill","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"Bloom","stars":"334","desc":"🌸 基于 Bloom 2-Sigma 研究的中文苏格拉底式 AI 家教：自适应学习路径、反问引导、中文优先","url":"https://github.com/Li-Evan/Bloom","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"yzfly/awesome-skills-zh","stars":"70","desc":"中文 Skills 精选资源：收录 Claude Skills、LLM Skills、AI Skills，适合中文用户发现可迁移技能素材","url":"https://github.com/yzfly/awesome-skills-zh","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"zhuwujing28-del/codex-skills-cn","stars":"1","desc":"面向中文用户的 Codex skills 收藏、适配和维护仓库，适合寻找 Codex 侧技能迁移参考","url":"https://github.com/zhuwujing28-del/codex-skills-cn","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"speak-human-tw","stars":"1.2K+","desc":"繁体中文去 AI 味编辑 Skill：检查 38 类 AI 写作痕迹，校正台湾用语与标点，并通过“先列修改清单、确认后再动稿”保护事实和作者语气","url":"https://github.com/Raymondhou0917/speak-human-tw","zhDoc":false,"detailUrl":"","group":"localization"},{"name":"miniprogram-skills","stars":"30","desc":"微信小程序开发 Codex / Claude Code Skills：6 个可复用技能覆盖 DevTools 诊断、官方脚手架校验、GUI 冒烟、架构重组和 UI 文案精简，中英文文档与验证脚本完整","url":"https://github.com/Sun-sunshine06/miniprogram-skills","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"skillforge","stars":"1","desc":"中文优先的跨 Agent 技能闭环管理 CLI：用自然语言查找、安装、修改和创建 Claude Code / Codex / OpenClaw skills，零第三方运行时依赖，带 R/U/T 三维评分、OpenSSF Scorecard / OSV 安全审和 117 个单测","url":"https://github.com/t115601251-hue/skillforge","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"kc_ai_skills","stars":"80","desc":"中文优先的 22 个通用 Agent Skills：覆盖仓库预检、ADR / PRD、故障诊断、报告和内容生成，兼容 Claude Code / Codex；其中 CTF / 逆向仅限授权环境，外部服务技能部署前需审查认证与网络配置","url":"https://github.com/KerberosClaw/kc_ai_skills","zhDoc":false,"detailUrl":"","group":"engineering"},{"name":"hermes-edu-skills","stars":"146","desc":"面向中国教育场景的 170 个 Agent Skills：覆盖教材同步、备考、拍照答疑、错题复盘、亲子陪学和教师工具，Hermes 可直接安装并可导出到 Claude Code / Codex / Cursor；处理学生资料时需保护隐私，输出仍应由教师或家长核验","url":"https://github.com/hezkvectory/hermes-edu-skills","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"taiwan-translate-skill","stars":"15","desc":"台湾正体中文本地化 Skill：内置 2,300+ WordPress 官方词汇，支持 PO / POT 与双来源术语策略，可通过 npm 安装到 14 类 AI 工具；法律、医疗等专业文本仍需人工校对","url":"https://github.com/Moksa1123/taiwan-translate-skill","zhDoc":false,"detailUrl":"","group":"localization"},{"name":"shiji-tongjian-decisions","stars":"4","desc":"用《史记》《资治通鉴》做人生抉择推演的中文 Skill：围绕去留、晋升、合作等场景，先定位处境再援引史例，引文可离线核验、不编造出处，附完整推演示例；MIT 许可，可用 npx skills add zhuyep/shiji-tongjian-decisions --skill shiji-tongjian-decisions 安装","url":"https://github.com/zhuyep/shiji-tongjian-decisions","zhDoc":false,"detailUrl":"","group":"knowledge"},{"name":"antonailog/skills","stars":"3","desc":"19 个中文写的 Agent Skills 合集，覆盖知识整理、写作发布、Skill 与 Prompt、AI 编程与 AI 设计；其中「公众号发布」把 Markdown 推草稿箱并套排版主题、「小红书笔记」产出封面标题正文标签并归档、「飞书导出」与「播客笔记」「深度调研」都直接对国内工作流；每个技能附真实例子，git clone 后跑 install.sh 安装，Codex 加 --target codex。MIT 许可；部分技能需自备凭证（飞书应用、公众号与阿里云 OSS、可选 Gemini Key），详见仓库配置说明","url":"https://github.com/antonailog/skills","zhDoc":false,"detailUrl":"","group":"content"},{"name":"feichanggege/ecommerce-visual-copywriting-skill","stars":"1.5K+","desc":"🇨🇳 中文原生的电商视觉与文案策划 SOP Skill：把零散商品资料整理成带证据账本、合规审查与生图 Prompt 的主图/详情页/A+ 执行卡，含完整中文 SKILL.md、.claude-plugin 与示例；适合国内电商运营与跨境卖家在缺资深美工时快速生成可执行视觉方案","url":"https://github.com/feichanggege/ecommerce-visual-copywriting-skill","zhDoc":true,"detailUrl":"/p/ecommerce-visual-copywriting/","group":"content"},{"name":"socialmedia-gpthalf","stars":"0","desc":"🇨🇳 面向小红书 / 微博 / 知乎的 C2PA 来源核验与中文 AI 味分析 Skill：将可验证的 C2PA 内容凭证、简体中文套话排比特征与三视角读者反感度拆开报告，不输出缺乏校准的百分比分数，MIT 许可含完整中文文档与 86 项本地单测；文本纯本地离线分析，可选外部图片检测（HIVE_API_KEY）需显式 --allow-external 逐张授权，禁止用于自动化处罚或合规执法","url":"https://github.com/yuzhang-zhong/socialmedia-gpthalf","zhDoc":true,"detailUrl":"","group":"content"},{"name":"ai-guide","stars":"22.4K+","desc":"🇨🇳 程序员鱼皮 AI 资源大全：Claude Code / Cursor / DeepSeek 全攻略，纯中文内容，适合刚接触 AI 编程、想先建立整体认知的中文读者","url":"https://github.com/liyupi/ai-guide","zhDoc":true,"detailUrl":"","group":"knowledge"}];
+  var GROUPS = [{"key":"localization","label":"✍️ 去 AI 味与本地化"},{"key":"content","label":"🛍️ 电商、社媒与内容流"},{"key":"engineering","label":"🛠️ 前端、小程序与技能治理"},{"key":"knowledge","label":"📚 教程、教育与文化决策"}];
+  var state = {
+    group: 'all',
+    query: '',
+    zhOnly: false,
+    detailOnly: false
+  };
+
+  var groupMap = {};
+  GROUPS.forEach(function (g) { groupMap[g.key] = g.label; });
+
+  function isSafeDetailUrl(url) {
+    return (
+      typeof url === 'string' &&
+      url.indexOf('/') === 0 &&
+      url.indexOf('//') !== 0 &&
+      url.indexOf('..') === -1
+    );
+  }
+
+  function isZhItem(item) {
+    if (item.zhDoc) return true;
+    var txt = (item.name + ' ' + item.desc).toLowerCase();
+    return txt.indexOf('中文') !== -1 || txt.indexOf('🇨🇳') !== -1;
+  }
+
+  function matches(item, ignoreGroup) {
+    if (!ignoreGroup && state.group !== 'all' && item.group !== state.group) return false;
+    if (state.zhOnly && !isZhItem(item)) return false;
+    if (state.detailOnly && !isSafeDetailUrl(item.detailUrl)) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (item.name + ' ' + item.desc + ' ' + item.url + ' ' + (groupMap[item.group] || '')).toLowerCase();
+    var tokens = q.split(/\s+/);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderPills() {
+    var container = document.getElementById('cat-group-pills');
+    if (!container) return;
+    var frag = document.createDocumentFragment();
+    var allList = [{ key: 'all', label: '✨ 全部' }].concat(GROUPS);
+    allList.forEach(function (g) {
+      var count = 0;
+      ITEMS.forEach(function (it) {
+        if (!matches(it, true)) return;
+        if (g.key === 'all' || it.group === g.key) count++;
+      });
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'group-pill' + (state.group === g.key ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', state.group === g.key ? 'true' : 'false');
+      btn.textContent = g.label + ' (' + count + ')';
+      btn.addEventListener('click', function () {
+        state.group = g.key;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    container.replaceChildren(frag);
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('cat-grid');
+    var statusEl = document.getElementById('cat-status-text');
+    var resetBtn = document.getElementById('cat-reset-btn');
+    if (!grid) return;
+
+    var filtered = ITEMS.filter(function (it) { return matches(it, false); });
+    var hasFilter = state.group !== 'all' || state.query.trim() !== '' || state.zhOnly || state.detailOnly;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+    if (statusEl) {
+      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目';
+    }
+
+    var frag = document.createDocumentFragment();
+    if (filtered.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'info-box';
+      var p = document.createElement('p');
+      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或更换关键词。';
+      empty.appendChild(p);
+      frag.appendChild(empty);
+      grid.replaceChildren(frag);
+      return;
+    }
+
+    filtered.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'cat-card';
+
+      var head = document.createElement('div');
+      head.className = 'cat-card-head';
+
+      var titleWrap = document.createElement('div');
+      titleWrap.className = 'cat-title-wrap';
+
+      var titleLink = document.createElement('a');
+      titleLink.className = 'cat-title-link';
+      titleLink.href = item.url;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = item.name;
+      titleWrap.appendChild(titleLink);
+
+      if (item.zhDoc) {
+        var zhSpan = document.createElement('span');
+        zhSpan.title = '提供中文文档或中文官网';
+        zhSpan.textContent = '🇨🇳';
+        titleWrap.appendChild(zhSpan);
+      }
+      head.appendChild(titleWrap);
+
+      if (item.stars) {
+        var stars = document.createElement('span');
+        stars.className = 'cat-stars';
+        stars.textContent = '⭐ ' + item.stars;
+        head.appendChild(stars);
+      }
+
+      var desc = document.createElement('p');
+      desc.className = 'cat-desc';
+      desc.textContent = item.desc;
+
+      var foot = document.createElement('div');
+      foot.className = 'cat-foot';
+
+      var gTag = document.createElement('span');
+      gTag.className = 'cat-group-tag';
+      gTag.textContent = groupMap[item.group] || item.group;
+      foot.appendChild(gTag);
+
+      var links = document.createElement('div');
+      links.className = 'cat-links';
+
+      if (isSafeDetailUrl(item.detailUrl)) {
+        var dLink = document.createElement('a');
+        dLink.className = 'cat-detail-btn';
+        dLink.href = item.detailUrl;
+        dLink.textContent = '📖 中文详解';
+        links.appendChild(dLink);
+      }
+
+      var gh = document.createElement('a');
+      gh.className = 'cat-gh-link';
+      gh.href = item.url;
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      links.appendChild(gh);
+
+      foot.appendChild(links);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  function render() {
+    renderPills();
+    renderCards();
+  }
+
+  var searchInput = document.getElementById('cat-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      state.query = e.target.value;
+      render();
+    });
+  }
+
+  var zhBtn = document.getElementById('cat-zh-btn');
+  if (zhBtn) {
+    zhBtn.addEventListener('click', function () {
+      state.zhOnly = !state.zhOnly;
+      zhBtn.classList.toggle('is-active', state.zhOnly);
+      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var detailBtn = document.getElementById('cat-detail-btn');
+  if (detailBtn) {
+    detailBtn.addEventListener('click', function () {
+      state.detailOnly = !state.detailOnly;
+      detailBtn.classList.toggle('is-active', state.detailOnly);
+      detailBtn.setAttribute('aria-pressed', state.detailOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var resetBtn = document.getElementById('cat-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.group = 'all';
+      state.query = '';
+      state.zhOnly = false;
+      state.detailOnly = false;
+      if (searchInput) searchInput.value = '';
+      if (zhBtn) {
+        zhBtn.classList.remove('is-active');
+        zhBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (detailBtn) {
+        detailBtn.classList.remove('is-active');
+        detailBtn.setAttribute('aria-pressed', 'false');
+      }
+      render();
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

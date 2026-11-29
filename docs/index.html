@@ -353,7 +353,7 @@ footer .footer-links a{color:var(--text2);font-size:.9rem}
       <span class="badge green">✅ 453+ 精选技能</span>
       <span class="badge purple">🎁 22 个原创技能</span>
       <span class="badge orange">⭐ 927 Stars</span>
-      <span class="badge orange">🔄 更新于 2026-11-28</span>
+      <span class="badge orange">🔄 更新于 2026-11-29</span>
     </div>
     <div class="hero-actions">
       <a href="#install" class="btn btn-primary">🚀 30 秒快速安装</a>
@@ -967,7 +967,10 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
 
     <div class="skills-status-bar">
       <span id="skillsStatusText" aria-live="polite"></span>
-      <button type="button" id="resetFiltersBtn" class="reset-filters-btn" hidden>重置筛选</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <a id="categoryLandingLink" class="reset-filters-btn" href="/c/chinese/" hidden>📖 查看专题聚合页 →</a>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-btn" hidden>重置筛选</button>
+      </div>
     </div>
 
     <div class="skills-grid" id="skillsContainer"></div>
@@ -991,7 +994,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         <p>GitHub Stars</p>
       </div>
       <div class="stat-item">
-        <h3>2026-11-28</h3>
+        <h3>2026-11-29</h3>
         <p>最近更新</p>
       </div>
     </div>
@@ -1029,6 +1032,9 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
 <!-- Footer -->
 <footer>
   <div class="footer-links">
+    <a href="/c/chinese/">🌏 中文专属专题</a>
+    <a href="/c/platform/">📣 平台运营专题</a>
+    <a href="/c/dev/">💻 开发效率专题</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://code.claude.com/docs" target="_blank" rel="noopener noreferrer">Claude Code 文档</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
@@ -1643,10 +1649,17 @@ function updateTabCounts(tokens, onlyZh) {
   });
 }
 
+const CATEGORY_LANDING_PAGES = {
+  chinese: '/c/chinese/',
+  platform: '/c/platform/',
+  dev: '/c/dev/',
+};
+
 function updateSkillsStatus(tab, shownCount, totalCount) {
   const statusEl = document.getElementById('skillsStatusText');
   const resetBtn = document.getElementById('resetFiltersBtn');
   const clearBtn = document.getElementById('clearSearchBtn');
+  const landingLink = document.getElementById('categoryLandingLink');
   const trimmed = searchQuery.trim();
   const hasFilter = trimmed.length > 0 || zhOnly;
   const tabLabel = CATEGORY_META[tab] ? CATEGORY_META[tab].label : tab;
@@ -1656,6 +1669,16 @@ function updateSkillsStatus(tab, shownCount, totalCount) {
   }
   if (resetBtn) {
     resetBtn.hidden = !hasFilter;
+  }
+  if (landingLink) {
+    const targetUrl = CATEGORY_LANDING_PAGES[tab];
+    if (isSafeDetailUrl(targetUrl)) {
+      landingLink.href = targetUrl;
+      landingLink.textContent = `📖 打开「${tabLabel}」专题聚合页 →`;
+      landingLink.hidden = false;
+    } else {
+      landingLink.hidden = true;
+    }
   }
   if (!statusEl) return;
 

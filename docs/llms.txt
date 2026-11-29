@@ -28,6 +28,9 @@
 ## 独立中文详解页
 
 <!-- detail-pages-start -->
+- [🌏 中文专属 Claude Code Skills 专题合集：去 AI 味、国内平台与本地化（26 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/chinese/)
+- [💻 开发效率 Claude Code Skills 专题：代码审查、UI 去 AI 味、安全审计与官方栈（140 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/dev/)
+- [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（126 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
 - [Agent-Reach 中文深度指南：免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/agent-reach/)
 - [tt-a1i/archify 中文深度指南：99.7K+ Stars 交互式 HTML 架构图与 PR 可视化 Skill | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/archify/)
 - [JimLiu/baoyu-skills 中文深度指南：22 个自媒体与创作 Agent Skills 按需选型与安装 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/baoyu-skills/)
