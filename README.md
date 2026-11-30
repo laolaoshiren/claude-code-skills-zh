@@ -580,6 +580,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact) | 本地 UI 设计与交互式 HTML Artifact 生成 Skill（原 `baoyu-design`）：适合中文开发者与创作者在本地快速把文章、方案或数据转化为可展示的交互网页组件（502⭐）|
 | [ybuild-ai/ai-game-art-pipeline-skill](https://github.com/ybuild-ai/ai-game-art-pipeline-skill) | AI 生图到可玩游戏美术资产的制作流水线 Skill：覆盖角色、贴图与切图规范，适合独立游戏中文开发者压缩美术原型制作成本（309⭐）|
 | [Utopai-Research/pai-pro](https://github.com/Utopai-Research/pai-pro) | 本地 AI 短片与电影制作工作流 Skill：串联分镜、镜头脚本与素材编排，适合个人创作者探索视频全流程制作（360⭐）|
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | 🎬 动效与视频 Skills 合集：19 个可单独安装的技能包，覆盖动态文字（kinetic typography）、数据动画、讲解视频、TikTok / Reels 竖版短片、3D / WebGL 和透明字幕条等，用 `npx skills add iart-ai/<pack>` 按需安装，支持 Claude Code / Cursor / Codex，MIT 许可；英文文档，适合想让编码 Agent 直接用代码做出动效短片、不必先学 AE 的中文创作者（2.4K⭐）|
 
 <a id="cat-academic"></a>
 ### 🔬 学术科研
