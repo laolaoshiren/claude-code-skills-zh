@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 热门与高潜 Claude Code Skills 专题合集：中文标杆、工程方法论与提效精选（50 项） | Claude Code Skills 中文精选集</title>
+<meta name="description" content="面向中文开发者的 50 个「热门与高潜」Claude Code / Codex / OpenClaw Skills 精选专题：涵盖宝玉 baoyu-skills、archify、alibaba/open-code-review、superpowers、everything-claude-code、caveman、OpenViking 等高星与大厂开源项目。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://claude-skills.bt199.com/c/star/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="🏆 热门与高潜 Claude Code Skills 专题合集（50 项精选）">
+<meta property="og:description" content="按中文标杆与官方生态、全栈方法论、省 Token 记忆提效、内容可视化与大型技能库 5 大子场景拆解 50 项高星 Skills。">
+<meta property="og:url" content="https://claude-skills.bt199.com/c/star/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="热门与高潜 Claude Code Skills 专题合集">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🏆 热门与高潜 Claude Code Skills 专题合集（50 项精选）">
+<meta name="twitter:description" content="按中文标杆与官方生态、全栈方法论、省 Token 记忆提效、内容可视化与大型技能库 5 大子场景拆解 50 项高星 Skills。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：琥珀暖金 + 紫罗兰星光 */
+  :root {
+    --accent: #d97706;
+    --accent2: #fbbf24;
+    --cyan: #a78bfa;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #b45309, #d97706);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(217, 119, 6, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 191, 36, 0.45);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(167, 139, 250, 0.14) 0%, transparent 50%);
+  }
+  .cat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cat-search {
+    flex: 1 1 240px;
+    background: rgba(10, 10, 15, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .cat-search:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .cat-toggle-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.74);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cat-toggle-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cat-toggle-btn.is-active {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .group-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.68);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .group-pill:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .group-pill.is-active {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .cat-status {
+    font-size: 0.84rem;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cat-card {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .cat-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+  .cat-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cat-title-link {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .cat-title-link:hover {
+    color: var(--cyan);
+  }
+  .cat-stars {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    background: rgba(253, 203, 110, 0.1);
+    border: 1px solid rgba(253, 203, 110, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .cat-desc {
+    font-size: 0.87rem;
+    color: var(--text2);
+    line-height: 1.62;
+  }
+  .cat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cat-group-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text3);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .cat-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-detail-btn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .cat-gh-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "热门与高潜 Claude Code Skills 精选专题 (claude-code-skills-zh)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/c/star/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh",
+  "description": "面向中文开发者的 50 个「热门与高潜」Claude Code / Codex / OpenClaw Skills 精选专题：涵盖宝玉 baoyu-skills、archify、alibaba/open-code-review、superpowers、everything-claude-code、caveman、OpenViking 等高星与大厂开源项目。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选目录分类",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🏆 热门与高潜",
+      "item": "https://claude-skills.bt199.com/c/star/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "「🏆 热门与高潜」里的 50 个项目该从哪几个入手，避免一次装太多？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建议按「1 套方法论 + 1 个高频业务技能 + 1 个提效工具」的最小组合起步：写代码先试 superpowers（或中文版 superpowers-zh）加 andrej-karpathy-skills；做内容与配图单装 baoyu-skills 的 1–2 个子技能；担心上下文和费用再补 claude-hud 或 caveman。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么反复提醒不要把 1,900+ 或 5,400+ 的大型技能库整包安装？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code、Codex 等客户端启动时会把已安装技能的元数据注入上下文。一次加载数百上千个技能不仅吞掉宝贵的上下文窗口、增加每轮请求费用，还会让相似描述的触发条件互相打架。大型技能库更适合当作检索目录，找到具体需要的那一个再单装。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "英文高星项目（如 superpowers、everything-claude-code、anthropic-skills）适合中文开发者吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "非常适合。像 anthropic-skills 是理解官方 Skill 规范的一手范本，superpowers 和 everything-claude-code 沉淀了完整的规划、测试与代码审查工作流。如果不想在英文提示词里切换语境，可以先用本仓原创的 skill-translator 做保留键名和命令的无损汉化，或直接参考 superpowers-zh、GSD Core。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "高星项目出现第三方在线收费网站时怎么判断是否官方？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "以原 GitHub 仓库的 README、Organization 主页和 Releases 链接为准，不要仅凭搜索结果或相同域名就付费或输入 API Key。例如 tt-a1i/archify 在官方中文 README 中专门提醒过第三方在线付费站非官方，类似情况在其他爆火开源项目里也经常出现。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "caveman、claude-hud 和 claude-mem 可以同时搭配使用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，三者解决不同环节的问题：claude-hud 负责在状态栏实时展示上下文和工具占用，claude-mem 负责把跨会话的背景压缩沉淀，caveman 负责精简每轮回复字数。只需注意在编写正式中文报告或评审文档时按需暂停 caveman，避免把必要的细节压缩掉。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选目录分类</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">🏆 热门与高潜</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 高星风向标 · 50 项精选</span>
+        <span class="pill pill-green">🇨🇳 含大厂开源与中文标杆</span>
+        <span class="pill pill-cyan">Claude Code / Codex / Cursor / OpenClaw</span>
+      </div>
+      <h1><span class="accent-text">🏆 热门与高潜</span> Claude Code Skills 专题合集</h1>
+      <p class="hero-lead">精选 50 个在 GitHub 社区和国内一线团队中验证过的高星与高潜力 Skills 与 Agent 底座——涵盖宝玉 baoyu-skills、火山引擎 OpenViking、字节 deer-flow、阿里 open-code-review、superpowers、ECC 与 caveman，帮中文开发者按场景挑出真正值得装的那几个，而不是盲目整包照搬。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item"><div class="metric-label">本分类收录</div><div class="metric-value is-star">50 项精选</div></div>
+        <div class="metric-item"><div class="metric-label">覆盖子场景</div><div class="metric-value is-cyan">5 大核心赛道</div></div>
+        <div class="metric-item"><div class="metric-label">中文详解已出</div><div class="metric-value ">9 篇深度拆解</div></div>
+        <div class="metric-item"><div class="metric-label">原创中文配套</div><div class="metric-value ">22 个可单装 Skill</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (50 项)</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-热门与高潜技能" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
+        <a href="/#cat-star" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#explorer">交互式筛选 (50 项)</a>
+      <a href="#highlights">五大场景选型</a>
+      <a href="#install">跨平台安装</a>
+      <a href="#boundaries">安全与合规边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="explorer">
+      <h2>🔍 热门与高潜技能场景筛选与速查台</h2>
+      <p class="section-intro">按中文标杆与官方生态、全栈方法论、省 Token 与记忆、内容可视化、大型技能库 5 个子场景过滤，或切换「按星标排序」快速定位代表项目：</p>
+
+      <div class="cat-toolbar">
+        <input type="search" id="cat-search" class="cat-search" placeholder="搜索热门技能（如 baoyu、archify、superpowers、caveman、OpenViking、安全）..." aria-label="搜索当前分类技能" autocomplete="off">
+        <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">🇨🇳 仅看中文文档</button>
+        <button type="button" id="cat-detail-btn" class="cat-toggle-btn" aria-pressed="false">📖 仅看已出中文详解页</button>
+        <button type="button" id="cat-sort-btn" class="cat-toggle-btn" aria-pressed="false">⭐ 按星标排序</button>
+      </div>
+
+      <div class="group-pills" id="cat-group-pills" role="tablist" aria-label="子场景筛选"></div>
+
+      <div class="cat-status">
+        <span id="cat-status-text" aria-live="polite"></span>
+        <button type="button" id="cat-reset-btn" class="cat-toggle-btn" hidden>重置筛选</button>
+      </div>
+
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <section class="section-card" id="highlights">
+      <h2>🎯 热门与高潜四大选型维度</h2>
+      <p class="section-intro">榜单里既有开箱即用的单项 Skill，也有动辄数千条目的总目录和大厂 Agent 框架。安装前先按下面四个维度分清定位：</p>
+      <div class="grid-2">
+        <div class="info-box is-good"><h3>🇨🇳 中文标杆与官方生态：优先按需拆选</h3><p>国内社区与大厂项目上手阻力最低：做公众号/小红书/插画可从 <a href="/p/baoyu-skills/">JimLiu/baoyu-skills</a>（28.1K+⭐）单装所需技能；代码评审看 <a href="/p/open-code-review/">alibaba/open-code-review</a>；企业级上下文与多 Agent 底座可研读火山引擎 <a href="/p/openviking/">OpenViking</a> 与 <code>bytedance/deer-flow</code>；不习惯终端的用户可先试 <a href="/p/clawx/">ClawX</a> 或 <code>cherry-studio</code>。官方范本则优先对照 <code>anthropic-skills</code>、<code>github/spec-kit</code> 与 <code>vercel-agent-skills</code>。</p></div>
+        <div class="info-box "><h3>🧠 全栈方法论与行为约束：先定规矩再动手</h3><p>想系统解决「AI 乱改代码、跳过设计直接糊实现」的痛点，英文原版首推 <a href="/p/superpowers/">superpowers</a>（330.3K+⭐）与 <a href="/p/everything-claude-code/">everything-claude-code</a>（313.3K+⭐），想要中文现成版可直接看 <code>superpowers-zh</code> 与提供中文 README 的 <code>GSD Core</code>；轻量项目只需把 <code>andrej-karpathy-skills</code> 精简规则放进 <code>CLAUDE.md</code> 就能立竿见影减少过度修改。</p></div>
+        <div class="info-box "><h3>⚡ 省 Token、记忆与架构图：高频刚需提效</h3><p>按量计费或长会话频繁撞上下文上限时，<code>caveman</code>（节省 65% token）与 <code>claude-hud</code>（实时监控上下文消耗）收益直观；跨会话防失忆可选 <code>claude-mem</code>、<code>planning-with-files</code> 或 <code>memU</code>；接手遗留代码库时，先用 <code>graphify</code> 或 <a href="/p/archify/">tt-a1i/archify</a>（101.6K+⭐）生成知识图谱与可交互 HTML 架构图再动代码。</p></div>
+        <div class="info-box "><h3>📦 大型技能库与安全调优：当地图查、别整包灌</h3><p><code>agentic-awesome-skills</code>（1,900+）、<code>awesome-openclaw-skills</code>（5,400+）与 <code>claude-skills</code>（232+）适合作为跨工具检索地图，挑出 2–3 个刚需单装即可；引入社区第三方技能前，建议用 <code>NVIDIA/SkillSpector</code> 扫一遍 prompt injection 与数据外泄，自研技能则可参考 <code>microsoft/SkillOpt</code> 做离线门禁优化。</p></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 跨平台安装与防坑入口</h2>
+      <p class="section-intro">热门仓库体积差异极大：优先使用 <code>npx skills add ... --skill</code> 按需单装，英文高星 Skill 可顺手装上本仓 <code>skill-translator</code> 做无损汉化与预检：</p>
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 A：npx skills 按需单装</h3>
+            <span class="pill pill-cyan">跨 Claude Code / Codex / Cursor</span>
+          </div>
+          <p class="os-note">示例均为已核验的按需单装命令，可跨 Claude Code / Codex / Cursor 复用：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">推荐命令</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-npx">📋 复制</button>
+            </div>
+            <pre id="cmd-npx"><code># 1. 按需单装宝玉技能中的单项（避免整包加载）
+npx skills add jimliu/baoyu-skills --skill baoyu-post-to-wechat --skill baoyu-cover-image
+
+# 2. 安装本仓原创技能：英文 Skill 无损汉化 + 装前安全审查
+npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+npx skills add laolaoshiren/claude-code-skills-zh --skill security-audit</code></pre>
+          </div>
+        </div>
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 B：Windows PowerShell 5.1+ / macOS 安装</h3>
+            <span class="pill pill-green">零依赖本地目录复制</span>
+          </div>
+          <p class="os-note">Windows 10/11 原生 PowerShell 5.1+ 零依赖安装本仓全部 22 个原创中文配套技能：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win">📋 复制</button>
+            </div>
+            <pre id="cmd-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force &quot;$HOME\.claude\skills&quot; | Out-Null
+Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME\.claude\skills\&quot;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、许可与安全提醒</h2>
+      <div class="callout callout-amber"><div class="callout-title">⚠️ 防上下文膨胀与防非官方站点踩坑</div><ul class="prose-list"><li><strong>切忌整包盲装大型技能库</strong>：把几百上千个 <code>SKILL.md</code> 一次性放进用户目录会显著拉高系统上下文占用、引发触发词互相抢占并浪费 Token。即便是 <code>baoyu-skills</code> 或 <code>everything-claude-code</code>，也建议只启用当前工作流需要的子技能。</li><li><strong>认准 GitHub 官方仓库，警惕非官方付费站</strong>：部分高星开源项目被第三方封装成收费网页，例如 <code>tt-a1i/archify</code> 仓库已明确声明第三方在线付费站并非官方提供。安装或付费前务必核对原仓 README 声明与组织归属。</li></ul></div>
+      <div class="callout callout-cyan"><div class="callout-title">🔒 装前安全体检与精简模式边界</div><ul class="prose-list"><li><strong>第三方 Hooks / 脚本先审后跑</strong>：引入含本地脚本、MCP 或 Hooks 的高星项目前，建议先运行 <code>NVIDIA/SkillSpector</code> 或本仓 <a href="/skills/security-audit/">security-audit</a> 排查敏感文件读取、凭据外传与隐蔽提示注入。</li><li><strong>省 Token 规则要限定作用域</strong>：使用 <code>caveman</code> 等压缩输出类 Skill 时，建议仅用于日常问答与探索阶段；输出正式中文技术文档、合同/合规说明或排错日志时应临时关闭，避免丢掉关键限定语。</li></ul></div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item"><h3>Q1：「🏆 热门与高潜」里的 50 个项目该从哪几个入手，避免一次装太多？</h3><p>建议按「1 套方法论 + 1 个高频业务技能 + 1 个提效工具」的最小组合起步：写代码先试 superpowers（或中文版 superpowers-zh）加 andrej-karpathy-skills；做内容与配图单装 baoyu-skills 的 1–2 个子技能；担心上下文和费用再补 claude-hud 或 caveman。</p></article>
+        <article class="faq-item"><h3>Q2：为什么反复提醒不要把 1,900+ 或 5,400+ 的大型技能库整包安装？</h3><p>Claude Code、Codex 等客户端启动时会把已安装技能的元数据注入上下文。一次加载数百上千个技能不仅吞掉宝贵的上下文窗口、增加每轮请求费用，还会让相似描述的触发条件互相打架。大型技能库更适合当作检索目录，找到具体需要的那一个再单装。</p></article>
+        <article class="faq-item"><h3>Q3：英文高星项目（如 superpowers、everything-claude-code、anthropic-skills）适合中文开发者吗？</h3><p>非常适合。像 anthropic-skills 是理解官方 Skill 规范的一手范本，superpowers 和 everything-claude-code 沉淀了完整的规划、测试与代码审查工作流。如果不想在英文提示词里切换语境，可以先用本仓原创的 skill-translator 做保留键名和命令的无损汉化，或直接参考 superpowers-zh、GSD Core。</p></article>
+        <article class="faq-item"><h3>Q4：高星项目出现第三方在线收费网站时怎么判断是否官方？</h3><p>以原 GitHub 仓库的 README、Organization 主页和 Releases 链接为准，不要仅凭搜索结果或相同域名就付费或输入 API Key。例如 tt-a1i/archify 在官方中文 README 中专门提醒过第三方在线付费站非官方，类似情况在其他爆火开源项目里也经常出现。</p></article>
+        <article class="faq-item"><h3>Q5：caveman、claude-hud 和 claude-mem 可以同时搭配使用吗？</h3><p>可以，三者解决不同环节的问题：claude-hud 负责在状态栏实时展示上下文和工具占用，claude-mem 负责把跨会话的背景压缩沉淀，caveman 负责精简每轮回复字数。只需注意在编写正式中文报告或评审文档时按需暂停 caveman，避免把必要的细节压缩掉。</p></article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关专题与精选详解</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/baoyu-skills/"><div><span class="related-tag">🇨🇳 中文标杆 · 28.1K+ ⭐</span><h3>JimLiu/baoyu-skills</h3><p>22 个公众号、小红书、封面与信息图 Agent Skills 拆解与按需单装指南。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/everything-claude-code/"><div><span class="related-tag">🧠 全栈体系 · 313.3K+ ⭐</span><h3>everything-claude-code (ECC)</h3><p>72 代理、328 技能的全栈开发环境地图与防重复安装避坑指南。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/superpowers/"><div><span class="related-tag">🦸 开发方法论 · 330.3K+ ⭐</span><h3>obra/superpowers</h3><p>15 个 Agentic 工程技能、五阶段研发流水线与多客户端落地拆解。</p></div><span class="related-go">前往查看 →</span></a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>收录口径与版权说明：</strong>本专题聚合页数据同步自 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/README.md" target="_blank" rel="noopener noreferrer">claude-code-skills-zh/README.md</a>，所有第三方项目均经人工核验真实资产后收录并归各自原作者与原仓库开源许可所有。发现失效链接或想推荐新项目，欢迎前往 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🏆 热门与高潜</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 内容创作</a>
+    <a href="/c/academic/">🔬 学术科研</a>
+    <a href="/c/agent/">🤖 AI Agent</a>
+    <a href="/c/finance/">💰 金融/商业</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var ITEMS = [{"name": "JimLiu/baoyu-skills", "stars": "28.1K+", "desc": "🇨🇳 宝玉开源的 22 个日常提效 Agent Skills：覆盖公众号排版发布、小红书配图、微博/X 发帖、文章插图、封面与信息图，提供完整中文文档并支持 npx skills 按需单装；做技术专栏、公众号或小红书运营的中文创作者可直接拆选单项接入 Claude Code / Codex，避免整包加载拖慢上下文", "url": "https://github.com/JimLiu/baoyu-skills", "zhDoc": true, "detailUrl": "/p/baoyu-skills/", "group": "zh-flagship"}, {"name": "tt-a1i/archify", "stars": "101.6K+", "desc": "🇨🇳 把想法、PR 或代码库转为可交互 HTML 架构图的开源 Agent Skill，提供官方中文 README（仓库明确说明第三方在线付费站非官方）；写架构评审方案、接手大型遗留系统或做学习地图时，中文开发者无需手绘静态图即可产出可缩放交互的文档页面", "url": "https://github.com/tt-a1i/archify", "zhDoc": true, "detailUrl": "/p/archify/", "group": "content-design"}, {"name": "alibaba/open-code-review", "stars": "57.4K+", "desc": "🛡️ 阿里巴巴开源的混合架构代码审查工具与 Agent Skill：以确定性静态管线加 LLM Agent 输出行级评审，内置 NPE、线程安全、XSS、SQL 注入等多语言规则并支持 Claude Code、Kimi 插件及 Windows install.ps1；国内研发团队接入提交前自检或 CI 审查时，可大幅减少纯大模型评审的误报与幻觉", "url": "https://github.com/alibaba/open-code-review", "zhDoc": false, "detailUrl": "/p/open-code-review/", "group": "zh-flagship"}, {"name": "everything-claude-code", "stars": "313.3K+", "desc": "🧠 把 Claude Code 变成完整开发环境的全栈技能系统：Skills、记忆、安全与研究驱动开发；英文文档，想一次补齐整套工作流、又愿意读原文或配合 skill-translator 汉化的中文开发者可以把它当地图", "url": "https://github.com/affaan-m/ECC", "zhDoc": false, "detailUrl": "/p/everything-claude-code/", "group": "workflow"}, {"name": "agentic-awesome-skills", "stars": "50.6K+", "desc": "📚 1,900+ 可安装技能库，兼容 Claude Code / Cursor / Codex / Gemini CLI；英文目录，适合在多个 Agent 之间找可迁移技能的中文读者先检索再按需单装", "url": "https://github.com/sickn33/agentic-awesome-skills", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "ClawX", "stars": "7.6K+", "desc": "🖥️ OpenClaw 桌面图形界面：把 CLI Agent 编排变成可视化桌面体验，中文官网与快速开始完整，不习惯终端的中文用户可优先用它入门", "url": "https://github.com/ValueCell-ai/ClawX", "zhDoc": true, "detailUrl": "/p/clawx/", "group": "zh-flagship"}, {"name": "obsidian-skills", "stars": "55.2K+", "desc": "🧠 Obsidian 官方生态技能包：Markdown / Bases / JSON Canvas / CLI / Defuddle，兼容 Claude Code / Codex / OpenCode；英文文档，用 Obsidian 搭中文知识库的可以直接接入现有笔记流", "url": "https://github.com/obsidianmd/obsidian-skills", "zhDoc": false, "detailUrl": "/p/obsidian-skills/", "group": "zh-flagship"}, {"name": "caveman", "stars": "123.8K+", "desc": "🪨 用最少的 token 说最短的话，节省 65% token；英文文档，按 token 计费或经常撞上下文上限的国内重度开发者收益直观，中文问答可按需调整精简程度", "url": "https://github.com/JuliusBrussee/caveman", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "career-ops", "stars": "85.6K+", "desc": "💼 AI 求职系统：14 种技能模式 + Go 仪表盘 + PDF 生成；英文文档，投递海外岗位或外企、需要批量管理中英文 JD 与简历版本时效率提升明显", "url": "https://github.com/career-ops-hq/career-ops", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "graphify", "stars": "155.2K+", "desc": "🕸️ 将代码、文档和数据结构转为可查询知识图谱；英文文档，中文开发者接手大型遗留项目时，先让它把代码库梳理成图谱再动手能少踩很多坑", "url": "https://github.com/Graphify-Labs/graphify", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "marketingskills", "stars": "63.5K+", "desc": "📈 营销技能包：CRO、文案、SEO、数据分析、增长工程；做增长与投放的团队可直接套用框架，中文文案仍需按国内平台习惯本地化", "url": "https://github.com/coreyhaines31/marketingskills", "zhDoc": false, "detailUrl": "", "group": "content-design"}, {"name": "planning-with-files", "stars": "28.3K+", "desc": "📋 Manus 风格的持久化 Markdown 规划工作流；英文文档，国内团队跑跨会话长任务容易丢上下文，用它把计划与阶段状态落盘到中文项目里最省心", "url": "https://github.com/OthmanAdi/planning-with-files", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "humanizer", "stars": "75.2K+", "desc": "✍️ 消除 AI 写作痕迹，让文本更自然；主要针对英文写作，中文场景建议用下面的 Humanizer-zh", "url": "https://github.com/blader/humanizer", "zhDoc": false, "detailUrl": "", "group": "content-design"}, {"name": "Claude-Code-Game-Studios", "stars": "41.5K+", "desc": "🎮 49 个 AI 代理 + 72 个工作流，完整游戏开发工作室；英文文档，适合国内独立游戏开发者参考并裁剪出策划、美术、程序协作流程", "url": "https://github.com/Donchitos/Claude-Code-Game-Studios", "zhDoc": false, "detailUrl": "", "group": "content-design"}, {"name": "claude-skills", "stars": "30.7K+", "desc": "📦 232+ 技能包，支持 Claude Code / Codex / Gemini CLI / Cursor；英文文档，按工程、产品、营销分类，适合中文开发者先挑现成能力再按需裁剪", "url": "https://github.com/alirezarezvani/claude-skills", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "notebooklm-py", "stars": "20.4K+", "desc": "📓 Google NotebookLM 非官方 Python API + Agent 技能；需要批量导入中文资料、生成摘要与问答的知识工作者可关注", "url": "https://github.com/teng-lin/notebooklm-py", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "superpowers", "stars": "330.3K+", "desc": "🦸 Agentic 技能框架与软件开发方法论；英文文档，想理解「Agent 该怎么协作」而不只是收集技能的中文开发者，适合从方法论读起或看下方汉化版", "url": "https://github.com/obra/superpowers", "zhDoc": false, "detailUrl": "/p/superpowers/", "group": "workflow"}, {"name": "anthropic-skills", "stars": "202.5K+", "desc": "🏛️ Anthropic 官方 Agent Skills 公开仓库；英文文档，作为「官方怎么写 Skill」的一手范本，中文开发者自己写或用 skill-translator 改造技能前值得先读一遍", "url": "https://github.com/anthropics/skills", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "gstack", "stars": "143.1K+", "desc": "🧑‍💼 Garry Tan 的 Claude Code 全套配置：覆盖 CEO、设计、工程与 QA；英文文档，适合中文独立开发者研究「一个人怎么用 Agent 模拟完整产品团队」", "url": "https://github.com/garrytan/gstack", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "GSD Core", "stars": "11.9K+", "desc": "⚡ Get Shit Done 的活跃后继项目：规格驱动开发、Skills、Agents、Hooks，提供中文 README，中文用户上手门槛低", "url": "https://github.com/open-gsd/gsd-core", "zhDoc": true, "detailUrl": "", "group": "zh-flagship"}, {"name": "superpowers-zh", "stars": "8.6K+", "desc": "🇨🇳 superpowers 完整汉化版 + 6 个中国原创 Skills，支持多款 AI 工具；不想啃英文原版方法论的中文开发者可直接拿这套上手规格化 Agent 开发", "url": "https://github.com/jnMetaCode/superpowers-zh", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "claude-mem", "stars": "120.7K+", "desc": "🧠 自动捕获会话上下文，压缩后注入未来会话；英文文档，适合长期维护同一中文业务仓库、不想每次新会话都重复交代背景与规范的开发者", "url": "https://github.com/thedotmack/claude-mem", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "claude-hud", "stars": "29.3K+", "desc": "📊 实时显示上下文用量、活跃工具、运行中 Agent 和 TODO 进度；英文文档，国内按量计费或用中转 API 的开发者可直观盯住上下文消耗，避免静默超额", "url": "https://github.com/jarrodwatts/claude-hud", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "claude-plugins-official", "stars": "48.7K+", "desc": "🏛️ Anthropic 官方 Claude Code 插件目录；英文文档，适合中文开发者核对官方插件结构、权限声明与 marketplace.json 规范", "url": "https://github.com/anthropics/claude-plugins-official", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "agent-skills", "stars": "121.5K+", "desc": "⚙️ Addy Osmani 维护的生产级工程技能集，覆盖前端、后端与 DevOps；英文文档，适合中文全栈团队提炼代码质量门禁与上线检查清单", "url": "https://github.com/addyosmani/agent-skills", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "last30days-skill", "stars": "77.8K+", "desc": "📅 近 30 天事件追踪：跨 Reddit / X / YouTube / HN / Polymarket 检索；英文文档，适合做海外竞品监控、出海选品或技术资讯整理的中文研究与运营团队", "url": "https://github.com/mvanhorn/last30days-skill", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "openclaw", "stars": "395.5K+", "desc": "🦞 OpenClaw 官方个人 AI 助手：跨 OS 调度 Skills、插件与本地工具；国内社区配套微信、飞书、小红书插件极其丰富，是中文自动化工作流的核心底座之一", "url": "https://github.com/openclaw/openclaw", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "hermes-agent", "stars": "267.1K+", "desc": "🪽 NousResearch 的可成长 Agent：Skills、记忆与工具链一体化；英文文档，适合想在国内本地化部署长记忆个人 Agent 并自定义技能体系的进阶用户", "url": "https://github.com/NousResearch/hermes-agent", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "andrej-karpathy-skills", "stars": "237.3K+", "desc": "🧠 提炼自 Karpathy 编码观察的 CLAUDE.md 行为技能：约束盲目改代码、先澄清假设再动手；英文精简规则，中文开发者直接贴进项目规则就能显著减少 AI 瞎改", "url": "https://github.com/multica-ai/andrej-karpathy-skills", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "awesome-openclaw-skills", "stars": "54.1K+", "desc": "🦞 OpenClaw 5,400+ 技能精选目录；英文索引，中文用户可先按场景检索，再搭配本仓中文专属目录或安全扫描工具筛选安装", "url": "https://github.com/VoltAgent/awesome-openclaw-skills", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "awesome-claude-code", "stars": "59.1K+", "desc": "📚 Claude Code Skills、Hooks、Commands、Agents 和 Plugins 生态导航；英文大全，适合中文进阶用户补充查询海外冷门 Hooks 与工作流插件", "url": "https://github.com/hesreallyhim/awesome-claude-code", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "awesome-agent-skills", "stars": "37.7K+", "desc": "🧩 1,000+ Agent Skills 精选，兼容 Claude Code / Codex / Gemini CLI / Cursor；英文索引，适合国内多工具混用团队查找跨客户端通用技能", "url": "https://github.com/VoltAgent/awesome-agent-skills", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "vercel-agent-skills", "stars": "35.2K+", "desc": "▲ Vercel 官方 Agent Skills，覆盖 React / Next.js 前端性能、部署与现代 Web 工程；英文文档，国内大量全栈与独立产品团队可直接拿来做上线前规范审查", "url": "https://github.com/vercel-labs/agent-skills", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "awesome-copilot", "stars": "41.7K+", "desc": "🐙 GitHub Copilot 官方社区 Instructions、Agents、Skills 与配置合集；英文文档，同时使用 VS Code Copilot 与 Claude Code 的中文团队可对照复用工程指令", "url": "https://github.com/github/awesome-copilot", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "google/skills", "stars": "25.3K+", "desc": "🏛️ Google 官方 Agent Skills：覆盖 Cloud、Gemini API、BigQuery、GKE、Firebase 与 Ads；英文文档，做出海应用或接入 Gemini API 的中文开发者可减少查官方文档成本", "url": "https://github.com/google/skills", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "scientific-agent-skills", "stars": "59K+", "desc": "🔬 148 个科学研究 Skills + 100+ 数据库，覆盖生物、化学、医学与金融数据；英文文档，适合国内高校科研人员与生信/医药团队直接对接实验分析工具链", "url": "https://github.com/K-Dense-AI/scientific-agent-skills", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "NVIDIA/SkillSpector", "stars": "28.3K+", "desc": "🛡️ NVIDIA Agent Skill 安全扫描器：检测 prompt injection、数据外泄和工具投毒；英文文档，国内团队引入第三方社区技能前可用它做一次离线安全体检", "url": "https://github.com/NVIDIA/SkillSpector", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "microsoft/SkillOpt", "stars": "19.4K+", "desc": "🧪 Microsoft Skill 文本优化框架：用轨迹、验证门禁和离线训练迭代可部署技能，支持 Claude Code / Codex；英文文档，适合自研中文 Skill 时用数据而非拍脑袋调优触发率", "url": "https://github.com/microsoft/SkillOpt", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "awesome-claude-skills", "stars": "80.7K+", "desc": "📚 Composio 维护的 Claude Skills 英文导航，按研究、设计和生产力分类；与本仓中文精选互补，适合需要深挖海外生态的中文开发者交叉检索", "url": "https://github.com/ComposioHQ/awesome-claude-skills", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "mattpocock/skills", "stars": "336K+", "desc": "🧑‍💻 Matt Pocock 的工程 Skills：覆盖代码审查、TypeScript 类型安全、测试与重构；英文文档，国内 TS/前端团队直接参考其提示结构就能显著减少 any 泛滥与过度封装", "url": "https://github.com/mattpocock/skills", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "open-design", "stars": "110.3K+", "desc": "🎨 19 个设计 Skills + 71 套品牌级设计系统，支持多种 Coding Agent CLI；英文文档，国内缺少专职设计师的独立开发与产品团队可直接借其规范产出更稳的落地页", "url": "https://github.com/nexu-io/open-design", "zhDoc": false, "detailUrl": "/p/open-design/", "group": "content-design"}, {"name": "OpenViking", "stars": "43.1K+", "desc": "🧠 火山引擎开源的 Agent Context Database：统一管理 memory、resources 与 skills；国内大厂工程实践，适合中文团队搭建企业级 Agent 上下文与技能知识底座", "url": "https://github.com/volcengine/OpenViking", "zhDoc": false, "detailUrl": "/p/openviking/", "group": "zh-flagship"}, {"name": "cherry-studio", "stars": "54K+", "desc": "🍒 国产高星 AI 生产力桌面工作台，原生中文界面完善，支持国内模型与中转配置，可作为 Claude Code、OpenClaw 与 MCP 工作流的统一桌面入口", "url": "https://github.com/CherryHQ/cherry-studio", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "memU", "stars": "14.6K+", "desc": "🧠 面向常驻主动 Agent 的长期记忆层；英文文档，适合中文开发者给 24/7 运行的微信/飞书/个人助理 Agent 补齐跨天记忆检索能力", "url": "https://github.com/NevaMind-AI/memU", "zhDoc": false, "detailUrl": "", "group": "efficiency"}, {"name": "agency-agents", "stars": "172K+", "desc": "🏢 完整 AI Agency 代理团队，覆盖工程、增长、社区与交付流程；英文文档，适合中文一人公司与小团队拆解角色分工模板，按国内业务场景改造落地", "url": "https://github.com/msitarzewski/agency-agents", "zhDoc": false, "detailUrl": "", "group": "workflow"}, {"name": "github/spec-kit", "stars": "153K+", "desc": "💫 GitHub 官方规格驱动开发工具包，串联需求、计划、任务与实现；英文文档，适合国内研发团队落地「先写规格再写代码」，减少中文需求口头传达偏差", "url": "https://github.com/github/spec-kit", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "bytedance/deer-flow", "stars": "86K+", "desc": "🦌 字节跳动开源的长周期 SuperAgent 框架：沙箱、记忆、Tools、Skills 与 Subagents 一体化；国内大厂背书且文档清晰，适合中文开发者研究和二次开发深度研究型 Agent", "url": "https://github.com/bytedance/deer-flow", "zhDoc": false, "detailUrl": "", "group": "zh-flagship"}, {"name": "paperclip", "stars": "118.3K+", "desc": "📎 面向一人/零人公司的开源 Agent 编排平台；英文文档，适合想把任务派发、预算控制和多 Agent 协作串成流水线的中文独立开发者参考借鉴", "url": "https://github.com/paperclipai/paperclip", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "oh-my-openagent", "stars": "71.2K+", "desc": "🧰 面向 Claude Code / Codex / OpenCode 的 Agent Harness 工具箱；英文文档，适合国内多 CLI 重度用户统一管理多模型分工与高频自动化配置", "url": "https://github.com/code-yeongyu/oh-my-openagent", "zhDoc": false, "detailUrl": "", "group": "ecosystem"}, {"name": "nexu-io/openmotion", "stars": "17.7K+", "desc": "🎬 AI Agent 驱动的可编程 HTML/动画与多形态内容编辑器（原 html-anything），内置 75 个 Skills 与 9 种输出形式；英文文档，中文产品经理与开发者做演示页、动效原型或技术说明图时可直接生成可编辑产物", "url": "https://github.com/nexu-io/openmotion", "zhDoc": false, "detailUrl": "", "group": "content-design"}];
+  var GROUPS = [{"key": "zh-flagship", "label": "🇨🇳 中文标杆与官方生态"}, {"key": "workflow", "label": "🧠 全栈开发与方法论"}, {"key": "efficiency", "label": "⚡ 省 Token、记忆与提效"}, {"key": "content-design", "label": "🎨 内容、设计与可视化"}, {"key": "ecosystem", "label": "📦 大型技能库与跨工具框架"}];
+  var state = {
+    group: 'all',
+    query: '',
+    zhOnly: false,
+    detailOnly: false,
+    sortByStars: false
+  };
+
+  var groupMap = {};
+  GROUPS.forEach(function (g) { groupMap[g.key] = g.label; });
+
+  function isSafeDetailUrl(url) {
+    return (
+      typeof url === 'string' &&
+      url.indexOf('/') === 0 &&
+      url.indexOf('//') !== 0 &&
+      url.indexOf('..') === -1
+    );
+  }
+
+  function isSafeExternalUrl(url) {
+    return (
+      typeof url === 'string' &&
+      (url.indexOf('https://') === 0 || url.indexOf('http://') === 0)
+    );
+  }
+
+  function parseStars(str) {
+    if (!str) return -1;
+    var s = String(str).replace(/[,+\s]/g, '').toUpperCase();
+    var mult = 1;
+    if (s.slice(-1) === 'K') {
+      mult = 1000;
+      s = s.slice(0, -1);
+    } else if (s.slice(-1) === 'M') {
+      mult = 1000000;
+      s = s.slice(0, -1);
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? -1 : n * mult;
+  }
+
+  function isZhItem(item) {
+    if (item.zhDoc) return true;
+    var txt = (item.name + ' ' + item.desc).toLowerCase();
+    return txt.indexOf('中文') !== -1 || txt.indexOf('🇨🇳') !== -1;
+  }
+
+  function matches(item, ignoreGroup) {
+    if (!ignoreGroup && state.group !== 'all' && item.group !== state.group) return false;
+    if (state.zhOnly && !isZhItem(item)) return false;
+    if (state.detailOnly && !isSafeDetailUrl(item.detailUrl)) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (item.name + ' ' + item.desc + ' ' + item.url + ' ' + (groupMap[item.group] || '')).toLowerCase();
+    var tokens = q.split(/\s+/);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderPills() {
+    var container = document.getElementById('cat-group-pills');
+    if (!container) return;
+    var frag = document.createDocumentFragment();
+    var allList = [{ key: 'all', label: '✨ 全部' }].concat(GROUPS);
+    allList.forEach(function (g) {
+      var count = 0;
+      ITEMS.forEach(function (it) {
+        if (!matches(it, true)) return;
+        if (g.key === 'all' || it.group === g.key) count++;
+      });
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'group-pill' + (state.group === g.key ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', state.group === g.key ? 'true' : 'false');
+      btn.textContent = g.label + ' (' + count + ')';
+      btn.addEventListener('click', function () {
+        state.group = g.key;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    container.replaceChildren(frag);
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('cat-grid');
+    var statusEl = document.getElementById('cat-status-text');
+    var resetBtn = document.getElementById('cat-reset-btn');
+    if (!grid) return;
+
+    var filtered = ITEMS.filter(function (it) { return matches(it, false); });
+    if (state.sortByStars) {
+      filtered = filtered.slice().sort(function (a, b) {
+        return parseStars(b.stars) - parseStars(a.stars);
+      });
+    }
+
+    var hasFilter =
+      state.group !== 'all' ||
+      state.query.trim() !== '' ||
+      state.zhOnly ||
+      state.detailOnly ||
+      state.sortByStars;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+    if (statusEl) {
+      var suffix = state.sortByStars ? '（按星标降序）' : '';
+      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目' + suffix;
+    }
+
+    var frag = document.createDocumentFragment();
+    if (filtered.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'info-box';
+      var p = document.createElement('p');
+      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或更换关键词。';
+      empty.appendChild(p);
+      frag.appendChild(empty);
+      grid.replaceChildren(frag);
+      return;
+    }
+
+    filtered.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'cat-card';
+
+      var head = document.createElement('div');
+      head.className = 'cat-card-head';
+
+      var titleWrap = document.createElement('div');
+      titleWrap.className = 'cat-title-wrap';
+
+      var safeUrl = isSafeExternalUrl(item.url) ? item.url : '#';
+      var titleLink = document.createElement('a');
+      titleLink.className = 'cat-title-link';
+      titleLink.href = safeUrl;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = item.name;
+      titleWrap.appendChild(titleLink);
+
+      if (item.zhDoc) {
+        var zhSpan = document.createElement('span');
+        zhSpan.title = '提供中文文档或中文官网';
+        zhSpan.textContent = '🇨🇳';
+        titleWrap.appendChild(zhSpan);
+      }
+      head.appendChild(titleWrap);
+
+      if (item.stars) {
+        var stars = document.createElement('span');
+        stars.className = 'cat-stars';
+        stars.textContent = '⭐ ' + item.stars;
+        head.appendChild(stars);
+      }
+
+      var desc = document.createElement('p');
+      desc.className = 'cat-desc';
+      desc.textContent = item.desc;
+
+      var foot = document.createElement('div');
+      foot.className = 'cat-foot';
+
+      var gTag = document.createElement('span');
+      gTag.className = 'cat-group-tag';
+      gTag.textContent = groupMap[item.group] || item.group;
+      foot.appendChild(gTag);
+
+      var links = document.createElement('div');
+      links.className = 'cat-links';
+
+      if (isSafeDetailUrl(item.detailUrl)) {
+        var dLink = document.createElement('a');
+        dLink.className = 'cat-detail-btn';
+        dLink.href = item.detailUrl;
+        dLink.textContent = '📖 中文详解';
+        links.appendChild(dLink);
+      }
+
+      var gh = document.createElement('a');
+      gh.className = 'cat-gh-link';
+      gh.href = safeUrl;
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      links.appendChild(gh);
+
+      foot.appendChild(links);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  function render() {
+    renderPills();
+    renderCards();
+  }
+
+  var searchInput = document.getElementById('cat-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      state.query = e.target.value;
+      render();
+    });
+  }
+
+  var zhBtn = document.getElementById('cat-zh-btn');
+  if (zhBtn) {
+    zhBtn.addEventListener('click', function () {
+      state.zhOnly = !state.zhOnly;
+      zhBtn.classList.toggle('is-active', state.zhOnly);
+      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var detailBtn = document.getElementById('cat-detail-btn');
+  if (detailBtn) {
+    detailBtn.addEventListener('click', function () {
+      state.detailOnly = !state.detailOnly;
+      detailBtn.classList.toggle('is-active', state.detailOnly);
+      detailBtn.setAttribute('aria-pressed', state.detailOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var sortBtn = document.getElementById('cat-sort-btn');
+  if (sortBtn) {
+    sortBtn.addEventListener('click', function () {
+      state.sortByStars = !state.sortByStars;
+      sortBtn.classList.toggle('is-active', state.sortByStars);
+      sortBtn.setAttribute('aria-pressed', state.sortByStars ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var resetBtn = document.getElementById('cat-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.group = 'all';
+      state.query = '';
+      state.zhOnly = false;
+      state.detailOnly = false;
+      state.sortByStars = false;
+      if (searchInput) searchInput.value = '';
+      if (zhBtn) {
+        zhBtn.classList.remove('is-active');
+        zhBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (detailBtn) {
+        detailBtn.classList.remove('is-active');
+        detailBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (sortBtn) {
+        sortBtn.classList.remove('is-active');
+        sortBtn.setAttribute('aria-pressed', 'false');
+      }
+      render();
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 AI Agent Claude Code Skills 专题合集：多 Agent 编排、持久记忆与浏览器控制（46 项） | Claude Code Skills 中文精选集</title>
+<meta name="description" content="面向中文开发者的 46 个「AI Agent」Claude Code / Codex / OpenClaw 精选专题：涵盖多 Agent 编排（oh-my-claudecode、ruflo、ccteam）、持久记忆（deja-vu、ClickHouse/loom、OrcaReplay）、浏览器自动化（browser-use、ego-lite）与技能治理（iflytek/skillhub、snyk/agent-scan）。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://claude-skills.bt199.com/c/agent/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="🤖 AI Agent Claude Code Skills 专题合集（46 项精选）">
+<meta property="og:description" content="按多 Agent 编排、持久记忆与上下文库、浏览器与桌面控制、技能市场与安全治理 4 大场景整理 46 个真实可复用 Agent 工具。">
+<meta property="og:url" content="https://claude-skills.bt199.com/c/agent/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="AI Agent Claude Code Skills 专题合集">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🤖 AI Agent Claude Code Skills 专题合集（46 项精选）">
+<meta name="twitter:description" content="按多 Agent 编排、持久记忆与上下文库、浏览器与桌面控制、技能市场与安全治理 4 大场景整理 46 个真实可复用 Agent 工具。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：电光青蓝 + 深空靛紫 */
+  :root {
+    --accent: #0891b2;
+    --accent2: #22d3ee;
+    --cyan: #818cf8;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0e7490, #0891b2);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(8, 145, 178, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(34, 211, 238, 0.45);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(8, 145, 178, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(129, 140, 248, 0.14) 0%, transparent 50%);
+  }
+  .cat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cat-search {
+    flex: 1 1 240px;
+    background: rgba(10, 10, 15, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .cat-search:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .cat-toggle-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.74);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cat-toggle-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cat-toggle-btn.is-active {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .group-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.68);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .group-pill:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .group-pill.is-active {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .cat-status {
+    font-size: 0.84rem;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cat-card {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .cat-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+  .cat-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cat-title-link {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .cat-title-link:hover {
+    color: var(--cyan);
+  }
+  .cat-stars {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    background: rgba(253, 203, 110, 0.1);
+    border: 1px solid rgba(253, 203, 110, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .cat-desc {
+    font-size: 0.87rem;
+    color: var(--text2);
+    line-height: 1.62;
+  }
+  .cat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cat-group-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text3);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .cat-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-detail-btn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .cat-gh-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Agent Claude Code Skills 精选专题 (claude-code-skills-zh)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/c/agent/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh",
+  "description": "面向中文开发者的 46 个「AI Agent」Claude Code / Codex / OpenClaw 精选专题：涵盖多 Agent 编排（oh-my-claudecode、ruflo、ccteam）、持久记忆（deja-vu、ClickHouse/loom、OrcaReplay）、浏览器自动化（browser-use、ego-lite）与技能治理（iflytek/skillhub、snyk/agent-scan）。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选目录分类",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🤖 AI Agent",
+      "item": "https://claude-skills.bt199.com/c/agent/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "多 Agent 编排（如 oh-my-claudecode、ruflo、codex-model-routing-team）会明显增加 Token 费用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会的。并发子代理、跨模型交叉审查（如 fusion-fable、claude-review-loop）会按子任务数量成倍消耗上下文与输出 Token。建议日常小改动继续用单代理，把多 Agent 路由留给架构调研、复杂重构或需要独立二审的关键任务，并在 ccteam、codex-model-routing-team 等工具里提前设好并发和预算上限。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "本地会话记忆（deja-vu、napkin）和团队记忆库（ClickHouse/loom、OpenViking）该怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "个人开发且重视代码隐私时，首选零外发的本地工具：blader/napkin 只在仓库内维护一份 .claude/napkin.md 纠错笔记，几乎零成本；deja-vu 用单个 Go 二进制本地索引 43 款 Agent 的历史会话。如果需要在多人团队里共享知识图谱、代码符号索引与跨项目上下文，再考虑自托管 ClickHouse/loom 或火山引擎 OpenViking。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "浏览器控制工具（browser-use、browserbase/skills、ego-lite）各适合什么场景？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "browser-use 适合把网页自动化能力以开源库或云端隐身浏览器形态接进自定义 Agent；browserbase/skills 适合需要远程浏览器 trace、UI 测试与竞品调研的团队；ego-lite 侧重在独立 Space 里复用本机真实登录态以节省 Token，但目前仅支持 macOS，Windows/Linux 用户需留意平台限制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "团队内部想统一分发并审计 Agent Skills，该选哪些治理工具？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "分发与权限治理可重点看 iflytek/skillhub（支持 Docker/K8s 私有化部署、RBAC 与审计日志）或 openclaw/clawhub；跨 40+ 工具的统一安装可用 agent-install；装前和持续安全检测建议引入 snyk/agent-scan 与 berabuddies/Semia，重点拦截 prompt injection、恶意脚本和凭据泄露。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "使用 OrcaReplay 或 ccteam 这类偏底层的 Agent 工具时，最容易踩什么安全坑？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两个常见误区必须避开：第一，OrcaReplay 的 replay 并非隔离沙箱，它会真实重跑录制过的 shell 命令且默认覆写当前工作区，务必传入 worktree: true 在独立工作树里验证；第二，ccteam 默认绑定 0.0.0.0:7331 且没有 TLS，千万不要直接暴露在公网，应改为仅监听本机或置于可信内网和反向代理之后。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选目录分类</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">🤖 AI Agent</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🤖 Agent 基础设施 · 46 项精选</span>
+        <span class="pill pill-green">🧩 编排 · 记忆 · 浏览器 · 安全治理</span>
+        <span class="pill pill-amber">Claude Code / Codex / OpenClaw / MCP</span>
+      </div>
+      <h1><span class="accent-text">🤖 AI Agent</span> Claude Code Skills 专题合集</h1>
+      <p class="hero-lead">聚合 46 个面向多 Agent 编排、跨会话持久记忆、浏览器/桌面自动化与企业级技能治理的开源仓库——覆盖 ruflo、oh-my-claudecode、deja-vu、ClickHouse/loom、browser-use、iflytek/skillhub 与 snyk/agent-scan，帮中文开发者看清架构边界、部署前提与安全隔离要求。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item"><div class="metric-label">本分类收录</div><div class="metric-value is-star">46 项精选</div></div>
+        <div class="metric-item"><div class="metric-label">覆盖子场景</div><div class="metric-value is-cyan">4 大 Agent 能力层</div></div>
+        <div class="metric-item"><div class="metric-label">代表高星项目</div><div class="metric-value ">browser-use (122.4K+⭐)</div></div>
+        <div class="metric-item"><div class="metric-label">本地零外发记忆</div><div class="metric-value ">deja-vu (43 款 Agent)</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (46 项)</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-ai-agent" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
+        <a href="/#cat-agent" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#explorer">交互式筛选 (46 项)</a>
+      <a href="#highlights">四大能力选型</a>
+      <a href="#install">跨平台安装</a>
+      <a href="#boundaries">安全与合规边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="explorer">
+      <h2>🔍 AI Agent 技能与基础设施筛选台</h2>
+      <p class="section-intro">按多 Agent 编排、持久记忆、浏览器/桌面控制、技能市场与治理 4 大能力层筛选，或输入「记忆」「浏览器」「MCP」「飞书」「安全」实时检索：</p>
+
+      <div class="cat-toolbar">
+        <input type="search" id="cat-search" class="cat-search" placeholder="搜索 AI Agent 工具（如 browser、deja-vu、ruflo、skillhub、记忆、MCP、安全）..." aria-label="搜索当前分类技能" autocomplete="off">
+        <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">🇨🇳 仅看中文文档</button>
+        <button type="button" id="cat-sort-btn" class="cat-toggle-btn" aria-pressed="false">⭐ 按星标排序</button>
+      </div>
+
+      <div class="group-pills" id="cat-group-pills" role="tablist" aria-label="子场景筛选"></div>
+
+      <div class="cat-status">
+        <span id="cat-status-text" aria-live="polite"></span>
+        <button type="button" id="cat-reset-btn" class="cat-toggle-btn" hidden>重置筛选</button>
+      </div>
+
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <section class="section-card" id="highlights">
+      <h2>🎯 AI Agent 四大能力层选型指南</h2>
+      <p class="section-intro">Agent 生态最容易在「编排复杂度、数据驻留位置、权限边界」上踩坑，落地前先按这四类能力对照：</p>
+      <div class="grid-2">
+        <div class="info-box is-good"><h3>🧩 多 Agent 编排与协作：按团队规模选轻量或重型</h3><p>单机多子代理分工可从 <code>wshobson/agents</code>、<code>oh-my-claudecode</code>、<code>ruflo</code>（30 个可按需安装 Skills）或跨模型交叉评审的 <code>hamelsmu/claude-review-loop</code>、<code>fusion-fable</code> 切入；想用飞书/Telegram 远程派单看 <code>ccteam</code>；偏好可视化桌面编排的新手可直接配合 <a href="/p/clawx/">ClawX</a> 与 <code>refly</code>。</p></div>
+        <div class="info-box "><h3>🧠 持久记忆与上下文库：分清本地私有与团队共享</h3><p>追求数据不出本机、零 LLM 额外调用，优先选 <code>deja-vu</code>（单 Go 二进制索引 43 款 Agent 会话，含中文文档）或仓库内轻量的 <code>blader/napkin</code>；需要团队级共享记忆、代码符号索引与企业上下文底座，则重点对照 <code>ClickHouse/loom</code> 与火山引擎 <a href="/p/openviking/">OpenViking</a>；复盘历史执行轨迹看 <code>OrcaReplay</code>。</p></div>
+        <div class="info-box "><h3>🌐 浏览器、桌面控制与多渠道信息触手</h3><p>标准网页自动化与云端反检测基础设施首选 <code>browser-use</code>（122.4K+⭐）和 <code>browserbase/skills</code>；希望复用本机真实登录态标签页（当前仅 macOS）可了解 <code>ego-lite</code>；桌面屏幕/语音长期记录看 <code>screenpipe</code>；需要让 Agent 读取 X、小红书、B 站与 YouTube 公开内容，推荐结合 <a href="/p/agent-reach/">Agent-Reach</a>。</p></div>
+        <div class="info-box "><h3>📦 企业技能注册中心、跨工具安装与安全审计</h3><p>团队私有化托管技能与 RBAC 审计可部署科大讯飞 <code>iflytek/skillhub</code> 或 <code>openclaw/clawhub</code>；多 CLI 统一同步技能看 <code>agent-install</code>（覆盖 40+ 工具）；上线前必须跑安全扫描，推荐组合 <code>snyk/agent-scan</code>、<code>berabuddies/Semia</code> 与规则治理层 <code>Meta_Kim</code>。</p></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 跨平台安装与防坑入口</h2>
+      <p class="section-intro">Agent 编排与记忆工具往往涉及 Hooks、MCP Server 或后台进程，建议先按需单装轻量技能包，并在引入外部仓库前跑一遍安全审计：</p>
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 A：npx skills 按需单装</h3>
+            <span class="pill pill-cyan">跨 Claude Code / Codex / Cursor</span>
+          </div>
+          <p class="os-note">以下为已核验的 CLI / 插件市场安装入口（部分插件需对应客户端版本或独立账号，安装前请先看原仓 README）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">推荐命令</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-npx">📋 复制</button>
+            </div>
+            <pre id="cmd-npx"><code># 1. 按需安装编码代理任务与看板交付技能包（MIT）
+npx skills add yylo-dev/yylo-skills
+
+# 2. 引入第三方 Agent / MCP 前，先装本仓安全审查技能做静态预检
+npx skills add laolaoshiren/claude-code-skills-zh --skill security-audit
+
+# 3. Claude Code 插件市场接入示例（AGPL-3.0，需 Claude Code 2.1.275+）
+claude plugin marketplace add ArbakovMaxim/agent-arcade</code></pre>
+          </div>
+        </div>
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 B：Windows PowerShell 5.1+ / macOS 安装</h3>
+            <span class="pill pill-green">零依赖本地目录复制</span>
+          </div>
+          <p class="os-note">Windows 10/11 原生 PowerShell 5.1+ 批量安装本仓 22 个原创配套技能（含安全审计、日志分析与中文审查）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win">📋 复制</button>
+            </div>
+            <pre id="cmd-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force &quot;$HOME\.claude\skills&quot; | Out-Null
+Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME\.claude\skills\&quot;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、许可与安全提醒</h2>
+      <div class="callout callout-amber"><div class="callout-title">⚠️ 浏览器登录态、桌面权限与网络暴露风险</div><ul class="prose-list"><li><strong>Cookie / 登录态与反爬合规</strong>：<code>ego-lite</code> 会复用真实浏览器登录态（目前仅支持 macOS），<code>browser-use</code> / <code>browserbase/skills</code> 可驱动自动化浏览。务必严格遵守目标网站服务条款与频率限制，切勿用于绕过付费墙、违规批量抓取或非授权账号操作。</li><li><strong>桌面录制、命令重放与无 TLS 端口</strong>：<code>screenpipe</code> 会持续记录本机屏幕与麦克风内容，需严格管控存储目录与脱敏；<code>ccteam</code> 默认监听 <code>0.0.0.0:7331</code> 且无 TLS，仅限可信局域网或改绑 <code>127.0.0.1</code>；<code>OrcaReplay</code> 重放会真实执行录下的 shell 命令并默认覆盖工作区（务必传 <code>worktree: true</code>，它不是安全沙箱）。</li></ul></div>
+      <div class="callout callout-cyan"><div class="callout-title">🔒 凭据隔离、托管计费与开源许可核对</div><ul class="prose-list"><li><strong>显式区分本地引擎与托管云服务</strong>：<code>deja-vu</code> 索引纯本地运行、数据不出本机；而 <code>mnemoverse</code>、<code>baizhi-claude-code-plugin</code> 需要注册托管账号并可能产生调用费用，<code>Qwen-MM-Plugins</code> 调用 DashScope / Serper API 时会把媒体或查询发往对应服务端，敏感内网资料切勿直连外部托管记忆。</li><li><strong>核对 MIT / Apache-2.0 与 AGPL-3.0 许可差异</strong>：本分类同时包含 MIT（如 <code>ruflo</code>、<code>deja-vu</code>、<code>yylo-skills</code>）、Apache-2.0（<code>ClickHouse/loom</code>）和 AGPL-3.0（如 <code>agent-arcade</code>）项目；将组件嵌入商业产品或内部 SaaS 平台前，请务必复核许可证义务。</li></ul></div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item"><h3>Q1：多 Agent 编排（如 oh-my-claudecode、ruflo、codex-model-routing-team）会明显增加 Token 费用吗？</h3><p>会的。并发子代理、跨模型交叉审查（如 fusion-fable、claude-review-loop）会按子任务数量成倍消耗上下文与输出 Token。建议日常小改动继续用单代理，把多 Agent 路由留给架构调研、复杂重构或需要独立二审的关键任务，并在 ccteam、codex-model-routing-team 等工具里提前设好并发和预算上限。</p></article>
+        <article class="faq-item"><h3>Q2：本地会话记忆（deja-vu、napkin）和团队记忆库（ClickHouse/loom、OpenViking）该怎么选？</h3><p>个人开发且重视代码隐私时，首选零外发的本地工具：blader/napkin 只在仓库内维护一份 .claude/napkin.md 纠错笔记，几乎零成本；deja-vu 用单个 Go 二进制本地索引 43 款 Agent 的历史会话。如果需要在多人团队里共享知识图谱、代码符号索引与跨项目上下文，再考虑自托管 ClickHouse/loom 或火山引擎 OpenViking。</p></article>
+        <article class="faq-item"><h3>Q3：浏览器控制工具（browser-use、browserbase/skills、ego-lite）各适合什么场景？</h3><p>browser-use 适合把网页自动化能力以开源库或云端隐身浏览器形态接进自定义 Agent；browserbase/skills 适合需要远程浏览器 trace、UI 测试与竞品调研的团队；ego-lite 侧重在独立 Space 里复用本机真实登录态以节省 Token，但目前仅支持 macOS，Windows/Linux 用户需留意平台限制。</p></article>
+        <article class="faq-item"><h3>Q4：团队内部想统一分发并审计 Agent Skills，该选哪些治理工具？</h3><p>分发与权限治理可重点看 iflytek/skillhub（支持 Docker/K8s 私有化部署、RBAC 与审计日志）或 openclaw/clawhub；跨 40+ 工具的统一安装可用 agent-install；装前和持续安全检测建议引入 snyk/agent-scan 与 berabuddies/Semia，重点拦截 prompt injection、恶意脚本和凭据泄露。</p></article>
+        <article class="faq-item"><h3>Q5：使用 OrcaReplay 或 ccteam 这类偏底层的 Agent 工具时，最容易踩什么安全坑？</h3><p>两个常见误区必须避开：第一，OrcaReplay 的 replay 并非隔离沙箱，它会真实重跑录制过的 shell 命令且默认覆写当前工作区，务必传入 worktree: true 在独立工作树里验证；第二，ccteam 默认绑定 0.0.0.0:7331 且没有 TLS，千万不要直接暴露在公网，应改为仅监听本机或置于可信内网和反向代理之后。</p></article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关专题与精选详解</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/openviking/"><div><span class="related-tag">🧠 火山引擎开源 · 43.1K+ ⭐</span><h3>volcengine/OpenViking</h3><p>Agent Context Database 深度指南：统一管理 memory、resources 与 skills。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/clawx/"><div><span class="related-tag">🖥️ 中文桌面入口 · 7.6K+ ⭐</span><h3>ValueCell-ai/ClawX</h3><p>OpenClaw 可视化桌面图形界面详解：告别纯命令行编排 Agent 工作流。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/agent-reach/"><div><span class="related-tag">🌐 多渠道联网触手</span><h3>Panniantong/Agent-Reach</h3><p>免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube 的安全边界与实践。</p></div><span class="related-go">前往查看 →</span></a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>收录口径与版权说明：</strong>本专题聚合页数据同步自 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/README.md" target="_blank" rel="noopener noreferrer">claude-code-skills-zh/README.md</a>，所有第三方项目均经人工核验真实资产后收录并归各自原作者与原仓库开源许可所有。发现失效链接或想推荐新项目，欢迎前往 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🏆 热门与高潜</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 内容创作</a>
+    <a href="/c/academic/">🔬 学术科研</a>
+    <a href="/c/agent/">🤖 AI Agent</a>
+    <a href="/c/finance/">💰 金融/商业</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var ITEMS = [{"name": "codex-model-routing-team", "stars": "160", "desc": "Codex 复杂任务路由 Skill：把任务分配给不同模型的后台 worker，限制并发并由 lead agent 汇总验证；需要 Codex 多 Agent / 后台任务权限，适合研究、评审和大型改动，执行前确认成本与任务边界", "url": "https://github.com/zjp1997720/codex-model-routing-team", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "Qwen-MM-Plugins", "stars": "3.2K+", "desc": "Qwen 官方多模态 Skills / MCP 插件集：按需提供图像、视频、文档、OCR、长视频记忆、生成、Blender / FreeCAD 和中文教学视频能力，支持 Claude Code / Codex 等工具；需 uv，视频或音频处理需 ffmpeg，部分 API 功能需 DashScope / Serper Key，调用 API 功能时媒体或查询会发送到对应服务", "url": "https://github.com/QwenLM/Qwen-MM-Plugins", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "wshobson/agents", "stars": "43.1K+", "desc": "🧠 智能自动化 & 多 Agent 编排，Claude Code 核心工作流", "url": "https://github.com/wshobson/agents", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "oh-my-claudecode", "stars": "41.1K+", "desc": "🏢 Teams-first 多 Agent 编排，团队协作场景", "url": "https://github.com/Yeachan-Heo/oh-my-claudecode", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "refly", "stars": "7.6K+", "desc": "🔧 开源 Agent Skills 构建器与可视化编排平台：通过工作流画布定义与复用技能，中文团队可直接用于沉淀多 Agent 协作流程", "url": "https://github.com/refly-ai/refly", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "raptor", "stars": "4.1K+", "desc": "⚔️ 攻防安全 Agent：SAST/DAST 扫描 + OWASP + CVE 检测", "url": "https://github.com/gadievron/raptor", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "godogen", "stars": "7.5K+", "desc": "🎮 从游戏描述构建完整 Godot 4 项目", "url": "https://github.com/htdt/godogen", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "awesome-claude-code-subagents", "stars": "26.9K+", "desc": "📚 100+ 子代理合集，覆盖各类开发场景", "url": "https://github.com/VoltAgent/awesome-claude-code-subagents", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "chengfeng-videocut-skills", "stars": "3.3K+", "desc": "🎬 Claude Code Skills 驱动的视频剪辑 Agent", "url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "ARIS", "stars": "20.2K+", "desc": "⚔️ 自主 ML 研究：跨模型审查 + 想法发现 + 实验自动化", "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "browser-use", "stars": "122.4K+", "desc": "🌐 AI 浏览器自动化基础设施：提供开源库 + Cloud stealth 浏览器 + 文档化 LLM 接入方式，适合为 Claude Code / Cursor / 自定义 agent 增强网页操作能力", "url": "https://github.com/browser-use/browser-use", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "iflytek/skillhub", "stars": "5.5K+", "desc": "企业级自托管 Agent Skill Registry：支持技能发布、版本管理、RBAC 权限、审计日志，以及 Docker / Kubernetes 私有化部署，适合团队内部沉淀与分发 Skills", "url": "https://github.com/iflytek/skillhub", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "tech-leads-club/agent-skills", "stars": "7.2K+", "desc": "安全优先的专业 Agent Skills Registry：提供校验过的技能目录、CLI 安装/更新/移除、多 Agent 兼容与 Snyk 扫描，适合团队级技能治理与分发", "url": "https://github.com/tech-leads-club/agent-skills", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "openclaw/clawhub", "stars": "9.6K+", "desc": "OpenClaw 官方技能注册中心：支持 Skill/Plugin/SOUL.md 发布、版本管理、向量搜索、CLI 安装与 OpenClaw 包目录，适合发现、分发和治理 agent skills", "url": "https://github.com/openclaw/clawhub", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "browserbase/skills", "stars": "3.8K+", "desc": "Browserbase 官方浏览器自动化 Skills：覆盖远程浏览器、Browserbase CLI、trace、browser-to-api、UI 测试、竞品研究和公司调研，并支持 Claude Code 插件安装", "url": "https://github.com/browserbase/skills", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "snyk/agent-scan", "stars": "3.3K+", "desc": "Snyk Agent Scan：自动发现并扫描 Claude Code / Codex / Gemini CLI 等环境中的 MCP Server、skills 和 agent 组件，识别 prompt injection、敏感数据和恶意载荷风险", "url": "https://github.com/snyk/agent-scan", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "anthropics/launch-your-agent", "stars": "1.5K+", "desc": "🚀 Anthropic 官方 Claude Managed Agent 发布技能：从想法到上线的完整工作流，含访谈、规划、部署与迭代", "url": "https://github.com/anthropics/launch-your-agent", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "phuryn/pm-skills", "stars": "28.4K+", "desc": "产品经理 Skills Marketplace：65+ PM Skills 与 36 个链式工作流，覆盖用户发现、战略、执行、发布和增长，适合产品/运营团队把方法论固化为可复用 Agent 技能", "url": "https://github.com/phuryn/pm-skills", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "davepoon/buildwithclaude", "stars": "3.8K+", "desc": "Claude 生态发现平台：聚合 Skills、Agents、Commands、Hooks、Plugins 与 Marketplace 集合，支持 /plugin marketplace add 快速接入，适合发现可安装 Claude Code / OpenClaw 扩展", "url": "https://github.com/davepoon/buildwithclaude", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "numman-ali/n-skills", "stars": "1.1K+", "desc": "跨 Agent 技能市场：以 “write once, run everywhere” 方式兼容 Claude Code、Codex、Cursor、OpenCode 和 openskills，适合团队统一沉淀与分发技能", "url": "https://github.com/numman-ali/n-skills", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "garrytan/gbrain", "stars": "33.7K+", "desc": "Garry Tan 的 OpenClaw / Hermes Agent Brain：把个人工作方法、记忆与 Agent 配置沉淀为可复用大脑，适合个人 AI 助手长期演化", "url": "https://github.com/garrytan/gbrain", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "screenpipe", "stars": "22.6K+", "desc": "24/7 本地屏幕与麦克风上下文记录基础设施：让 Agent 基于真实工作流自动触发与复盘，适合个人知识捕获和运营分析", "url": "https://github.com/screenpipe/screenpipe", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "eugeniughelbur/obsidian-second-brain", "stars": "5.5K+", "desc": "Obsidian 第二大脑 Claude Code Skill：31 个命令覆盖 vault-first research、定时 Agent 与长期知识维护，让知识库成为可持续演化的 Agent 工作台", "url": "https://github.com/eugeniughelbur/obsidian-second-brain", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "Karanjot786/agent-skills-cli", "stars": "194", "desc": "通用 Agent Skills CLI：从 SkillsMP 同步 40,000+ 技能到 Cursor、Claude Code、GitHub Copilot、OpenAI Codex 与 Antigravity，适合多工具技能市场接入", "url": "https://github.com/Karanjot786/agent-skills-cli", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "Leon-Drq/openagentskill", "stars": "373", "desc": "开放 Agent Skills 市场：提供技能发现、提交、API 文档和基于真实 Agent 使用反馈的排行，适合寻找可复用 MCP / Web 自动化 / 生产力技能", "url": "https://github.com/Leon-Drq/openagentskill", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "learn-skills.dev", "stars": "226", "desc": "AI Agent Skills 搜索与安装站：聚合 skills.sh 榜单和手动技能索引，支持搜索、复制与安装 Claude Code / Cursor / OpenClaw 等工具可用技能，并提供中文 README", "url": "https://github.com/NeverSight/learn-skills.dev", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "agent-install", "stars": "54", "desc": "跨 Agent 安装库与 CLI：用统一 API 安装 SKILL.md、MCP Server 和 AGENTS.md 片段到 Claude Code / Cursor / Codex / OpenCode 等 40+ 工具", "url": "https://github.com/millionco/agent-install", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "Meta_Kim", "stars": "290", "desc": "面向 Claude Code / Codex / OpenClaw / Cursor 的 AI 编码治理层：用 agents、skills、contracts、hooks 和验证证据把复杂任务路由、审查和沉淀成可复用执行链", "url": "https://github.com/KimYx0207/Meta_Kim", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "hamelsmu/claude-review-loop", "stars": "733", "desc": "Claude Code × Codex 代码审查闭环插件：Claude 实现后触发 Codex 多代理审查，再把合并后的 findings 写回 reviews/ 供修复", "url": "https://github.com/hamelsmu/claude-review-loop", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "blader/napkin", "stars": "723", "desc": "Claude Code / Codex 持久错误记忆 Skill：在仓库内维护 .claude/napkin.md，记录纠错、偏好和复盘，帮助后续会话避免重复犯错", "url": "https://github.com/blader/napkin", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "berabuddies/Semia", "stars": "614", "desc": "AI Agent Skills 安全审计工具", "url": "https://github.com/berabuddies/Semia", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "tuchg/Lucarne", "stars": "344", "desc": "远程通知/审批/恢复 Codex/Claude Code 会话", "url": "https://github.com/tuchg/Lucarne", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "ayghri/i-have-adhd", "stars": "63.1K+", "desc": "ADHD 友好输出", "url": "https://github.com/ayghri/i-have-adhd", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "Lynnouo/yushio", "stars": "223", "desc": "AI 协作者人设 Skill", "url": "https://github.com/Lynnouo/yushio", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "swaylq/master-skill", "stars": "227", "desc": "输入行业自动调研→Master OS skill", "url": "https://github.com/swaylq/master-skill", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "ccteam", "stars": "647", "desc": "自托管 Claude Code / Codex 多 Agent 团队控制台：通过 Telegram、飞书或 Web 远程派单、收集结果并限制层级、并发和预算；默认监听 0.0.0.0:7331 且无 TLS，仅建议用于可信局域网或改为绑定本机", "url": "https://github.com/firstintent/ccteam", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "ruflo", "stars": "82.7K+", "desc": "Agent 元编排框架：为 Claude Code / Codex 提供多智能体集群、任务分解与共享记忆，30 个 SKILL.md 可按需安装，MIT 许可", "url": "https://github.com/ruvnet/ruflo", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "ego-lite", "stars": "25K+", "desc": "面向 AI Agent 的共享浏览器：Agent 在独立 Space 里运行多个浏览器任务，复用用户真实登录态和标签页，减少 token 消耗；内置 ego-browser Skill，目前仅支持 macOS，Windows / Linux 在路线图", "url": "https://github.com/citrolabs/ego-lite", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "yylo-skills", "stars": "1", "desc": "yylo-dev 组织维护的编码代理任务管理技能包：7 个 SKILL.md 覆盖看板任务账本、任务规划、项目理解、wiki 知识与经验证交付循环，MIT 许可，可用 npx skills add yylo-dev/yylo-skills 装到 Claude Code / Codex / Pi", "url": "https://github.com/yylo-dev/yylo-skills", "zhDoc": false, "detailUrl": "", "group": "orchestration"}, {"name": "OrcaReplay", "stars": "1.3K+", "desc": "Agent 运行的时间旅行调试工具：orca record 录制会话的模型请求、工具调用、shell 退出码与文件改动，orca replay 离线重放或换模型分叉对比；内置 skills/orca-replay 让 Agent 回答“上次那次运行做了什么”时先读录像而非凭记忆复述；需 Node 20+，重放仍会真实执行录下的 shell 命令、默认会用录像覆盖工作区（应传 worktree: true，这不是沙箱），且“重放通过”不等于重新跑一次也会失败", "url": "https://github.com/Continuum-AI-Corp/OrcaReplay", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "mnemoverse/claude-plugin", "stars": "1", "desc": "Claude Code 持久记忆插件：经 MCP 接入托管记忆服务，OAuth 2.1 登录、无需粘贴 API Key，提供 /mnemoverse:remember、/mnemoverse:recall、/mnemoverse:memory-status 三条命令，并内置 CC0 的 agent-memory-discipline 技能决定何时该召回、何时该写入；需注册 Mnemoverse 账号（有免费额度），记忆引擎是托管服务且只保存用户或 Claude 经记忆工具显式写入的内容，不记录对话，安装用 /plugin marketplace add mnemoverse/claude-plugin", "url": "https://github.com/mnemoverse/claude-plugin", "zhDoc": false, "detailUrl": "", "group": "memory-context"}, {"name": "ct-jaryn/baizhi-claude-code-plugin", "stars": "0", "desc": "百智云 Agent Toolkit 社区插件：为中文 Claude Code 用户提供 HTTP MCP 连接与显式调用的公开资料研究 Skill，仓库含 plugin.json、marketplace.json 与 SKILL.md；MIT 只覆盖插件配置与文档，使用托管服务需自有百智账号与 Key、调用可能计费，单独复制 SKILL.md 不会注册 MCP", "url": "https://github.com/ct-jaryn/baizhi-claude-code-plugin", "zhDoc": false, "detailUrl": "", "group": "marketplace-infra"}, {"name": "agent-arcade", "stars": "14", "desc": "把 Claude Code 变成小工作台的插件：项目看板（卡片可一键交给 Claude 并把结果写回）、所有会话共享的笔记本、可选的团队看板与聊天，agent 工作时还能玩 NES 游戏、读公版书；基于 Mods（function hooks）注册 mcp__arcade__notes 等工具，需 Claude Code 2.1.275+，团队看板与聊天需 GitHub 登录并经 Arcade 网站（Cloudflare）提供；AGPL-3.0，免费无广告与统计，可用 claude plugin marketplace add ArbakovMaxim/agent-arcade 安装", "url": "https://github.com/ArbakovMaxim/agent-arcade", "zhDoc": false, "detailUrl": "", "group": "browser-computer"}, {"name": "deja-vu", "stars": "1.7K+", "desc": "跨 Agent 的本地会话记忆引擎：直接索引 Claude Code / Codex / Cursor / OpenClaw / Gemini CLI / OpenCode 等 43 款编程 Agent 已经存在磁盘上的会话转录，用单个 Go 二进制在本地建立索引，零 LLM 调用、数据不出本机，提供 deja-search、deja-reflect 两个 Skill 与 Hooks / MCP 接入，另可做跨 Agent 交接与代码恢复；MIT 许可，含简体中文文档", "url": "https://github.com/vshulcz/deja-vu", "zhDoc": true, "detailUrl": "", "group": "memory-context"}, {"name": "ClickHouse/loom", "stars": "254", "desc": "ClickHouse 官方的 Agent 共享记忆与代码索引：会话开始加载上下文、通过 hooks 记录过程，记忆会指向对应文件与符号，并在 Agent 改动这些位置时自动浮现；另有文档搜索与代码索引（定义、调用方、变更影响）。自托管在 ClickHouse 上，提供 MCP Server、Claude Code / Codex / Cursor 插件与 Python SDK，Apache-2.0，附官方中文 README（机器翻译，以英文原文为准）；需要自己部署服务，适合团队级共享记忆场景", "url": "https://github.com/ClickHouse/loom", "zhDoc": true, "detailUrl": "", "group": "memory-context"}, {"name": "duolahypercho/fusion-fable", "stars": "472", "desc": "Claude Code 多模型融合 Skill：同一问题并行分发给多个前沿模型独立作答（彼此不可见，可各自联网与执行命令），再由 Opus 裁决共识、矛盾、盲区与独特观点后写出最终答案；机制是「先独立、后综合」，MIT 许可，需要可调用的多个模型与相应额度", "url": "https://github.com/duolahypercho/fusion-fable", "zhDoc": false, "detailUrl": "", "group": "orchestration"}];
+  var GROUPS = [{"key": "orchestration", "label": "🧩 多 Agent 编排与工作流"}, {"key": "memory-context", "label": "🧠 持久记忆与上下文库"}, {"key": "browser-computer", "label": "🌐 浏览器与桌面控制"}, {"key": "marketplace-infra", "label": "📦 技能市场、MCP 与治理"}];
+  var state = {
+    group: 'all',
+    query: '',
+    zhOnly: false,
+    detailOnly: false,
+    sortByStars: false
+  };
+
+  var groupMap = {};
+  GROUPS.forEach(function (g) { groupMap[g.key] = g.label; });
+
+  function isSafeDetailUrl(url) {
+    return (
+      typeof url === 'string' &&
+      url.indexOf('/') === 0 &&
+      url.indexOf('//') !== 0 &&
+      url.indexOf('..') === -1
+    );
+  }
+
+  function isSafeExternalUrl(url) {
+    return (
+      typeof url === 'string' &&
+      (url.indexOf('https://') === 0 || url.indexOf('http://') === 0)
+    );
+  }
+
+  function parseStars(str) {
+    if (!str) return -1;
+    var s = String(str).replace(/[,+\s]/g, '').toUpperCase();
+    var mult = 1;
+    if (s.slice(-1) === 'K') {
+      mult = 1000;
+      s = s.slice(0, -1);
+    } else if (s.slice(-1) === 'M') {
+      mult = 1000000;
+      s = s.slice(0, -1);
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? -1 : n * mult;
+  }
+
+  function isZhItem(item) {
+    if (item.zhDoc) return true;
+    var txt = (item.name + ' ' + item.desc).toLowerCase();
+    return txt.indexOf('中文') !== -1 || txt.indexOf('🇨🇳') !== -1;
+  }
+
+  function matches(item, ignoreGroup) {
+    if (!ignoreGroup && state.group !== 'all' && item.group !== state.group) return false;
+    if (state.zhOnly && !isZhItem(item)) return false;
+    if (state.detailOnly && !isSafeDetailUrl(item.detailUrl)) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (item.name + ' ' + item.desc + ' ' + item.url + ' ' + (groupMap[item.group] || '')).toLowerCase();
+    var tokens = q.split(/\s+/);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderPills() {
+    var container = document.getElementById('cat-group-pills');
+    if (!container) return;
+    var frag = document.createDocumentFragment();
+    var allList = [{ key: 'all', label: '✨ 全部' }].concat(GROUPS);
+    allList.forEach(function (g) {
+      var count = 0;
+      ITEMS.forEach(function (it) {
+        if (!matches(it, true)) return;
+        if (g.key === 'all' || it.group === g.key) count++;
+      });
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'group-pill' + (state.group === g.key ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', state.group === g.key ? 'true' : 'false');
+      btn.textContent = g.label + ' (' + count + ')';
+      btn.addEventListener('click', function () {
+        state.group = g.key;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    container.replaceChildren(frag);
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('cat-grid');
+    var statusEl = document.getElementById('cat-status-text');
+    var resetBtn = document.getElementById('cat-reset-btn');
+    if (!grid) return;
+
+    var filtered = ITEMS.filter(function (it) { return matches(it, false); });
+    if (state.sortByStars) {
+      filtered = filtered.slice().sort(function (a, b) {
+        return parseStars(b.stars) - parseStars(a.stars);
+      });
+    }
+
+    var hasFilter =
+      state.group !== 'all' ||
+      state.query.trim() !== '' ||
+      state.zhOnly ||
+      state.detailOnly ||
+      state.sortByStars;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+    if (statusEl) {
+      var suffix = state.sortByStars ? '（按星标降序）' : '';
+      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目' + suffix;
+    }
+
+    var frag = document.createDocumentFragment();
+    if (filtered.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'info-box';
+      var p = document.createElement('p');
+      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或更换关键词。';
+      empty.appendChild(p);
+      frag.appendChild(empty);
+      grid.replaceChildren(frag);
+      return;
+    }
+
+    filtered.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'cat-card';
+
+      var head = document.createElement('div');
+      head.className = 'cat-card-head';
+
+      var titleWrap = document.createElement('div');
+      titleWrap.className = 'cat-title-wrap';
+
+      var safeUrl = isSafeExternalUrl(item.url) ? item.url : '#';
+      var titleLink = document.createElement('a');
+      titleLink.className = 'cat-title-link';
+      titleLink.href = safeUrl;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = item.name;
+      titleWrap.appendChild(titleLink);
+
+      if (item.zhDoc) {
+        var zhSpan = document.createElement('span');
+        zhSpan.title = '提供中文文档或中文官网';
+        zhSpan.textContent = '🇨🇳';
+        titleWrap.appendChild(zhSpan);
+      }
+      head.appendChild(titleWrap);
+
+      if (item.stars) {
+        var stars = document.createElement('span');
+        stars.className = 'cat-stars';
+        stars.textContent = '⭐ ' + item.stars;
+        head.appendChild(stars);
+      }
+
+      var desc = document.createElement('p');
+      desc.className = 'cat-desc';
+      desc.textContent = item.desc;
+
+      var foot = document.createElement('div');
+      foot.className = 'cat-foot';
+
+      var gTag = document.createElement('span');
+      gTag.className = 'cat-group-tag';
+      gTag.textContent = groupMap[item.group] || item.group;
+      foot.appendChild(gTag);
+
+      var links = document.createElement('div');
+      links.className = 'cat-links';
+
+      if (isSafeDetailUrl(item.detailUrl)) {
+        var dLink = document.createElement('a');
+        dLink.className = 'cat-detail-btn';
+        dLink.href = item.detailUrl;
+        dLink.textContent = '📖 中文详解';
+        links.appendChild(dLink);
+      }
+
+      var gh = document.createElement('a');
+      gh.className = 'cat-gh-link';
+      gh.href = safeUrl;
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      links.appendChild(gh);
+
+      foot.appendChild(links);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  function render() {
+    renderPills();
+    renderCards();
+  }
+
+  var searchInput = document.getElementById('cat-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      state.query = e.target.value;
+      render();
+    });
+  }
+
+  var zhBtn = document.getElementById('cat-zh-btn');
+  if (zhBtn) {
+    zhBtn.addEventListener('click', function () {
+      state.zhOnly = !state.zhOnly;
+      zhBtn.classList.toggle('is-active', state.zhOnly);
+      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var detailBtn = document.getElementById('cat-detail-btn');
+  if (detailBtn) {
+    detailBtn.addEventListener('click', function () {
+      state.detailOnly = !state.detailOnly;
+      detailBtn.classList.toggle('is-active', state.detailOnly);
+      detailBtn.setAttribute('aria-pressed', state.detailOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var sortBtn = document.getElementById('cat-sort-btn');
+  if (sortBtn) {
+    sortBtn.addEventListener('click', function () {
+      state.sortByStars = !state.sortByStars;
+      sortBtn.classList.toggle('is-active', state.sortByStars);
+      sortBtn.setAttribute('aria-pressed', state.sortByStars ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var resetBtn = document.getElementById('cat-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.group = 'all';
+      state.query = '';
+      state.zhOnly = false;
+      state.detailOnly = false;
+      state.sortByStars = false;
+      if (searchInput) searchInput.value = '';
+      if (zhBtn) {
+        zhBtn.classList.remove('is-active');
+        zhBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (detailBtn) {
+        detailBtn.classList.remove('is-active');
+        detailBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (sortBtn) {
+        sortBtn.classList.remove('is-active');
+        sortBtn.setAttribute('aria-pressed', 'false');
+      }
+      render();
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

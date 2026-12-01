@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenViking 中文深度指南：火山引擎 AI Agent 上下文数据库、viking:// 虚拟文件系统与 L0/L1/L2 三层加载 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="43.1K+ Stars 火山引擎开源 AI Agent 上下文数据库 OpenViking（AGPL-3.0，v0.5.6）中文实战指南：详解 viking:// 虚拟文件系统、L0/L1/L2 三层按需加载、LoCoMo 与 tau2-bench 实测数据、uv 本地部署、火山引擎托管及 Claude Code Hooks+MCP 接入。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/volcengine/OpenViking">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/openviking/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="OpenViking 中文深度指南：火山引擎 AI Agent 上下文数据库与 L0/L1/L2 分层记忆">
+<meta property="og:description" content="用 viking:// 虚拟文件系统统一知识库、长期记忆与技能，通过 L0/L1/L2 分层按需读取显著降低 Token 消耗并提升跨会话准确率。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/openviking/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="volcengine/OpenViking AI Agent 上下文数据库中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenViking 中文深度指南：viking:// 虚拟文件系统与 L0/L1/L2 分层上下文">
+<meta name="twitter:description" content="43.1K+ Stars 火山引擎开源上下文数据库：支持 Claude Code / Codex / Cursor / TRAE / OpenCode 跨会话记忆与目录级语义检索。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：北欧冰蓝 + 维京暖金 */
+  :root {
+    --accent: #0284c7;
+    --accent2: #38bdf8;
+    --cyan: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.45);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #38bdf8, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(2, 132, 199, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.14) 0%, transparent 50%);
+  }
+  .ov-workbench {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 820px) {
+    .ov-workbench {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ov-panel {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .ov-panel-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ov-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ov-tab {
+    border: 1px solid var(--border);
+    background: rgba(20, 20, 32, 0.85);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .ov-tab:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .ov-tab.is-active {
+    background: rgba(2, 132, 199, 0.22);
+    border-color: var(--accent2);
+    color: #e0f2fe;
+  }
+  .ov-tab.is-gold.is-active {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: var(--cyan);
+    color: #fef3c7;
+  }
+  .ov-tree-box {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    background: #070a12;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+  }
+  .ov-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ov-meta-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .ov-meta-label {
+    font-size: 0.74rem;
+    color: var(--text3);
+    margin-bottom: 2px;
+  }
+  .ov-meta-val {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #e0f2fe;
+  }
+  .ov-preview-note {
+    font-size: 0.86rem;
+    color: var(--text2);
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .ov-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ov-cmd-tag {
+    font-size: 0.78rem;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ov-cmd-pre {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #dbeafe;
+    background: #070a12;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 10px;
+  }
+  .ov-mode-desc {
+    font-size: 0.86rem;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+  .ov-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+  .ov-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .ov-table th,
+  .ov-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .ov-table th {
+    color: var(--text3);
+    font-weight: 700;
+    background: rgba(10, 10, 15, 0.55);
+  }
+  .ov-table td {
+    color: var(--text2);
+  }
+  .ov-highlight {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+  .ov-gold {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "volcengine/OpenViking",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "softwareVersion": "v0.5.6",
+  "inLanguage": "zh-CN",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "url": "https://claude-skills.bt199.com/p/openviking/",
+  "codeRepository": "https://github.com/volcengine/OpenViking",
+  "description": "火山引擎开源的 AI Agent 上下文数据库：通过 viking:// 虚拟文件系统统一管理知识资源、跨会话记忆与技能，支持 L0/L1/L2 分层按需加载及 Claude Code、Codex、Cursor、TRAE、OpenCode 集成。",
+  "author": {
+    "@type": "Organization",
+    "name": "Volcengine (火山引擎)",
+    "url": "https://github.com/volcengine"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选第三方技能",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "volcengine/OpenViking",
+      "item": "https://claude-skills.bt199.com/p/openviking/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "OpenViking 和传统向量库 RAG 有什么核心区别？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "传统向量库把文本切块塞进扁平向量池，Agent 和开发者都看不清到底存了什么；OpenViking 把文档资源、用户记忆和技能统一组织在 viking:// 虚拟文件系统下，支持 ls、tree、find、grep 等目录级操作，并为每个语义目录自动生成 L0（.abstract.md）和 L1（.overview.md）摘要，让 Agent 先判相关性再按需读取 L2 原文。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenViking 的 LoCoMo 和 tau2-bench 评测数据是在什么条件下测得的？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "根据原仓库公开基准报告，该评测基于 OpenViking 0.3.22，使用 Doubao 2.0 Pro 作为 VLM、Doubao-embedding-vision-251215 作为嵌入模型。LoCoMo 长对话记忆测试中，OpenClaw 从 24.20% 提升至 82.08%、Hermes 从 33.38% 提升至 82.86%、Claude Code 从 57.21% 提升至 80.32%，同时输入 Token 降低 34.3% 至 91.0%，查询延迟降低 58.45% 至 66.10%；tau2-bench 零售与航空任务成功率分别提升 +6.87pp 和 +11.87pp。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 用户可以运行 curl -fsSL https://openviking.ai/install | bash 吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不可以。官方记忆插件的一键 bash 安装脚本仅适用于 macOS 或 Linux（需要 Node.js 18+ 和 curl，无需 sudo）。Windows 用户可使用官方 Desktop App Beta，或先在本地通过 Python 3.10+ 和 uv 自建 openviking-server 服务并结合客户端接入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "配置 Claude Code 或 CLI 连接 OpenViking 时，为什么不能填 Root Key？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "OpenViking 严格区分管理用的 root key 与读写记忆用的 user key。官方安装器会把凭据写入 ~/.openviking/ovcli.conf，root key 无法直接执行常规记忆读写；因此必须在服务端或控制台创建用户级 API Key 后填入，并且不要把密钥粘贴到对话历史或项目规则文件中。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业内部署或对外提供 SaaS 时，AGPL-3.0 协议需要注意什么？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "OpenViking 仓库采用 AGPL-3.0 开源许可。如果你修改了源码并通过网络向外部用户提供服务（SaaS），AGPL-3.0 要求向网络交互用户公开修改后的对应源码；如果企业希望规避开源合规改造成本，可以先评估火山引擎（首 50 个文件免费）或 BytePlus 官方托管服务，或咨询法务确认内部使用边界。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选第三方技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">volcengine/OpenViking</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 火山引擎官方中文文档</span>
+        <span class="pill pill-amber">AGPL-3.0 · Release v0.5.6</span>
+        <span class="pill pill-cyan">viking:// 虚拟文件系统 · L0/L1/L2</span>
+      </div>
+      <h1><span class="accent-text">OpenViking</span> 中文深度指南：AI Agent 上下文数据库与三层按需记忆</h1>
+      <p class="hero-lead">由火山引擎（<strong>volcengine</strong>）开源的 AI Agent 上下文数据库。它把知识库文档（Resources）、跨会话偏好记忆（Memories）与任务技能（Skills）统一放进可视化的 <code>viking://</code> 虚拟文件系统，通过 <strong>L0 / L1 / L2</strong> 分层加载机制让 Claude Code、Codex、Cursor、TRAE 与 OpenCode 先读摘要再读原文，在公开评测中同步提升记忆准确率并大幅压缩输入 Token。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / Forks</div>
+          <div class="metric-value is-star">⭐ 43.1K（43,077 / 3,608 Forks）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与最新版本</div>
+          <div class="metric-value">AGPL-3.0 · v0.5.6</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">LoCoMo 输入 Token 降幅</div>
+          <div class="metric-value is-cyan">-34.3% ~ -91.0%</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">官方托管与支持端</div>
+          <div class="metric-value">火山引擎（50 文件免费）· Hooks+MCP</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#ov-workbench" class="btn btn-primary">🧭 打开 viking:// 演练器与命令生成器</a>
+        <a href="https://github.com/volcengine/OpenViking" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/volcengine/OpenViking/blob/main/docs/repository/README_CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#ov-workbench">三层演练器 &amp; 命令生成</a>
+      <a href="#benchmark">LoCoMo / tau2 实测数据</a>
+      <a href="#cli-sdk">ov CLI 与多端接入</a>
+      <a href="#boundaries">AGPL-3.0 与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="ov-workbench">
+      <h2>🧭 <code>viking://</code> 三层上下文演练器 &amp; <code>ov</code> 命令生成器</h2>
+      <p class="section-intro">左侧切换 <strong>L0 / L1 / L2</strong> 查看 Agent 如何分层浏览 <code>viking://</code> 虚拟文件系统；右侧按你的环境选择部署模式，生成可直接复制的真实命令。</p>
+
+      <div class="ov-workbench">
+        <div class="ov-panel">
+          <div class="ov-panel-title">
+            <span>📂 1. L0 / L1 / L2 分层加载模拟</span>
+            <span class="pill pill-cyan" id="ov-tier-badge">L0 摘要层</span>
+          </div>
+          <div class="ov-tabs" role="tablist" aria-label="选择上下文加载层级">
+            <button type="button" class="ov-tab is-active" data-tier="l0" role="tab" aria-selected="true">L0 Abstract (.abstract.md)</button>
+            <button type="button" class="ov-tab" data-tier="l1" role="tab" aria-selected="false">L1 Overview (.overview.md)</button>
+            <button type="button" class="ov-tab" data-tier="l2" role="tab" aria-selected="false">L2 Details (完整原文)</button>
+          </div>
+          <div class="ov-tree-box" id="ov-tree-view" aria-live="polite"></div>
+          <div class="ov-meta-grid">
+            <div class="ov-meta-card">
+              <div class="ov-meta-label">Agent 何时加载</div>
+              <div class="ov-meta-val" id="ov-tier-when"></div>
+            </div>
+            <div class="ov-meta-card">
+              <div class="ov-meta-label">Token 与检索收益</div>
+              <div class="ov-meta-val" id="ov-tier-cost"></div>
+            </div>
+          </div>
+          <div class="ov-preview-note" id="ov-tier-sample"></div>
+        </div>
+
+        <div class="ov-panel">
+          <div class="ov-panel-title">
+            <span>⚡ 2. 部署与客户端接入命令生成器</span>
+            <span class="ov-cmd-tag" id="ov-mode-tag">本地 Python / uv</span>
+          </div>
+          <div class="ov-tabs" role="tablist" aria-label="选择部署或接入模式">
+            <button type="button" class="ov-tab is-gold is-active" data-mode="local" role="tab" aria-selected="true">自建本地 uv 服务</button>
+            <button type="button" class="ov-tab is-gold" data-mode="hosted" role="tab" aria-selected="false">火山引擎托管</button>
+            <button type="button" class="ov-tab is-gold" data-mode="hooks" role="tab" aria-selected="false">Claude Code Hooks+MCP</button>
+          </div>
+          <p class="ov-mode-desc" id="ov-mode-desc"></p>
+          <div class="ov-cmd-head">
+            <span class="metric-label" id="ov-mode-os">适用：macOS / Linux / Windows (Python 3.10+ &amp; uv)</span>
+            <button type="button" class="copy-btn" data-copy-target="ov-mode-cmd">📋 复制命令</button>
+          </div>
+          <pre class="ov-cmd-pre" id="ov-mode-cmd"></pre>
+          <div class="ov-preview-note" id="ov-mode-tip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="benchmark">
+      <h2>📊 LoCoMo 与 tau2-bench 公开基准对比</h2>
+      <p class="section-intro">以下数据来自原仓库公开的基准报告（评测版本为 <strong>OpenViking 0.3.22</strong>，VLM 使用 <strong>Doubao 2.0 Pro</strong>，嵌入模型使用 <strong>Doubao-embedding-vision-251215</strong>，复现脚本位于原仓 <code>./benchmark</code> 目录）：</p>
+
+      <div class="ov-table-wrap">
+        <table class="ov-table">
+          <thead>
+            <tr>
+              <th>评测基准</th>
+              <th>对比对象 / 场景</th>
+              <th>原生记忆 / 无记忆基线</th>
+              <th>接入 OpenViking 后</th>
+              <th>实测变化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LoCoMo（长对话记忆）</td>
+              <td>OpenClaw</td>
+              <td>24.20%</td>
+              <td class="ov-highlight">82.08%</td>
+              <td class="ov-gold">+57.88pp</td>
+            </tr>
+            <tr>
+              <td>LoCoMo（长对话记忆）</td>
+              <td>Hermes</td>
+              <td>33.38%</td>
+              <td class="ov-highlight">82.86%</td>
+              <td class="ov-gold">+49.48pp</td>
+            </tr>
+            <tr>
+              <td>LoCoMo（长对话记忆）</td>
+              <td>Claude Code</td>
+              <td>57.21%</td>
+              <td class="ov-highlight">80.32%</td>
+              <td class="ov-gold">+23.11pp</td>
+            </tr>
+            <tr>
+              <td>tau2-bench（多轮任务经验）</td>
+              <td>Retail（零售场景）</td>
+              <td>70.94%</td>
+              <td class="ov-highlight">77.81%</td>
+              <td class="ov-gold">+6.87pp</td>
+            </tr>
+            <tr>
+              <td>tau2-bench（多轮任务经验）</td>
+              <td>Airline（航空场景）</td>
+              <td>54.38%</td>
+              <td class="ov-highlight">66.25%</td>
+              <td class="ov-gold">+11.87pp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="prose-list" style="margin-top: 14px;">
+        <li><strong>成本与延迟同步改善</strong>：在 LoCoMo 三套 Agent 集成测试中，接入 OpenViking 后输入 Token 消耗降低 <strong>34.3% – 91.0%</strong>，查询延迟降低 <strong>58.45% – 66.10%</strong>。</li>
+        <li><strong>目录级限定检索</strong>：与全库扁平向量检索不同，<code>ov find</code> 和基于会话规划的 <code>search</code> 可以限定到具体项目目录或用户记忆子树（例如 <code>viking://resources/my_project/docs/</code>），减少跨项目噪声。</li>
+        <li><strong>会话可审阅、可编辑、可编译</strong>：提交会话后，OpenViking 将对话归档并提取为可读可改的 Markdown 记忆；开启 VikingBot 后，可用 <code>ov compile</code> 把原始资料编译成 Wiki、知识图谱或结构化报告。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="cli-sdk">
+      <h2>🛠️ <code>ov</code> 命令行工作流、SDK 与多客户端生态</h2>
+      <p class="section-intro">安装 <code>openviking</code> 包后自带 <code>ov</code> CLI，服务端运行后即可导入 GitHub 仓库或本地资料、查看目录树并做语义与关键字混合检索；同时支持 <strong>Python / Go / TypeScript SDK</strong> 与 <strong>HTTP API</strong> 自建集成。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>常用 <code>ov</code> CLI 验证流水线</h3>
+            <span class="pill pill-cyan">导入 → 查状态 → 检索</span>
+          </div>
+          <p class="os-note">以导入项目文档为例，先确认服务端状态，导入后轮询 <code>task status</code>，再用 <code>tree</code> / <code>find</code> / <code>grep</code> 查验。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Shell / PowerShell</span>
+              <button type="button" class="copy-btn" data-copy-target="ov-cli-flow">📋 复制</button>
+            </div>
+            <pre id="ov-cli-flow"><code>ov status
+ov add-resource https://github.com/volcengine/OpenViking
+# 将下方 TASK_ID 替换为返回的任务编号，直到状态为 completed
+ov task status TASK_ID
+ov ls viking://resources/
+ov tree viking://resources/volcengine -L 2
+ov find "what is openviking"
+ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>多模型配置与主流 Agent 集成</h3>
+            <span class="pill pill-amber">Hooks + MCP</span>
+          </div>
+          <p class="os-note">运行 <code>openviking-server init</code> 会生成 <code>~/.openviking/ov.conf</code>，内置支持多种模型服务商与编码客户端：</p>
+          <ul class="prose-list">
+            <li><strong>模型后端</strong>：火山引擎（Volcengine）、OpenAI、Codex OAuth、Kimi、GLM 以及本地 Ollama（需配置 VLM 与 Embedding 模型）。</li>
+            <li><strong>官方记忆插件支持端</strong>：Claude Code（重启后执行 <code>/openviking-memory:ov</code> 验证）、Codex（首次启动遇到 <code>Hooks need review</code> 时选 <code>Trust all and continue</code>）、Cursor、TRAE、OpenCode 等。</li>
+            <li><strong>在线体验</strong>：无需本地安装可直接在浏览器访问 <code>studio.openviking.ai</code> 查看 <code>viking://</code> 文件系统界面，也支持自托管 <code>web-studio</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、许可协议与安全注意事项</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">⚖️ AGPL-3.0 开源许可义务（自建对外 SaaS 必读）</div>
+        <ul class="prose-list">
+          <li>OpenViking 采用 <strong>AGPL-3.0</strong> 许可开源。个人本地使用或单纯研究学习没有问题；但如果你基于修改后的 OpenViking 对外部用户提供网络服务（SaaS / API 托管），AGPL-3.0 要求向交互用户提供修改后的完整源码。</li>
+          <li>如果团队计划快速商用且不愿承担开源改造成本，可优先评估官方托管方案：<strong>火山引擎 OpenViking Service</strong>（国内北京区，首 50 个文件免费）或 <strong>BytePlus</strong>（亚太柔佛区），并在正式上线前完成内部法务评审。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔑 API Key 权限隔离：严禁在客户端配置中使用 Root Key</div>
+        <ul class="prose-list">
+          <li><strong>区分 User Key 与 Root Key</strong>：一键安装器会把连接凭据写入本机 <code>~/.openviking/ovcli.conf</code>。官方明确说明 <strong>root key 无法读写常规记忆</strong>，必须使用在服务端或控制台为自己创建的 <strong>user key</strong>（若服务端关闭鉴权则传 <code>--api-key ''</code>）。</li>
+          <li><strong>避免凭据泄漏到上下文</strong>：让 Agent 协助部署或安装时，不要让模型在回复中复述 API Key，也不要把 Key 写入仓库内的 <code>CLAUDE.md</code>、规则文件或提交记录。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🪟 Windows 平台限制与记忆后台异步说明</div>
+        <ul class="prose-list">
+          <li><strong>Windows 勿直接执行 bash 安装脚本</strong>：<code>curl -fsSL https://openviking.ai/install | bash</code> 仅支持 <strong>macOS / Linux</strong>（需 Node.js 18+ 与 curl，无需 sudo）。Windows 开发者请使用官方 <strong>Desktop App Beta</strong>，或通过 Python 3.10+ 与 <code>uv</code> 本地启动 <code>openviking-server</code>。</li>
+          <li><strong>新记忆有后台提取延迟</strong>：告诉 Agent 记住一条偏好后，记忆会在后台异步提取并写入 <code>viking://user/{user_id}/memories/</code>，立刻在新会话里查不到属于正常现象，稍等处理完成后即可检索。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：OpenViking 和传统向量库 RAG 有什么核心区别？</h3>
+          <p>传统向量库把文本切块塞进扁平向量池，Agent 和开发者都看不清到底存了什么；OpenViking 把文档资源、用户记忆和技能统一组织在 <code>viking://</code> 虚拟文件系统下，支持 <code>ls</code>、<code>tree</code>、<code>find</code>、<code>grep</code> 等目录级操作，并为每个语义目录自动生成 L0（<code>.abstract.md</code>）和 L1（<code>.overview.md</code>）摘要，让 Agent 先判相关性再按需读取 L2 原文。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：OpenViking 的 LoCoMo 和 tau2-bench 评测数据是在什么条件下测得的？</h3>
+          <p>评测基于 OpenViking 0.3.22，使用 Doubao 2.0 Pro 作为 VLM、Doubao-embedding-vision-251215 作为嵌入模型。LoCoMo 测试中，OpenClaw 从 24.20% 提升至 82.08%、Hermes 从 33.38% 提升至 82.86%、Claude Code 从 57.21% 提升至 80.32%，同时输入 Token 降低 34.3%–91.0%，查询延迟降低 58.45%–66.10%；tau2-bench 零售与航空成功率分别提升 +6.87pp 与 +11.87pp。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Windows 用户可以运行 <code>curl -fsSL https://openviking.ai/install | bash</code> 吗？</h3>
+          <p>不可以。该一键脚本明确要求 macOS 或 Linux 环境（需 Node.js 18+ 和 curl）。Windows 用户应使用官方 Desktop App Beta，或用 Python 3.10+ 配合 <code>uv tool install openviking --upgrade</code> 本地运行服务端。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：配置 Claude Code 或 CLI 连接 OpenViking 时，为什么不能填 Root Key？</h3>
+          <p>服务端将管理用的 root key 与读写记忆用的 user key 隔离。安装脚本会将 Key 存入 <code>~/.openviking/ovcli.conf</code>，而 root key 不允许直接读写用户记忆，因此务必使用个人 user key。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：企业内部署或对外提供 SaaS 时，AGPL-3.0 协议需要注意什么？</h3>
+          <p>AGPL-3.0 要求在修改源码并对外提供网络服务时向交互用户开源对应修改。若不希望触发开源披露义务，建议优先使用火山引擎或 BytePlus 官方托管服务，或在内部部署前经企业法务确认许可范围。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/obsidian-skills/">
+          <div>
+            <span class="related-tag">📚 官方知识库技能 · 55.4K ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>Obsidian 官方 7 大 Agent Skills，把个人本地 Markdown / Bases / Canvas 知识库与 AI 深度衔接。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/everything-claude-code/">
+          <div>
+            <span class="related-tag">🧠 全栈开发体系 · 311.5K+ ⭐</span>
+            <h3>affaan-m/ECC</h3>
+            <p>面向生产环境的代理与规则体系，可结合 OpenViking 补齐跨会话长期项目记忆。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/c/agent/">
+          <div>
+            <span class="related-tag">🤖 分类专题 · Agent 工程</span>
+            <h3>Agent 工程与记忆专题</h3>
+            <p>集中浏览更多多智能体编排、记忆系统、上下文治理与工作流技能。</p>
+          </div>
+          <span class="related-go">查看专题 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于原仓库公开文档整理的中文技术解析与接入指南。项目版权归火山引擎 <strong>volcengine</strong> 团队及社区贡献者所有，采用 <strong>AGPL-3.0 License</strong> 开源，完整源码、基准脚本与最新版本请访问 <a href="https://github.com/volcengine/OpenViking" target="_blank" rel="noopener noreferrer">github.com/volcengine/OpenViking ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验真实可用的高价值 Skills、Agent 记忆系统与原创中文技能。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🌟 明星必装</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 创意媒体</a>
+    <a href="/c/academic/">🎓 学术科研</a>
+    <a href="/c/agent/">🤖 Agent 工程</a>
+    <a href="/c/finance/">📈 金融投资</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var TIERS = {
+    l0: {
+      badge: 'L0 摘要层 · .abstract.md',
+      when: '检索初筛与目录导航阶段（每轮优先读取）',
+      cost: '仅一句目录级摘要，大幅过滤无关分支（LoCoMo 输入 Token -34.3% ~ -91.0%）',
+      tree: [
+        'viking://resources/my_project/',
+        '├── [L0 已加载] .abstract.md        # 一句话概括目录主题',
+        '├── [跳过]      .overview.md',
+        '└── docs/',
+        '    ├── [L0 已加载] .abstract.md    # 快速判断是否与当前任务相关',
+        '    ├── [跳过]      .overview.md',
+        '    └── api/ (暂不展开全文)',
+        'viking://user/{user_id}/memories/preferences/  # 同结构目录导航'
+      ].join('\n'),
+      sample: '示例输出（L0）：「my_project/docs/api — 包含鉴权流程与 REST 接口定义，适合排查 401/Token 问题时进入。」Agent 据此直接排除无关目录，避免整库灌入上下文。'
+    },
+    l1: {
+      badge: 'L1 概览层 · .overview.md',
+      when: '命中候选目录后的任务规划与多步推理阶段',
+      cost: '加载结构骨架与核心要点，无需拉取全量代码或长文档',
+      tree: [
+        'viking://resources/my_project/',
+        '├── .abstract.md',
+        '├── [L1 已加载] .overview.md        # 目录结构、核心概念与使用场景',
+        '└── docs/',
+        '    ├── .abstract.md',
+        '    ├── [L1 已加载] .overview.md    # 列出 auth.md 与 endpoints.md 职责',
+        '    └── api/',
+        '        ├── auth.md                 # 锁定目标文件（待按需读取）',
+        '        └── endpoints.md'
+      ].join('\n'),
+      sample: '示例输出（L1）：列出目录内各子模块边界、关键配置项和典型调用路径；配合 ov search 会话级检索规划，让 Agent 在读原文前先锁定准确 URI。'
+    },
+    l2: {
+      badge: 'L2 原文层 · 完整文件与记忆',
+      when: '确认高度相关后，仅对精确命中的 URI 按需读取',
+      cost: '精准读取完整细节，兼顾 80–83% 记忆准确率与低延迟（-58.45% ~ -66.10%）',
+      tree: [
+        'viking://resources/my_project/docs/api/',
+        '├── [L2 按需读取] auth.md           # 完整原文、代码示例与错误码',
+        '└── endpoints.md                    # 未命中则不消耗上下文窗口',
+        '',
+        'viking://user/{user_id}/',
+        '├── memories/preferences/coding_habits  # 可人工打开审阅与编辑的 Markdown',
+        '└── skills/search_code                  # 对应任务执行技能定义'
+      ].join('\n'),
+      sample: '示例行为（L2）：Agent 通过具体 viking:// URI 读取 auth.md 原文与个人 coding_habits 记忆，完成回答后可提交会话，将新经验沉淀回可读 Markdown 文件。'
+    }
+  };
+
+  var MODES = {
+    local: {
+      tag: '自建本地 uv 服务',
+      os: '适用：macOS / Linux / Windows（需 Python 3.10+、uv 与 VLM/Embedding API）',
+      desc: '通过 uv 安装 openviking 并运行初始化向导，自动生成 ~/.openviking/ov.conf（支持火山引擎、OpenAI、Codex OAuth、Kimi、GLM、Ollama），服务端在前台运行。',
+      cmd: [
+        '# 1. 安装并启动交互式配置向导',
+        'uv tool install openviking --upgrade && openviking-server init',
+        '',
+        '# 2. 在新终端检查服务状态并体验 ov CLI',
+        'ov status',
+        'ov add-resource https://github.com/volcengine/OpenViking',
+        'ov ls viking://resources/',
+        'ov find "context layers"'
+      ].join('\n'),
+      tip: '提示：openviking-server 在前台持续运行，请保持该终端窗口开启；如需团队或跨机访问，请在 init 阶段明确设置监听地址与鉴权。'
+    },
+    hosted: {
+      tag: '火山引擎 / BytePlus 托管',
+      os: '适用：免运维上手（火山引擎首 50 个文件免费）',
+      desc: '不想自己维护向量与 VLM 基础设施时，可开通火山引擎 OpenViking Service（国内北京区）或 BytePlus（亚太柔佛区），在控制台「用户管理 → API Key」创建用户级密钥。',
+      cmd: [
+        '# 火山引擎托管手动配置端点（通过安装向导选 Volcengine 会自动填充）',
+        'SERVER_URL="https://api.vikingdb.cn-beijing.volces.com/openviking"',
+        '',
+        '# macOS / Linux 连接托管实例（替换为控制台创建的用户 API Key）',
+        'curl -fsSL https://openviking.ai/install | bash -s -- \\',
+        '  --yes --lang en \\',
+        '  --url "$SERVER_URL" \\',
+        '  --api-key "<USER_API_KEY>"',
+        '',
+        '# 验证连接状态',
+        'ov status'
+      ].join('\n'),
+      tip: '注意：务必使用控制台创建的用户级 API Key，切勿填入 Root Key；Windows 环境可下载官方 Desktop App Beta 直接选择托管服务。'
+    },
+    hooks: {
+      tag: 'Claude Code / Codex / Cursor',
+      os: '适用：macOS / Linux（Node.js 18+ 与 curl，无需 sudo）',
+      desc: '官方记忆插件安装器会自动检测本机已安装的 Claude Code、Codex、Cursor、TRAE、OpenCode 等工具，并配置 Hooks + MCP 实现跨会话记忆。',
+      cmd: [
+        '# 交互式安装（按提示选择工具与本地/托管服务器）',
+        'curl -fsSL https://openviking.ai/install | bash',
+        '',
+        '# 安装完成后重启对应 Agent，并在会话中验证：',
+        '# Claude Code 会话内运行：',
+        '/openviking-memory:ov',
+        '',
+        '# Codex 首次启动如出现 "Hooks need review"，选择：',
+        '# Trust all and continue'
+      ].join('\n'),
+      tip: 'Windows 说明：该 bash 安装器仅支持 macOS/Linux；Windows 用户请改用官方 Desktop App Beta 或自行运行 uv 本地服务端。'
+    }
+  };
+
+  function renderTier(key) {
+    var data = TIERS[key] || TIERS.l0;
+    document.getElementById('ov-tier-badge').textContent = data.badge;
+    document.getElementById('ov-tree-view').textContent = data.tree;
+    document.getElementById('ov-tier-when').textContent = data.when;
+    document.getElementById('ov-tier-cost').textContent = data.cost;
+    document.getElementById('ov-tier-sample').textContent = data.sample;
+  }
+
+  function renderMode(key) {
+    var data = MODES[key] || MODES.local;
+    document.getElementById('ov-mode-tag').textContent = data.tag;
+    document.getElementById('ov-mode-os').textContent = data.os;
+    document.getElementById('ov-mode-desc').textContent = data.desc;
+    document.getElementById('ov-mode-cmd').textContent = data.cmd;
+    document.getElementById('ov-mode-tip').textContent = data.tip;
+  }
+
+  document.querySelectorAll('.ov-tab[data-tier]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-tier');
+      document.querySelectorAll('.ov-tab[data-tier]').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderTier(key);
+    });
+  });
+
+  document.querySelectorAll('.ov-tab[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-mode');
+      document.querySelectorAll('.ov-tab[data-mode]').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderMode(key);
+    });
+  });
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  renderTier('l0');
+  renderMode('local');
+})();
+</script>
+</body>
+</html>

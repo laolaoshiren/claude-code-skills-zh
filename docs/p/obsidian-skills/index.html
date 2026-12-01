@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>obsidianmd/obsidian-skills 中文深度指南：Obsidian 官方 7 大 Agent Skills 与多客户端接入 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="55.4K+ Stars Obsidian 官方开源技能集 obsidianmd/obsidian-skills（MIT，v1.2.3）中文深度指南：涵盖 obsidian-markdown、obsidian-bases、json-canvas、obsidian-cli、obsidian-headless、defuddle、knap 全部 7 大技能与 8 类 AI 客户端安装命令。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/obsidianmd/obsidian-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/obsidian-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="obsidianmd/obsidian-skills 中文深度指南：Obsidian 官方 7 大 Agent Skills">
+<meta property="og:description" content="遵循 agentskills.io 规范的 Obsidian 官方插件：支持 Claude Code、Codex、Antigravity、Cursor、Hermes、Kiro 与 Copilot/OpenCode。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/obsidian-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="obsidianmd/obsidian-skills Obsidian 官方 7 大 Agent Skills 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="obsidianmd/obsidian-skills 中文深度指南：7 大官方技能与多端接入">
+<meta name="twitter:description" content="55.4K+ Stars MIT 开源：覆盖 Obsidian Markdown、Bases、JSON Canvas、CLI、Headless、Defuddle 与 Knap 批量模板渲染。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：黑曜紫晶 + 暮光紫罗兰 */
+  :root {
+    --accent: #7c3aed;
+    --accent2: #a855f7;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    box-shadow: 0 4px 18px rgba(124, 58, 237, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(168, 85, 247, 0.48);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.13) 0%, transparent 50%);
+  }
+  .obs-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .obs-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.72);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    font-family: var(--mono);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .obs-pill:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .obs-pill.is-active {
+    background: rgba(124, 58, 237, 0.26);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+  .obs-inspector {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .obs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .obs-badge {
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f3e8ff;
+    background: rgba(124, 58, 237, 0.24);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+  .obs-format {
+    font-size: 0.78rem;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .obs-path {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text3);
+  }
+  .obs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 760px) {
+    .obs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .obs-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .obs-box-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .obs-box-text {
+    font-size: 0.87rem;
+    color: var(--text2);
+  }
+  .obs-prompt {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    color: #e9d5ff;
+    background: #080713;
+    border: 1px solid rgba(168, 85, 247, 0.26);
+    border-radius: 10px;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+  }
+  .client-panel {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .client-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .client-tab {
+    border: 1px solid var(--border);
+    background: rgba(20, 20, 32, 0.88);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .client-tab:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .client-tab.is-active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--cyan);
+    color: #e0f2fe;
+  }
+  .client-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .client-cmd-pre {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.62;
+    color: #dbeafe;
+    background: #070912;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .client-note {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+  .obs-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+  .obs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+  .obs-table th,
+  .obs-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .obs-table th {
+    color: var(--text3);
+    background: rgba(10, 10, 15, 0.55);
+  }
+  .obs-table td {
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "obsidianmd/obsidian-skills",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "1.2.3",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/obsidian-skills/",
+  "codeRepository": "https://github.com/obsidianmd/obsidian-skills",
+  "description": "Obsidian 官方维护的 Agent Skills 技能集（MIT 许可），遵循 agentskills.io 规范，内置 obsidian-markdown、obsidian-bases、json-canvas、obsidian-cli、obsidian-headless、defuddle 与 knap 共 7 项官方技能。",
+  "author": {
+    "@type": "Organization",
+    "name": "Obsidian",
+    "url": "https://github.com/obsidianmd"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选第三方技能",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "obsidianmd/obsidian-skills",
+      "item": "https://claude-skills.bt199.com/p/obsidian-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "obsidianmd/obsidian-skills 一定要安装 Obsidian 桌面端才能用吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不一定。7 个技能中，obsidian-markdown、obsidian-bases、json-canvas、defuddle 与 knap 操作的都是纯文本或开放格式文件（.md、.base、.canvas、JSON/CSV），脱离桌面端也能直接读写；obsidian-headless 用于无桌面环境的命令行同步与发布；只有 obsidian-cli 需要本地 Obsidian CLI / 桌面运行环境。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么仓库里专门内置了 defuddle 和 knap 两个看起来不止服务 Obsidian 的技能？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "因为知识库高频痛点集中在“网页剪藏降噪”和“结构化数据批量建笔记”。defuddle 能把带导航栏、广告和杂乱 DOM 的网页提炼为干净 Markdown，显著节省 Agent 读取 Token；knap 则能根据 JSON 或 CSV 数据结合模板批量渲染多篇标准笔记，补齐从采集到入库的完整闭环。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claude Code 安装后如何升级到最新版本以获取新增官方技能？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "先通过 claude plugin marketplace add obsidianmd/obsidian-skills 与 claude plugin install obsidian@obsidian-skills 完成安装；后续官方发布新技能或更新规范时，直接运行 claude plugin update obsidian@obsidian-skills 即可同步更新。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以在云端 Agent（如 Meta Muse）里使用 obsidian-cli 或 obsidian-headless 吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "官方文档明确指出，运行在云端沙箱的 Agent（例如 Meta Muse）无法使用 obsidian-cli，因为它依赖本地桌面/CLI 环境；如果在云端使用 obsidian-headless，则意味着需要登录账号并将 Vault 同步到对应云端环境，涉及私人或公司机密知识库前须充分评估数据驻留与凭据风险。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何把这 7 个技能装到 GitHub Copilot、OpenCode 或 Gemini CLI？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "GitHub Copilot、OpenCode 等工具可直接运行 npx skills add https://github.com/obsidianmd/obsidian-skills 按提示选择目标客户端，或手工把仓库中 plugins/obsidian/skills/ 下的目录复制到对应技能文件夹（如 ~/.copilot/skills/）；Gemini CLI 则会从 GitHub 最新 Release 附带的 obsidian-gemini.tar.gz 归档安装。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选第三方技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">obsidianmd/obsidian-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-purple">🟣 Obsidian 官方维护</span>
+        <span class="pill pill-cyan">MIT · Release 1.2.3</span>
+        <span class="pill pill-amber">agentskills.io 标准 · 7 大官方技能</span>
+      </div>
+      <h1><span class="accent-text">obsidian-skills</span> 中文深度指南：Obsidian 官方 7 大 Agent Skills 全解</h1>
+      <p class="hero-lead">由 <strong>Obsidian</strong> 官方团队维护、遵循 <strong>Agent Skills Specification（agentskills.io）</strong> 的开源技能集。一次安装即可教会 AI Agent 准确读写 Obsidian Flavored Markdown（<code>.md</code>）、Obsidian Bases（<code>.base</code>）、JSON Canvas（<code>.canvas</code>），并联动 <code>obsidian-cli</code>、<code>obsidian-headless</code>、<code>defuddle</code> 网页提纯与 <code>knap</code> 批量模板渲染。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / Forks</div>
+          <div class="metric-value is-star">⭐ 55.4K（55,413 / 3,928 Forks）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与版本</div>
+          <div class="metric-value">MIT · v1.2.3</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">内置官方技能</div>
+          <div class="metric-value is-cyan">7 项（plugins/obsidian/skills/）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">官方直连客户端</div>
+          <div class="metric-value">Claude · Codex · Cursor · Antigravity · Hermes · Kiro</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#obs-workbench" class="btn btn-primary">🟣 浏览 7 大技能 &amp; 8 客户端安装器</a>
+        <a href="https://github.com/obsidianmd/obsidian-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://agentskills.io/specification" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📐 Agent Skills 规范 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#obs-workbench">7 大技能 &amp; 8 端安装器</a>
+      <a href="#matrix">技能矩阵与中文流水线</a>
+      <a href="#release-note">升级与 Gemini CLI 说明</a>
+      <a href="#boundaries">环境与备份安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="obs-workbench">
+      <h2>🟣 Obsidian 7 大官方技能速查 + 8 客户端安装命令切换器</h2>
+      <p class="section-intro">点击上方任意技能查看对应文件格式、中文知识库应用场景与提示词触发方式；在下方切换你的 AI 客户端，一键复制经过核验的官方安装命令。</p>
+
+      <div class="obs-pills" id="obs-skill-pills" role="tablist" aria-label="选择 Obsidian 官方技能"></div>
+
+      <div class="obs-inspector" aria-live="polite">
+        <div class="obs-head">
+          <span class="obs-badge" id="obs-name"></span>
+          <span class="obs-format" id="obs-format"></span>
+          <span class="obs-path" id="obs-path"></span>
+        </div>
+        <div class="obs-grid">
+          <div class="obs-box">
+            <div class="obs-box-label">核心能力（原仓定义）</div>
+            <div class="obs-box-text" id="obs-core"></div>
+          </div>
+          <div class="obs-box">
+            <div class="obs-box-label">中文知识库典型场景</div>
+            <div class="obs-box-text" id="obs-usecase"></div>
+          </div>
+        </div>
+        <div class="obs-prompt" id="obs-prompt"></div>
+      </div>
+
+      <div class="client-panel">
+        <div class="obs-head" style="margin-bottom: 4px;">
+          <strong style="font-size: 0.96rem;">📦 8 客户端安装命令切换器</strong>
+          <span class="pill pill-purple" id="obs-client-badge">Claude Code</span>
+        </div>
+        <div class="client-tabs" id="obs-client-tabs" role="tablist" aria-label="选择目标 AI 客户端"></div>
+        <div class="client-cmd-head">
+          <span class="metric-label" id="obs-client-hint"></span>
+          <button type="button" class="copy-btn" data-copy-target="obs-client-cmd">📋 复制命令</button>
+        </div>
+        <pre class="client-cmd-pre" id="obs-client-cmd"></pre>
+        <p class="client-note" id="obs-client-note"></p>
+      </div>
+    </section>
+
+    <section class="section-card" id="matrix">
+      <h2>🗂️ 7 大官方技能全景与中文知识库组合流</h2>
+      <p class="section-intro">这套官方技能覆盖了从外部资料采集、数据批处理、开放格式编排到无头同步的完整链路，避免 AI 输出不合规的 Wiki 链接、损坏 `.base` 语法或写错 `.canvas` 节点坐标：</p>
+
+      <div class="obs-table-wrap">
+        <table class="obs-table">
+          <thead>
+            <tr>
+              <th>技能名</th>
+              <th>面向格式 / 工具</th>
+              <th>核心职责</th>
+              <th>离线 / 本地要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>obsidian-markdown</code></td>
+              <td><code>.md</code>（OFM）</td>
+              <td>编写与维护双链、嵌入、Callout、YAML Properties 等 Obsidian 扩展语法</td>
+              <td>纯文本，本地/云端均可</td>
+            </tr>
+            <tr>
+              <td><code>obsidian-bases</code></td>
+              <td><code>.base</code></td>
+              <td>创建与修改 Bases 数据视图、过滤器、公式与汇总统计</td>
+              <td>纯文本，本地/云端均可</td>
+            </tr>
+            <tr>
+              <td><code>json-canvas</code></td>
+              <td><code>.canvas</code></td>
+              <td>按 JSON Canvas 规范生成与编辑白板节点、连线与分组</td>
+              <td>纯文本，本地/云端均可</td>
+            </tr>
+            <tr>
+              <td><code>obsidian-cli</code></td>
+              <td>Obsidian CLI</td>
+              <td>与本地 Vault 交互，辅助 Obsidian 插件和主题开发调试</td>
+              <td>需本地 Obsidian CLI / 桌面环境</td>
+            </tr>
+            <tr>
+              <td><code>obsidian-headless</code></td>
+              <td>Obsidian Headless</td>
+              <td>无需桌面端即可通过命令行执行 Vault 同步与发布</td>
+              <td>需配置同步凭据</td>
+            </tr>
+            <tr>
+              <td><code>defuddle</code></td>
+              <td>Web → Markdown</td>
+              <td>去除网页杂乱元素提取干净正文，显著减少输入 Token</td>
+              <td>需联网抓取目标网页</td>
+            </tr>
+            <tr>
+              <td><code>knap</code></td>
+              <td>JSON / CSV → <code>.md</code></td>
+              <td>基于结构化数据与模板批量渲染生成 Markdown 笔记</td>
+              <td>本地文件系统操作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="prose-list" style="margin-top: 14px;">
+        <li><strong>中文资料整理闭环示例</strong>：先用 <code>defuddle</code> 把长篇技术文章或中文播客文字稿提取成无噪声 Markdown → 用 <code>obsidian-markdown</code> 自动补齐 Frontmatter 标签、双链与摘要 Callout → 用 <code>obsidian-bases</code> 维护按专题与状态筛选的 <code>.base</code> 看板 → 复杂架构主题再用 <code>json-canvas</code> 生成可拖动白板图。</li>
+        <li><strong>批量导入书单/论文/竞品卡片</strong>：把整理好的表格导出为 CSV 或 JSON，让 Agent 调用 <code>knap</code> 按统一中文模板一次生成几十篇属性规范的 Vault 笔记，避免手写循环出错。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="release-note">
+      <h2>🔄 后续升级与 Gemini CLI 归档机制</h2>
+      <ul class="prose-list">
+        <li><strong>Claude Code 增量更新</strong>：官方持续增补新技能（如 <code>defuddle</code> 与 <code>knap</code>），日常运行 <code>claude plugin update obsidian@obsidian-skills</code> 即可拉取最新版，无需卸载重装。</li>
+        <li><strong>Gemini CLI 打包特性</strong>：原仓通过 <code>Gemini release archive</code> workflow 在每个 Release 版本中附加单一归档文件 <code>obsidian-gemini.tar.gz</code>（包含真实的技能文件副本与 Gemini manifest）；若需自行离线构建该归档，可在仓库根目录执行 <code>./scripts/package-gemini.sh</code>。</li>
+        <li><strong>多平台官方目录</strong>：除 CLI 外，Obsidian 已上架 Claude 插件目录、ChatGPT 插件目录（同时支持 ChatGPT / Codex / Dots）、Cursor Marketplace、Grok Bot 与 Hermes Marketplace。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、环境限制与 Vault 保护建议</h2>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 批量改写 Vault 前务必先做 Git 或本地快照备份</div>
+        <ul class="prose-list">
+          <li>当让 Claude Code 或 Codex 批量重构 Frontmatter、改写双链、调整 <code>.base</code> 公式或使用 <code>knap</code> 批量生成大量笔记时，强烈建议先在 Vault 目录执行 <code>git commit</code> 或保留一份本地备份，确认 diff 正常后再同步到其他设备。</li>
+          <li>中文文件名与双链别名在跨平台（Windows / macOS / 移动端）同步时，注意避免在标题中混入 Windows 非法路径字符（如 <code>: * ? " &lt; &gt; |</code>）。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-title">☁️ 云端 Agent 限制与 Headless 同步凭据边界</div>
+        <ul class="prose-list">
+          <li><strong><code>obsidian-cli</code> 仅限本地环境</strong>：官方明确说明，在纯云端运行的 Agent（例如运行于 Meta 云端的 Muse）中，<code>obsidian-cli</code> 无法工作，因为它依赖本机 Obsidian 桌面端或 CLI 环境。</li>
+          <li><strong><code>obsidian-headless</code> 凭据切勿随意留存云端</strong>：在云端 Agent 中使用 <code>obsidian-headless</code> 意味着你在对应云平台登录账号并拉取 Vault 内容；涉及私人日记、财务信息或公司内部文档的 Vault，请将 Headless 同步凭据严格保留在个人可控的本地终端或私有服务器上。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：<code>obsidianmd/obsidian-skills</code> 一定要安装 Obsidian 桌面端才能用吗？</h3>
+          <p>不一定。7 个技能中，<code>obsidian-markdown</code>、<code>obsidian-bases</code>、<code>json-canvas</code>、<code>defuddle</code> 与 <code>knap</code> 操作的都是纯文本或开放格式文件，脱离桌面端也能直接读写；<code>obsidian-headless</code> 专门面向无桌面命令行同步；只有 <code>obsidian-cli</code> 需要本地 Obsidian CLI / 桌面环境。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么仓库里专门内置了 <code>defuddle</code> 和 <code>knap</code>？</h3>
+          <p>因为知识库高频痛点集中在“网页剪藏降噪”和“结构化数据批量建笔记”。<code>defuddle</code> 能去除导航栏、广告和冗余 DOM 提炼干净正文以节省 Token；<code>knap</code> 则能将 JSON / CSV 数据通过模板批量渲染成标准 Markdown 笔记。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Claude Code 安装后如何升级到最新版本？</h3>
+          <p>安装后只需运行 <code>claude plugin update obsidian@obsidian-skills</code> 即可同步官方新版本与新增技能。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：可以在云端 Agent（如 Meta Muse）里使用 <code>obsidian-cli</code> 或 <code>obsidian-headless</code> 吗？</h3>
+          <p><code>obsidian-cli</code> 在云端沙箱中不可用；<code>obsidian-headless</code> 虽然可在云端登录同步，但会把 Vault 同步到第三方云环境，敏感知识库应谨慎评估后再启用。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：如何把这 7 个技能装到 GitHub Copilot、OpenCode 或 Gemini CLI？</h3>
+          <p>Copilot 和 OpenCode 可运行 <code>npx skills add https://github.com/obsidianmd/obsidian-skills</code>，或手动复制 <code>plugins/obsidian/skills/</code> 到技能目录（如 <code>~/.copilot/skills/</code>）；Gemini CLI 则直接读取最新 GitHub Release 中的 <code>obsidian-gemini.tar.gz</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/openviking/">
+          <div>
+            <span class="related-tag">🧭 上下文数据库 · 43.1K ⭐</span>
+            <h3>volcengine/OpenViking</h3>
+            <p>火山引擎开源 <code>viking://</code> 虚拟文件系统与 L0/L1/L2 分层记忆，适合把 Obsidian Vault 接进跨会话 Agent 记忆。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/">
+          <div>
+            <span class="related-tag">✍️ 中文创作流 · 15.1K+ ⭐</span>
+            <h3>baoyu-skills</h3>
+            <p>宝玉开源的中文图文、封面与公众号发布技能集，可与 Obsidian 笔记库组成「沉淀 → 创作 → 发布」链路。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/c/platform/">
+          <div>
+            <span class="related-tag">📣 分类专题 · 平台与知识库</span>
+            <h3>平台运营与知识管理专题</h3>
+            <p>集中对比 Obsidian、Notion、飞书文档与国内内容平台自动化技能。</p>
+          </div>
+          <span class="related-go">查看专题 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于原仓库公开文档整理的中文接入与场景指南。项目版权归 <strong>Obsidian（obsidianmd）</strong> 官方团队及贡献者所有，采用 <strong>MIT License</strong> 开源，完整源码与技能文件请访问 <a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener noreferrer">github.com/obsidianmd/obsidian-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验高星官方插件与中文实用工作流，点 Star 随时查阅。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🌟 明星必装</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 创意媒体</a>
+    <a href="/c/academic/">🎓 学术科研</a>
+    <a href="/c/agent/">🤖 Agent 工程</a>
+    <a href="/c/finance/">📈 金融投资</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var SKILLS = [
+    {
+      name: 'obsidian-markdown',
+      format: '.md · Obsidian Flavored Markdown',
+      path: 'plugins/obsidian/skills/obsidian-markdown',
+      core: '创建与编辑符合 Obsidian 规范的 Markdown 文件，准确处理 [[双链]]、![[嵌入]]、Callout 提示框、YAML Properties 属性与特有语法。',
+      usecase: '整理技术读书笔记、项目周报与个人知识卡片时，避免 AI 生成普通 Markdown 链接或破坏已有 Frontmatter 属性字段。',
+      prompt: '触发示例：「用 obsidian-markdown 技能把这篇会议记录整理成标准笔记，补全 tags/created Properties、关键概念 [[双链]] 和 [!warning] 风险 Callout。」'
+    },
+    {
+      name: 'obsidian-bases',
+      format: '.base · Obsidian Bases 视图',
+      path: 'plugins/obsidian/skills/obsidian-bases',
+      core: '创建和修改 Obsidian Bases（.base）数据库视图文件，支持多视图切换、过滤条件（filters）、公式（formulas）与汇总（summaries）。',
+      usecase: '把 Vault 里的论文清单、选题库或项目台账做成结构化 .base 表格视图，按状态、评分与日期自动汇总统计。',
+      prompt: '触发示例：「帮我新建一个选题库.base，过滤 folder 为 02-写作草稿 且 status 不等于 已发布 的笔记，并添加按字数统计的汇总列。」'
+    },
+    {
+      name: 'json-canvas',
+      format: '.canvas · JSON Canvas 规范',
+      path: 'plugins/obsidian/skills/json-canvas',
+      core: '严格按 jsoncanvas.org 开放规范创建与修改 .canvas 文件，管理文本/文件节点（nodes）、连接边（edges）、分组（groups）与坐标布局。',
+      usecase: '把复杂代码架构、知识脉络或产品路线图自动生成可在 Obsidian 白板中直接打开并继续拖拽编辑的 .canvas 图谱。',
+      prompt: '触发示例：「读取 docs/ 下的 5 篇核心文档，用 json-canvas 生成架构总览.canvas，按前端/网关/存储分成 3 个 group 并标注依赖连线。」'
+    },
+    {
+      name: 'obsidian-cli',
+      format: 'Obsidian CLI · 本地交互与开发',
+      path: 'plugins/obsidian/skills/obsidian-cli',
+      core: '通过官方 Obsidian CLI 与本地 Vault 交互，并支持 Obsidian 插件与主题的开发调试工作流。',
+      usecase: '在本地开发 Obsidian 社区插件/CSS 主题，或需要通过官方 CLI 安全查询、打开和操作当前 Vault 时调用。（注意：不支持纯云端 Agent）',
+      prompt: '触发示例：「使用 obsidian-cli 检查当前本地 Vault 状态，并协助排查我正在开发的 Obsidian 插件加载问题。」'
+    },
+    {
+      name: 'obsidian-headless',
+      format: 'Obsidian Headless · 无桌面同步/发布',
+      path: 'plugins/obsidian/skills/obsidian-headless',
+      core: '无需安装或打开 Obsidian 桌面应用，直接通过命令行执行 Vault 同步与发布任务。',
+      usecase: '在 Linux 服务器、CI 流水线或纯终端工作站上定时拉取笔记库供 Agent 分析，或将整理完成的文档发布到 Obsidian Publish。',
+      prompt: '触发示例：「按 obsidian-headless 技能说明，检查当前终端的无头同步配置并执行一次 Vault 同步。」'
+    },
+    {
+      name: 'defuddle',
+      format: 'Web → Clean Markdown',
+      path: 'plugins/obsidian/skills/defuddle',
+      core: '使用 Defuddle 从网页中剥离导航栏、侧边栏、广告等杂乱元素，提取干净的 Markdown 正文以显著节省 Token。',
+      usecase: '剪藏中文技术博客、官方文档或海外深度长文进 Obsidian 前先做正文提纯，避免原始 HTML 占满上下文窗口。',
+      prompt: '触发示例：「用 defuddle 提取这个技术文档链接的正文为干净 Markdown，再按 obsidian-markdown 格式保存到 01-收件箱/。」'
+    },
+    {
+      name: 'knap',
+      format: 'JSON / CSV → 批量 Markdown',
+      path: 'plugins/obsidian/skills/knap',
+      core: '基于 Knap 将 JSON 或 CSV 结构化数据套用模板渲染为 Markdown，原生支持批量生成多个笔记文件。',
+      usecase: '将豆瓣书单 CSV、Zotero 导出 JSON 或电商/竞品清单批量生成属性一致、命名规范的 Obsidian 笔记卡片。',
+      prompt: '触发示例：「用 knap 读取 books.csv，按 templates/book-note.md 模板在 03-阅读卡片/ 目录批量生成对应 Markdown 笔记。」'
+    }
+  ];
+
+  var CLIENTS = [
+    {
+      id: 'claude',
+      label: 'Claude Code',
+      hint: '终端 CLI 安装（也可在会话内用 /plugin 命令）',
+      cmd: [
+        '# 终端 CLI 安装',
+        'claude plugin marketplace add obsidianmd/obsidian-skills',
+        'claude plugin install obsidian@obsidian-skills',
+        '',
+        '# 或在 Claude Code 会话内执行：',
+        '/plugin marketplace add obsidianmd/obsidian-skills',
+        '/plugin install obsidian@obsidian-skills',
+        '',
+        '# 后续获取新技能与更新：',
+        'claude plugin update obsidian@obsidian-skills'
+      ].join('\n'),
+      note: 'Claude 网页/桌面端也可直接从官方 Claude 插件目录搜索添加 Obsidian。'
+    },
+    {
+      id: 'codex',
+      label: 'Codex / ChatGPT',
+      hint: '支持 ChatGPT、Codex 与 Dots',
+      cmd: [
+        '# 添加官方仓库到 Codex 插件市场',
+        'codex plugin marketplace add obsidianmd/obsidian-skills',
+        '',
+        '# 随后在 Codex 或 ChatGPT 桌面应用的插件目录中安装 Obsidian'
+      ].join('\n'),
+      note: '也可直接从 ChatGPT 官方插件目录添加 Obsidian 插件，跨 ChatGPT / Codex / Dots 生效。'
+    },
+    {
+      id: 'antigravity',
+      label: 'Antigravity',
+      hint: '在 Antigravity CLI 中执行',
+      cmd: 'agy plugin install https://github.com/obsidianmd/obsidian-skills',
+      note: '一条命令即可从 GitHub 仓库拉取全部 7 个官方 Obsidian 技能。'
+    },
+    {
+      id: 'cursor',
+      label: 'Cursor',
+      hint: '通过官方 Cursor Marketplace 安装',
+      cmd: [
+        '# 打开 Cursor 官方插件市场页面一键安装：',
+        'https://cursor.com/marketplace/obsidian',
+        '',
+        '# 或使用通用 skills CLI 写入项目/用户技能目录：',
+        'npx skills add https://github.com/obsidianmd/obsidian-skills'
+      ].join('\n'),
+      note: '仓库根目录已包含 .cursor-plugin 配置，直接从 Cursor Marketplace 安装体验最顺畅。'
+    },
+    {
+      id: 'hermes',
+      label: 'Hermes Agent',
+      hint: 'Hermes Marketplace 或 CLI 安装',
+      cmd: 'hermes plugins install obsidian',
+      note: '也可在 Hermes 官方插件市场页面（hermes-agent.nousresearch.com/marketplace/obsidian）一键启用。'
+    },
+    {
+      id: 'kiro',
+      label: 'Kiro',
+      hint: '使用 kiro-cli powers 安装',
+      cmd: 'kiro-cli powers install obsidian',
+      note: '安装后即可在 Kiro 工作流中调用全部 7 项官方 Obsidian 能力。'
+    },
+    {
+      id: 'npx',
+      label: 'Copilot / OpenCode (npx)',
+      hint: '跨客户端通用交互式安装器',
+      cmd: 'npx skills add https://github.com/obsidianmd/obsidian-skills',
+      note: 'vercel-labs/skills 安装器会交互式询问目标 Agent（如 GitHub Copilot、OpenCode 等）并写入对应目录。'
+    },
+    {
+      id: 'win',
+      label: 'Windows 手动复制',
+      hint: 'Windows PowerShell 5.1+（无需 Node.js）',
+      cmd: [
+        'git clone https://github.com/obsidianmd/obsidian-skills.git',
+        '# 以复制到 Claude Code 用户目录为例（Copilot 可改为 $HOME\\.copilot\\skills）',
+        'New-Item -ItemType Directory -Force "$HOME\\.claude\\skills" | Out-Null',
+        'Copy-Item -Recurse -Force "obsidian-skills\\plugins\\obsidian\\skills\\*" "$HOME\\.claude\\skills\\"'
+      ].join('\n'),
+      note: '所有技能源文件均位于 plugins/obsidian/skills/ 下，直接复制目录即可离线使用。'
+    }
+  ];
+
+  var currentSkill = SKILLS[0];
+  var currentClient = CLIENTS[0];
+  var pillsWrap = document.getElementById('obs-skill-pills');
+  var tabsWrap = document.getElementById('obs-client-tabs');
+
+  function renderSkill() {
+    document.getElementById('obs-name').textContent = currentSkill.name;
+    document.getElementById('obs-format').textContent = currentSkill.format;
+    document.getElementById('obs-path').textContent = currentSkill.path;
+    document.getElementById('obs-core').textContent = currentSkill.core;
+    document.getElementById('obs-usecase').textContent = currentSkill.usecase;
+    document.getElementById('obs-prompt').textContent = currentSkill.prompt;
+  }
+
+  function renderClient() {
+    document.getElementById('obs-client-badge').textContent = currentClient.label;
+    document.getElementById('obs-client-hint').textContent = currentClient.hint;
+    document.getElementById('obs-client-cmd').textContent = currentClient.cmd;
+    document.getElementById('obs-client-note').textContent = currentClient.note;
+  }
+
+  function buildSkillPills() {
+    var frag = document.createDocumentFragment();
+    SKILLS.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'obs-pill' + (item === currentSkill ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', item === currentSkill ? 'true' : 'false');
+      btn.textContent = item.name;
+      btn.addEventListener('click', function () {
+        currentSkill = item;
+        pillsWrap.querySelectorAll('.obs-pill').forEach(function (el) {
+          var active = el === btn;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderSkill();
+      });
+      frag.appendChild(btn);
+    });
+    pillsWrap.replaceChildren(frag);
+  }
+
+  function buildClientTabs() {
+    var frag = document.createDocumentFragment();
+    CLIENTS.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'client-tab' + (item === currentClient ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', item === currentClient ? 'true' : 'false');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        currentClient = item;
+        tabsWrap.querySelectorAll('.client-tab').forEach(function (el) {
+          var active = el === btn;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderClient();
+      });
+      frag.appendChild(btn);
+    });
+    tabsWrap.replaceChildren(frag);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  buildSkillPills();
+  buildClientTabs();
+  renderSkill();
+  renderClient();
+})();
+</script>
+</body>
+</html>

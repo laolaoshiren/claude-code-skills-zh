@@ -1,6 +1,6 @@
 # Claude Code Skills 中文精选集（claude-code-skills-zh）
 
-> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 453+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
+> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 455+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
 
 ## 关键事实
 
@@ -28,19 +28,27 @@
 ## 独立中文详解页
 
 <!-- detail-pages-start -->
+- [🔬 学术科研 Claude Code Skills 专题：文献综述、论文投稿、科研绘图与知识蒸馏（13 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/academic/)
+- [🤖 AI Agent Claude Code Skills 专题合集：多 Agent 编排、持久记忆与浏览器控制（46 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/agent/)
 - [🌏 中文专属 Claude Code Skills 专题合集：去 AI 味、国内平台与本地化（26 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/chinese/)
+- [🎨 内容创作 Claude Code Skills 专题合集：代码做视频、UI 审美与中文写作（38 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/creative/)
 - [💻 开发效率 Claude Code Skills 专题：代码审查、UI 去 AI 味、安全审计与官方栈（140 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/dev/)
-- [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（126 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
+- [💰 金融与商业 Claude Code Skills 专题：A 股财报排雷、行业投研、商业诊断与量化研究（16 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/finance/)
+- [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（127 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
+- [🏆 热门与高潜 Claude Code Skills 专题合集：中文标杆、工程方法论与提效精选（50 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/star/)
 - [Agent-Reach 中文深度指南：免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/agent-reach/)
 - [tt-a1i/archify 中文深度指南：99.7K+ Stars 交互式 HTML 架构图与 PR 可视化 Skill | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/archify/)
 - [JimLiu/baoyu-skills 中文深度指南：22 个自媒体与创作 Agent Skills 按需选型与安装 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/baoyu-skills/)
+- [ClawX 中文深度指南：OpenClaw 桌面客户端、国内多频道连接器与安全升级排错 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/clawx/)
 - [ecommerce-visual-copywriting 中文深度指南：证据账本与电商主图/详情页 SOP Skill | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/ecommerce-visual-copywriting/)
 - [affaan-m/ECC (Everything Claude Code) 中文深度指南：72 代理、328 技能与防重复安装避坑 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/everything-claude-code/)
 - [heygen-com/hyperframes 中文深度指南：HTML 写视频、9 个官方 Skills 与 Remotion 对比 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/hyperframes/)
 - [pbakaus/impeccable 中文深度指南：62 条反 AI 味检测规则与 24 个 UI 设计指令 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/impeccable/)
 - [larksuite/cli 中文深度指南：飞书官方 CLI、26 个 Agent Skills 与三层调用架构 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/larksuite-cli/)
+- [obsidianmd/obsidian-skills 中文深度指南：Obsidian 官方 7 大 Agent Skills 与多客户端接入 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/obsidian-skills/)
 - [alibaba/open-code-review 中文深度指南：阿里混合架构 AI 代码审查工具与委托模式配置 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/open-code-review/)
 - [OpenDesign 中文深度指南：151 套品牌设计系统、100+ 设计 Skills 与 MCP 协同工作台 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/open-design/)
+- [OpenViking 中文深度指南：火山引擎 AI Agent 上下文数据库、viking:// 虚拟文件系统与 L0/L1/L2 三层加载 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/openviking/)
 - [obra/superpowers 中文深度指南：15 个 Agentic 工程技能、五阶段流水线与 15+ 客户端安装 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/superpowers/)
 - [xpzouying/xiaohongshu-mcp 中文深度指南：小红书 MCP 部署、13 个工具与防踢号避坑 | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/xiaohongshu-mcp/)
 - [ai-video-producer：中文八阶段 AI 视频流水线技能（防抽卡成本门禁） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/skills/ai-video-producer/)

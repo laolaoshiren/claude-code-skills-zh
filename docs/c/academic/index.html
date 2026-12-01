@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 学术科研 Claude Code Skills 专题：文献综述、论文投稿、科研绘图与知识蒸馏（13 项精选） | Claude Code Skills 中文精选集</title>
+<meta name="description" content="精选 13 个面向高校研究者与科研团队的 Claude Code / Codex / OpenCode Skills：涵盖人机协作学术研究套件（academic-research-skills 59.1K⭐）、技术书 PDF 蒸馏（book-to-skill 39.3K⭐）、中英双语深度检索、200+ 期刊投稿规范、投稿压力测试与出版级科研绘图。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://claude-skills.bt199.com/c/academic/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="🔬 学术科研 Claude Code Skills 专题合集（13 项精选）">
+<meta property="og:description" content="文献深度检索、200+ 中英文期刊投稿规范、论文压力测试、出版级科研绘图与书籍知识蒸馏 Skills 精选及学术诚信边界指南。">
+<meta property="og:url" content="https://claude-skills.bt199.com/c/academic/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="学术科研 Claude Code Skills 专题合集">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🔬 学术科研 Claude Code Skills 专题合集（13 项精选）">
+<meta name="twitter:description" content="文献深度检索、200+ 中英文期刊投稿规范、论文压力测试、出版级科研绘图与书籍知识蒸馏 Skills 精选及学术诚信边界指南。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：学术青蓝 + 宝石蓝 */
+  :root {
+    --accent: #0284c7;
+    --accent2: #38bdf8;
+    --cyan: #2dd4bf;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.45);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(2, 132, 199, 0.18) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(45, 212, 191, 0.12) 0%, transparent 50%);
+  }
+  .cat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cat-search {
+    flex: 1 1 260px;
+    background: rgba(10, 10, 15, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .cat-search:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .cat-toggle-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.74);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cat-toggle-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cat-toggle-btn.is-active {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .group-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.68);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .group-pill:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .group-pill.is-active {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+  .cat-status {
+    font-size: 0.84rem;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cat-card {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .cat-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+  .cat-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cat-title-link {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .cat-title-link:hover {
+    color: var(--cyan);
+  }
+  .cat-stars {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    background: rgba(253, 203, 110, 0.1);
+    border: 1px solid rgba(253, 203, 110, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .cat-desc {
+    font-size: 0.87rem;
+    color: var(--text2);
+    line-height: 1.62;
+  }
+  .cat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cat-group-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text3);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .cat-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-detail-btn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .cat-gh-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "学术科研 Claude Code Skills 精选专题 (claude-code-skills-zh)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/c/academic/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh",
+  "description": "精选 13 个面向高校研究者与科研团队的 Claude Code / Codex / OpenCode Skills：涵盖人机协作学术研究套件（academic-research-skills 59.1K⭐）、技术书 PDF 蒸馏（book-to-skill 39.3K⭐）、中英双语深度检索、200+ 期刊投稿规范、投稿压力测试与出版级科研绘图。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选目录分类",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🔬 学术科研",
+      "item": "https://claude-skills.bt199.com/c/academic/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "academic-research-skills、Awesome-Journal-Skills 和 paperjury 在论文投稿流程中怎么配合？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建议分阶段按需启用而非一次全装：前期做文献梳理与初稿结构可用 academic-research-skills（含引用核验与完整性门禁）；定稿排版和针对目标期刊（如 Nature、Cell、AER、管理世界、经济研究等 200+ 期刊）核对表格、识别策略与审稿回复规范时接入 Awesome-Journal-Skills；正式投稿前再用 paperjury 做一轮模拟审稿压力测试，提前暴露论证薄弱点。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用 AI Agent 做文献检索和论文综述时，如何避免「引用幻觉」与虚假参考文献？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "第一，优先选用把「检索来源」与「写作阶段」拆开的工作流（如 Deep-Research-skills 的大纲/并行检索阶段、paper-search-pro 的多源文献发现）；第二，要求 Agent 只引用本次检索返回并附带 DOI/URL 的文献，禁止凭模型记忆补全参考文献；第三，入稿前必须人工逐条核对原文标题、年份、页码与论点是否一致。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "使用 aigc-reduce 或 humanities-writing-companion 润色论文，是否符合期刊 AI 披露要求？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工具本身不能替作者决定合规性。投稿前应查阅目标期刊、出版社（如 Springer Nature、Elsevier、IEEE 或国内核心期刊）及所在高校的最新 AI 使用政策：若仅用于语法润色与逻辑自查，通常需按要求如实声明 AI 辅助范围；任何情况下都不得隐瞒实质性生成内容，更不可伪造实验或研究发现。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "book-to-skill 把技术书 PDF 蒸馏成 Skill 后，如何避免上下文过载和版权风险？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "book-to-skill 的核心做法是把整本书按框架、决策规则与反模式拆分为分章文件，Agent 仅在命中主题时按需读取对应章节，而不是一次性把整本 PDF 塞进上下文窗口。版权方面，仅应在本地处理个人合法拥有的电子书文件，不要把受版权保护的原书或完整派生文本公开上传到 GitHub。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "科研绘图类技能（scipilot-figure-skill、AgentFigureGallery）生成的图表能直接投稿吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能直接盲投。生成图表后需重点复核四项：1）图表脚本是否基于真实原始实验数据、可独立复现；2）坐标轴刻度、误差棒、样本量 n 与显著性标记是否准确无误；3）分辨率（DPI）、字体字号、矢量格式（PDF/EPS/SVG）及色盲友好配色是否符合目标期刊要求；4）切勿用生成式图像模型凭空合成显微镜照片或电泳条带等实验图像。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选目录分类</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">🔬 学术科研</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🔬 13 项科研精选</span>
+        <span class="pill pill-green">文献检索 / 期刊投稿 / 科研绘图 / 知识蒸馏</span>
+        <span class="pill pill-amber">强调引用核验与学术诚信边界</span>
+      </div>
+      <h1><span class="accent-text">🔬 学术科研</span> Claude Code Skills 专题合集</h1>
+      <p class="hero-lead">梳理 13 个覆盖「深度文献检索 → 论文写作与 200+ 期刊投稿规范 → 同行审稿压力测试 → 出版级科研绘图 → 专著 PDF 知识蒸馏」的科研 Agent Skills，帮助中文研究者把重复性资料整理与格式校验交给工具，同时严守引用核验、AI 披露与学术诚信底线。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item"><div class="metric-label">本分类收录</div><div class="metric-value is-star">13 项精选</div></div>
+        <div class="metric-item"><div class="metric-label">覆盖科研环节</div><div class="metric-value is-cyan">4 大垂直子场景</div></div>
+        <div class="metric-item"><div class="metric-label">代表高星套件</div><div class="metric-value ">academic-research-skills (59.1K⭐)</div></div>
+        <div class="metric-item"><div class="metric-label">知识蒸馏代表</div><div class="metric-value ">book-to-skill (39.3K⭐)</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (13 项)</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-学术科研" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
+        <a href="/#skills" class="btn btn-cyan">🏠 回到首页目录</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#explorer">交互式筛选 (13 项)</a>
+      <a href="#highlights">四大科研场景选型</a>
+      <a href="#install">跨平台安装</a>
+      <a href="#boundaries">学术诚信与许可边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="explorer">
+      <h2>🔍 学术科研技能筛选与速查台</h2>
+      <p class="section-intro">按深度检索与文献综述、论文写作与投稿评审、出版级科研绘图、书籍蒸馏与知识图谱四大科研阶段筛选，或输入「期刊」「绘图」「PDF」「双语」实时过滤：</p>
+
+      <div class="cat-toolbar">
+        <input type="search" id="cat-search" class="cat-search" placeholder="搜索学术科研技能（如 文献、期刊、投稿、绘图、PDF、审稿、具身智能）..." aria-label="搜索当前分类技能" autocomplete="off">
+        <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">🇨🇳 仅看中文/双语</button>
+        <button type="button" id="cat-sort-btn" class="cat-toggle-btn" aria-pressed="false">🔥 按 Star 从高到低</button>
+      </div>
+
+      <div class="group-pills" id="cat-group-pills" role="tablist" aria-label="子场景筛选"></div>
+
+      <div class="cat-status">
+        <span id="cat-status-text" aria-live="polite"></span>
+        <button type="button" id="cat-reset-btn" class="cat-toggle-btn" hidden>重置筛选</button>
+      </div>
+
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <section class="section-card" id="highlights">
+      <h2>🎯 学术科研四大场景选型指南</h2>
+      <p class="section-intro">不同学科（理工、经管、人文）对期刊格式、引用门禁与图表可复现性的要求差异明显，建议按当前科研阶段按需组合：</p>
+      <div class="grid-2">
+        <div class="info-box is-good"><h3>🏛️ 人机协作全流程：优先带引用核验与完整性门禁</h3><p><code>academic-research-skills</code>（59.1K⭐）用 4 个核心 Skill 串联深度研究、论文写作、审稿与修订，并内置引用核验和完整性门禁（支持 Claude Code 插件安装，采用 CC BY-NC 4.0）；偏全流程集成也可参考 <code>zLanqing/codex-claude-academic-skills</code>（6.4K⭐）。</p></div>
+        <div class="info-box "><h3>🧠 专著蒸馏与垂直图谱：按章加载替代整本塞上下文</h3><p><code>book-to-skill</code>（39.3K⭐）把本地技术书 PDF 按框架、决策规则和反模式拆成分章 Skill，让 Agent 按需查章而非粗略摘要；具身智能方向可用 <code>entropy-box-zh</code>（15 个顶层领域、2,511 个垂直主题，支持离线 zip 使用）。</p></div>
+        <div class="info-box "><h3>🔍 深度检索与文献发现：先定大纲再并行检索</h3><p><code>Deep-Research-skills</code>（2.6K⭐）提供中英双语研究大纲、字段扩展与并行检索阶段控制，适合论文综述与技术选型；聚合多源文献生成单文件报告可选 <code>paper-search-pro</code>（240⭐）；需要浏览更多科研 Agent 实践可看魔搭社区 <code>Awesome-Vibe-Research</code>（478⭐）。</p></div>
+        <div class="info-box "><h3>📝 期刊投稿、压力测试与出版级科研绘图</h3><p>投稿规范可对照 <code>Awesome-Journal-Skills</code>（1.5K⭐，覆盖 AER、QJE、Nature、Cell、管理世界、经济研究等 200+ 期刊）；投稿前做模拟审稿可选 <code>paperjury</code>（1.2K⭐）；人文社科注重保留作者声音与 AI 披露可看 <code>humanities-writing-companion</code>（509⭐）；科研绘图则有 <code>scipilot-figure-skill</code>（2.9K⭐）与 <code>AgentFigureGallery</code>（188⭐）。</p></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 跨平台安装与按需单装</h2>
+      <p class="section-intro">科研类 Skill 常依赖 Python 虚拟环境、LaTeX/绘图库或外部文献检索配置。建议优先按需单装，先读原仓库 README 再执行安装脚本：</p>
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 A：npx skills 按需单装</h3>
+            <span class="pill pill-cyan">跨 Claude Code / Codex / Cursor</span>
+          </div>
+          <p class="os-note">先装本仓原创文档/汉化配套技能（如 <code>zh-docgen</code>、<code>skill-translator</code>），或使用 <code>npx skills add</code> 指向核验过的科研仓库（如 <code>Deep-Research-skills</code> 的 Codex 安装会改动 <code>~/.codex/config.toml</code>，执行前请先备份）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">推荐命令</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-npx">📋 复制</button>
+            </div>
+            <pre id="cmd-npx"><code>npx skills add laolaoshiren/claude-code-skills-zh --skill zh-docgen
+npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+# 按需拉取第三方科研仓库前，建议先阅读其 README 与许可协议：
+git clone https://github.com/Weizhena/Deep-Research-skills.git</code></pre>
+          </div>
+        </div>
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 B：Windows PowerShell 5.1+ / macOS 安装</h3>
+            <span class="pill pill-green">零依赖本地目录复制</span>
+          </div>
+          <p class="os-note">Windows 10/11 原生 PowerShell 5.1+ 零依赖安装本仓中文文档与汉化配套技能到 <code>$HOME\.claude\skills\</code>：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-win">📋 复制</button>
+            </div>
+            <pre id="cmd-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force "claude-code-skills-zh\skills\zh-docgen" "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME\.claude\skills\"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 学术诚信、引用核验与许可安全提醒</h2>
+      <div class="callout callout-red"><div class="callout-title">🚨 学术诚信红线：严禁编造数据与未核验引用</div><ul class="prose-list"><li><strong>绝不编造实验数据与参考文献</strong>：大语言模型在文献检索、摘要与写作中可能产生「引用幻觉」（虚构 DOI、作者年份错配、夸大原结论）。无论是否使用 <code>academic-research-skills</code> 或 <code>paper-search-pro</code>，所有引文、实验数值与统计显著性结论都必须由研究者回溯原始论文与实验记录逐条核对。</li><li><strong>遵守期刊与高校 AI 使用披露政策</strong>：不同期刊与学位授予机构对生成式 AI 的允许范围（如仅限语言润色、需在 Methods/Acknowledgements 中披露）有明确要求。使用 <code>humanities-writing-companion</code> 或 <code>aigc-reduce</code> 时应保留作者真实学术观点，不得将去 AIGC 痕迹工具用于洗稿、代写或规避学术不端审查。</li></ul></div>
+      <div class="callout callout-amber"><div class="callout-title">⚠️ 非商用许可、版权与科研数据保密边界</div><ul class="prose-list"><li><strong>核对 CC BY-NC 许可与书籍版权</strong>：<code>academic-research-skills</code> 与 <code>humanities-writing-companion</code> 均采用 <code>CC BY-NC 4.0</code> 非商用许可；<code>book-to-skill</code> 仅处理本地书籍文件，请仅用于个人合法获取资料的学习整理，不得分发受版权保护的教材或专著全文。</li><li><strong>环境变更、未发表手稿与实验安全</strong>：<code>Deep-Research-skills</code> 的 Codex 安装会修改 <code>~/.codex/config.toml</code>，<code>AgentFigureGallery</code> 安装脚本会克隆仓库并创建 Python 虚拟环境，执行前请先审阅；尚未发表的论文手稿、伦理受限的受试者/临床数据切勿直接传入不受控的外部在线 API；<code>entropy-box-zh</code> 若用于真实机器人研发，关键方案须由专业人员复核。</li></ul></div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item"><h3>Q1：academic-research-skills、Awesome-Journal-Skills 和 paperjury 在论文投稿流程中怎么配合？</h3><p>建议分阶段按需启用而非一次全装：前期做文献梳理与初稿结构可用 <code>academic-research-skills</code>（含引用核验与完整性门禁）；定稿排版和针对目标期刊（如 Nature、Cell、AER、管理世界、经济研究等 200+ 期刊）核对表格、识别策略与审稿回复规范时接入 <code>Awesome-Journal-Skills</code>；正式投稿前再用 <code>paperjury</code> 做一轮模拟审稿压力测试，提前暴露论证薄弱点。</p></article>
+        <article class="faq-item"><h3>Q2：用 AI Agent 做文献检索和论文综述时，如何避免「引用幻觉」与虚假参考文献？</h3><p>第一，优先选用把「检索来源」与「写作阶段」拆开的工作流（如 <code>Deep-Research-skills</code> 的大纲/并行检索阶段、<code>paper-search-pro</code> 的多源文献发现）；第二，要求 Agent 只引用本次检索返回并附带 DOI/URL 的文献，禁止凭模型记忆补全参考文献；第三，入稿前必须人工逐条核对原文标题、年份、页码与论点是否一致。</p></article>
+        <article class="faq-item"><h3>Q3：使用 aigc-reduce 或 humanities-writing-companion 润色论文，是否符合期刊 AI 披露要求？</h3><p>工具本身不能替作者决定合规性。投稿前应查阅目标期刊、出版社（如 Springer Nature、Elsevier、IEEE 或国内核心期刊）及所在高校的最新 AI 使用政策：若仅用于语法润色与逻辑自查，通常需按要求如实声明 AI 辅助范围；任何情况下都不得隐瞒实质性生成内容，更不可伪造实验或研究发现。</p></article>
+        <article class="faq-item"><h3>Q4：book-to-skill 把技术书 PDF 蒸馏成 Skill 后，如何避免上下文过载和版权风险？</h3><p><code>book-to-skill</code> 的核心做法是把整本书按框架、决策规则与反模式拆分为分章文件，Agent 仅在命中主题时按需读取对应章节，而不是一次性把整本 PDF 塞进上下文窗口。版权方面，仅应在本地处理个人合法拥有的电子书文件，不要把受版权保护的原书或完整派生文本公开上传到 GitHub。</p></article>
+        <article class="faq-item"><h3>Q5：科研绘图类技能（scipilot-figure-skill、AgentFigureGallery）生成的图表能直接投稿吗？</h3><p>不能直接盲投。生成图表后需重点复核四项：1）图表脚本是否基于真实原始实验数据、可独立复现；2）坐标轴刻度、误差棒、样本量 n 与显著性标记是否准确无误；3）分辨率（DPI）、字体字号、矢量格式（PDF/EPS/SVG）及色盲友好配色是否符合目标期刊要求；4）切勿用生成式图像模型凭空合成显微镜照片或电泳条带等实验图像。</p></article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关分类与原创配套</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/c/dev/"><div><span class="related-tag">💻 关联专题 · 140 项</span><h3>开发效率与工程技能专题</h3><p>包含代码审查、实验脚本安全审计、文档转换与官方工具栈技能。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/c/chinese/"><div><span class="related-tag">🌏 关联专题 · 26 项</span><h3>中文专属与去 AI 味专题</h3><p>中文写作润色、简繁体本地化、教育陪学与中文垂直知识工作流。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/skills/zh-docgen/"><div><span class="related-tag">🎁 本仓原创 · 文档生成</span><h3>zh-docgen</h3><p>面向中文工程与研究项目的结构化中文文档、API 与架构说明生成器。</p></div><span class="related-go">前往查看 →</span></a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>收录口径与版权说明：</strong>本专题聚合页数据同步自 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/README.md" target="_blank" rel="noopener noreferrer">claude-code-skills-zh/README.md</a>，所有第三方项目均经人工核验真实资产后收录并归各自原作者与原仓库开源许可所有。发现失效链接或想推荐新项目，欢迎前往 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🏆 热门高潜</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 内容创作</a>
+    <a href="/c/academic/">🔬 学术科研</a>
+    <a href="/c/agent/">🤖 AI Agent</a>
+    <a href="/c/finance/">💰 金融商业</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var ITEMS = [{"name":"Deep-Research-skills","stars":"2.6K+","desc":"中英双语深度研究工作流：用研究大纲、字段扩展、并行检索和报告阶段控制 Claude Code / Codex / OpenCode，适合论文综述、技术选型与市场调研；Codex 安装会修改 ~/.codex/config.toml，需 Python / PyYAML 并保留人工确认环节","url":"https://github.com/Weizhena/Deep-Research-skills","zhDoc":false,"detailUrl":"","group":"literature-research"},{"name":"paper-search-pro","stars":"240","desc":"学术文献发现 Skill：聚合五类来源并生成单文件报告，兼容 Claude Code / Codex / 其他支持 SKILL.md 的 Agent；需 Python 环境和可选 API 配置，检索结果与引用仍需人工核对","url":"https://github.com/O0000-code/paper-search-pro","zhDoc":false,"detailUrl":"","group":"literature-research"},{"name":"AgentFigureGallery","stars":"188","desc":"科研绘图 Agent Skill / CLI：提供可复用图表、配色和发布级模板，适合论文、汇报与数据可视化；安装脚本会克隆仓库并创建 Python 虚拟环境，生成结果需检查可复现性与期刊规范","url":"https://github.com/Dsadd4/AgentFigureGallery","zhDoc":false,"detailUrl":"","group":"figure-viz"},{"name":"zLanqing/codex-claude-academic-skills","stars":"6.4K+","desc":"学术科研全流程 Skills","url":"https://github.com/zLanqing/codex-claude-academic-skills","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"Haojae/scipilot-figure-skill","stars":"2.9K+","desc":"出版级科学图表绘制","url":"https://github.com/Haojae/scipilot-figure-skill","zhDoc":false,"detailUrl":"","group":"figure-viz"},{"name":"xiaofenggan01/aigc-reduce","stars":"791","desc":"降低学术论文 AIGC 查重率","url":"https://github.com/xiaofenggan01/aigc-reduce","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"Spark-To-Paper-Skills/paperjury","stars":"1.2K+","desc":"论文投稿前 AI 压力测试","url":"https://github.com/Spark-To-Paper-Skills/paperjury","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"Awesome-Vibe-Research","stars":"478","desc":"🔬 魔搭社区开源 AI 辅助科研全流程仓库：收集 agents、skills、workflows 与最佳实践","url":"https://github.com/modelscope/Awesome-Vibe-Research","zhDoc":false,"detailUrl":"","group":"literature-research"},{"name":"Awesome-Journal-Skills","stars":"1.5K+","desc":"面向 Claude Code / Codex 的期刊投稿 Skills 包：覆盖 AER、QJE、Nature、Cell、管理世界、经济研究等 200+ 期刊，支持选题、识别策略、表格规范和审稿回复","url":"https://github.com/brycewang-stanford/Awesome-Journal-Skills","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"humanities-writing-companion","stars":"509","desc":"人文学科写作伙伴：中英双语 SKILL.md 覆盖研究问题、文献图谱、写作、对抗审阅、修订和 AI 使用披露，强调保留作者声音；采用 CC BY-NC 4.0","url":"https://github.com/tizzy916/humanities-writing-companion","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"academic-research-skills","stars":"59.1K+","desc":"人机协作学术研究 Skills 套件：4 个核心 Skill 串联深度研究、论文写作、审稿与修订，带引用核验和完整性门禁，支持 Claude Code 插件安装；采用 CC BY-NC 4.0，最终论证与学术诚信仍由研究者负责","url":"https://github.com/Imbad0202/academic-research-skills","zhDoc":false,"detailUrl":"","group":"writing-review"},{"name":"book-to-skill","stars":"39.3K+","desc":"把技术书 PDF 蒸馏成可查询 Skill：按框架、决策规则和反模式组织分章文件，Agent 按需加载对应章节作答而非整本摘要，支持 Claude Code / Codex；仅处理本地书籍文件，注意版权边界","url":"https://github.com/virgiliojr94/book-to-skill","zhDoc":false,"detailUrl":"","group":"knowledge-distill"},{"name":"entropy-box-zh","stars":"5","desc":"具身智能知识图谱中文 Skill：15 个顶层领域、2,511 个垂直主题，支持技术全景、能力分解、依赖分析与资产选型，兼容 Claude Code / Codex / Cursor / Gemini CLI；在线 API 走 ngrok 隧道可能不稳定，可下载仓库 zip 离线使用，涉及真实机器人需专业人员审查","url":"https://github.com/chenli-yy/entropy-box-public/tree/main/skills/entropy-box-zh","zhDoc":false,"detailUrl":"","group":"knowledge-distill"}];
+  var GROUPS = [{"key":"literature-research","label":"🔍 深度检索与文献综述"},{"key":"writing-review","label":"📝 论文写作、投稿与同行压力测试"},{"key":"figure-viz","label":"📊 出版级科研绘图"},{"key":"knowledge-distill","label":"🧠 书籍蒸馏与垂直知识图谱"}];
+  var ZH_KEYWORDS = ["中文","双语","🇨🇳","魔搭","管理世界","经济研究"];
+  var state = {
+    group: 'all',
+    query: '',
+    zhOnly: false,
+    sortByStars: false
+  };
+
+  var groupMap = {};
+  GROUPS.forEach(function (g) { groupMap[g.key] = g.label; });
+
+  function parseStars(str) {
+    if (!str) return 0;
+    var s = String(str).replace(/[^0-9.kKmM]/g, '');
+    if (!s) return 0;
+    var mult = 1;
+    if (/[mM]$/.test(s)) { mult = 1000000; s = s.slice(0, -1); }
+    else if (/[kK]$/.test(s)) { mult = 1000; s = s.slice(0, -1); }
+    var n = parseFloat(s);
+    return isNaN(n) ? 0 : n * mult;
+  }
+
+  function isSafeDetailUrl(url) {
+    return (
+      typeof url === 'string' &&
+      url.indexOf('/') === 0 &&
+      url.indexOf('//') !== 0 &&
+      url.indexOf('..') === -1
+    );
+  }
+
+  function isZhItem(item) {
+    if (item.zhDoc) return true;
+    var txt = (item.name + ' ' + item.desc).toLowerCase();
+    for (var i = 0; i < ZH_KEYWORDS.length; i++) {
+      if (txt.indexOf(ZH_KEYWORDS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function matches(item, ignoreGroup) {
+    if (!ignoreGroup && state.group !== 'all' && item.group !== state.group) return false;
+    if (state.zhOnly && !isZhItem(item)) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (item.name + ' ' + item.desc + ' ' + item.url + ' ' + (groupMap[item.group] || '')).toLowerCase();
+    var tokens = q.split(/\s+/);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderPills() {
+    var container = document.getElementById('cat-group-pills');
+    if (!container) return;
+    var frag = document.createDocumentFragment();
+    var allList = [{ key: 'all', label: '✨ 全部' }].concat(GROUPS);
+    allList.forEach(function (g) {
+      var count = 0;
+      ITEMS.forEach(function (it) {
+        if (!matches(it, true)) return;
+        if (g.key === 'all' || it.group === g.key) count++;
+      });
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'group-pill' + (state.group === g.key ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', state.group === g.key ? 'true' : 'false');
+      btn.textContent = g.label + ' (' + count + ')';
+      btn.addEventListener('click', function () {
+        state.group = g.key;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    container.replaceChildren(frag);
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('cat-grid');
+    var statusEl = document.getElementById('cat-status-text');
+    var resetBtn = document.getElementById('cat-reset-btn');
+    if (!grid) return;
+
+    var filtered = ITEMS.filter(function (it) { return matches(it, false); });
+    if (state.sortByStars) {
+      filtered = filtered.slice().sort(function (a, b) {
+        return parseStars(b.stars) - parseStars(a.stars);
+      });
+    }
+    var hasFilter = state.group !== 'all' || state.query.trim() !== '' || state.zhOnly || state.sortByStars;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+    if (statusEl) {
+      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目' + (state.sortByStars ? '（按 Star 从高到低）' : '');
+    }
+
+    var frag = document.createDocumentFragment();
+    if (filtered.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'info-box';
+      var p = document.createElement('p');
+      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或更换关键词。';
+      empty.appendChild(p);
+      frag.appendChild(empty);
+      grid.replaceChildren(frag);
+      return;
+    }
+
+    filtered.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'cat-card';
+
+      var head = document.createElement('div');
+      head.className = 'cat-card-head';
+
+      var titleWrap = document.createElement('div');
+      titleWrap.className = 'cat-title-wrap';
+
+      var titleLink = document.createElement('a');
+      titleLink.className = 'cat-title-link';
+      titleLink.href = item.url;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = item.name;
+      titleWrap.appendChild(titleLink);
+
+      if (item.zhDoc) {
+        var zhSpan = document.createElement('span');
+        zhSpan.title = '提供中文文档或中文官网';
+        zhSpan.textContent = '🇨🇳';
+        titleWrap.appendChild(zhSpan);
+      }
+      head.appendChild(titleWrap);
+
+      if (item.stars) {
+        var stars = document.createElement('span');
+        stars.className = 'cat-stars';
+        stars.textContent = '⭐ ' + item.stars;
+        head.appendChild(stars);
+      }
+
+      var desc = document.createElement('p');
+      desc.className = 'cat-desc';
+      desc.textContent = item.desc;
+
+      var foot = document.createElement('div');
+      foot.className = 'cat-foot';
+
+      var gTag = document.createElement('span');
+      gTag.className = 'cat-group-tag';
+      gTag.textContent = groupMap[item.group] || item.group;
+      foot.appendChild(gTag);
+
+      var links = document.createElement('div');
+      links.className = 'cat-links';
+
+      if (isSafeDetailUrl(item.detailUrl)) {
+        var dLink = document.createElement('a');
+        dLink.className = 'cat-detail-btn';
+        dLink.href = item.detailUrl;
+        dLink.textContent = '📖 中文详解';
+        links.appendChild(dLink);
+      }
+
+      var gh = document.createElement('a');
+      gh.className = 'cat-gh-link';
+      gh.href = item.url;
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      links.appendChild(gh);
+
+      foot.appendChild(links);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  function render() {
+    renderPills();
+    renderCards();
+  }
+
+  var searchInput = document.getElementById('cat-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      state.query = e.target.value;
+      render();
+    });
+  }
+
+  var zhBtn = document.getElementById('cat-zh-btn');
+  if (zhBtn) {
+    zhBtn.addEventListener('click', function () {
+      state.zhOnly = !state.zhOnly;
+      zhBtn.classList.toggle('is-active', state.zhOnly);
+      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var sortBtn = document.getElementById('cat-sort-btn');
+  if (sortBtn) {
+    sortBtn.addEventListener('click', function () {
+      state.sortByStars = !state.sortByStars;
+      sortBtn.classList.toggle('is-active', state.sortByStars);
+      sortBtn.setAttribute('aria-pressed', state.sortByStars ? 'true' : 'false');
+      render();
+    });
+  }
+
+  var resetBtn = document.getElementById('cat-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.group = 'all';
+      state.query = '';
+      state.zhOnly = false;
+      state.sortByStars = false;
+      if (searchInput) searchInput.value = '';
+      if (zhBtn) {
+        zhBtn.classList.remove('is-active');
+        zhBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (sortBtn) {
+        sortBtn.classList.remove('is-active');
+        sortBtn.setAttribute('aria-pressed', 'false');
+      }
+      render();
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClawX 中文深度指南：OpenClaw 桌面客户端、国内多频道连接器与安全升级排错 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="7.6K+ Stars 开源 OpenClaw 桌面客户端 ClawX（MIT，v0.7.1）中文深度指南：详解零命令行引导安装、微信/钉钉/飞书/企微/QQBot 2.0 多频道能力、本机 Computer Use、定时任务以及迁移前快照与 Windows 升级排错。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/ValueCell-ai/ClawX">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/clawx/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="ClawX 中文深度指南：OpenClaw 桌面 GUI、国内多频道连接器与安全升级">
+<meta property="og:description" content="基于 Electron 40+ 与 React 19 的 OpenClaw 桌面端：内置微信、钉钉、飞书、企微、QQBot 2.0 与本机 Computer Use，告别繁琐终端配置。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/clawx/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="ValueCell-ai/ClawX OpenClaw 桌面客户端中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClawX 中文深度指南：OpenClaw 桌面客户端与国内多频道实战">
+<meta name="twitter:description" content="7.6K+ Stars MIT 开源：个人微信/钉钉/飞书/企微/QQBot 2.0 频道对比、迁移快照回滚与 Windows 升级排错手册。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：云板天蓝 + 薄荷翠绿 */
+  :root {
+    --accent: #2563eb;
+    --accent2: #60a5fa;
+    --cyan: #10b981;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(96, 165, 250, 0.48);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2563eb, #10b981);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #60a5fa, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(16, 185, 129, 0.14) 0%, transparent 50%);
+  }
+  .cx-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .cx-tab {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.74);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cx-tab:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .cx-tab.is-active {
+    background: rgba(37, 99, 235, 0.24);
+    border-color: var(--accent2);
+    color: #dbeafe;
+  }
+  .cx-tab.is-mint.is-active {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--cyan);
+    color: #d1fae5;
+  }
+  .cx-card {
+    background: rgba(10, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .cx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .cx-badge {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #dbeafe;
+    background: rgba(37, 99, 235, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.44);
+    padding: 3px 11px;
+    border-radius: 8px;
+  }
+  .cx-pkg {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.36);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .cx-limit {
+    font-size: 0.78rem;
+    color: #fde68a;
+    background: rgba(253, 203, 110, 0.14);
+    border: 1px solid rgba(253, 203, 110, 0.32);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .cx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cx-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cx-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .cx-box-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .cx-box-text {
+    font-size: 0.87rem;
+    color: var(--text2);
+  }
+  .cx-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .cx-cmd-pre {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.62;
+    color: #dbeafe;
+    background: #070a12;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .cx-note {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--text2);
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .cx-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 760px) {
+    .cx-feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cx-feature-item {
+    background: rgba(10, 10, 15, 0.64);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .cx-feature-item h3 {
+    font-size: 0.96rem;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .cx-feature-item p {
+    font-size: 0.87rem;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ValueCell-ai/ClawX",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "operatingSystem": "Windows 10+, macOS 11+, Linux (Ubuntu 20.04+)",
+  "softwareVersion": "v0.7.1",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/clawx/",
+  "codeRepository": "https://github.com/ValueCell-ai/ClawX",
+  "description": "面向 OpenClaw AI 智能体的开源桌面客户端（MIT 许可，Electron 40+ 与 React 19）：内嵌 OpenClaw 运行时，内置个人微信、钉钉、飞书、企业微信、QQBot 2.0 多频道连接器、定时任务、本地技能管理与本机 Computer Use。",
+  "author": {
+    "@type": "Organization",
+    "name": "ValueCell-ai",
+    "url": "https://github.com/ValueCell-ai"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选第三方技能",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ValueCell-ai/ClawX",
+      "item": "https://claude-skills.bt199.com/p/clawx/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ClawX 需要先自己安装 OpenClaw CLI 或配置环境变量吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不需要。ClawX 将官方 OpenClaw 运行时直接嵌入桌面应用内部，首次启动通过四步图形向导（语言与区域、AI 供应商、预配置技能包、配置验证）即可完成初始化，无需手动编辑 YAML 或管理网关进程。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "升级到 OpenClaw 2026.10.x 后，飞书和 QQ 机器人频道有什么变化？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "QQ 机器人自动从 @openclaw/qqbot 迁移到腾讯 QQBot 2.0（@tencent-connect/openclaw-qqbot，插件 id 为 openclaw-qqbot），默认账号移到 channels.qqbot 顶层；飞书从 @larksuite/openclaw-lark 切换到官方 @openclaw/feishu，应用凭据不变，但工具数由原 39 个调整为 14 个，不再包含日历、任务、用户 OAuth、表格和搜索类工具。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 升级后遇到 spawn npm.cmd ENOENT 或无法识别 imageGenerationModel 怎么处理？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "先从系统托盘退出 ClawX 并备份 %USERPROFILE%\\.openclaw；在 openclaw.json 中将旧字段 agents.defaults.imageGenerationModel 完整迁移至 agents.defaults.mediaModels.image 后删除旧字段；随后确认 PowerShell 中 npm.cmd --version 可正常输出，在该窗口运行 .\\ClawX.exe 让 Doctor 自动修复，或在开发者设置中手动运行 Doctor 并修复。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "升级后如果想安全回退到旧版 OpenClaw 数据，应该怎么操作？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "原地升级写入前，ClawX 会自动在状态目录创建独立快照 backups/clawx-openclaw-2026.10.10-pre-migration。回退时须先退出所有 ClawX、Gateway 与 Doctor 进程，使用 Node 24.16+ / 26.1+（Windows 可用应用内 resources/bin/node.exe）执行 node <应用资源目录>/cli/restore-openclaw-upgrade.mjs <快照目录> --confirm-stopped，完成后先装回对应旧版 ClawX 再启动。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ClawX 的本机 Computer Use 支持哪些系统，为什么默认是关闭的？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "本机 Computer Use 内置 CUA SDK 和 Driver 0.37.0，仅支持 macOS 13+（Intel/Apple 芯片）和 Windows 10+ x64，且默认禁用产品遥测。出于系统权限与桌面操作安全考虑，该功能默认关闭，需先开启开发者模式，再在侧边栏「操作计算机」页面手动启用并显式授予辅助功能与屏幕录制权限。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/#skills">🔍 精选目录</a>
+      <a href="/#original">🎁 原创技能</a>
+      <a href="/#install">📦 安装指南</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选第三方技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">ValueCell-ai/ClawX</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 官方中文文档 · clawx.com.cn</span>
+        <span class="pill pill-cyan">MIT · Release v0.7.1</span>
+        <span class="pill pill-amber">Electron 40+ · React 19 · 内嵌 OpenClaw</span>
+      </div>
+      <h1><span class="accent-text">ClawX</span> 中文深度指南：OpenClaw 桌面端、国内多频道与安全升级</h1>
+      <p class="hero-lead">由 <strong>ValueCell-ai</strong> 开源的 OpenClaw 桌面客户端，把原本依赖终端命令的 AI 智能体编排转成开箱即用的跨平台图形界面。原生集成<strong>个人微信、钉钉、飞书、企业微信与 QQBot 2.0</strong> 等国内常用频道，内置本地技能市场、可视化定时任务、系统密钥链存储与本机 Computer Use。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / Forks</div>
+          <div class="metric-value is-star">⭐ 7.6K（7,582 / 1,134 Forks）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与版本</div>
+          <div class="metric-value">MIT · v0.7.1</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">平台与硬件要求</div>
+          <div class="metric-value is-cyan">macOS 11+ / Win 10+ / Linux · 4GB+</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">国内多频道内置</div>
+          <div class="metric-value">微信 · 钉钉 · 飞书 · 企微 · QQBot 2.0</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#cx-workbench" class="btn btn-primary">📡 打开多频道能力 &amp; 升级避坑检查台</a>
+        <a href="https://github.com/ValueCell-ai/ClawX" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/ValueCell-ai/ClawX/blob/main/README.zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#cx-workbench">多频道 &amp; 升级检查台</a>
+      <a href="#desktop-features">桌面核心能力与架构</a>
+      <a href="#cua-upgrade">Computer Use 与快照机制</a>
+      <a href="#boundaries">安全边界与排坑提醒</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="cx-workbench">
+      <h2>📡 ClawX 国内多频道能力 &amp; 升级避坑检查台</h2>
+      <p class="section-intro">点击切换 5 大国内常用频道，核对随包插件版本、默认附件暂存上限、OAuth / 管理员前置条件与 OpenClaw 迁移差异（此外也原生同步官方 Discord 与 WhatsApp 至 <code>2026.10.10</code>）；下方可切换安装方式与 Windows 升级排错步骤。</p>
+
+      <div class="cx-tabs" id="cx-channel-tabs" role="tablist" aria-label="选择国内 IM 频道"></div>
+
+      <div class="cx-card" aria-live="polite">
+        <div class="cx-head">
+          <span class="cx-badge" id="cx-ch-name"></span>
+          <span class="cx-pkg" id="cx-ch-pkg"></span>
+          <span class="cx-limit" id="cx-ch-limit"></span>
+        </div>
+        <div class="cx-grid">
+          <div class="cx-box">
+            <div class="cx-box-label">接入与 OAuth / 管理员前置条件</div>
+            <div class="cx-box-text" id="cx-ch-prereq"></div>
+          </div>
+          <div class="cx-box">
+            <div class="cx-box-label">OpenClaw 升级与迁移注意事项</div>
+            <div class="cx-box-text" id="cx-ch-migration"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cx-card" style="margin-bottom: 0;">
+        <div class="cx-head" style="margin-bottom: 4px;">
+          <strong style="font-size: 0.96rem;">🛠️ 安装部署与升级排错模式切换</strong>
+          <span class="pill pill-cyan" id="cx-mode-badge">Releases 预构建安装包</span>
+        </div>
+        <div class="cx-tabs" id="cx-mode-tabs" role="tablist" aria-label="选择安装或排错模式"></div>
+        <div class="cx-cmd-head">
+          <span class="metric-label" id="cx-mode-hint"></span>
+          <button type="button" class="copy-btn" data-copy-target="cx-mode-cmd">📋 复制内容</button>
+        </div>
+        <pre class="cx-cmd-pre" id="cx-mode-cmd"></pre>
+        <div class="cx-note" id="cx-mode-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="desktop-features">
+      <h2>🖥️ 桌面核心能力与双进程架构解析</h2>
+      <p class="section-intro">ClawX 采用 <strong>Electron 主进程 + OpenClaw Gateway 独立运行时 + 统一 Host API</strong> 架构：渲染层不直接访问本地端点，网关生命周期、凭据热更新（<code>secrets.reload</code>）与配置校验均由主进程统一托管。</p>
+
+      <div class="cx-feature-grid">
+        <div class="cx-feature-item">
+          <h3>💬 面向中文阅读优化的智能聊天</h3>
+          <p>支持多会话上下文与历史摘要延续、流式 Markdown / CJK 排版 / KaTeX 公式、<code>@agent</code> 直接路由与 <code>/技能</code> 内联卡片，内置 Markdown、<code>.docx</code>、<code>.pptx</code> 和本地 HTML 只读预览。</p>
+        </div>
+        <div class="cx-feature-item">
+          <h3>🧩 本地优先技能与可视化定时任务</h3>
+          <p>无需依赖 Gateway 即可启用或停用本地托管与 workspace 技能，预装 <code>pdf</code>、<code>xlsx</code>、<code>docx</code>、<code>pptx</code> 文档处理技能；定时任务支持周期/单次/自定义 cron 并投递到外部频道。</p>
+        </div>
+        <div class="cx-feature-item">
+          <h3>🎙️ 语音转文字与国产供应商预设</h3>
+          <p>开启开发者模式后，可在「模型 → 语音转写」配置 <strong>OpenAI / Groq / 硅基流动 / 阿里云百炼</strong> 或自定义语音转写端点；密钥通过系统原生密钥链安全存储。</p>
+        </div>
+        <div class="cx-feature-item">
+          <h3>🧰 一键脱敏诊断 ZIP 与内置代理</h3>
+          <p>在「设置 → 支持」可一键导出已脱敏配置与运行日志（排查网关重启慢或无响应时无需手敲命令）；「设置 → 网关 → 代理」统一管理 Electron、Gateway 与频道的本地代理规则。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="cua-upgrade">
+      <h2>💻 本机 Computer Use 与原地升级保护机制</h2>
+      <ul class="prose-list">
+        <li><strong>原生 CUA 0.37.0（无需节点配对）</strong>：在 macOS 13+（Intel/Apple 芯片）和 Windows 10+ x64 上，内置 CUA SDK 与 Driver <code>0.37.0</code>，默认设置 <code>CUA_DRIVER_RS_TELEMETRY_ENABLED=false</code> 关闭驱动遥测。Agent 通过 OpenClaw 现有 <code>exec</code> 调用内置原生 CLI、再通过支持图片的 <code>read</code> 查看截图，不使用外部 MCP 代理。</li>
+        <li><strong>托管内置 <code>computer-use</code> Skill</strong>：ClawX 全权管理 <code>~/.openclaw/skills/computer-use</code>，每次启动都会校验并同步为当前内置版本（基于 <code>cua-driver-rs-v0.37.0</code>）；如需定制版本，必须使用其他 Skill 名称与目录。</li>
+        <li><strong>原地升级前自动全量快照</strong>：从官方 <code>0.6.1</code>（OpenClaw <code>2026.7.1-2</code>）或 <code>2026.10.5</code> 升级到 <code>2026.10.10</code> 时，写入前会在状态目录生成独立快照 <code>backups/clawx-openclaw-2026.10.10-pre-migration</code>（含 SQLite 在线 WAL 备份、配置、频道凭据与插件文件）。备份失败会立即阻止启动，Gateway 就绪后也不会自动删除快照。</li>
+        <li><strong>工具策略保护</strong>：ClawX 在 Agent 和 Gateway 两层策略中禁用通用 <code>web_search</code>（受管浏览器自动化和 <code>web_fetch</code> 仍可用）以及 <code>gateway</code>、<code>nodes</code>、<code>create_goal</code>、<code>get_goal</code>、<code>update_goal</code> 等内部高敏工具。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 使用边界、权限要求与高风险避坑</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 不可逆删除与迁移快照保密边界</div>
+        <ul class="prose-list">
+          <li><strong>删除非默认 Agent 无法恢复</strong>：在桌面端删除非默认 Agent 时，ClawX 会永久删除其托管工作空间及全部关联聊天记录，并立即从聊天列表移除，操作前务必确认重要产出已另存。</li>
+          <li><strong>严禁分享升级前快照目录</strong>：<code>backups/clawx-openclaw-2026.10.10-pre-migration</code> 包含完整的频道凭据、历史记录与原始密钥。向社区或支持团队反馈问题时，请使用内置「导出问题现场」生成的<strong>脱敏诊断 ZIP</strong>，切勿直接打包发送备份目录。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ Computer Use、语音权限与企业钉钉前置开关</div>
+        <ul class="prose-list">
+          <li><strong>Computer Use 默认关闭且需显式授权</strong>：需先在设置中开启「开发者模式」，再进入「操作计算机」启用，并由用户手动授予 macOS「辅助功能 + 屏幕录制」或 Windows 相应权限；同时须选用支持图片输入的视觉模型，避免截取含密码或隐私的窗口（截图会被发送至模型提供商解析）。</li>
+          <li><strong>麦克风权限归属</strong>：macOS 启用语音转写需在「隐私与安全性 → 麦克风」允许 ClawX 并完全重启应用；源码开发模式下权限可能归属于启动它的终端或 IDE。</li>
+          <li><strong>企业钉钉 CLI OAuth 限制</strong>：启用钉钉日历、文档等 <code>dws</code> 技能前，必须由组织主管理员在钉钉开发者后台开启「允许成员通过 CLI 访问其个人数据」；跳过该授权不影响普通钉钉聊天。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：ClawX 需要先自己安装 OpenClaw CLI 或配置环境变量吗？</h3>
+          <p>不需要。ClawX 将官方 OpenClaw 运行时直接嵌入桌面应用内部，首次启动通过四步图形向导（语言与区域、AI 供应商、预配置技能包、配置验证）即可开始对话。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：升级到 OpenClaw 2026.10.x 后，飞书和 QQ 机器人频道有什么变化？</h3>
+          <p>QQ 机器人会迁移到腾讯 QQBot 2.0（<code>@tencent-connect/openclaw-qqbot</code>，插件 id 为 <code>openclaw-qqbot</code>），默认账号移到 <code>channels.qqbot</code> 顶层；飞书切换到官方 <code>@openclaw/feishu</code>，应用凭据不变，但工具数从 39 个精简为 14 个，不再包含日历、任务、用户 OAuth、表格和搜索类工具。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Windows 升级后遇到 <code>spawn npm.cmd ENOENT</code> 或无法识别 <code>imageGenerationModel</code> 怎么处理？</h3>
+          <p>退出托盘中的 ClawX 并先备份 <code>%USERPROFILE%\.openclaw</code>；在 <code>openclaw.json</code> 中将 <code>agents.defaults.imageGenerationModel</code> 迁移至 <code>agents.defaults.mediaModels.image</code> 后删除旧字段；确认 PowerShell 能运行 <code>npm.cmd --version</code> 后，在该窗口执行 <code>.\ClawX.exe</code> 完成 Doctor 自动修复。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：升级后如果想安全回退到旧版 OpenClaw 数据，应该怎么操作？</h3>
+          <p>先退出所有 ClawX、Gateway 和 Doctor 进程，使用 Node 24.16+ / 26.1+（Windows 可直接调用安装目录的 <code>resources/bin/node.exe</code>）执行 <code>node &lt;应用资源目录&gt;/cli/restore-openclaw-upgrade.mjs &lt;快照目录&gt; --confirm-stopped</code>，校验哈希恢复完毕后，先安装对应旧版 ClawX 再启动。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：ClawX 的本机 Computer Use 支持哪些系统，为什么默认是关闭的？</h3>
+          <p>仅支持 macOS 13+（Intel/Apple 芯片）和 Windows 10+ x64，内置 CUA 0.37.0 且默认关闭产品遥测。出于系统权限与桌面安全考虑，默认关闭，需手动开启开发者模式并在「操作计算机」页启用和授权。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/larksuite-cli/">
+          <div>
+            <span class="related-tag">🏢 飞书官方 CLI · 18.2K+ ⭐</span>
+            <h3>larksuite/cli</h3>
+            <p>若飞书官方插件的 14 个工具不够用，可用飞书官方 CLI 补齐日历、多维表格、审批、会议与 2500+ OpenAPI。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/openviking/">
+          <div>
+            <span class="related-tag">🧭 上下文数据库 · 43.1K ⭐</span>
+            <h3>volcengine/OpenViking</h3>
+            <p>火山引擎开源 <code>viking://</code> 上下文数据库，在 LoCoMo 评测中将 OpenClaw 记忆准确率从 24.20% 提升至 82.08%。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/c/agent/">
+          <div>
+            <span class="related-tag">🤖 分类专题 · Agent 工程</span>
+            <h3>Agent 工程与桌面生态专题</h3>
+            <p>浏览更多 OpenClaw、多智能体编排、记忆引擎与工作流自动化工具。</p>
+          </div>
+          <span class="related-go">查看专题 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于原仓库官方中文 README 整理的接入指南与升级排错手册。项目版权归 <strong>ValueCell-ai</strong> 及社区贡献者所有，采用 <strong>MIT License</strong> 开源，完整安装包与中文官网请访问 <a href="https://github.com/ValueCell-ai/ClawX" target="_blank" rel="noopener noreferrer">github.com/ValueCell-ai/ClawX ↗</a> 或 <a href="https://clawx.com.cn" target="_blank" rel="noopener noreferrer">clawx.com.cn ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验高价值 AI Agent 工具、国内 IM 连接器与原创中文技能。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">🌟 明星必装</a>
+    <a href="/c/platform/">📣 平台运营</a>
+    <a href="/c/dev/">💻 开发效率</a>
+    <a href="/c/creative/">🎨 创意媒体</a>
+    <a href="/c/academic/">🎓 学术科研</a>
+    <a href="/c/agent/">🤖 Agent 工程</a>
+    <a href="/c/finance/">📈 金融投资</a>
+    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var CHANNELS = [
+    {
+      id: 'wechat',
+      label: '个人微信',
+      name: '个人微信（内置官方插件）',
+      pkg: '腾讯官方个人微信渠道 · v2.4.10',
+      limit: '默认附件暂存上限：100 MiB',
+      prereq: '内置腾讯官方个人微信渠道插件，支持独立多账号管理；配置定时任务投递到微信时，如果该账号尚无已有会话，须先向该微信机器人发送一条消息。',
+      migration: '定时任务接收目标来自所选发送账号的已有会话，兼容迁移到 OpenClaw 2026.10.10 的会话；实际上传仍受微信平台对具体文件类型的限制。'
+    },
+    {
+      id: 'dingtalk',
+      label: '钉钉',
+      name: '钉钉（工作台 CLI + OAuth）',
+      pkg: '官方钉钉连接器 · v0.8.26（映射 dingtalk 身份）',
+      limit: '默认附件暂存上限：20 MiB',
+      prereq: '添加或升级钉钉配置后，ClawX 自动配置随包工作台 CLI 并提供可选 OAuth 用于日历、文档等 dws 技能；组织主管理员须先在钉钉开发者后台开启「允许成员通过 CLI 访问其个人数据」。',
+      migration: '跳过工作台 OAuth 不影响基础聊天，之后也可从已配置频道重新发起或取消授权；ClawX 会在 Gateway 启动前自动批量处理该内置插件的能力授权。'
+    },
+    {
+      id: 'feishu',
+      label: '飞书',
+      name: '飞书（官方 @openclaw/feishu）',
+      pkg: '@openclaw/feishu · 同步至 2026.10.10',
+      limit: '默认附件暂存上限：30 MiB',
+      prereq: '应用凭据沿用原配置，首次升级由 ClawX 在启动 Gateway 前自动完成插件切换与能力授权，无需手工重建应用凭证。',
+      migration: '重点注意：从 @larksuite/openclaw-lark 切换至官方 @openclaw/feishu 后，飞书工具由原 39 个调整为 14 个，不再提供日历、任务、用户 OAuth、表格和搜索类工具（需全量飞书办公能力时建议搭配 larksuite/cli）。'
+    },
+    {
+      id: 'wecom',
+      label: '企业微信',
+      name: '企业微信（适配新版配置 API）',
+      pkg: '企业微信连接器 · v2026.10.30',
+      limit: '默认附件暂存上限：20 MiB',
+      prereq: '在频道管理界面填写企业微信应用凭据即可接入，支持与其他 IM 频道并行独立运行及多账号配置。',
+      migration: '已升级至 2026.10.30 以适配新版配置 API；OpenClaw 2026.10 升级后的下次启动，ClawX 会自动执行 openclaw plugins enable --accept-capabilities 完成自带插件授权（首次耗时略长，后续复用缓存）。'
+    },
+    {
+      id: 'qqbot',
+      label: 'QQBot 2.0',
+      name: 'QQ 机器人（腾讯 QQBot 2.0）',
+      pkg: '@tencent-connect/openclaw-qqbot · id: openclaw-qqbot',
+      limit: '默认按账号/频道/智能体设置继承',
+      prereq: '从旧版 @openclaw/qqbot 升级为腾讯官方 QQBot 2.0；原开放私聊通过审批标记 openclaw:approval-disabled 自动保持开放。',
+      migration: '默认账号自动移至 channels.qqbot 顶层；若旧配置带有审批流、密钥文件或群命令策略，会交由 OpenClaw Doctor 自动迁移并保留校验日志。'
+    }
+  ];
+
+  var MODES = [
+    {
+      id: 'release',
+      label: 'Releases 安装包（推荐）',
+      hint: '零命令行上手：macOS 11+ / Windows 10+ / Linux (Ubuntu 20.04+)',
+      cmd: [
+        '# 1. 前往 GitHub Releases 或国内官网下载对应系统安装包：',
+        'https://github.com/ValueCell-ai/ClawX/releases',
+        'https://clawx.com.cn',
+        '',
+        '# 2. 首次启动按 4 步图形设置向导完成配置：',
+        '步骤 1：语言与区域',
+        '步骤 2：AI 供应商（API 密钥或浏览器/设备 OAuth）',
+        '步骤 3：技能包（预装 pdf / xlsx / docx / pptx 等）',
+        '步骤 4：自动验证配置并进入主界面'
+      ].join('\n'),
+      note: '硬件最低要求 4GB RAM（推荐 8GB）与 1GB 磁盘空间；若需启用本机 Computer Use，系统须为 macOS 13+ 或 Windows 10+ x64。'
+    },
+    {
+      id: 'source',
+      label: '源码开发运行 (pnpm)',
+      hint: '适合二次开发、查看源码或自定义插件扩展',
+      cmd: [
+        '# 克隆仓库',
+        'git clone https://github.com/ValueCell-ai/ClawX.git',
+        'cd ClawX',
+        '',
+        '# 初始化项目依赖',
+        'pnpm run init',
+        '',
+        '# 以开发模式启动桌面端',
+        'pnpm dev'
+      ].join('\n'),
+      note: 'macOS 开发环境下，麦克风与辅助功能权限可能归属于启动 pnpm dev 的终端或 IDE（如 VS Code / Ghostty），修改授权后请重启对应终端。'
+    },
+    {
+      id: 'winfix',
+      label: 'Windows 升级排错 & 回滚',
+      hint: '解决 spawn npm.cmd ENOENT、imageGenerationModel 报错及快照回退',
+      cmd: [
+        '# === 场景 A：Windows 升级 0.7.x 后启动报错恢复 ===',
+        '# 1. 从系统托盘退出 ClawX，先备份状态目录 %USERPROFILE%\\.openclaw',
+        '# 2. 编辑 openclaw.json：将 agents.defaults.imageGenerationModel 迁到',
+        '#    agents.defaults.mediaModels.image（保留 primary/fallbacks/timeoutMs）后删除旧字段',
+        '# 3. 在 ClawX.exe 所在目录打开 PowerShell 检查 npm 并启动修复：',
+        'npm.cmd --version',
+        '.\\ClawX.exe',
+        '# 若仍失败：设置 -> 高级 -> 开发者 -> 运行 Doctor 并修复',
+        '',
+        '# === 场景 B：从迁移前快照安全回退到旧版 ===',
+        '# 先退出所有 ClawX / Gateway / Doctor 进程，使用 Node 24.16+ / 26.1+',
+        '# （Windows 可直接用安装目录内 resources\\bin\\node.exe）：',
+        'node <应用资源目录>/cli/restore-openclaw-upgrade.mjs \\',
+        '  <OpenClaw状态目录>/backups/clawx-openclaw-2026.10.10-pre-migration \\',
+        '  --confirm-stopped',
+        '# 恢复完成后务必先装回旧版 ClawX 再启动！'
+      ].join('\n'),
+      note: '安全提醒：backups/clawx-openclaw-2026.10.10-pre-migration 快照含频道凭据与密钥，仅用于本机恢复，验证升级稳定前勿删、任何时候均勿对外分享。'
+    }
+  ];
+
+  var currentCh = CHANNELS[0];
+  var currentMode = MODES[0];
+  var chWrap = document.getElementById('cx-channel-tabs');
+  var modeWrap = document.getElementById('cx-mode-tabs');
+
+  function renderChannel() {
+    document.getElementById('cx-ch-name').textContent = currentCh.name;
+    document.getElementById('cx-ch-pkg').textContent = currentCh.pkg;
+    document.getElementById('cx-ch-limit').textContent = currentCh.limit;
+    document.getElementById('cx-ch-prereq').textContent = currentCh.prereq;
+    document.getElementById('cx-ch-migration').textContent = currentCh.migration;
+  }
+
+  function renderMode() {
+    document.getElementById('cx-mode-badge').textContent = currentMode.label;
+    document.getElementById('cx-mode-hint').textContent = currentMode.hint;
+    document.getElementById('cx-mode-cmd').textContent = currentMode.cmd;
+    document.getElementById('cx-mode-note').textContent = currentMode.note;
+  }
+
+  function buildChannelTabs() {
+    var frag = document.createDocumentFragment();
+    CHANNELS.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cx-tab' + (item === currentCh ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', item === currentCh ? 'true' : 'false');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        currentCh = item;
+        chWrap.querySelectorAll('.cx-tab').forEach(function (el) {
+          var active = el === btn;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderChannel();
+      });
+      frag.appendChild(btn);
+    });
+    chWrap.replaceChildren(frag);
+  }
+
+  function buildModeTabs() {
+    var frag = document.createDocumentFragment();
+    MODES.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cx-tab is-mint' + (item === currentMode ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', item === currentMode ? 'true' : 'false');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        currentMode = item;
+        modeWrap.querySelectorAll('.cx-tab').forEach(function (el) {
+          var active = el === btn;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderMode();
+      });
+      frag.appendChild(btn);
+    });
+    modeWrap.replaceChildren(frag);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  buildChannelTabs();
+  buildModeTabs();
+  renderChannel();
+  renderMode();
+})();
+</script>
+</body>
+</html>
