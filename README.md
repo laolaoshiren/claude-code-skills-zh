@@ -673,6 +673,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill) | 供应链瓶颈视角股票研究 Agent Skill：英文文档，辅助中文投研人员梳理上下游供需与公司研究脉络；仅供研究分析参考，不构成投资建议（4.2K⭐）|
 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 股票投研辅助技能集：覆盖技术分析、选股筛选与策略回测思路；英文文档，仅供量化学习与研究参考，不构成任何投资或实盘交易建议（9.2K⭐）|
 | [binance/binance-skills-hub](https://github.com/binance/binance-skills-hub) | Binance 官方开放 Skills Hub：覆盖加密资产行情查询、钱包追踪、信号监控与 DeFi 交互，支持 OpenClaw / Claude Code 与 `npx skills add` 安装；涉及真实资产接口与合规监管风险，请确认所在司法辖区合规要求，切勿在未确认边界前授权实盘资金操作（1.2K⭐）|
+| [oursmeme-agent-skills](https://github.com/muranwirebaugh-cmyk/oursmeme-agent-skills) | BNB Chain 永续合约与无许可开盘 Agent Skill 及远程 MCP 接入包：提供中文 `llms.txt` 与中文交互文档，面向做链上行情分析、盘口监控与无签名交易构建的中文开发者，省去从头整理合约 ABI 与盘口查询的重复工作；支持 0 手续费与低手续费双模式查询及 `npx skills add muranwirebaugh-cmyk/oursmeme-agent-skills` 安装，MIT 许可，当前运行于 BSC 测试网，仅供开发测试与研究参考，不构成投资建议，任何链上签名均须用户本地核验确认 |
 
 ---
 
