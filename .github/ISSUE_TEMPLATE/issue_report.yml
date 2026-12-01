@@ -1,0 +1,33 @@
+name: 反馈断链 / 描述错误 / 归档清理
+description: 报告目录中的 404 链接、已归档仓库、描述不准确或安全风险提醒
+title: "[反馈] "
+labels:
+  - maintenance
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 涉及的项目或页面链接
+      description: 填写 README 条目名、GitHub 仓库 URL 或官网页面地址。
+      placeholder: https://github.com/owner/repo 或 https://claude-skills.bt199.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型
+      options:
+        - 仓库 404 / 已删除 / 转为私有
+        - 仓库已归档（Archived）或长期失效
+        - 描述不准确 / 分类建议调整
+        - 安全风险 / 许可或合规边界补充
+        - 官网页面或同步脚本 Bug
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体说明与复现依据
+      description: 请简要说明发现的问题或建议修改内容，方便维护者快速核验并修复关闭。
+    validations:
+      required: true

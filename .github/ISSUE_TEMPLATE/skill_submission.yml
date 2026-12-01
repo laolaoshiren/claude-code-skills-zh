@@ -1,14 +1,19 @@
-name: 推荐 Skill / Agent / Plugin
-description: 推荐一个值得收录到 Claude Code Skills 中文精选集的项目
+name: 推荐新 Skill / Agent / Plugin（一推荐一 Issue）
+description: 推荐一个值得收录到 Claude Code Skills 中文精选集的开源项目（每条独立审核，处理完自动关闭）
 title: "[推荐] "
 labels:
   - resource
   - triage
 body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎推荐优质项目！本仓库采用 **「一推荐一 Issue」** 机制，审核完成后会直接回复结果并关闭该 Issue，方便双方追踪进度。
+        提交前请先确认符合 [收录与维护规范](https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md)。
   - type: input
     id: url
     attributes:
-      label: 项目链接
+      label: 项目仓库链接（每次仅填 1 个）
       description: 请填写 GitHub 仓库或官方页面链接。
       placeholder: https://github.com/owner/repo
     validations:
@@ -32,19 +37,30 @@ body:
   - type: textarea
     id: reason
     attributes:
-      label: 为什么值得收录
-      description: 请说明它解决什么问题、支持哪些工具、对中文开发者有什么价值。
-      placeholder: 例如：支持 Claude Code / Codex，包含可安装 SKILL.md，适合代码审查场景。
+      label: 一句话说明 & 真实资产 / 安装路径
+      description: 说明它解决什么场景、支持哪些 Agent 工具，并写出可核验的真实资产（SKILL.md / .claude-plugin / MCP / CLI）及安装命令。
+      placeholder: |
+        - 能力与工具：支持 Claude Code / Codex，提供 12 个 SEO/GEO Skills
+        - 真实资产：.claude-plugin/plugin.json、skills/*/SKILL.md（MIT 许可）
+        - 安装方式：npx skills add owner/repo
     validations:
       required: true
   - type: textarea
     id: chinese_value
     attributes:
       label: 对中文用户的价值（必填）
-      description: 本仓库是「Claude Code Skills 中文精选集」，中文是核心。请具体说明中文用户为什么值得看：是否有中文文档？是否覆盖国内平台（公众号、小红书、飞书、企业微信、B 站、抖音等）？是否针对中文语境优化？如果都没有，它解决了中文开发者的什么问题？
-      placeholder: 例如：提供完整中文 README 与中文提示词；覆盖公众号排版场景，可直接生成可粘贴的中文稿件。
+      description: 本仓库面向中文开发者。请具体说明：是否有中文文档？是否覆盖国内平台或中文语境？若是英文项目，它解决了中文开发者的什么具体痛点？
+      placeholder: 例如：提供完整中文 README，或支持 zh-CN 本地化与国内平台工作流。
     validations:
       required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: 前置条件、风险边界与关联披露（可选）
+      description: 如需账号、Cookie、付费 API、浏览器登录、链上操作或合规提醒，请如实写明；若为作者/维护方自荐，也欢迎在此简单说明。
+      placeholder: 例如：纯本地运行，无需外部账号；可选配置 Ahrefs Key。我是项目维护者。
+    validations:
+      required: false
   - type: checkboxes
     id: chinese_support
     attributes:
@@ -52,18 +68,18 @@ body:
       options:
         - label: 仓库提供中文 README 或中文文档
           required: false
-        - label: 描述中包含中文场景（如国内平台、中文写作、中文语境优化）
+        - label: 覆盖国内平台或中文专属语境
           required: false
-        - label: 仅英文文档，但能力对中文用户有明确价值（请在上方说明）
+        - label: 仅英文文档，但对中文用户有明确场景价值（已在上方说明）
           required: false
   - type: checkboxes
     id: checks
     attributes:
-      label: 基础检查
+      label: 提交前自检（必选）
       options:
-        - label: 链接可以打开，不是 404 或私有仓库
+        - label: 链接可公开访问，未归档且包含真实可复用资产（非空壳/纯营销页）
           required: true
-        - label: 项目与 Claude Code / Codex / Agent Skills / Plugins / MCP / AI 编程工作流直接相关
+        - label: 与 Claude Code / Codex / Gemini CLI / Cursor / OpenClaw 等 Agent 工作流直接相关
           required: true
-        - label: README 或文档中能看出安装方式、使用方式或实际能力
+        - label: 确认每次只推荐 1 个项目，并理解审核通过后才会收录
           required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🗳️ 原创中文 Skill 需求投票（Discussion #58）
+    url: https://github.com/laolaoshiren/claude-code-skills-zh/discussions/58
+    about: 投票或提名你最希望本仓库新增的「原创中文 Skill」
+  - name: 📖 收录与维护规范（docs/MAINTENANCE.md）
+    url: https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md
+    about: 提交推荐或 PR 前，先看收录标准、中文价值要求与淘汰规则
