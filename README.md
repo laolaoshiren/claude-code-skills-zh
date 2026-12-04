@@ -424,6 +424,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [jeffallan-skills](https://github.com/Jeffallan/claude-skills) | 66 个全栈开发者专用技能，成为你的专家配对程序员（12.6K⭐）|
 | [daymade-skills](https://github.com/daymade/claude-code-skills) | 专业技能市场，生产就绪的高质量技能集（1.6K⭐）|
 | [pinme](https://github.com/glitternetwork/pinme) | 前端一键部署，Claude Code 技能驱动（3.8K⭐）|
+| [PreviewShip (share-claude-code-chat)](https://github.com/blockdancez/PreviewShip/tree/main/skills/share-claude-code-chat) | 将 Claude Code 对话（脱敏隐藏思考与密钥）或前端 HTML/Markdown/PDF/静态构建产物一键发布为固定 HTTPS 预览链接，含 MCP Server；适合交付原型预览与中文团队复盘（英文文档，3⭐）|
 | [playwright-skill](https://github.com/lackeyjb/playwright-skill) | Playwright 浏览器自动化，Claude 自主编写+执行测试（3.3K⭐）|
 | [android-reverse](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) | Android 应用逆向工程辅助（8.8K⭐）|
 | [skill-codex](https://github.com/skills-directory/skill-codex) | 将提示词委派给 Codex 执行（1.5K⭐）|
