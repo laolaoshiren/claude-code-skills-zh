@@ -676,6 +676,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill) | 供应链瓶颈视角股票研究 Agent Skill：英文文档，辅助中文投研人员梳理上下游供需与公司研究脉络；仅供研究分析参考，不构成投资建议（4.2K⭐）|
 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 股票投研辅助技能集：覆盖技术分析、选股筛选与策略回测思路；英文文档，仅供量化学习与研究参考，不构成任何投资或实盘交易建议（10.1K⭐）|
 | [binance/binance-skills-hub](https://github.com/binance/binance-skills-hub) | Binance 官方开放 Skills Hub：覆盖加密资产行情查询、钱包追踪、信号监控与 DeFi 交互，支持 OpenClaw / Claude Code 与 `npx skills add` 安装；涉及真实资产接口与合规监管风险，请确认所在司法辖区合规要求，切勿在未确认边界前授权实盘资金操作（1.2K⭐）|
+| [IMBAwallet/agent-mcp](https://github.com/IMBAwallet/agent-mcp) | 💳 MIT 开源 AI Agent 预付消费 Skill 与 MCP 服务器（无密钥托管文档 `https://imbawallet.com/mcp/docs` + Ed25519 预付消费 `https://imbawallet.com/mcp/spend`），支持虚拟 Visa/Mastercard 卡、150+ 国家旅游 eSIM、20,000+ 礼品卡及 KYT 地址风控，零加密提现端点，支持 `npx skills add IMBAwallet/agent-mcp --skill imba-agent` 安装 |
 
 ---
 
