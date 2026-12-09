@@ -1,11 +1,11 @@
 # 🛠️ Claude Code Skills 中文精选集
 
-> 🚀 最实用的 Claude Code Skills / Agents / Plugins 合集 | 精选 456+ | 按场景分类 | 复制即装 | 持续更新
+> 🚀 最实用的 Claude Code Skills / Agents / Plugins 合集 | 精选 463+ | 按场景分类 | 复制即装 | 持续更新
 
 [![Stars](https://img.shields.io/github/stars/laolaoshiren/claude-code-skills-zh?style=social)](https://github.com/laolaoshiren/claude-code-skills-zh)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-456%2B-green.svg)](#original-skills)
-[![Updated](https://img.shields.io/badge/updated-2026--12--07-brightgreen.svg)](https://github.com/laolaoshiren/claude-code-skills-zh/commits/main)
+[![Skills](https://img.shields.io/badge/skills-463%2B-green.svg)](#original-skills)
+[![Updated](https://img.shields.io/badge/updated-2026--12--09-brightgreen.svg)](https://github.com/laolaoshiren/claude-code-skills-zh/commits/main)
 [![Website](https://img.shields.io/badge/website-claude--skills.bt199.com-6c5ce7.svg)](https://claude-skills.bt199.com)
 
 **中文开发者最好的 Claude Code Skills 资源站。** 不只是列表，更包含可直接安装的原创技能包。
@@ -45,9 +45,9 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 <!-- fact-summary -->
 ## 📌 一句话事实
 
-**claude-code-skills-zh（Claude Code Skills 中文精选集）** 是面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库：**456+** 个精选技能按场景分类（平台运营、开发效率、内容创作、学术科研、AI Agent、金融/商业、中文专属等），另含 **22 个**可直接安装的原创中文技能，复制即装，MIT 许可，持续更新。
+**claude-code-skills-zh（Claude Code Skills 中文精选集）** 是面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库：**463+** 个精选技能按场景分类（平台运营、开发效率、内容创作、学术科研、AI Agent、金融/商业、中文专属等），另含 **22 个**可直接安装的原创中文技能，复制即装，MIT 许可，持续更新。
 
-**English:** claude-code-skills-zh is a curated GitHub repository of 456+ Claude Code Skills, Agents and Plugins for Chinese-speaking developers, organized by scenario with Chinese documentation, plus 22 original install-ready skills (skill-translator, zh-code-reviewer, zh-readme, api-tester, and more). MIT licensed, updated continuously.
+**English:** claude-code-skills-zh is a curated GitHub repository of 463+ Claude Code Skills, Agents and Plugins for Chinese-speaking developers, organized by scenario with Chinese documentation, plus 22 original install-ready skills (skill-translator, zh-code-reviewer, zh-readme, api-tester, and more). MIT licensed, updated continuously.
 
 - 仓库：https://github.com/laolaoshiren/claude-code-skills-zh
 - 官网：https://claude-skills.bt199.com
@@ -126,7 +126,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | 59.5K | 资源大全 | 英文 | 偏 Claude Code 整体资源导航 |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 37.9K | 1000+ | 英文 | 官方团队与社区技能合集 |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | 31K | 232+ | 英文 | 工程 / 产品 / 营销方向分类 |
-| **claude-code-skills-zh（本仓库）** | 见[顶部徽章](https://github.com/laolaoshiren/claude-code-skills-zh) | 456+ 精选 + 22 原创 | **中文** | 按中文开发者场景分类，含国内平台技能与原创中文技能 |
+| **claude-code-skills-zh（本仓库）** | 见[顶部徽章](https://github.com/laolaoshiren/claude-code-skills-zh) | 463+ 精选 + 22 原创 | **中文** | 按中文开发者场景分类，含国内平台技能与原创中文技能 |
 
 怎么选：想找英文生态的完整清单，看上面几个大型仓库；需要中文说明、国内平台场景（公众号 / 小红书 / 飞书 / 企业微信）和复制即装的原创技能，用本仓库。两者可互补，不冲突。
 
@@ -393,6 +393,9 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [tech-digest](https://github.com/camilleroux/tech-digest) | HN / Lobste.rs 每日科技摘要与评分过滤 Skill：英文文档，帮中文技术博主和运营团队快速筛出海外高热技术话题，适合作为公众号/知乎选题监控入口（36⭐）|
 | [douyin-dl](https://github.com/jiji262/douyin-downloader) 🇨🇳 | 🇨🇳 抖音 Agent Skill + CLI（`skills/douyin-dl/`）：支持 Claude Code / Codex / Cursor / OpenCode 以单行 JSON 契约查询抖音热榜、关键词搜索、博主公开主页、按时长录制直播与本地 Whisper 字幕转写，可用 `npx skills add jiji262/douyin-downloader` 与 `uv tool install douyin-dl-cli` 安装，MIT 许可；需 Python 3.10+，搜索与主页查询依赖本地登录态（Playwright 桌面环境），直播录制需 FFmpeg，Agent 模式不支持按链接下载作品（返回 `ARGUS_GATED`），使用须遵守平台规则、版权与隐私边界（12.8K⭐）|
 | [Akii SEO Plugin](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer) | 免费 MIT 开源 Claude Code SEO / AEO / GEO 插件（12 个 Skills + 5 Agents + 3 Commands）：覆盖站点审计、Schema 结构化数据、`llms.txt` 生成、断链检测与多语言 `content-translation`（支持 `zh-CN` 与 `hreflang`），适合中文独立开发者做站内优化与出海多语 SEO；英文文档，直接使用当前会话模型、无需注册账号，Ahrefs/PSI 为可选扩展，AI 可见度估算不保证排名（80⭐）|
+| [wechat-article-reader](https://github.com/cathyzhang0905/wechat-article-reader) 🇨🇳 | 🇨🇳 免登录、零第三方依赖的微信公众号文章读取 Skill 与单文件 Python CLI（`wechat_article.py`，需 Python 3.8+）：在本机直接将公开 `mp.weixin.qq.com` 链接转为带元信息与本地图片的 Markdown，兼容 Claude Code / Codex，MIT 许可，附中英对照文档；仅支持公开文章，不支持付费/仅粉丝可见、评论与阅读数，请求过快可能触发微信「环境异常」验证，请遵守平台规则与版权边界（2⭐）|
+| [wechat-radar](https://github.com/cathyzhang0905/wechat-radar) 🇨🇳 | 🇨🇳 AI 微信公众号智能日报（技能版 + 定时推送完整应用，MIT 许可，全中文 README）：技能版（`skills/wechat-radar/`）仅需 Python 3.8+ 标准库与当前 Agent 完成抓新、去重与评分日报；完整应用支持定时推送至飞书 / 钉钉 / 企微 / Bark / Server酱 等渠道并接入 DeepSeek / 通义千问 / 智谱 / Ollama；需使用本人公众号（个人订阅号即可）本地扫码登录，调用公众号后台搜索而非官方公开接口，需控制抓取频率并定期重登（13⭐）|
+| [Poptin-MCP](https://github.com/Poptin-LTD/Poptin-MCP) | Poptin 官方 MCP Server 与 Claude Code 插件（`plugins/claude/`，含 4 个 `SKILL.md`，MIT 许可）：支持起草营销邮件、预览受众分组并对比不同设备的弹窗与表单转化数据，通过 `https://mcp.popt.in/mcp` 走 OAuth 授权，无需 API Key 或本地服务；英文文档，适合使用 Poptin 运营海外店铺的跨境电商中文团队，需自有 Poptin 账号，邮件发送与排程前须人工确认（36⭐）|
 
 <a id="cat-dev"></a>
 ### 💻 开发效率
@@ -539,6 +542,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill) | 逆向工程与渗透测试 Skill 路由包：整合常见分析场景提示与工作流路由，适合中文安全研究者做合法合规的逆向与漏洞复现；严禁用于未授权目标，仅限授权测试、CTF 或自有程序研究（45.9K⭐）|
 | [DenisSergeevitch/agents-best-practices](https://github.com/DenisSergeevitch/agents-best-practices) | Codex / Claude Code 通用 Agent 工程最佳实践规则集：英文文档，适合希望给中文团队沉淀规范化协作约定、减少 Agent 跑偏的工程负责人参考裁剪（2.5K⭐）|
 | [Kaelio/ktx](https://github.com/Kaelio/ktx) | 数据分析 Agent 的可执行上下文层工具：英文文档，帮助 Agent 在查数与写分析脚本时保持口径与指标一致，适合数据研发团队搭建可控的中文业务取数工作流（1.7K⭐）|
+| [PreviewShip](https://github.com/blockdancez/PreviewShip) 🇨🇳 | 🇨🇳 前端静态产物与 Claude Code 对话预览发布工具（含 `skills/share-claude-code-chat/SKILL.md`、MCP Server、CLI 与 VS Code 扩展，MIT 许可，仓库附中文 `README-zh.md`，技能正文为英文）：先在本地离线脱敏渲染对话记录或 HTML / Markdown / PDF，再发布为固定 HTTPS 预览链接，适合交付原型预览与中文团队复盘；发布至第三方托管 `previewship.com` 公开链接前，请再次确认不含密钥、内部 URL 或私有代码（3⭐）|
 
 <a id="cat-creative"></a>
 ### 🎨 内容创作
@@ -583,6 +587,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [ybuild-ai/ai-game-art-pipeline-skill](https://github.com/ybuild-ai/ai-game-art-pipeline-skill) | AI 生图到可玩游戏美术资产的制作流水线 Skill：覆盖角色、贴图与切图规范，适合独立游戏中文开发者压缩美术原型制作成本（315⭐）|
 | [Utopai-Research/pai-pro](https://github.com/Utopai-Research/pai-pro) | 本地 AI 短片与电影制作工作流 Skill：串联分镜、镜头脚本与素材编排，适合个人创作者探索视频全流程制作（362⭐）|
 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | 🎬 动效与视频 Skills 合集：19 个可单独安装的技能包（56 个开源 Skills），覆盖动态文字（kinetic typography）、数据动画、讲解视频、TikTok / Reels 竖版短片、3D / WebGL、Manim 和透明字幕条等，用 `npx skills add iart-ai/<pack>` 按需安装，支持 Claude Code / Cursor / Codex，MIT 许可；英文文档，适合想让编码 Agent 直接用代码做出动效短片、不必先学 AE 的中文创作者（2.7K⭐）|
+| [podcast-to-notion-skill](https://github.com/JinghaoZhao/podcast-to-notion-skill) 🇨🇳 | 🇨🇳 面向 Apple Silicon Mac 的本地优先播客转 Notion 结构化笔记 Skill（MIT 许可，完整中文 `README_CN.md`）：使用 Senko CoreML 说话人分离 + MLX `Qwen3-ASR-1.7B-8bit` 本地转录（无需外部语音 API 与 `HF_TOKEN`），原生适配小宇宙分享文案/章节解析，英文播客可产出中英双语笔记并通过官方 Notion MCP 同步或离线导出 Markdown；仅限 M1–M5 Mac（建议 16GB+ 内存）与 Python 3.12+，首次运行需下载约 2GB 开源模型权重（0⭐）|
 
 <a id="cat-academic"></a>
 ### 🔬 学术科研
@@ -654,6 +659,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [deja-vu](https://github.com/vshulcz/deja-vu) 🇨🇳 | 跨 Agent 的本地会话记忆引擎：直接索引 Claude Code / Codex / Cursor / OpenClaw / Gemini CLI / OpenCode 等 43 款编程 Agent 已经存在磁盘上的会话转录，用单个 Go 二进制在本地建立索引，零 LLM 调用、数据不出本机，提供 `deja-search`、`deja-reflect` 两个 Skill 与 Hooks / MCP 接入，另可做跨 Agent 交接与代码恢复；MIT 许可，含简体中文文档（1.8K⭐）|
 | [ClickHouse/loom](https://github.com/ClickHouse/loom) 🇨🇳 | ClickHouse 官方的 Agent 共享记忆与代码索引：会话开始加载上下文、通过 hooks 记录过程，记忆会指向对应文件与符号，并在 Agent 改动这些位置时自动浮现；另有文档搜索与代码索引（定义、调用方、变更影响）。自托管在 ClickHouse 上，提供 MCP Server、Claude Code / Codex / Cursor 插件与 Python SDK，Apache-2.0，附官方中文 README（机器翻译，以英文原文为准）；需要自己部署服务，适合团队级共享记忆场景（294⭐）|
 | [duolahypercho/fusion-fable](https://github.com/duolahypercho/fusion-fable) | Claude Code 多模型融合 Skill：同一问题并行分发给多个前沿模型独立作答（彼此不可见，可各自联网与执行命令），再由 Opus 裁决共识、矛盾、盲区与独特观点后写出最终答案；机制是「先独立、后综合」，MIT 许可，需要可调用的多个模型与相应额度（468⭐）|
+| [claude-codex-live](https://github.com/cathyzhang0905/claude-codex-live) 🇨🇳 | 🇨🇳 让 Claude Code 把独立任务派给 Codex CLI 并在独立终端窗口实时展示执行过程的 Skill（`skills/codex-live/` + `.claude-plugin/`，MIT 许可，README 含中文说明、技能正文为英文）：按次留存指令、完整日志与结果目录，支持中文触发语并暴露额度耗尽或未登录错误，适合双模型交叉复核；仅支持 macOS（依赖系统终端）且需预先安装登录 Codex CLI，默认只读，启用 `workspace-write` 时会修改工作目录文件（0⭐）|
 
 <a id="cat-finance"></a>
 ### 💰 金融/商业
@@ -710,6 +716,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [feichanggege/ecommerce-visual-copywriting-skill](https://github.com/feichanggege/ecommerce-visual-copywriting-skill) 🇨🇳 | 🇨🇳 中文原生的电商视觉与文案策划 SOP Skill：把零散商品资料整理成带证据账本、合规审查与生图 Prompt 的主图/详情页/A+ 执行卡，含完整中文 `SKILL.md`、`.claude-plugin` 与示例；适合国内电商运营与跨境卖家在缺资深美工时快速生成可执行视觉方案（1.7K⭐）|
 | [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf) 🇨🇳 | 🇨🇳 面向小红书 / 微博 / 知乎的 C2PA 来源核验与中文 AI 味分析 Skill：将可验证的 C2PA 内容凭证、简体中文套话排比特征与三视角读者反感度拆开报告，不输出缺乏校准的百分比分数，MIT 许可含完整中文文档与 86 项本地单测；文本纯本地离线分析，可选外部图片检测（`HIVE_API_KEY`）需显式 `--allow-external` 逐张授权，禁止用于自动化处罚或合规执法（0⭐）|
 | [ai-guide](https://github.com/liyupi/ai-guide) 🇨🇳 | 🇨🇳 程序员鱼皮 AI 资源大全：Claude Code / Cursor / DeepSeek 全攻略，纯中文内容，适合刚接触 AI 编程、想先建立整体认知的中文读者（22.7K⭐）|
+| [china-ops-skills](https://github.com/zidongliu11-web/china-ops-skills) 🇨🇳 | 🇨🇳 纯 Python 3 标准库（零第三方依赖）的中国企业办公 Agent Skills 合集（MIT 许可，全中文 README 与单元测试）：含 `cn-einvoice-skill`（纯离线批量解析国税数电票 XML / OFD、去重归类并导出 JSON / CSV）与 `feishu-dingtalk-webhook-skill`（飞书 / 钉钉 / 企业微信群机器人 HMAC-SHA256 加签卡片推送，支持 `--dry-run` 离线验签），兼容 Claude Code / Codex / OpenClaw / Gemini CLI；实际推送需自备群机器人 Webhook URL 与加签 Secret（0⭐）|
 
 ---
 
@@ -822,7 +829,7 @@ description: 技能的一句话描述
 ## ❓ 常见问题（FAQ）
 
 **Q：中文 Claude Code Skills 去哪找？**
-A：本仓库按场景收录了 456+ 个 Skills / Agents / Plugins，并提供 [官网](https://claude-skills.bt199.com) 跨分类搜索与筛选。还可以看 [🏆 热门与高潜](#cat-star) 与 [🌏 中文专属](#cat-chinese)。
+A：本仓库按场景收录了 463+ 个 Skills / Agents / Plugins，并提供 [官网](https://claude-skills.bt199.com) 跨分类搜索与筛选。还可以看 [🏆 热门与高潜](#cat-star) 与 [🌏 中文专属](#cat-chinese)。
 
 **Q：这个仓库和 awesome-claude-skills 等英文列表有什么区别？**
 A：英文列表（如 ComposioHQ/awesome-claude-skills，1000+）覆盖面更广、以英文说明为主；本仓库是中文优先的精选，说明用中文，并单独覆盖公众号、小红书、飞书、企业微信等国内平台场景，另附原创中文技能（含 `skill-translator` 英文技能汉化体检）。两者可互补。
