@@ -717,6 +717,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf) 🇨🇳 | 🇨🇳 面向小红书 / 微博 / 知乎的 C2PA 来源核验与中文 AI 味分析 Skill：将可验证的 C2PA 内容凭证、简体中文套话排比特征与三视角读者反感度拆开报告，不输出缺乏校准的百分比分数，MIT 许可含完整中文文档与 86 项本地单测；文本纯本地离线分析，可选外部图片检测（`HIVE_API_KEY`）需显式 `--allow-external` 逐张授权，禁止用于自动化处罚或合规执法（0⭐）|
 | [ai-guide](https://github.com/liyupi/ai-guide) 🇨🇳 | 🇨🇳 程序员鱼皮 AI 资源大全：Claude Code / Cursor / DeepSeek 全攻略，纯中文内容，适合刚接触 AI 编程、想先建立整体认知的中文读者（22.7K⭐）|
 | [china-ops-skills](https://github.com/zidongliu11-web/china-ops-skills) 🇨🇳 | 🇨🇳 纯 Python 3 标准库（零第三方依赖）的中国企业办公 Agent Skills 合集（MIT 许可，全中文 README 与单元测试）：含 `cn-einvoice-skill`（纯离线批量解析国税数电票 XML / OFD、去重归类并导出 JSON / CSV）与 `feishu-dingtalk-webhook-skill`（飞书 / 钉钉 / 企业微信群机器人 HMAC-SHA256 加签卡片推送，支持 `--dry-run` 离线验签），兼容 Claude Code / Codex / OpenClaw / Gemini CLI；实际推送需自备群机器人 Webhook URL 与加签 Secret（0⭐）|
+| [zitieku-print](https://github.com/bryancat/zitieku-print) 🇨🇳 | 🇨🇳 纯 Python 3 标准库（零第三方依赖）的中文与英文练字字帖 Agent Skill（MIT-0 许可，全中文 README、能力契约与单元测试）：支持姓名描红、拼音田字格/米字格、累积笔顺认字卡、控笔笔画、古诗、数字与英文四线三格等 24 种模板，先结合学段推荐练法再生成官网预览与 300 dpi A4 打印链接，并配套免费免鉴权远程 MCP（`https://www.zitieku.com/mcp`）；ClawHub 已 406 次下载，兼容 Claude Code / Codex / OpenClaw / Cursor，不做书写障碍诊断或书写打分（0⭐）|
 
 ---
 
