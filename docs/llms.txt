@@ -1,6 +1,6 @@
 # Claude Code Skills 中文精选集（claude-code-skills-zh）
 
-> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 463+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
+> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 465+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
 
 ## 关键事实
 
@@ -30,8 +30,8 @@
 <!-- detail-pages-start -->
 - [🔬 学术科研 Claude Code Skills 专题：文献综述、论文投稿、科研绘图与知识蒸馏（13 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/academic/)
 - [🤖 AI Agent Claude Code Skills 专题合集：多 Agent 编排、持久记忆与浏览器控制（47 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/agent/)
-- [🌏 中文专属 Claude Code Skills 专题合集：去 AI 味、国内平台与本地化（27 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/chinese/)
-- [🎨 内容创作 Claude Code Skills 专题合集：代码做视频、UI 审美与中文写作（39 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/creative/)
+- [🌏 中文专属 Claude Code Skills 专题合集：去 AI 味、国内平台与本地化（28 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/chinese/)
+- [🎨 内容创作 Claude Code Skills 专题合集：代码做视频、UI 审美与中文写作（40 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/creative/)
 - [💻 开发效率 Claude Code Skills 专题：代码审查、UI 去 AI 味、安全审计与官方栈（141 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/dev/)
 - [💰 金融与商业 Claude Code Skills 专题：A 股财报排雷、行业投研、商业诊断与量化研究（16 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/finance/)
 - [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（131 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
