@@ -396,6 +396,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [wechat-article-reader](https://github.com/cathyzhang0905/wechat-article-reader) 🇨🇳 | 🇨🇳 免登录、零第三方依赖的微信公众号文章读取 Skill 与单文件 Python CLI（`wechat_article.py`，需 Python 3.8+）：在本机直接将公开 `mp.weixin.qq.com` 链接转为带元信息与本地图片的 Markdown，兼容 Claude Code / Codex，MIT 许可，附中英对照文档；仅支持公开文章，不支持付费/仅粉丝可见、评论与阅读数，请求过快可能触发微信「环境异常」验证，请遵守平台规则与版权边界（2⭐）|
 | [wechat-radar](https://github.com/cathyzhang0905/wechat-radar) 🇨🇳 | 🇨🇳 AI 微信公众号智能日报（技能版 + 定时推送完整应用，MIT 许可，全中文 README）：技能版（`skills/wechat-radar/`）仅需 Python 3.8+ 标准库与当前 Agent 完成抓新、去重与评分日报；完整应用支持定时推送至飞书 / 钉钉 / 企微 / Bark / Server酱 等渠道并接入 DeepSeek / 通义千问 / 智谱 / Ollama；需使用本人公众号（个人订阅号即可）本地扫码登录，调用公众号后台搜索而非官方公开接口，需控制抓取频率并定期重登（13⭐）|
 | [Poptin-MCP](https://github.com/Poptin-LTD/Poptin-MCP) | Poptin 官方 MCP Server 与 Claude Code 插件（`plugins/claude/`，含 4 个 `SKILL.md`，MIT 许可）：支持起草营销邮件、预览受众分组并对比不同设备的弹窗与表单转化数据，通过 `https://mcp.popt.in/mcp` 走 OAuth 授权，无需 API Key 或本地服务；英文文档，适合使用 Poptin 运营海外店铺的跨境电商中文团队，需自有 Poptin 账号，邮件发送与排程前须人工确认（36⭐）|
+| [a7s-analytics](https://github.com/A7s-AI/a7s) 🇨🇳 | 🇨🇳 A7s 官方 MIT 开源 Agent Skill 与 Claude Code 插件（`skills/a7s-analytics/` + `.claude-plugin/` + 远程 MCP `https://a7s.ai/mcp`，官方 MCP Registry `ai.a7s/a7s`）：一行 `npx skills add A7s-AI/a7s` 安装，帮中文独立开发者和出海团队用 Agent 完成 `< 2 KB` 埋点接入、从 GA4/Plausible/Umami/Fathom/Matomo/百度统计两阶段安全迁移与历史导入，并通过 41 个 MCP 工具直查人类与 AI 爬虫流量、GSC SEO 机会雷达、Cloudflare `4xx`/`5xx` 与支付收入归因；提供全中文 README、8 语种在线文档与免登录中文演示站；A7s 服务端为托管产品（免费版免绑卡含 100 次/月 MCP 查询），写操作与积分研究工具需显式授权 |
 
 <a id="cat-dev"></a>
 ### 💻 开发效率
