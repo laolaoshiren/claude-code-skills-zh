@@ -1,6 +1,6 @@
 # Claude Code Skills 中文精选集（claude-code-skills-zh）
 
-> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 465+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
+> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 466+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
 
 ## 关键事实
 
@@ -34,7 +34,7 @@
 - [🎨 内容创作 Claude Code Skills 专题合集：代码做视频、UI 审美与中文写作（40 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/creative/)
 - [💻 开发效率 Claude Code Skills 专题：代码审查、UI 去 AI 味、安全审计与官方栈（141 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/dev/)
 - [💰 金融与商业 Claude Code Skills 专题：A 股财报排雷、行业投研、商业诊断与量化研究（16 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/finance/)
-- [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（131 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
+- [📣 平台运营与自媒体 Claude Code Skills 专题：公众号、小红书、飞书、企微与 GEO（132 项精选） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/platform/)
 - [🏆 热门与高潜 Claude Code Skills 专题合集：中文标杆、工程方法论与提效精选（50 项） | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/c/star/)
 - [Agent-Reach 中文深度指南：免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/agent-reach/)
 - [tt-a1i/archify 中文深度指南：99.7K+ Stars 交互式 HTML 架构图与 PR 可视化 Skill | Claude Code Skills 中文精选集](https://claude-skills.bt199.com/p/archify/)
