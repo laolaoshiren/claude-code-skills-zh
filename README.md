@@ -662,6 +662,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [ClickHouse/loom](https://github.com/ClickHouse/loom) 🇨🇳 | ClickHouse 官方的 Agent 共享记忆与代码索引：会话开始加载上下文、通过 hooks 记录过程，记忆会指向对应文件与符号，并在 Agent 改动这些位置时自动浮现；另有文档搜索与代码索引（定义、调用方、变更影响）。自托管在 ClickHouse 上，提供 MCP Server、Claude Code / Codex / Cursor 插件与 Python SDK，Apache-2.0，附官方中文 README（机器翻译，以英文原文为准）；需要自己部署服务，适合团队级共享记忆场景（294⭐）|
 | [duolahypercho/fusion-fable](https://github.com/duolahypercho/fusion-fable) | Claude Code 多模型融合 Skill：同一问题并行分发给多个前沿模型独立作答（彼此不可见，可各自联网与执行命令），再由 Opus 裁决共识、矛盾、盲区与独特观点后写出最终答案；机制是「先独立、后综合」，MIT 许可，需要可调用的多个模型与相应额度（468⭐）|
 | [claude-codex-live](https://github.com/cathyzhang0905/claude-codex-live) 🇨🇳 | 🇨🇳 让 Claude Code 把独立任务派给 Codex CLI 并在独立终端窗口实时展示执行过程的 Skill（`skills/codex-live/` + `.claude-plugin/`，MIT 许可，README 含中文说明、技能正文为英文）：按次留存指令、完整日志与结果目录，支持中文触发语并暴露额度耗尽或未登录错误，适合双模型交叉复核；仅支持 macOS（依赖系统终端）且需预先安装登录 Codex CLI，默认只读，启用 `workspace-write` 时会修改工作目录文件（0⭐）|
+| [mcpmails-mcp](https://github.com/FlicLabs/mcpmails-mcp) | 实体 USPS 邮寄与自定义域名邮件 Skills + 远程 Streamable HTTP MCP（`https://mcpmails.com/mcp`）：包含 `mcpmails-physical`（明信片、平信、Certified Mail 挂号回执、MICR 支票、EDDM 批量投递）、`mcpmails-hyper-abm`（带独立二维码扫码追踪的直邮 ABM）与 `mcpmails-bespoke-negotiator`（定制周边 RFQ 议价）3 个 MIT 开源 `SKILL.md`，支持 `npx skills add FlicLabs/mcpmails-mcp` 安装；查价/路线查询免鉴权，实际邮寄通过 Stripe 或 HTTP x402 Base USDC 按件付费（0⭐）|
 
 <a id="cat-finance"></a>
 ### 💰 金融/商业
