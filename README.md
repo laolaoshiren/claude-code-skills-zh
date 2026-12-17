@@ -418,6 +418,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-code-reviewer" "$HO
 | [robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | 🤖 机器人开发技能集：ROS1/ROS2、设计模式、感知系统、Docker；做机器人或嵌入式方向、又想让 Agent 帮忙写节点与调试的开发者可以少查一轮文档（456⭐）|
 | [skill-optimizer](https://github.com/hqhq1025/skill-optimizer) | 🔧 Skill 诊断优化工具：基于真实会话数据的静态分析；自己写了 Skill 但不确定触发得对不对，可以用它体检一遍再发布（205⭐）|
 | [github-tech-scanner](https://github.com/claude-access/github-tech-scanner) | 扫描 GitHub 仓库的语言和框架；做技术选型或写竞品调研时，先批量看清对方技术栈再决定深入哪个（3⭐）|
+| [computer-use-mini](https://github.com/joenayer/computer-use-mini) | 本地优先的 Chrome MV3 扩展 + OS 无障碍桌面控制 + 持久化 PTY MCP Server 与 Skill（单文件 Rust 二进制，MIT / Apache-2.0）：不抢鼠标焦点即可操作已登录浏览器标签页与桌面窗口，支持增量 ARIA+DOM 快照、一键人工接管与双击 Esc 急停；适合国内开发者在本地浏览器与终端工作流中复用（4⭐）|
 | [review-checkpoint](https://github.com/Atharva-Kanherkar/review-checkpoint) | 结构化自审查工作流：先契约后代码（4⭐） |
 | [archflow](https://github.com/rafaelolsr/archflow) | 将代码库转为动画 HTML 架构图（35⭐）|
 | [autoresearch](https://github.com/uditgoenka/autoresearch) | 自主迭代研究：修改→验证→保留/丢弃→循环（6.9K⭐）|
