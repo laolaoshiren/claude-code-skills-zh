@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 40" width="156" height="40" role="img" aria-label="原创中文技能">
+  <defs>
+    <linearGradient id="gOrig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="154" height="38" rx="11" fill="url(#gOrig)" stroke="#818cf8" stroke-opacity="0.65"/>
+  <path d="M24 11 L26 17 L32 19 L26 21 L24 27 L22 21 L16 19 L22 17 Z" fill="#c4b5fd"/>
+  <text x="42" y="25" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">原创中文技能</text>
+</svg>

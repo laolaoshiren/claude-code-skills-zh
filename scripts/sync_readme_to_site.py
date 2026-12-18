@@ -1432,7 +1432,7 @@ def update_readme_badges(
 
 
 def update_readme_original_count(readme: str, total_original: int) -> str:
-    """同步「一句话事实」摘要块与同类仓库对比表中的原创技能数量。"""
+    """同步 README 中的原创技能数量（必需锚点严格校验，展示位可选唯一校验）。"""
     readme = _replace_exact(
         readme,
         r'(另含 \*\*)\d+( 个\*\*可直接安装的原创中文技能)',
@@ -1451,7 +1451,72 @@ def update_readme_original_count(readme: str, total_original: int) -> str:
         lambda match: f"{match.group(1)}{total_original}{match.group(2)}",
         "README 同类仓库对比表原创数量",
     )
+    optional_replacements = [
+        (
+            r'(\[🎁 原创技能 \()\d+(\)\]\(#original-skills\))',
+            "README 直达索引原创数量",
+        ),
+        (
+            r'(一键装齐全部 )\d+( 个原创中文技能)',
+            "README 快速安装原创数量",
+        ),
+        (
+            r'(?m)^(## 🎁 原创中文技能（)\d+( 个 · 本仓库独有）)(?=\r?$)',
+            "README 原创技能标题数量",
+        ),
+        (
+            r'(展开查看全部 )\d+( 个原创技能清单与中文详解页入口)',
+            "README 原创技能折叠标题数量",
+        ),
+    ]
+    for pattern, label in optional_replacements:
+        readme = _replace_optional_unique(
+            readme,
+            pattern,
+            lambda match: f"{match.group(1)}{total_original}{match.group(2)}",
+            label,
+        )
     return readme
+
+
+def update_readme_category_counts(
+    readme: str,
+    category_counts: dict[str, int],
+) -> str:
+    """同步 README 中所有 <!-- cat-count:<key> -->N<!-- /cat-count:<key> --> 分类计数标记。
+
+    若标记损坏、未闭合、起止 key 不一致或出现未知分类 key，均 fail-closed 抛错。
+    """
+    marker_mentions = len(re.findall(r"cat-count:", readme))
+    if marker_mentions == 0:
+        return readme
+
+    pair_pattern = re.compile(
+        r"(<!--\s*cat-count:([a-z0-9_-]+)\s*-->)\s*\d+\s*(<!--\s*/cat-count:([a-z0-9_-]+)\s*-->)"
+    )
+    matches = list(pair_pattern.finditer(readme))
+    if len(matches) * 2 != marker_mentions:
+        raise RuntimeError(
+            "README 分类计数标记格式损坏或未成对闭合："
+            f"检测到 {marker_mentions} 处 cat-count: 标记，仅匹配 {len(matches)} 对完整标记"
+        )
+
+    valid_categories = set(CATEGORY_ORDER)
+    for match in matches:
+        open_key = match.group(2)
+        close_key = match.group(4)
+        if open_key != close_key:
+            raise RuntimeError(
+                f"README 分类计数标记起止分类不一致：{open_key!r} vs {close_key!r}"
+            )
+        if open_key not in valid_categories or open_key not in category_counts:
+            raise RuntimeError(f"README 分类计数标记包含未知分类：{open_key!r}")
+
+    def _render_count(match: re.Match[str]) -> str:
+        key = match.group(2)
+        return f"{match.group(1)}{category_counts[key]}{match.group(3)}"
+
+    return pair_pattern.sub(_render_count, readme)
 
 
 def update_promo_counts(
@@ -1622,6 +1687,7 @@ def build_sync_outputs(
     total_original: int,
     project_date: datetime.date,
     detail_pages: list[dict[str, str | None]] | None = None,
+    category_counts: dict[str, int] | None = None,
 ) -> tuple[str, str, str, str, str, bool]:
     """先生成并校验非日期结果，仅在有实质变化时统一推进公开日期。"""
     readme_source = (
@@ -1656,6 +1722,10 @@ def build_sync_outputs(
     readme_without_date = update_readme_original_count(
         readme_without_date, total_original
     )
+    if category_counts is not None:
+        readme_without_date = update_readme_category_counts(
+            readme_without_date, category_counts
+        )
     new_promo = update_promo_counts(promo_content, total_skills, total_original)
     new_llms = update_llms_counts(llms_content, total_skills, total_original)
     if detail_pages is not None:
@@ -1796,6 +1866,11 @@ def main():
     print("📝 生成 skillsData JavaScript ...")
     skills_js = generate_skills_js(skills_data, detail_url_map=detail_url_map)
 
+    category_counts = {
+        key: len(skills_data.get(key, []))
+        for key in CATEGORY_ORDER
+    }
+
     # 6. 先在内存生成并严格校验五文件结果。
     print("🔧 在内存生成并校验 README、官网、sitemap、PROMO 与 llms.txt ...")
     new_readme, new_html, new_sitemap, new_promo, new_llms, material_changed = (
@@ -1812,6 +1887,7 @@ def main():
             total_original=original_count,
             project_date=project_date,
             detail_pages=detail_pages,
+            category_counts=category_counts,
         )
     )
 

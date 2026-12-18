@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 40" width="214" height="40" role="img" aria-label="前往官网跨分类实时搜索">
+  <defs>
+    <linearGradient id="gWeb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="212" height="38" rx="11" fill="url(#gWeb)" stroke="#a78bfa" stroke-opacity="0.55"/>
+  <g transform="translate(18, 12)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+    <circle cx="7" cy="7" r="5.5"/>
+    <line x1="11.2" y1="11.2" x2="15" y2="15"/>
+  </g>
+  <text x="44" y="25" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#ffffff">官网跨分类实时搜索 ↗</text>
+</svg>

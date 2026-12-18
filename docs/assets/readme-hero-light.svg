@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="heroLightTitle heroLightDesc">
+  <title id="heroLightTitle">Claude Code Skills 中文精选集</title>
+  <desc id="heroLightDesc">面向中文开发者的 Claude Code / Codex / Cursor / Gemini CLI / OpenClaw Skills 资源站与原创技能包，支持一键插件安装与官网跨分类实时搜索。</desc>
+  <defs>
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <radialGradient id="glowPurpleL" cx="22%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#6c5ce7" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#6c5ce7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyanL" cx="85%" cy="78%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="borderGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="termGradL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <pattern id="dotGridLight" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#64748b" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="cardClipLight">
+      <rect x="2" y="2" width="1196" height="316" rx="22"/>
+    </clipPath>
+    <style>
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "SFMono-Regular", monospace; }
+      .aura-a { animation: driftA 9s ease-in-out infinite alternate; }
+      .aura-b { animation: driftB 11s ease-in-out infinite alternate; }
+      .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
+      .cursor-blink { animation: blink 1.15s steps(2, start) infinite; }
+      .scan-line { animation: scan 7s linear infinite; }
+      @keyframes driftA {
+        from { transform: translate(0px, 0px); }
+        to { transform: translate(26px, 14px); }
+      }
+      @keyframes driftB {
+        from { transform: translate(0px, 0px); }
+        to { transform: translate(-24px, -16px); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes scan {
+        0% { transform: translateX(-180px); opacity: 0; }
+        15% { opacity: 0.55; }
+        85% { opacity: 0.55; }
+        100% { transform: translateX(1320px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .aura-a, .aura-b, .pulse-dot, .cursor-blink, .scan-line { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClipLight)">
+    <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#bgLight)"/>
+    <rect x="2" y="2" width="1196" height="316" fill="url(#dotGridLight)"/>
+    <ellipse class="aura-a" cx="250" cy="70" rx="340" ry="190" fill="url(#glowPurpleL)"/>
+    <ellipse class="aura-b" cx="980" cy="255" rx="340" ry="185" fill="url(#glowCyanL)"/>
+    <rect class="scan-line" x="0" y="2" width="160" height="2.5" fill="#7c3aed" fill-opacity="0.55"/>
+  </g>
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="none" stroke="url(#borderGradL)" stroke-width="1.5"/>
+
+  <!-- Left column -->
+  <g transform="translate(56, 46)">
+    <rect x="0" y="0" width="286" height="28" rx="14" fill="#ede9fe" stroke="#c4b5fd"/>
+    <circle class="pulse-dot" cx="17" cy="14" r="4.5" fill="#059669"/>
+    <text x="31" y="18.5" class="mono" font-size="11.5" font-weight="700" fill="#4c1d95" letter-spacing="0.4">OPEN SOURCE · MIT · CURATED IN ZH</text>
+
+    <text x="0" y="84" class="sans" font-size="40" font-weight="800" fill="#0f172a" letter-spacing="-0.5">Claude Code Skills</text>
+    <text x="0" y="132" class="sans" font-size="34" font-weight="800" fill="#6d28d9">中文精选集 &amp; 原创技能库</text>
+
+    <text x="0" y="170" class="sans" font-size="16" font-weight="600" fill="#475569">中文可读 · 按场景分类 · 人工核验真资产 · 复制即装</text>
+
+    <g transform="translate(0, 196)">
+      <rect x="0" y="0" width="104" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="52" y="18.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0f172a">Claude Code</text>
+
+      <rect x="114" y="0" width="70" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="149" y="18.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#334155">Codex</text>
+
+      <rect x="194" y="0" width="74" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="231" y="18.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#334155">Cursor</text>
+
+      <rect x="278" y="0" width="98" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="327" y="18.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#334155">Gemini CLI</text>
+
+      <rect x="386" y="0" width="88" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="430" y="18.5" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#334155">OpenClaw</text>
+    </g>
+  </g>
+
+  <!-- Right column: High-contrast terminal preview card -->
+  <g transform="translate(656, 44)">
+    <rect x="0" y="0" width="492" height="232" rx="16" fill="url(#termGradL)" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
+    <path d="M16,0 H476 A16,16 0 0 1 492,16 V38 H0 V16 A16,16 0 0 1 16,0 Z" fill="#1e293b"/>
+    <circle cx="22" cy="19" r="5" fill="#f87171"/>
+    <circle cx="38" cy="19" r="5" fill="#fbbf24"/>
+    <circle cx="54" cy="19" r="5" fill="#34d399"/>
+    <text x="246" y="23" text-anchor="middle" class="mono" font-size="11.5" fill="#94a3b8">claude-code · 30s quickstart</text>
+
+    <text x="22" y="72" class="mono" font-size="12" fill="#94a3b8"># 1. 添加本仓插件市场并安装全部原创中文技能</text>
+    <text x="22" y="98" class="mono" font-size="13" fill="#38bdf8">&gt;</text>
+    <text x="38" y="98" class="mono" font-size="12.5" fill="#f8fafc">/plugin marketplace add laolaoshiren/claude-code-skills-zh</text>
+    <text x="22" y="122" class="mono" font-size="13" fill="#38bdf8">&gt;</text>
+    <text x="38" y="122" class="mono" font-size="12.5" fill="#c4b5fd">/plugin install zh-skills@claude-code-skills-zh</text>
+
+    <text x="22" y="156" class="mono" font-size="12" fill="#34d399">✓ 已启用：skill-translator · zh-code-reviewer · api-tester ...</text>
+
+    <text x="22" y="182" class="mono" font-size="13" fill="#38bdf8">&gt;</text>
+    <text x="38" y="182" class="sans" font-size="12.5" fill="#cbd5e1">帮我审查当前 git diff 并按风险分级汇报</text>
+    <rect class="cursor-blink" x="282" y="170" width="7.5" height="15" rx="1.5" fill="#38bdf8"/>
+
+    <line x1="20" y1="198" x2="472" y2="198" stroke="#334155" stroke-width="1"/>
+    <text x="22" y="218" class="mono" font-size="11.5" fill="#38bdf8">claude-skills.bt199.com</text>
+    <text x="470" y="218" text-anchor="end" class="sans" font-size="11.5" fill="#cbd5e1">官网支持跨分类搜索 · 中文筛选 · 独立详解页</text>
+  </g>
+</svg>

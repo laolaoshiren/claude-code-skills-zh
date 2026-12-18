@@ -14,6 +14,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -1425,6 +1426,192 @@ def test_checked_in_llms_has_valid_detail_pages_markers() -> None:
     )
 
 
+def test_parse_and_refresh_stars_inside_details_accordions() -> None:
+    """分类表格与同类对比表包裹在 <details> / <details open> 手风琴中时仍可解析与刷新 Star。"""
+    readme = """<a id="cat-star"></a>
+### 🏆 热门与高潜技能
+
+> 💡 标杆项目 · 👉 [官网筛选](https://claude-skills.bt199.com/c/star/)
+
+<details>
+<summary><strong>📂 查看全部 <!-- cat-count:star -->1<!-- /cat-count:star --> 项</strong></summary>
+
+| 技能 | 说明 | ⭐ |
+|------|------|-----|
+| [Owner/StarRepo](https://github.com/Owner/StarRepo) 🇨🇳 | 热门技能描述 | 1.0K+ |
+
+</details>
+
+<a id="cat-chinese"></a>
+### 🌏 中文专属
+
+> 💡 中文原生能力
+
+<details open>
+<summary><strong>📂 查看全部 <!-- cat-count:chinese -->1<!-- /cat-count:chinese --> 项</strong></summary>
+
+| 技能 | 说明 |
+|------|------|
+| [ZhRepo](https://github.com/Owner/ZhRepo) | 中文专属技能（10⭐）|
+
+</details>
+
+## 📊 同类仓库对比
+
+<details>
+<summary><strong>📈 展开对比</strong></summary>
+
+| 仓库 | Stars | 规模 | 语言 | 定位 |
+|---|---|---|---|---|
+| [anthropics/skills](https://github.com/anthropics/skills) | 180K | 官方 | 英文 | 官方 |
+| **claude-code-skills-zh（本仓库）** | 见[顶部徽章](https://github.com/laolaoshiren/claude-code-skills-zh) | 2+ 精选 + 1 原创 | **中文** | 本仓 |
+
+</details>
+"""
+    parsed = sync_readme_to_site.parse_readme(readme)
+    assert list(parsed.keys()) == ["star", "chinese"]
+    assert parsed["star"][0]["name"] == "Owner/StarRepo"
+    assert parsed["star"][0]["zhDoc"] is True
+    assert parsed["chinese"][0]["name"] == "ZhRepo"
+    assert parsed["chinese"][0]["stars"] == "10"
+
+    refreshed = sync_readme_to_site.refresh_readme_stars(
+        readme,
+        {
+            "owner/starrepo": 2345,
+            "owner/zhrepo": 88,
+            "anthropics/skills": 210400,
+        },
+    )
+    assert "| [Owner/StarRepo](https://github.com/Owner/StarRepo) 🇨🇳 | 热门技能描述 | 2.3K+ |" in refreshed
+    assert "| [ZhRepo](https://github.com/Owner/ZhRepo) | 中文专属技能（88⭐）|" in refreshed
+    assert "| [anthropics/skills](https://github.com/anthropics/skills) | 210.4K |" in refreshed
+
+
+def test_update_readme_category_counts_syncs_and_fails_closed() -> None:
+    """分类计数注释标记应自动同步、保留 CRLF、计入 material_changed，且损坏时 fail-closed。"""
+    sample = (
+        "<sub>共 <!-- cat-count:star -->1<!-- /cat-count:star --> 项</sub>\n"
+        "<summary>全部 <!-- cat-count:star -->1<!-- /cat-count:star --> 项</summary>\n"
+        "<summary>全部 <!-- cat-count:chinese -->2<!-- /cat-count:chinese --> 项</summary>\n"
+    )
+    counts = {key: 0 for key in sync_readme_to_site.CATEGORY_ORDER}
+    counts["star"] = 50
+    counts["chinese"] = 28
+
+    updated = sync_readme_to_site.update_readme_category_counts(sample, counts)
+    assert updated.count("<!-- cat-count:star -->50<!-- /cat-count:star -->") == 2
+    assert updated.count("<!-- cat-count:chinese -->28<!-- /cat-count:chinese -->") == 1
+    assert sync_readme_to_site.update_readme_category_counts(updated, counts) == updated
+
+    # CRLF 保留
+    crlf_updated = updated.replace("\n", "\r\n")
+    assert sync_readme_to_site.update_readme_category_counts(crlf_updated, counts) == crlf_updated
+
+    # 仅分类计数漂移时，build_sync_outputs 必须判定 material_changed 并推进日期
+    readme, html, sitemap, promo, llms, skills_js = _public_sync_fixture()
+    drifted_readme = readme + "\n<!-- cat-count:dev -->1<!-- /cat-count:dev -->\n"
+    counts_dev = {key: 0 for key in sync_readme_to_site.CATEGORY_ORDER}
+    counts_dev["dev"] = 3
+    new_readme, _h, _s, _p, _l, changed = sync_readme_to_site.build_sync_outputs(
+        drifted_readme,
+        html,
+        sitemap,
+        promo,
+        llms,
+        skills_js=skills_js,
+        total_skills=3,
+        repo_stars=9,
+        total_original=2,
+        project_date=datetime.date(2026, 7, 15),
+        category_counts=counts_dev,
+    )
+    assert changed is True
+    assert "<!-- cat-count:dev -->3<!-- /cat-count:dev -->" in new_readme
+    assert "updated-2026--07--15" in new_readme
+
+    # 异常标记必须 fail-closed
+    _expect_runtime_error(
+        lambda: sync_readme_to_site.update_readme_category_counts(
+            "<!-- cat-count:unknown -->1<!-- /cat-count:unknown -->", counts
+        ),
+        "未知分类",
+    )
+    _expect_runtime_error(
+        lambda: sync_readme_to_site.update_readme_category_counts(
+            "<!-- cat-count:dev -->1<!-- /cat-count:star -->", counts
+        ),
+        "起止分类不一致",
+    )
+    _expect_runtime_error(
+        lambda: sync_readme_to_site.update_readme_category_counts(
+            "<!-- cat-count:dev -->1", counts
+        ),
+        "格式损坏",
+    )
+    _expect_runtime_error(
+        lambda: sync_readme_to_site.update_readme_category_counts(
+            "<!-- cat-count:dev -->abc<!-- /cat-count:dev -->", counts
+        ),
+        "格式损坏",
+    )
+
+
+def test_readme_optional_original_count_anchors_sync_with_crlf() -> None:
+    """README 新增的原创技能展示位锚点在 LF 与 CRLF 下均可同步，重复时 fail-closed。"""
+    readme, _h, _s, _p, _l, _js = _public_sync_fixture()
+    extended = (
+        readme
+        + "\n[🎁 原创技能 (2)](#original-skills)\n"
+        + "一键装齐全部 2 个原创中文技能：\n"
+        + "## 🎁 原创中文技能（2 个 · 本仓库独有）\n"
+        + "<summary>展开查看全部 2 个原创技能清单与中文详解页入口</summary>\n"
+    ).replace("\n", "\r\n")
+
+    updated = sync_readme_to_site.update_readme_original_count(extended, 25)
+    assert "[🎁 原创技能 (25)](#original-skills)\r\n" in updated
+    assert "一键装齐全部 25 个原创中文技能：\r\n" in updated
+    assert "## 🎁 原创中文技能（25 个 · 本仓库独有）\r\n" in updated
+    assert "展开查看全部 25 个原创技能清单与中文详解页入口" in updated
+
+    _expect_runtime_error(
+        lambda: sync_readme_to_site.update_readme_original_count(
+            extended + "## 🎁 原创中文技能（2 个 · 本仓库独有）\r\n", 25
+        ),
+        "期望至多 1 处",
+    )
+
+
+def test_checked_in_readme_category_counts_and_assets_are_consistent() -> None:
+    """仓库内 README 的 8 分类计数标记、原创展示计数与本地 SVG 资产必须完整且一致。"""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    parsed = sync_readme_to_site.parse_readme(readme)
+    live_counts = {
+        key: len(parsed.get(key, []))
+        for key in sync_readme_to_site.CATEGORY_ORDER
+    }
+
+    for key in sync_readme_to_site.CATEGORY_ORDER:
+        marker = f"<!-- cat-count:{key} -->{live_counts[key]}<!-- /cat-count:{key} -->"
+        assert readme.count(marker) == 2, f"{key} 应在卡片网格与折叠标题各出现 1 次：{marker}"
+
+    assert sync_readme_to_site.update_readme_category_counts(readme, live_counts) == readme
+
+    original_count = sync_readme_to_site.count_original_skills()
+    assert f"[🎁 原创技能 ({original_count})](#original-skills)" in readme
+    assert f"一键装齐全部 {original_count} 个原创中文技能" in readme
+    assert f"## 🎁 原创中文技能（{original_count} 个 · 本仓库独有）" in readme
+    assert f"展开查看全部 {original_count} 个原创技能清单与中文详解页入口" in readme
+
+    svg_refs = set(re.findall(r'(?:src|srcset)="(docs/assets/[^"]+\.svg)"', readme))
+    assert len(svg_refs) >= 6
+    for rel_path in sorted(svg_refs):
+        svg_file = REPO_ROOT / rel_path
+        assert svg_file.is_file(), f"缺少 SVG 资产: {rel_path}"
+        root = ET.fromstring(svg_file.read_text(encoding="utf-8"))
+        assert root.tag.endswith("svg"), f"SVG 根节点异常: {rel_path}"
+
+
 if __name__ == "__main__":
     test_dry_run_works_with_gbk_stdout()
     test_project_date_uses_asia_shanghai_boundary()
@@ -1472,4 +1659,8 @@ if __name__ == "__main__":
     test_sync_sitemap_xml_generates_multipage_and_is_idempotent()
     test_update_llms_detail_pages_syncs_index_and_fails_closed()
     test_checked_in_llms_has_valid_detail_pages_markers()
+    test_parse_and_refresh_stars_inside_details_accordions()
+    test_update_readme_category_counts_syncs_and_fails_closed()
+    test_readme_optional_original_count_anchors_sync_with_crlf()
+    test_checked_in_readme_category_counts_and_assets_are_consistent()
     print("PASS: sync_readme_to_site.py regression tests")

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 40" width="148" height="40" role="img" aria-label="推荐新技能">
+  <rect x="1" y="1" width="146" height="38" rx="11" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.2"/>
+  <g transform="translate(17, 12)" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round">
+    <circle cx="8" cy="8" r="6.5"/>
+    <line x1="8" y1="5" x2="8" y2="11"/>
+    <line x1="5" y1="8" x2="11" y2="8"/>
+  </g>
+  <text x="42" y="25" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#fef3c7">推荐新技能 ↗</text>
+</svg>
