@@ -923,6 +923,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) | 沉浸式滚动叙事网页设计 Agent Skill 与 Claude Code 插件（MIT，含 `.claude-plugin/marketplace.json`）：内置滚动视效设计工作流、参考规范与浏览器自检步骤，兼容 Claude Code / Codex；英文文档，适合为开源项目或 SaaS 产品打造高质感中文宣传落地页（6.7K⭐）|
 | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | 纯本地代码渲染的 16 款短视频动效 Claude Code Skills（MIT，含 `.claude-plugin/` 与 `install.sh`）：无需拍摄素材或剪辑软件，一行命令生成 PS2、Vox、Kurzgesagt、低多边形、地图路线、数据图表等 16 种风格竖屏动画；英文文档，全部在本地电脑渲染免视频 API 费，适合国内技术/科普短视频创作者（3.8K⭐）|
 | [bayshier/pixelfx-zh](https://github.com/bayshier/pixelfx-zh) 🇨🇳 | 🇨🇳 `patch-gg/pixelfx` 简体中文汉化版（MIT，含 `README.zh.md`、`.claude-plugin/` 与 `skills/pixelfx`）：内置 244 种代码实时生成的游戏像素特效（爆炸、闪电、魔法、连招等）并附 Claude Code 特效师 Skill，免费可商用，适合国内独立游戏开发者与像素美术创作者直接用中文描述生成可调参数特效（195⭐）|
+| [bump-tools-mcp](https://github.com/BumpIntoPresent/bump-tools-mcp) | 面向独立音乐人、音频/播客创作者与音频开发者的 8 个模块化 Agent Skills 与远程 Streamable HTTP MCP（MIT 许可，含 `skills/*/SKILL.md`、`.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/`，支持 `npx skills add BumpIntoPresent/bump-tools-mcp`）：接入 `tools.bump.fm` 的 36 款免费非 AI 音频与设备工具，覆盖母带与 LUFS 响度校验、封面规范检查、分轨预处理、混音修复、版税 CSV 审计、DJ/演出与吉他硬件调试，只需免费 Bump.fm 账号（OAuth 2.1），无付费结算门槛；英文文档，适合在 B 站 / 抖音 / 播客或海外发行流程中用 Agent 自动化音频质检与发行前核对的中文创作者（0⭐）|
 
 <p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/creative/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
