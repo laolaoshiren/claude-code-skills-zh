@@ -328,12 +328,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -344,9 +344,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#skills">精选目录分类</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录分类</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">💻 开发效率</span>
     </nav>
@@ -370,7 +370,7 @@
       <div class="hero-actions">
         <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (150 项)</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-开发效率" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
-        <a href="/#cat-dev" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+        <a href="/#cat-dev" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🏠 回到首页对应 Tab</a>
       </div>
     </header>
 
@@ -407,9 +407,9 @@
       <h2>🏗️ 研发团队推荐选型路线</h2>
       <p class="section-intro">不要一次性往项目里塞几十个插件导致上下文爆炸，推荐按阶段按需组合以下经验证资产：</p>
       <div class="grid-2">
-        <div class="info-box is-good"><h3>🔍 规格驱动与审查：先写契约再改代码</h3><p>想让 Agent 遵循「先澄清假设再动手」，可先读 <a href='/p/superpowers/'>obra/superpowers 详解页</a> 或本仓 <a href='/skills/zh-code-reviewer/'>zh-code-reviewer</a>；跨静态规则 + LLM 的行级审查可参考阿里开源 <a href='/p/open-code-review/'>open-code-review</a>。</p></div>
-        <div class="info-box "><h3>🎨 前端去 AI 味：告别千篇一律紫蓝渐变</h3><p>针对前端界面总是浓浓 AI 模板感的问题，推荐首选 <a href='/p/impeccable/'>pbakaus/impeccable 详解页</a>（116.5K⭐，24 条修正指令 + 62 条规则，兼容 Trae/DSH/Qoder），以及 <code>taste-skill</code>（121.3K⭐）、<code>huashu-design</code>（30.9K⭐）。</p></div>
-        <div class="info-box "><h3>🛡️ 装第三方技能前先做供应链体检</h3><p>在引入陌生社区 Skill 或 npm 包前，可用 <code>skillhawk</code> 扫描 <code>SKILL.md</code> 中的隐藏提示注入与危险命令，用 <code>npmscan-mcp-plugin</code> 检查恶意包名仿冒，或用本仓 <a href='/skills/dep-auditor/'>dep-auditor</a> / <a href='/skills/security-audit/'>security-audit</a> 审计本地依赖。</p></div>
+        <div class="info-box is-good"><h3>🔍 规格驱动与审查：先写契约再改代码</h3><p>想让 Agent 遵循「先澄清假设再动手」，可先读 <a href='/p/superpowers/' target="_blank" rel="noopener noreferrer">obra/superpowers 详解页</a> 或本仓 <a href='/skills/zh-code-reviewer/' target="_blank" rel="noopener noreferrer">zh-code-reviewer</a>；跨静态规则 + LLM 的行级审查可参考阿里开源 <a href='/p/open-code-review/' target="_blank" rel="noopener noreferrer">open-code-review</a>。</p></div>
+        <div class="info-box "><h3>🎨 前端去 AI 味：告别千篇一律紫蓝渐变</h3><p>针对前端界面总是浓浓 AI 模板感的问题，推荐首选 <a href='/p/impeccable/' target="_blank" rel="noopener noreferrer">pbakaus/impeccable 详解页</a>（116.5K⭐，24 条修正指令 + 62 条规则，兼容 Trae/DSH/Qoder），以及 <code>taste-skill</code>（121.3K⭐）、<code>huashu-design</code>（30.9K⭐）。</p></div>
+        <div class="info-box "><h3>🛡️ 装第三方技能前先做供应链体检</h3><p>在引入陌生社区 Skill 或 npm 包前，可用 <code>skillhawk</code> 扫描 <code>SKILL.md</code> 中的隐藏提示注入与危险命令，用 <code>npmscan-mcp-plugin</code> 检查恶意包名仿冒，或用本仓 <a href='/skills/dep-auditor/' target="_blank" rel="noopener noreferrer">dep-auditor</a> / <a href='/skills/security-audit/' target="_blank" rel="noopener noreferrer">security-audit</a> 审计本地依赖。</p></div>
         <div class="info-box "><h3>☁️ 优先认准官方维护的生态 Skills</h3><p>使用 Supabase、Prisma、PlanetScale、Microsoft Azure/.NET、Sentry、NVIDIA CUDA 或 Hugging Face 时，直接安装各厂商官方 Skills 仓（本页「☁️ 官方技术栈」筛选直达），API 与最佳安全实践准确度远高于来路不明的社区 Prompt。</p></div>
       </div>
     </section>
@@ -456,7 +456,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
 
     <section class="section-card" id="boundaries">
       <h2>🛡️ 使用边界、许可与安全提醒</h2>
-      <div class="callout callout-red"><div class="callout-title">🚨 生产数据库、逆向与红队工具严格授权红线</div><ul class="prose-list"><li><strong>生产变更必须分环境验证</strong>：<code>planetscale/skills</code>、<code>supabase/agent-skills</code> 与本仓 <a href='/skills/db-migrator/'>db-migrator</a> 均要求先在 staging 验证并备好回滚脚本，严禁 Agent 未经确认直接操作生产库或 RLS 策略。</li><li><strong>安全与逆向工具仅限授权目标</strong>：<code>trailofbits/skills</code>、<code>Anthropic-Cybersecurity-Skills</code>、<code>morluto/rea</code>、<code>Claude-BugHunter</code> 等双用途能力仅限自有系统、CTF 或已获明确书面授权的环境使用，且项目不提供任何商业反编译工具授权。</li></ul></div>
+      <div class="callout callout-red"><div class="callout-title">🚨 生产数据库、逆向与红队工具严格授权红线</div><ul class="prose-list"><li><strong>生产变更必须分环境验证</strong>：<code>planetscale/skills</code>、<code>supabase/agent-skills</code> 与本仓 <a href='/skills/db-migrator/' target="_blank" rel="noopener noreferrer">db-migrator</a> 均要求先在 staging 验证并备好回滚脚本，严禁 Agent 未经确认直接操作生产库或 RLS 策略。</li><li><strong>安全与逆向工具仅限授权目标</strong>：<code>trailofbits/skills</code>、<code>Anthropic-Cybersecurity-Skills</code>、<code>morluto/rea</code>、<code>Claude-BugHunter</code> 等双用途能力仅限自有系统、CTF 或已获明确书面授权的环境使用，且项目不提供任何商业反编译工具授权。</li></ul></div>
       <div class="callout callout-amber"><div class="callout-title">⚠️ 外部遥测、云端录制与脚本审阅提示</div><ul class="prose-list"><li><strong>云端数据外发边界</strong>：<code>microsoft/skill-recorder</code> 会将窗口标题与截图发送至 GitHub 云端（切勿录制密码/Token）；<code>driftlint --llm</code> 与 <code>npmscan-mcp-plugin</code> 会把相关上下文或依赖清单发送至对应服务端。</li><li><strong>安装脚本先审后跑</strong>：对于要求 <code>irm ... | iex</code> 或下载外部二进制的安装路径（如 <code>archcore</code>），执行前请先下载并审阅脚本内容。</li></ul></div>
     </section>
 
@@ -467,16 +467,16 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         <article class="faq-item"><h3>Q2：同时安装了 superpowers、everything-claude-code 和其他技能会冲突吗？</h3><p>会增加 token 消耗和指令冲突风险。如果只是用单一能力，建议用 <code>npx skills add ... --skill &lt;name&gt;</code> 按需单装；如果要管理大量跨工具（Claude Code / Cursor / Codex）技能，可以用 <code>vercel-labs/skills</code>、<code>xingkongliang/skills-manager</code> 或 <code>farion1231/cc-switch</code> 统一隔离切换。</p></article>
         <article class="faq-item"><h3>Q3：如何在安装第三方开发 Skill 前防止隐藏的 Prompt Injection 或恶意命令？</h3><p>先在独立分支或只读环境检查其 <code>SKILL.md</code> 与附带脚本，也可以先跑一次 <code>skillhawk</code> 或 <code>NVIDIA/SkillSpector</code> 静态扫描；对于英文技能，先用本仓 <code>skill-translator</code> 做一次安全与 Windows 兼容性预检后再投入日常使用。</p></article>
         <article class="faq-item"><h3>Q4：Windows PowerShell 5.1+ 和 WSL2 下使用这些开发技能有什么坑？</h3><p>常见坑包括：Unix shell 的 <code>&amp;&amp;</code> 串联命令在 PowerShell 5.1 会报错、<code>/tmp</code> 硬编码路径失效、以及 Windows 控制台默认 GBK/CP936 导致输出乱码。本仓原创技能和推荐的跨平台工具（如 <code>open-code-review</code>、<code>impeccable</code>）均已重点标注或适配 Windows 环境。</p></article>
-        <article class="faq-item"><h3>Q5：「架构图与代码库理解」类技能（archify / archflow / cartographer）怎么选？</h3><p>想直接生成可缩放交互的 HTML 架构文档页面可先看 <a href='/p/archify/'>tt-a1i/archify 详解页</a>（99.7K+⭐）；需要生成专业 SVG/PNG 或 draw.io 图表可选 <code>fireworks-tech-graph</code> / <code>drawio-skill</code>；若只想要轻量只读的带注释项目目录树，本仓原创 <a href='/skills/ds-mapper/'>ds-mapper</a> 开箱即用。</p></article>
+        <article class="faq-item"><h3>Q5：「架构图与代码库理解」类技能（archify / archflow / cartographer）怎么选？</h3><p>想直接生成可缩放交互的 HTML 架构文档页面可先看 <a href='/p/archify/' target="_blank" rel="noopener noreferrer">tt-a1i/archify 详解页</a>（99.7K+⭐）；需要生成专业 SVG/PNG 或 draw.io 图表可选 <code>fireworks-tech-graph</code> / <code>drawio-skill</code>；若只想要轻量只读的带注释项目目录树，本仓原创 <a href='/skills/ds-mapper/' target="_blank" rel="noopener noreferrer">ds-mapper</a> 开箱即用。</p></article>
       </div>
     </section>
 
     <section class="section-card">
       <h2>🔗 相关分类与精选详解</h2>
       <div class="related-grid">
-        <a class="related-card" href="/p/impeccable/"><div><span class="related-tag">✨ 反 AI 味设计 · 116.5K+ ⭐</span><h3>pbakaus/impeccable</h3><p>24 条设计指令 + 62 条反 AI 味检测规则，支持 Trae/DSH/Qoder。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/p/open-code-review/"><div><span class="related-tag">🛡️ 混合代码审查 · 56.1K+ ⭐</span><h3>alibaba/open-code-review</h3><p>确定性静态分析 + LLM 行级审查，减少纯大模型评审幻觉。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/p/superpowers/"><div><span class="related-tag">🦸 Agentic 工程 · 326K+ ⭐</span><h3>obra/superpowers</h3><p>五阶段软件工程流水线、15 核心技能与 15+ 客户端安装指南。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/impeccable/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">✨ 反 AI 味设计 · 116.5K+ ⭐</span><h3>pbakaus/impeccable</h3><p>24 条设计指令 + 62 条反 AI 味检测规则，支持 Trae/DSH/Qoder。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/open-code-review/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🛡️ 混合代码审查 · 56.1K+ ⭐</span><h3>alibaba/open-code-review</h3><p>确定性静态分析 + LLM 行级审查，减少纯大模型评审幻觉。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/superpowers/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🦸 Agentic 工程 · 326K+ ⭐</span><h3>obra/superpowers</h3><p>五阶段软件工程流水线、15 核心技能与 15+ 客户端安装指南。</p></div><span class="related-go">前往查看 →</span></a>
       </div>
     </section>
 
@@ -490,7 +490,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -500,15 +500,15 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">🏆 热门高潜</a>
-    <a href="/c/platform/">📣 平台运营</a>
-    <a href="/c/dev/">💻 开发效率</a>
-    <a href="/c/creative/">🎨 内容创作</a>
-    <a href="/c/academic/">🔬 学术科研</a>
-    <a href="/c/agent/">🤖 AI Agent</a>
-    <a href="/c/finance/">💰 金融商业</a>
-    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门高潜</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
@@ -660,6 +660,8 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         var dLink = document.createElement('a');
         dLink.className = 'cat-detail-btn';
         dLink.href = item.detailUrl;
+        dLink.target = '_blank';
+        dLink.rel = 'noopener noreferrer';
         dLink.textContent = '📖 中文详解';
         links.appendChild(dLink);
       }

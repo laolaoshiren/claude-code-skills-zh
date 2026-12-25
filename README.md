@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://claude-skills.bt199.com">
+<a href="https://claude-skills.bt199.com" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme-hero-light.svg">
@@ -17,10 +17,10 @@
 [![Website](https://img.shields.io/badge/website-claude--skills.bt199.com-6c5ce7.svg)](https://claude-skills.bt199.com)
 
 <p>
-  <a href="https://claude-skills.bt199.com"><img src="docs/assets/btn-website.svg" alt="前往官网跨分类实时搜索" height="38"></a>
+  <a href="https://claude-skills.bt199.com" target="_blank" rel="noopener noreferrer"><img src="docs/assets/btn-website.svg" alt="前往官网跨分类实时搜索" height="38"></a>
   <a href="#quick-start"><img src="docs/assets/btn-install.svg" alt="30 秒快速安装" height="38"></a>
   <a href="#original-skills"><img src="docs/assets/btn-original.svg" alt="原创中文技能" height="38"></a>
-  <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=skill_submission.yml"><img src="docs/assets/btn-submit.svg" alt="推荐新技能" height="38"></a>
+  <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=skill_submission.yml" target="_blank" rel="noopener noreferrer"><img src="docs/assets/btn-submit.svg" alt="推荐新技能" height="38"></a>
 </p>
 
 </div>
@@ -39,17 +39,17 @@
     <td width="50%" valign="top">
       <strong>🌱 刚装好 Claude Code，第一天先装啥</strong><br/>
       <sub>直接装本仓起步三件套，立刻拥有中文审查、防瞎改与省 Token 能力：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/skills/zh-code-reviewer/"><strong>中文代码审查</strong></a> <code>zh-code-reviewer</code> · 只读分级定位行号<br/>
-      · <a href="https://claude-skills.bt199.com/skills/zh-anti-overengineering/"><strong>防过度工程纪律</strong></a> <code>zh-anti-overengineering</code> · 守住最小改动<br/>
-      · <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/"><strong>中文极简省 Token</strong></a> <code>zh-concise-mode</code> · 砍废话不删代码<br/>
+      · <a href="https://claude-skills.bt199.com/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer"><strong>中文代码审查</strong></a> <code>zh-code-reviewer</code> · 只读分级定位行号<br/>
+      · <a href="https://claude-skills.bt199.com/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer"><strong>防过度工程纪律</strong></a> <code>zh-anti-overengineering</code> · 守住最小改动<br/>
+      · <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><strong>中文极简省 Token</strong></a> <code>zh-concise-mode</code> · 砍废话不删代码<br/>
       <a href="#quick-start">⚡ 去复制 2 行一键安装 ↓</a>
     </td>
     <td width="50%" valign="top">
       <strong>🌐 想用海外高星技能，但不想啃英文</strong><br/>
       <sub>优先装社区同步汉化版，或用本仓无损汉化工具顺手做安全体检：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/skills/skill-translator/"><strong>英文 Skill 汉化体检</strong></a> <code>skill-translator</code> · 转中文触发版<br/>
-      · <a href="https://claude-skills.bt199.com/p/mattpocock-skills/"><strong>TS 工程技能（含中文版）</strong></a> <code>mattpocock/skills</code><br/>
-      · <a href="https://claude-skills.bt199.com/p/superpowers/"><strong>Agent 协作方法论（含汉化）</strong></a> <code>superpowers</code><br/>
+      · <a href="https://claude-skills.bt199.com/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><strong>英文 Skill 汉化体检</strong></a> <code>skill-translator</code> · 转中文触发版<br/>
+      · <a href="https://claude-skills.bt199.com/p/mattpocock-skills/" target="_blank" rel="noopener noreferrer"><strong>TS 工程技能（含中文版）</strong></a> <code>mattpocock/skills</code><br/>
+      · <a href="https://claude-skills.bt199.com/p/superpowers/" target="_blank" rel="noopener noreferrer"><strong>Agent 协作方法论（含汉化）</strong></a> <code>superpowers</code><br/>
       <a href="#cat-chinese">🌏 直达中文专属（默认展开）↓</a>
     </td>
   </tr>
@@ -57,36 +57,36 @@
     <td width="50%" valign="top">
       <strong>💸 Token 账单飙升 / AI 越改越乱</strong><br/>
       <sub>先用规则收紧输出与需求规格，再给长会话补齐上下文记忆：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/"><strong>中文极简省 Token</strong></a> / <a href="https://claude-skills.bt199.com/p/caveman/"><strong>英文压缩术</strong></a> <code>caveman</code><br/>
-      · <a href="https://claude-skills.bt199.com/p/spec-kit/"><strong>GitHub 规格驱动开发</strong></a> <code>spec-kit</code> · 先定规格再编码<br/>
-      · <a href="https://claude-skills.bt199.com/p/openviking/"><strong>火山引擎上下文库</strong></a> <code>OpenViking</code> · 长会话防失忆<br/>
+      · <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><strong>中文极简省 Token</strong></a> / <a href="https://claude-skills.bt199.com/p/caveman/" target="_blank" rel="noopener noreferrer"><strong>英文压缩术</strong></a> <code>caveman</code><br/>
+      · <a href="https://claude-skills.bt199.com/p/spec-kit/" target="_blank" rel="noopener noreferrer"><strong>GitHub 规格驱动开发</strong></a> <code>spec-kit</code> · 先定规格再编码<br/>
+      · <a href="https://claude-skills.bt199.com/p/openviking/" target="_blank" rel="noopener noreferrer"><strong>火山引擎上下文库</strong></a> <code>OpenViking</code> · 长会话防失忆<br/>
       <a href="#guides">📖 看顶流中文实战指南 ↓</a>
     </td>
     <td width="50%" valign="top">
       <strong>📱 公众号 / 小红书 / 飞书办公自动化</strong><br/>
       <sub>覆盖排版配图、草稿箱上传、飞书多维表格与小红书运营工作流：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/p/baoyu-skills/"><strong>宝玉 22 个自媒体技能</strong></a> <code>baoyu-skills</code> · 排版与配图<br/>
-      · <a href="https://claude-skills.bt199.com/p/larksuite-cli/"><strong>飞书官方 CLI 与技能</strong></a> <code>larksuite/cli</code> · 200+ 办公命令<br/>
-      · <a href="https://claude-skills.bt199.com/p/xiaohongshu-mcp/"><strong>小红书运营 MCP</strong></a> <code>xiaohongshu-mcp</code> · 检索与发布<br/>
-      <a href="https://claude-skills.bt199.com/c/platform/">📣 去官网按平台筛选 ↗</a>
+      · <a href="https://claude-skills.bt199.com/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><strong>宝玉 22 个自媒体技能</strong></a> <code>baoyu-skills</code> · 排版与配图<br/>
+      · <a href="https://claude-skills.bt199.com/p/larksuite-cli/" target="_blank" rel="noopener noreferrer"><strong>飞书官方 CLI 与技能</strong></a> <code>larksuite/cli</code> · 200+ 办公命令<br/>
+      · <a href="https://claude-skills.bt199.com/p/xiaohongshu-mcp/" target="_blank" rel="noopener noreferrer"><strong>小红书运营 MCP</strong></a> <code>xiaohongshu-mcp</code> · 检索与发布<br/>
+      <a href="https://claude-skills.bt199.com/c/platform/" target="_blank" rel="noopener noreferrer">📣 去官网按平台筛选 ↗</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong>🎨 前端界面 AI 味太重、动效呆板</strong><br/>
       <sub>用成熟品牌设计系统与反套路评审规则约束 AI 审美：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/p/impeccable/"><strong>24 条前端去 AI 味指令</strong></a> <code>impeccable</code><br/>
-      · <a href="https://claude-skills.bt199.com/p/open-design/"><strong>151 套品牌设计系统</strong></a> <code>OpenDesign</code><br/>
+      · <a href="https://claude-skills.bt199.com/p/impeccable/" target="_blank" rel="noopener noreferrer"><strong>24 条前端去 AI 味指令</strong></a> <code>impeccable</code><br/>
+      · <a href="https://claude-skills.bt199.com/p/open-design/" target="_blank" rel="noopener noreferrer"><strong>151 套品牌设计系统</strong></a> <code>OpenDesign</code><br/>
       · <a href="#cat-star"><strong>高完成度交互动效库</strong></a> <code>emilkowalski/skills</code>（68K⭐）<br/>
-      <a href="https://claude-skills.bt199.com/c/creative/">🎨 去官网看设计/视频专题 ↗</a>
+      <a href="https://claude-skills.bt199.com/c/creative/" target="_blank" rel="noopener noreferrer">🎨 去官网看设计/视频专题 ↗</a>
     </td>
     <td width="50%" valign="top">
       <strong>🕸️ 接手陌生大仓库，先摸清架构再动手</strong><br/>
       <sub>先只读生成带注释目录树与交互架构图，避免盲改线上代码：</sub><br/>
-      · <a href="https://claude-skills.bt199.com/p/archify/"><strong>交互式 HTML 架构图</strong></a> <code>archify</code> · 可缩放评审<br/>
-      · <a href="https://claude-skills.bt199.com/skills/ds-mapper/"><strong>项目目录结构地图</strong></a> <code>ds-mapper</code> · 只读带注释目录树<br/>
-      · <a href="https://claude-skills.bt199.com/p/open-code-review/"><strong>阿里静态 + AI 混合审查</strong></a> <code>open-code-review</code><br/>
-      <a href="https://claude-skills.bt199.com/c/dev/">💻 去官网按工程子场景筛选 ↗</a>
+      · <a href="https://claude-skills.bt199.com/p/archify/" target="_blank" rel="noopener noreferrer"><strong>交互式 HTML 架构图</strong></a> <code>archify</code> · 可缩放评审<br/>
+      · <a href="https://claude-skills.bt199.com/skills/ds-mapper/" target="_blank" rel="noopener noreferrer"><strong>项目目录结构地图</strong></a> <code>ds-mapper</code> · 只读带注释目录树<br/>
+      · <a href="https://claude-skills.bt199.com/p/open-code-review/" target="_blank" rel="noopener noreferrer"><strong>阿里静态 + AI 混合审查</strong></a> <code>open-code-review</code><br/>
+      <a href="https://claude-skills.bt199.com/c/dev/" target="_blank" rel="noopener noreferrer">💻 去官网按工程子场景筛选 ↗</a>
     </td>
   </tr>
 </table>
@@ -165,44 +165,44 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>✂️ <a href="skills/zh-concise-mode/">中文极简省 Token</a></strong> &nbsp;<code>zh-concise-mode</code> <sup>🆕</sup><br/>
+      <strong>✂️ <a href="skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">中文极简省 Token</a></strong> &nbsp;<code>zh-concise-mode</code> <sup>🆕</sup><br/>
       <sub>中文三档省 Token / 反废话模式，严锁代码块、命令、报错原文与安全警告不被压缩。</sub><br/>
       <sub>💬 试着问：<code>/concise L2 排查这个报错</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/">📖 中文详解 ↗</a> · <a href="skills/zh-concise-mode/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/zh-concise-mode/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
     <td width="50%" valign="top">
-      <strong>🎯 <a href="skills/zh-anti-overengineering/">防过度工程编码纪律</a></strong> &nbsp;<code>zh-anti-overengineering</code> <sup>🆕</sup><br/>
+      <strong>🎯 <a href="skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">防过度工程编码纪律</a></strong> &nbsp;<code>zh-anti-overengineering</code> <sup>🆕</sup><br/>
       <sub>动手前亮出假设、拒绝假想抽象、守住最小 Diff 边界并闭环验收。</sub><br/>
       <sub>💬 试着问：<code>按最小改动实现超时重试，别动无关代码</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/zh-anti-overengineering/">📖 中文详解 ↗</a> · <a href="skills/zh-anti-overengineering/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/zh-anti-overengineering/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🌐 <a href="skills/skill-translator/">英文 Skill 汉化体检</a></strong> &nbsp;<code>skill-translator</code> <sup>🆕</sup><br/>
+      <strong>🌐 <a href="skills/skill-translator/" target="_blank" rel="noopener noreferrer">英文 Skill 汉化体检</a></strong> &nbsp;<code>skill-translator</code> <sup>🆕</sup><br/>
       <sub>将任意高星英文 <code>SKILL.md</code> 无损转为自然中文触发版，先做安全与 Windows 预检。</sub><br/>
       <sub>💬 试着问：<code>把这份英文 SKILL.md 汉化并查 Windows 坑</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/skill-translator/">📖 中文详解 ↗</a> · <a href="skills/skill-translator/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/skill-translator/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/skill-translator/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
     <td width="50%" valign="top">
-      <strong>🔍 <a href="skills/zh-code-reviewer/">中文代码审查专家</a></strong> &nbsp;<code>zh-code-reviewer</code><br/>
+      <strong>🔍 <a href="skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">中文代码审查专家</a></strong> &nbsp;<code>zh-code-reviewer</code><br/>
       <sub>基于 <code>git diff</code> 的只读中文审查，按阻塞缺陷 / 重要改进 / 可选建议分级定位行号。</sub><br/>
       <sub>💬 试着问：<code>审查当前 git diff，重点看并发和边界条件</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/zh-code-reviewer/">📖 中文详解 ↗</a> · <a href="skills/zh-code-reviewer/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/zh-code-reviewer/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🎬 <a href="skills/ai-video-producer/">AI 视频制作流水线</a></strong> &nbsp;<code>ai-video-producer</code><br/>
+      <strong>🎬 <a href="skills/ai-video-producer/" target="_blank" rel="noopener noreferrer">AI 视频制作流水线</a></strong> &nbsp;<code>ai-video-producer</code><br/>
       <sub>八阶段 AI 视频流水线，内置中文口播语速、字幕断句、多平台尺寸与成本门禁。</sub><br/>
       <sub>💬 试着问：<code>帮我规划一条 60 秒抖音竖屏科普短片脚本</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/ai-video-producer/">📖 中文详解 ↗</a> · <a href="skills/ai-video-producer/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/ai-video-producer/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/ai-video-producer/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
     <td width="50%" valign="top">
-      <strong>📝 <a href="skills/zh-readme/">中文 README 生成器</a></strong> &nbsp;<code>zh-readme</code><br/>
+      <strong>📝 <a href="skills/zh-readme/" target="_blank" rel="noopener noreferrer">中文 README 生成器</a></strong> &nbsp;<code>zh-readme</code><br/>
       <sub>先读真实代码库再写更像人写的中文 README，不凭项目名编造功能、命令或配置键。</sub><br/>
       <sub>💬 试着问：<code>读完代码后帮我重写一份中文 README</code></sub><br/>
-      <a href="https://claude-skills.bt199.com/skills/zh-readme/">📖 中文详解 ↗</a> · <a href="skills/zh-readme/SKILL.md">源码</a>
+      <a href="https://claude-skills.bt199.com/skills/zh-readme/" target="_blank" rel="noopener noreferrer">📖 中文详解 ↗</a> · <a href="skills/zh-readme/SKILL.md" target="_blank" rel="noopener noreferrer">源码</a>
     </td>
   </tr>
 </table>
@@ -268,41 +268,41 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>🏛️ <a href="https://claude-skills.bt199.com/p/anthropics-skills/">Anthropic 官方技能范本 ↗</a></strong> &nbsp;<code>anthropics/skills</code><br/>
+      <strong>🏛️ <a href="https://claude-skills.bt199.com/p/anthropics-skills/" target="_blank" rel="noopener noreferrer">Anthropic 官方技能范本 ↗</a></strong> &nbsp;<code>anthropics/skills</code><br/>
       <sub>官方 19 项技能拆解、混合许可边界与按需单装 / 汉化命令生成器</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>🧑‍💻 <a href="https://claude-skills.bt199.com/p/mattpocock-skills/">TypeScript 工程技能与中文版 ↗</a></strong> &nbsp;<code>mattpocock/skills</code><br/>
+      <strong>🧑‍💻 <a href="https://claude-skills.bt199.com/p/mattpocock-skills/" target="_blank" rel="noopener noreferrer">TypeScript 工程技能与中文版 ↗</a></strong> &nbsp;<code>mattpocock/skills</code><br/>
       <sub>35 万星工程技能实战指南，一键切换英文原版与 6.9K⭐ 简体中文社区版</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🪨 <a href="https://claude-skills.bt199.com/p/caveman/">极限省 65% Token 压缩术 ↗</a></strong> &nbsp;<code>caveman</code><br/>
+      <strong>🪨 <a href="https://claude-skills.bt199.com/p/caveman/" target="_blank" rel="noopener noreferrer">极限省 65% Token 压缩术 ↗</a></strong> &nbsp;<code>caveman</code><br/>
       <sub>精简输出规则与实测基准，附中英文场景与 <code>zh-concise-mode</code> 选型对比</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>💫 <a href="https://claude-skills.bt199.com/p/spec-kit/">GitHub 官方规格驱动开发 ↗</a></strong> &nbsp;<code>github/spec-kit</code><br/>
+      <strong>💫 <a href="https://claude-skills.bt199.com/p/spec-kit/" target="_blank" rel="noopener noreferrer">GitHub 官方规格驱动开发 ↗</a></strong> &nbsp;<code>github/spec-kit</code><br/>
       <sub>先写规格再写代码：6 阶段交互式命令生成器（适配 5 款主流 Agent）</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🧑‍💼 <a href="https://claude-skills.bt199.com/p/gstack/">YC 总裁一人产品团队配置 ↗</a></strong> &nbsp;<code>garrytan/gstack</code><br/>
+      <strong>🧑‍💼 <a href="https://claude-skills.bt199.com/p/gstack/" target="_blank" rel="noopener noreferrer">YC 总裁一人产品团队配置 ↗</a></strong> &nbsp;<code>garrytan/gstack</code><br/>
       <sub>Garry Tan 全套角色分工实战：CEO / 设计 / 工程 / 测试模式切换指南</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>🧰 <a href="https://claude-skills.bt199.com/p/khazix-skills/">卡兹克 7 大中文实战技能 ↗</a></strong> &nbsp;<code>khazix-skills</code><br/>
+      <strong>🧰 <a href="https://claude-skills.bt199.com/p/khazix-skills/" target="_blank" rel="noopener noreferrer">卡兹克 7 大中文实战技能 ↗</a></strong> &nbsp;<code>khazix-skills</code><br/>
       <sub>多模型协作、热点追踪与中文写作 7 项拆解，附防重复按需单装生成器</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>✍️ <a href="https://claude-skills.bt199.com/p/baoyu-skills/">宝玉 22 个自媒体提效包 ↗</a></strong> &nbsp;<code>baoyu-skills</code><br/>
+      <strong>✍️ <a href="https://claude-skills.bt199.com/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">宝玉 22 个自媒体提效包 ↗</a></strong> &nbsp;<code>baoyu-skills</code><br/>
       <sub>公众号排版、小红书配图与信息图按需拆选实战，避开整包上下文臃肿</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>🦸 <a href="https://claude-skills.bt199.com/p/superpowers/">Agent 工程协作方法论 ↗</a></strong> &nbsp;<code>superpowers</code><br/>
+      <strong>🦸 <a href="https://claude-skills.bt199.com/p/superpowers/" target="_blank" rel="noopener noreferrer">Agent 工程协作方法论 ↗</a></strong> &nbsp;<code>superpowers</code><br/>
       <sub>34 万星工程工作流精读，与 <code>superpowers-zh</code> 中文汉化版上手路线</sub>
     </td>
   </tr>
@@ -342,48 +342,48 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
     <td width="50%" valign="top">
       <strong><a href="#cat-star">🏆 热门与高潜</a></strong> &nbsp;<code><!-- cat-count:star -->54<!-- /cat-count:star --> 项</code> <sup>新手必看</sup><br/>
       <sub>高星标杆、官方生态与中文王牌技能</sub><br/>
-      <a href="#cat-star">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/star/">官网交互筛选 ↗</a>
+      <a href="#cat-star">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/star/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
     <td width="50%" valign="top">
       <strong><a href="#cat-chinese">🌏 中文专属</a></strong> &nbsp;<code><!-- cat-count:chinese -->28<!-- /cat-count:chinese --> 项</code> <sup>默认展开</sup><br/>
       <sub>中文去 AI 味、数电票、电商方案、小程序与顶流汉化</sub><br/>
-      <a href="#cat-chinese">本页查看 ↓</a> · <a href="https://claude-skills.bt199.com/c/chinese/">官网交互筛选 ↗</a>
+      <a href="#cat-chinese">本页查看 ↓</a> · <a href="https://claude-skills.bt199.com/c/chinese/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong><a href="#cat-platform">📣 平台运营与自媒体</a></strong> &nbsp;<code><!-- cat-count:platform -->126<!-- /cat-count:platform --> 项</code> <sup>建议官网搜</sup><br/>
       <sub>公众号、小红书、抖音、飞书、企业微信、Notion 与搜索优化</sub><br/>
-      <a href="#cat-platform">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/platform/">官网交互筛选 ↗</a>
+      <a href="#cat-platform">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/platform/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
     <td width="50%" valign="top">
       <strong><a href="#cat-dev">💻 开发效率</a></strong> &nbsp;<code><!-- cat-count:dev -->150<!-- /cat-count:dev --> 项</code> <sup>建议官网搜</sup><br/>
       <sub>代码审查、UI 去 AI 味、安全审计、自动化测试与官方技术栈</sub><br/>
-      <a href="#cat-dev">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/dev/">官网交互筛选 ↗</a>
+      <a href="#cat-dev">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/dev/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong><a href="#cat-creative">🎨 内容创作</a></strong> &nbsp;<code><!-- cat-count:creative -->48<!-- /cat-count:creative --> 项</code><br/>
       <sub>代码做视频、交互动效、品牌设计系统、插画与知识卡片</sub><br/>
-      <a href="#cat-creative">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/creative/">官网交互筛选 ↗</a>
+      <a href="#cat-creative">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/creative/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
     <td width="50%" valign="top">
       <strong><a href="#cat-academic">🔬 学术科研</a></strong> &nbsp;<code><!-- cat-count:academic -->16<!-- /cat-count:academic --> 项</code><br/>
       <sub>文献综述、中文论文排版、期刊投稿规范、科研绘图与书本蒸馏</sub><br/>
-      <a href="#cat-academic">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/academic/">官网交互筛选 ↗</a>
+      <a href="#cat-academic">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/academic/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong><a href="#cat-agent">🤖 AI Agent</a></strong> &nbsp;<code><!-- cat-count:agent -->50<!-- /cat-count:agent --> 项</code><br/>
       <sub>多 Agent 编排、上下文工程、跨会话记忆、浏览器自动化与治理</sub><br/>
-      <a href="#cat-agent">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/agent/">官网交互筛选 ↗</a>
+      <a href="#cat-agent">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/agent/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
     <td width="50%" valign="top">
       <strong><a href="#cat-finance">💰 金融 / 商业</a></strong> &nbsp;<code><!-- cat-count:finance -->16<!-- /cat-count:finance --> 项</code><br/>
       <sub>A 股财报排雷、行业投研、商业诊断、市场增长与只读行情</sub><br/>
-      <a href="#cat-finance">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/finance/">官网交互筛选 ↗</a>
+      <a href="#cat-finance">本页展开 ↓</a> · <a href="https://claude-skills.bt199.com/c/finance/" target="_blank" rel="noopener noreferrer">官网交互筛选 ↗</a>
     </td>
   </tr>
 </table>
@@ -400,11 +400,17 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 <a id="cat-star"></a>
 ### 🏆 热门与高潜技能
 
-<sub>高星标杆 · 官方生态 · 新手优先逛这里</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/star/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选热门与高潜技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：高星标杆 · 官方生态 · 新手优先逛这里<br/>
+      <sub>🔥 代表：<a href="https://claude-skills.bt199.com/p/superpowers/" target="_blank" rel="noopener noreferrer">superpowers</a> · <a href="https://claude-skills.bt199.com/p/anthropics-skills/" target="_blank" rel="noopener noreferrer">anthropics/skills</a> · <a href="https://claude-skills.bt199.com/p/mattpocock-skills/" target="_blank" rel="noopener noreferrer">mattpocock/skills</a> · <a href="https://claude-skills.bt199.com/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">baoyu-skills</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/star/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选热门与高潜技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:star -->54<!-- /cat-count:star --> 项收录</strong></summary>
@@ -466,26 +472,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 🎨 Sonner / Vaul 作者 Emil Kowalski 开源的 23 个前端交互与动效工程 Skills（MIT，含 `.claude-plugin/` 与性能/UI 速查表）：覆盖动画编排、布局抖动修复、Apple 风格细节与无障碍打磨；英文文档，适合想让 AI 写出高完成度 React / CSS 动效而非呆板页面的中文前端工程师 | 68K+ |
 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | 📦 开源 Claude Code 组件注册表与 CLI（MIT）：集中检索并安装 Agents、Commands、Skills、Hooks、MCP 与配置模板；英文文档，适合想按技术栈快速搭好整套 Claude Code 开发环境骨架的中文开发者参考与按需挑选 | 35.2K+ |
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/star/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/star/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-chinese"></a>
 ### 🌏 中文专属
 
-<sub>中文去 AI 味 · 数电票 · 电商方案 · 微信小程序 · 顶流汉化</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/chinese/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选中文专属技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：中文去 AI 味 · 数电票 · 电商方案 · 微信小程序 · 顶流汉化<br/>
+      <sub>🔥 代表：<a href="https://github.com/op7418/Humanizer-zh" target="_blank" rel="noopener noreferrer">Humanizer-zh</a> · <a href="https://github.com/vinvcn/mattpocock-skills-zh-CN" target="_blank" rel="noopener noreferrer">mattpocock 中文版</a> · <a href="https://claude-skills.bt199.com/p/ecommerce-visual-copywriting/" target="_blank" rel="noopener noreferrer">电商视觉全案</a> · <a href="https://github.com/zidongliu11-web/china-ops-skills" target="_blank" rel="noopener noreferrer">数电票 / 企微办公</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/chinese/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选中文专属技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details open>
 <summary><strong>全部 <!-- cat-count:chinese -->28<!-- /cat-count:chinese --> 项收录</strong> &nbsp;<sup>默认展开</sup></summary>
@@ -521,26 +525,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [HowToGetAlong](https://github.com/yuzhang-zhong/HowToGetAlong) 🇨🇳 | 🇨🇳 《高性价比关系指南》中文人际沟通查阅 Skill 与离线手册（代码与 Skill 为 MIT、18 章 274 条正文为 CC BY 4.0，含简体中文 `README.zh-CN.md`、`skills/relationship-guide/SKILL.md`、`.claude-plugin/` 与 `.cursor-plugin/`）：按 A/B/C 证据等级与行动成本检索冲突暂停、职场划界、亲友借钱与催婚等中文语境建议并标注章节出处，遇危急情况优先提示 `110` / `12356` 等国内求助渠道，纯本地离线查阅免账号；仓库注明种子版人工文献复核仍在进行，不替代心理咨询、诊疗或法律意见（12⭐）|
 | [vinvcn/mattpocock-skills-zh-CN](https://github.com/vinvcn/mattpocock-skills-zh-CN) 🇨🇳 | 🇨🇳 35 万星顶流工程技能库 `mattpocock/skills` 的第三方简体中文本地化版（MIT，非官方）：人工逐次审核更新、定期同步上游并附完整术语表 `TRANSLATION-GLOSSARY.md` 与 `.claude-plugin/`，覆盖工程、效率与 TypeScript 实战技能，支持 Claude Code / Codex / DeepSeek Harness；适合不想啃英文原版的中文全栈与前端开发者直接上手（6.9K⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/chinese/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/chinese/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-platform"></a>
 ### 📣 平台运营与自媒体
 
-<sub>公众号 · 小红书 · 抖音 · 飞书 · 企业微信 · Notion · 搜索优化</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/platform/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选平台运营与自媒体技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：公众号 · 小红书 · 抖音 · 飞书 · 企业微信 · Notion · 搜索优化<br/>
+      <sub>🔥 代表：<a href="https://claude-skills.bt199.com/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">baoyu-skills</a> · <a href="https://claude-skills.bt199.com/p/larksuite-cli/" target="_blank" rel="noopener noreferrer">larksuite/cli</a> · <a href="https://claude-skills.bt199.com/p/xiaohongshu-mcp/" target="_blank" rel="noopener noreferrer">xiaohongshu-mcp</a> · <a href="https://claude-skills.bt199.com/p/agent-reach/" target="_blank" rel="noopener noreferrer">Agent-Reach</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/platform/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选平台运营与自媒体技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:platform -->126<!-- /cat-count:platform --> 项收录</strong></summary>
@@ -674,26 +676,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [wechat-radar](https://github.com/cathyzhang0905/wechat-radar) 🇨🇳 | 🇨🇳 AI 微信公众号智能日报（技能版 + 定时推送完整应用，MIT 许可，全中文 README）：技能版（`skills/wechat-radar/`）仅需 Python 3.8+ 标准库与当前 Agent 完成抓新、去重与评分日报；完整应用支持定时推送至飞书 / 钉钉 / 企微 / Bark / Server酱 等渠道并接入 DeepSeek / 通义千问 / 智谱 / Ollama；需使用本人公众号（个人订阅号即可）本地扫码登录，调用公众号后台搜索而非官方公开接口，需控制抓取频率并定期重登（13⭐）|
 | [wechat-official-account-ops-skill](https://github.com/oaze-aigc/wechat-official-account-ops-skill) 🇨🇳 | 🇨🇳 微信公众号全链路运营 Skill 与排版模板（MIT 许可，全中文 README、`SKILL.md`、`templates/` 与复盘指南）：覆盖热点选题、原创解读骨架、授权真实照片来源标注、报纸感排版、草稿箱堆积治理与定时群发 SOP，适合中文个人/企业公众号运营者规范日更流程；自动接管登录态与定时群发依赖 Muse 运行环境（无 Muse 时可作流程与模板参考），需本人公众号管理员扫码登录及发表确认，不绕过微信验证且保留 AI 声明（75⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/platform/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/platform/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-dev"></a>
 ### 💻 开发效率
 
-<sub>代码审查 · UI 去 AI 味 · 安全审计 · 自动化测试 · 官方技术栈</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选开发效率技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：代码审查 · UI 去 AI 味 · 安全审计 · 自动化测试 · 官方技术栈<br/>
+      <sub>🔥 代表：<a href="https://claude-skills.bt199.com/p/impeccable/" target="_blank" rel="noopener noreferrer">impeccable</a> · <a href="https://claude-skills.bt199.com/p/open-code-review/" target="_blank" rel="noopener noreferrer">open-code-review</a> · <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">ui-ux-pro-max</a> · <a href="https://github.com/android/skills" target="_blank" rel="noopener noreferrer">android/skills</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/dev/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选开发效率技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:dev -->150<!-- /cat-count:dev --> 项收录</strong></summary>
@@ -851,26 +851,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 界面工程与视觉打磨 Agent Skills 套件（MIT，含 `.claude-plugin/` 与 17 个 `skills/`）：覆盖排版、配色、布局、动效、无障碍与界面文案评审（`better-ui` / `better-layout` / `better-motion` / `better-accessibility`），支持 Claude Code / Codex / OpenCode；英文文档，适合缺专职设计师的中文前端与全栈工程师提升产品界面完成度（14.6K⭐）|
 | [android/skills](https://github.com/android/skills) | Google Android 官方 Agent Skills（Apache-2.0，含 `.claude-plugin/` 与 `.codex-plugin/`）：围绕 `developer.android.com` 官方最佳实践提供 Jetpack Compose、Camera、Media、Device AI、Build System、DevTools 与迁移等模块化技能；英文文档，适合国内 Android 研发团队避免 Agent 输出过时 XML 或废弃 API 写法（11.2K⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/dev/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/dev/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-creative"></a>
 ### 🎨 内容创作
 
-<sub>代码做视频 · 交互动效 · 品牌设计系统 · 插画 · 知识卡片</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/creative/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选内容创作技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：代码做视频 · 交互动效 · 品牌设计系统 · 插画 · 知识卡片<br/>
+      <sub>🔥 代表：<a href="https://claude-skills.bt199.com/p/open-design/" target="_blank" rel="noopener noreferrer">OpenDesign</a> · <a href="https://claude-skills.bt199.com/p/hyperframes/" target="_blank" rel="noopener noreferrer">hyperframes</a> · <a href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener noreferrer">openmontage</a> · <a href="https://github.com/KKKKhazix/human-writing" target="_blank" rel="noopener noreferrer">human-writing</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/creative/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选内容创作技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:creative -->48<!-- /cat-count:creative --> 项收录</strong></summary>
@@ -926,26 +924,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | 纯本地代码渲染的 16 款短视频动效 Claude Code Skills（MIT，含 `.claude-plugin/` 与 `install.sh`）：无需拍摄素材或剪辑软件，一行命令生成 PS2、Vox、Kurzgesagt、低多边形、地图路线、数据图表等 16 种风格竖屏动画；英文文档，全部在本地电脑渲染免视频 API 费，适合国内技术/科普短视频创作者（3.8K⭐）|
 | [bayshier/pixelfx-zh](https://github.com/bayshier/pixelfx-zh) 🇨🇳 | 🇨🇳 `patch-gg/pixelfx` 简体中文汉化版（MIT，含 `README.zh.md`、`.claude-plugin/` 与 `skills/pixelfx`）：内置 244 种代码实时生成的游戏像素特效（爆炸、闪电、魔法、连招等）并附 Claude Code 特效师 Skill，免费可商用，适合国内独立游戏开发者与像素美术创作者直接用中文描述生成可调参数特效（195⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/creative/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/creative/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-academic"></a>
 ### 🔬 学术科研
 
-<sub>文献综述 · 中文论文排版 · 期刊投稿规范 · 科研绘图 · 书本蒸馏</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/academic/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选学术科研技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：文献综述 · 中文论文排版 · 期刊投稿规范 · 科研绘图 · 书本蒸馏<br/>
+      <sub>🔥 代表：<a href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener noreferrer">academic-research-skills</a> · <a href="https://github.com/virgiliojr94/book-to-skill" target="_blank" rel="noopener noreferrer">book-to-skill</a> · <a href="https://github.com/Gostyan/docx-skill-4-cn-paper" target="_blank" rel="noopener noreferrer">中文论文排版</a> · <a href="https://github.com/brycewang-stanford/Awesome-Journal-Skills" target="_blank" rel="noopener noreferrer">期刊投稿包</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/academic/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选学术科研技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:academic -->16<!-- /cat-count:academic --> 项收录</strong></summary>
@@ -969,26 +965,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [yuzhang-style-notion](https://github.com/yuzhang-zhong/yuzhang-style-notion) 🇨🇳 | 🇨🇳 论文精读与多篇文献综述 Notion 笔记整理 Skill（MIT 许可，全中文 README、示例与 `SKILL.md`，支持 Claude Code / Codex / Cursor / Copilot）：以问题拆节、原图紧贴论断并强制保留实验指标分母、测试划分、基线与论文版本，附 PDF 裁图脚本（需 PyMuPDF）；可先离线输出 Markdown 样章，实际写入 Notion 需宿主连接 Notion MCP 并获目标页授权（0⭐）|
 | [Gostyan/docx-skill-4-cn-paper](https://github.com/Gostyan/docx-skill-4-cn-paper) 🇨🇳 | 🇨🇳 面向中文高校课程论文、数学建模竞赛与毕业论文的 Word（`.docx`）排版格式 Skill（MIT，全中文 README 与 `docx-editor-cn` 技能目录）：让编码 Agent 按中文学术论文常见格式规范撰写或将 Markdown 转为合规 Word 文档，适合国内高校学生与科研人员减少调页眉、字体与目录格式的返工；需本地 Node.js 环境，提交前仍应按本校模板细则终检（527⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/academic/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/academic/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-agent"></a>
 ### 🤖 AI Agent
 
-<sub>多 Agent 编排 · 上下文工程 · 长期记忆 · 浏览器控制 · 技能治理</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选 AI Agent 技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：多 Agent 编排 · 上下文工程 · 长期记忆 · 浏览器控制 · 技能治理<br/>
+      <sub>🔥 代表：<a href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use</a> · <a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener noreferrer">ruflo</a> · <a href="https://github.com/agentskills/agentskills" target="_blank" rel="noopener noreferrer">agentskills 规范</a> · <a href="https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering" target="_blank" rel="noopener noreferrer">上下文工程技能集</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/agent/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选 AI Agent 技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:agent -->50<!-- /cat-count:agent --> 项收录</strong></summary>
@@ -1046,26 +1040,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [agentskills/agentskills](https://github.com/agentskills/agentskills) | Agent Skills 开放格式官方规范与文档仓（Apache-2.0，含完整协议说明与 `skills-ref` 参考校验工具）：定义跨客户端通用的 `SKILL.md` 目录结构、元数据约定与互操作规范；英文文档，适合打算自研高质量中文 Skill 或做跨 Agent 平台适配的开发者作为一手标准查阅（28.4K⭐）|
 | [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) | 上下文工程与多 Agent 架构技能集（MIT，含 `.claude-plugin/` 与 24 个 `skills/`）：覆盖上下文压缩、上下文退化诊断、文件系统上下文、BDI 状态、运行框架（Harness）工程与端到端评测，支持 Claude Code / Codex / Cursor；英文文档，适合搭建长会话或多代理生产系统的中文工程师系统排查 Agent 失忆与跑偏问题（18.6K⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/agent/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/agent/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/divider-light.svg">
-    <img src="docs/assets/divider-dark.svg" alt="" width="100%">
-  </picture>
-</p>
 
 <a id="cat-finance"></a>
 ### 💰 金融 / 商业
 
-<sub>A 股财报排雷 · 行业投研 · 商业诊断 · 市场增长 · 只读行情</sub>
-
-<p>
-  <a href="https://claude-skills.bt199.com/c/finance/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网按子场景筛选金融与商业技能" height="28"></picture></a>
-</p>
+<table width="100%">
+  <tr>
+    <td valign="middle">
+      <strong>核心场景</strong>：A 股财报排雷 · 行业投研 · 商业诊断 · 市场增长 · 只读行情<br/>
+      <sub>🔥 代表：<a href="https://github.com/dontbesilent2025/dbskill" target="_blank" rel="noopener noreferrer">dbskill 商业诊断</a> · <a href="https://github.com/terancejiang/financial-report-minesweeper" target="_blank" rel="noopener noreferrer">A 股财报排雷</a> · <a href="https://github.com/zhangxiaoqiang1991/luopan" target="_blank" rel="noopener noreferrer">luopan 行业投研</a> · <a href="https://github.com/coinpaprika/skills" target="_blank" rel="noopener noreferrer">coinpaprika 行情</a></sub>
+    </td>
+    <td width="166" align="right" valign="middle">
+      <a href="https://claude-skills.bt199.com/c/finance/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pill-filter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pill-filter-light.svg"><img src="docs/assets/pill-filter-dark.svg" alt="前往官网交互筛选金融与商业技能" height="28"></picture></a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>展开全部 <!-- cat-count:finance -->16<!-- /cat-count:finance --> 项收录</strong></summary>
@@ -1089,7 +1081,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [binance/binance-skills-hub](https://github.com/binance/binance-skills-hub) | Binance 官方开放 Skills Hub：覆盖加密资产行情查询、钱包追踪、信号监控与 DeFi 交互，支持 OpenClaw / Claude Code 与 `npx skills add` 安装；涉及真实资产接口与合规监管风险，请确认所在司法辖区合规要求，切勿在未确认边界前授权实盘资金操作（1.3K⭐）|
 | [coinpaprika/skills](https://github.com/coinpaprika/skills) | CoinPaprika 官方加密货币只读行情 Skills（`coinpaprika-api` 覆盖 CEX 币种/交易所/历史 OHLCV + `dexpaprika-api` 覆盖多链 DEX 流动性池/代币/SSE 流，附完整 OpenAPI 参考与版本新鲜度检查，MIT 许可）：支持 `npx skills add github.com/coinpaprika/skills/` 安装，英文文档，适合搭建行情看板或链上分析工具的中文开发者免翻文档直接调用；仅提供只读行情数据、不涉及钱包私钥或交易，免费档免注册免 Key 但有频控限制，仅供数据研究、不构成投资建议（36⭐）|
 
-<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/finance/">🌐 在官网按子场景筛选 ↗</a></p>
+<p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/finance/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
 </details>
 
@@ -1213,22 +1205,22 @@ A：欢迎通过 [断链与描述反馈表单](https://github.com/laolaoshiren/c
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>📢 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=skill_submission.yml">推荐优质技能 / 自荐开源新仓 ↗</a></strong><br/>
+      <strong>📢 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=skill_submission.yml" target="_blank" rel="noopener noreferrer">推荐优质技能 / 自荐开源新仓 ↗</a></strong><br/>
       <sub>采用「一推荐一 Issue」表单；具备真实可复用资产与明确开源许可的新仓可宽容收录观察，审核后回复结果。</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>🔧 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=issue_report.yml">反馈断链 / 归档清理 / 描述修正 ↗</a></strong><br/>
-      <sub>发现 404、仓库已归档、描述不准确或暗藏广告导流？提交表单后维护者会按 <a href="docs/MAINTENANCE.md">维护手册</a> 复核清理。</sub>
+      <strong>🔧 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/issues/new?template=issue_report.yml" target="_blank" rel="noopener noreferrer">反馈断链 / 归档清理 / 描述修正 ↗</a></strong><br/>
+      <sub>发现 404、仓库已归档、描述不准确或暗藏广告导流？提交表单后维护者会按 <a href="docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">维护手册</a> 复核清理。</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🗳️ <a href="https://github.com/laolaoshiren/claude-code-skills-zh/discussions/58">投票或提名下一个原创中文 Skill ↗</a></strong><br/>
+      <strong>🗳️ <a href="https://github.com/laolaoshiren/claude-code-skills-zh/discussions/58" target="_blank" rel="noopener noreferrer">投票或提名下一个原创中文 Skill ↗</a></strong><br/>
       <sub>在置顶 Discussion #58 留言你最缺的高频中文工程或创作场景，票数靠前的需求会优先做成 MIT 原创技能。</sub>
     </td>
     <td width="50%" valign="top">
-      <strong>⭐ <a href="https://github.com/laolaoshiren/claude-code-skills-zh">点个 Star 把这里存成你的技能工具箱</a></strong><br/>
-      <sub>每周自动同步星标与收录健康度 · <a href="docs/MAINTENANCE.md">查看收录与淘汰规则</a> · <a href="https://www.star-history.com/#laolaoshiren/claude-code-skills-zh&Date">Star History</a></sub>
+      <strong>⭐ <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">点个 Star 把这里存成你的技能工具箱</a></strong><br/>
+      <sub>每周自动同步星标与收录健康度 · <a href="docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">查看收录与淘汰规则</a> · <a href="https://www.star-history.com/#laolaoshiren/claude-code-skills-zh&Date" target="_blank" rel="noopener noreferrer">Star History</a></sub>
     </td>
   </tr>
 </table>

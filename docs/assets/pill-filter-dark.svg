@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 28" width="166" height="28" role="img" aria-label="前往官网按子场景筛选">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 28" width="138" height="28" role="img" aria-label="前往官网交互筛选">
   <defs>
     <linearGradient id="pillBgDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.96"/>
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.98"/>
     </linearGradient>
     <linearGradient id="pillStrokeDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.52"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
     </linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="164.5" height="26.5" rx="13.25" fill="url(#pillBgDark)" stroke="url(#pillStrokeDark)" stroke-width="1.1"/>
-  <g transform="translate(13, 7.5)" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linecap="round">
+  <rect x="0.75" y="0.75" width="136.5" height="26.5" rx="13.25" fill="url(#pillBgDark)" stroke="url(#pillStrokeDark)" stroke-width="1.1"/>
+  <g transform="translate(12, 7.5)" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linecap="round">
     <circle cx="5.5" cy="5.5" r="4.3"/>
     <line x1="8.8" y1="8.8" x2="12" y2="12"/>
   </g>
-  <text x="32" y="18.2" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Segoe UI, sans-serif" font-size="12.2" font-weight="600" fill="#e0e7ff">官网按子场景筛选</text>
-  <path d="M144 17.5 L151 10.5 M146.2 10.5 H151 V15.3" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="31" y="18.2" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Segoe UI, sans-serif" font-size="12.2" font-weight="600" fill="#e0e7ff">官网交互筛选</text>
+  <path d="M116 17.5 L123 10.5 M118.2 10.5 H123 V15.3" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

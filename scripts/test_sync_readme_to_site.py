@@ -661,11 +661,13 @@ def test_checked_in_site_renders_skill_data_with_safe_dom_apis() -> None:
     assert "link.rel = 'noopener noreferrer'" in render_block
     assert "isSafeDetailUrl(s.detailUrl)" in render_block
     assert "detailLink.className = 'skill-detail-btn'" in render_block
+    assert "detailLink.target = '_blank'" in render_block
+    assert "detailLink.rel = 'noopener noreferrer'" in render_block
     assert "ghLink.className = 'skill-gh-link'" in render_block
     assert "ghLink.rel = 'noopener noreferrer'" in render_block
     assert "container.replaceChildren(fragment)" in render_block
     assert (
-        '<a class="original-detail-link" href="/skills/skill-translator/">📖 详解页</a>'
+        '<a class="original-detail-link" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">📖 详解页</a>'
         in html
     )
 

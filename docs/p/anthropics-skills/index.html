@@ -237,12 +237,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/c/star/">🏆 热门高潜</a>
-      <a href="/c/dev/">💻 开发效率</a>
-      <a href="/c/chinese/">🌏 中文专属</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门高潜</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -253,9 +253,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#skills">精选第三方技能</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">精选第三方技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">anthropics/skills</span>
     </nav>
@@ -291,7 +291,7 @@
       <div class="hero-actions">
         <a href="#generator" class="btn btn-primary">⚡ 官方技能安装与汉化生成器</a>
         <a href="https://github.com/anthropics/skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
-        <a href="/skills/skill-translator/" class="btn btn-cyan">🌐 搭配 skill-translator 无损汉化</a>
+        <a href="/skills/skill-translator/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🌐 搭配 skill-translator 无损汉化</a>
       </div>
     </header>
 
@@ -424,7 +424,7 @@
 
       <div class="callout callout-cyan">
         <div class="callout-title">🌐 中文团队本地化建议（避免机翻翻坏）</div>
-        <p>该仓库为纯英文文档，直接全量机翻容易损坏 YAML frontmatter 键名、脚本路径或 Python/Shell 示例命令。建议先用 <code>npx skills add anthropics/skills --skill &lt;名称&gt;</code> 只拉取你需要的 1–3 个技能，再配合本仓原创的 <a href="/skills/skill-translator/">skill-translator</a> 执行无损中文触发重构、Windows PowerShell 预检与 1:1 结构对账，同时保留原仓库署名与许可声明。</p>
+        <p>该仓库为纯英文文档，直接全量机翻容易损坏 YAML frontmatter 键名、脚本路径或 Python/Shell 示例命令。建议先用 <code>npx skills add anthropics/skills --skill &lt;名称&gt;</code> 只拉取你需要的 1–3 个技能，再配合本仓原创的 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">skill-translator</a> 执行无损中文触发重构、Windows PowerShell 预检与 1:1 结构对账，同时保留原仓库署名与许可声明。</p>
       </div>
     </section>
 
@@ -445,7 +445,7 @@
         </article>
         <article class="faq-item">
           <h3>Q4：想学完整的工程方法论或规格驱动开发，这个仓库够用吗？</h3>
-          <p><code>anthropics/skills</code> 偏单点示范与规范范本，不包含完整的多阶段工程流水线。如果你想落地端到端规格驱动与红绿 TDD，可以搭配查看 <a href="/p/superpowers/">obra/superpowers</a> 或 <a href="/p/spec-kit/">github/spec-kit</a>。</p>
+          <p><code>anthropics/skills</code> 偏单点示范与规范范本，不包含完整的多阶段工程流水线。如果你想落地端到端规格驱动与红绿 TDD，可以搭配查看 <a href="/p/superpowers/" target="_blank" rel="noopener noreferrer">obra/superpowers</a> 或 <a href="/p/spec-kit/" target="_blank" rel="noopener noreferrer">github/spec-kit</a>。</p>
         </article>
       </div>
     </section>
@@ -453,7 +453,7 @@
     <section class="section-card">
       <h2>🔗 相关高价值技能与专题推荐</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/skill-translator/">
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🌐 本仓原创 · 无损汉化</span>
             <h3>skill-translator</h3>
@@ -461,7 +461,7 @@
           </div>
           <span class="related-go">查看原创详解 →</span>
         </a>
-        <a class="related-card" href="/p/superpowers/">
+        <a class="related-card" href="/p/superpowers/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🦸 工程方法论 · 343.3K+ ⭐</span>
             <h3>obra/superpowers</h3>
@@ -469,7 +469,7 @@
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/p/spec-kit/">
+        <a class="related-card" href="/p/spec-kit/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">💫 GitHub 官方 · 156.8K+ ⭐</span>
             <h3>github/spec-kit</h3>
@@ -480,7 +480,7 @@
       </div>
       <div class="callout callout-amber">
         <div class="callout-title">🏆 查看更多高星标杆仓库</div>
-        <p>在 <a href="/c/star/">热门与高潜专题（/c/star/）→</a> 集中对比 50 个高星开源 Agent Skills 与大厂实践项目。</p>
+        <p>在 <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜专题（/c/star/）→</a> 集中对比 50 个高星开源 Agent Skills 与大厂实践项目。</p>
       </div>
     </section>
 
@@ -494,7 +494,7 @@
         <p>490+ 人工核验第三方技能与 22 个原创中文技能持续更新，一站检索复制即装。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -504,10 +504,10 @@
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">热门高潜</a>
-    <a href="/c/dev/">开发效率</a>
-    <a href="/c/chinese/">中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门高潜</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>

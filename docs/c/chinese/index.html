@@ -328,12 +328,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -344,9 +344,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#skills">精选目录分类</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录分类</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">🌏 中文专属</span>
     </nav>
@@ -370,7 +370,7 @@
       <div class="hero-actions">
         <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (28 项)</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-中文专属" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
-        <a href="/#cat-chinese" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+        <a href="/#cat-chinese" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🏠 回到首页对应 Tab</a>
       </div>
     </header>
 
@@ -410,7 +410,7 @@
         <div class="info-box is-good"><h3>✍️ 中文去 AI 味：别用同一套规则改写代码和日志</h3><p><code>op7418/Humanizer-zh</code>（23.7K⭐）适合快速去除常见中文 AI 腔；<code>MrGeDiao/shuorenhua</code>（2.8K⭐）按发布场景分档并先锁定事实再改语气，明确禁止套用到代码/日志/配置输出；繁体用户可选 <code>Raymondhou0917/speak-human-tw</code>（1.2K⭐）。</p></div>
         <div class="info-box "><h3>🛍️ 电商与社媒：证据账本与 C2PA 来源核验</h3><p><code>ecommerce-visual-copywriting-skill</code>（1.5K⭐）把零散商品资料整理成带四级证据账本的电商主图/详情页执行卡；<code>yuzhang-zhong/socialmedia-gpthalf</code>（MIT，86 单测）则聚焦小红书/微博/知乎的 C2PA 来源核验与中文套话排查。</p></div>
         <div class="info-box "><h3>🛠️ 中文工程与小程序：真机/DevTools 闭环</h3><p><code>Sun-sunshine06/miniprogram-skills</code>（30⭐）把微信小程序 DevTools 诊断、脚手架校验与 GUI 冒烟做成 6 个可复用技能；<code>oil-oil/oil-frontend</code>（147⭐）聚焦中文中后台前端重构规范且采用显式启用策略。</p></div>
-        <div class="info-box "><h3>📚 教程、教育与跨 Agent 汉化底座</h3><p>新手可配合 <code>liyupi/ai-guide</code>（22.4K⭐）建立整体认知；想把海外英文高星 Skill 无损搬进中文环境，建议直接搭配本仓原创 <a href='/skills/skill-translator/'>skill-translator</a> 与 <a href='/skills/zh-readme/'>zh-readme</a>。</p></div>
+        <div class="info-box "><h3>📚 教程、教育与跨 Agent 汉化底座</h3><p>新手可配合 <code>liyupi/ai-guide</code>（22.4K⭐）建立整体认知；想把海外英文高星 Skill 无损搬进中文环境，建议直接搭配本仓原创 <a href='/skills/skill-translator/' target="_blank" rel="noopener noreferrer">skill-translator</a> 与 <a href='/skills/zh-readme/' target="_blank" rel="noopener noreferrer">zh-readme</a>。</p></div>
       </div>
     </section>
 
@@ -456,7 +456,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
     <section class="section-card" id="boundaries">
       <h2>🛡️ 使用边界、许可与安全提醒</h2>
       <div class="callout callout-amber"><div class="callout-title">⚠️ 外部凭证与隐私保护边界</div><ul class="prose-list"><li><strong>先本地离线、后显式外发</strong>：例如 <code>socialmedia-gpthalf</code> 文本分析完全离线，可选外部图片检测需显式 <code>--allow-external</code> 逐张授权；<code>antonailog/skills</code> 中仅 <code>wechat-publisher</code>、<code>lark-export</code> 等少数技能需要公众号/OSS/飞书凭证。</li><li><strong>教育与个人数据脱敏</strong>：使用 <code>hermes-edu-skills</code> 处理学生作业或错题资料时需注意隐私保护，最终教学/医学/法律专业结论仍需人工复核。</li></ul></div>
-      <div class="callout callout-cyan"><div class="callout-title">🔒 授权范围与非通用限制</div><ul class="prose-list"><li><strong>安全与逆向子技能</strong>：<code>kc_ai_skills</code> 中的 CTF/逆向技能仅限自有或已书面授权目标；所有从社区安装的新 Skill，建议先用 <a href='/skills/skill-translator/'>skill-translator</a> 或 <a href='/skills/security-audit/'>security-audit</a> 静态过一遍。</li><li><strong>避免误改技术文本</strong>：中文去 AI 味技能仅用于自然语言文章、公号推文或产品文案，切勿对代码注释、API 契约、报错原文或配置文件执行润色。</li></ul></div>
+      <div class="callout callout-cyan"><div class="callout-title">🔒 授权范围与非通用限制</div><ul class="prose-list"><li><strong>安全与逆向子技能</strong>：<code>kc_ai_skills</code> 中的 CTF/逆向技能仅限自有或已书面授权目标；所有从社区安装的新 Skill，建议先用 <a href='/skills/skill-translator/' target="_blank" rel="noopener noreferrer">skill-translator</a> 或 <a href='/skills/security-audit/' target="_blank" rel="noopener noreferrer">security-audit</a> 静态过一遍。</li><li><strong>避免误改技术文本</strong>：中文去 AI 味技能仅用于自然语言文章、公号推文或产品文案，切勿对代码注释、API 契约、报错原文或配置文件执行润色。</li></ul></div>
     </section>
 
     <section class="section-card" id="faq">
@@ -473,9 +473,9 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
     <section class="section-card">
       <h2>🔗 相关分类与精选详解</h2>
       <div class="related-grid">
-        <a class="related-card" href="/p/ecommerce-visual-copywriting/"><div><span class="related-tag">🛍️ 电商 SOP · 1.5K+ ⭐</span><h3>ecommerce-visual-copywriting</h3><p>四级证据账本与电商主图/详情页执行卡深度拆解。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/skills/skill-translator/"><div><span class="related-tag">🎁 本仓原创 · 王牌技能</span><h3>skill-translator</h3><p>英文 SKILL.md 无损汉化与安全、Windows/GBK 预检器。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/c/platform/"><div><span class="related-tag">📣 关联专题 · 133 项</span><h3>平台运营与自媒体专题</h3><p>公众号、小红书、飞书、企微与 Notion/Obsidian 全链路汇总。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/ecommerce-visual-copywriting/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🛍️ 电商 SOP · 1.5K+ ⭐</span><h3>ecommerce-visual-copywriting</h3><p>四级证据账本与电商主图/详情页执行卡深度拆解。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🎁 本仓原创 · 王牌技能</span><h3>skill-translator</h3><p>英文 SKILL.md 无损汉化与安全、Windows/GBK 预检器。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/c/platform/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">📣 关联专题 · 133 项</span><h3>平台运营与自媒体专题</h3><p>公众号、小红书、飞书、企微与 Notion/Obsidian 全链路汇总。</p></div><span class="related-go">前往查看 →</span></a>
       </div>
     </section>
 
@@ -489,7 +489,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -499,15 +499,15 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">🏆 热门高潜</a>
-    <a href="/c/platform/">📣 平台运营</a>
-    <a href="/c/dev/">💻 开发效率</a>
-    <a href="/c/creative/">🎨 内容创作</a>
-    <a href="/c/academic/">🔬 学术科研</a>
-    <a href="/c/agent/">🤖 AI Agent</a>
-    <a href="/c/finance/">💰 金融商业</a>
-    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门高潜</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
@@ -659,6 +659,8 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
         var dLink = document.createElement('a');
         dLink.className = 'cat-detail-btn';
         dLink.href = item.detailUrl;
+        dLink.target = '_blank';
+        dLink.rel = 'noopener noreferrer';
         dLink.textContent = '📖 中文详解';
         links.appendChild(dLink);
       }

@@ -328,12 +328,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -344,9 +344,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#skills">精选目录分类</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录分类</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">🤖 AI Agent</span>
     </nav>
@@ -370,7 +370,7 @@
       <div class="hero-actions">
         <a href="#explorer" class="btn btn-primary">🔍 交互式筛选本分类 (50 项)</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh#-ai-agent" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📄 查看 README 原表 ↗</a>
-        <a href="/#cat-agent" class="btn btn-cyan">🏠 回到首页对应 Tab</a>
+        <a href="/#cat-agent" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🏠 回到首页对应 Tab</a>
       </div>
     </header>
 
@@ -407,9 +407,9 @@
       <h2>🎯 AI Agent 四大能力层选型指南</h2>
       <p class="section-intro">Agent 生态最容易在「编排复杂度、数据驻留位置、权限边界」上踩坑，落地前先按这四类能力对照：</p>
       <div class="grid-2">
-        <div class="info-box is-good"><h3>🧩 多 Agent 编排与协作：按团队规模选轻量或重型</h3><p>单机多子代理分工可从 <code>wshobson/agents</code>、<code>oh-my-claudecode</code>、<code>ruflo</code>（30 个可按需安装 Skills）或跨模型交叉评审的 <code>hamelsmu/claude-review-loop</code>、<code>fusion-fable</code> 切入；想用飞书/Telegram 远程派单看 <code>ccteam</code>；偏好可视化桌面编排的新手可直接配合 <a href="/p/clawx/">ClawX</a> 与 <code>refly</code>。</p></div>
-        <div class="info-box "><h3>🧠 持久记忆与上下文库：分清本地私有与团队共享</h3><p>追求数据不出本机、零 LLM 额外调用，优先选 <code>deja-vu</code>（单 Go 二进制索引 43 款 Agent 会话，含中文文档）或仓库内轻量的 <code>blader/napkin</code>；需要团队级共享记忆、代码符号索引与企业上下文底座，则重点对照 <code>ClickHouse/loom</code> 与火山引擎 <a href="/p/openviking/">OpenViking</a>；复盘历史执行轨迹看 <code>OrcaReplay</code>。</p></div>
-        <div class="info-box "><h3>🌐 浏览器、桌面控制与多渠道信息触手</h3><p>标准网页自动化与云端反检测基础设施首选 <code>browser-use</code>（122.4K+⭐）和 <code>browserbase/skills</code>；希望复用本机真实登录态标签页（当前仅 macOS）可了解 <code>ego-lite</code>；桌面屏幕/语音长期记录看 <code>screenpipe</code>；需要让 Agent 读取 X、小红书、B 站与 YouTube 公开内容，推荐结合 <a href="/p/agent-reach/">Agent-Reach</a>。</p></div>
+        <div class="info-box is-good"><h3>🧩 多 Agent 编排与协作：按团队规模选轻量或重型</h3><p>单机多子代理分工可从 <code>wshobson/agents</code>、<code>oh-my-claudecode</code>、<code>ruflo</code>（30 个可按需安装 Skills）或跨模型交叉评审的 <code>hamelsmu/claude-review-loop</code>、<code>fusion-fable</code> 切入；想用飞书/Telegram 远程派单看 <code>ccteam</code>；偏好可视化桌面编排的新手可直接配合 <a href="/p/clawx/" target="_blank" rel="noopener noreferrer">ClawX</a> 与 <code>refly</code>。</p></div>
+        <div class="info-box "><h3>🧠 持久记忆与上下文库：分清本地私有与团队共享</h3><p>追求数据不出本机、零 LLM 额外调用，优先选 <code>deja-vu</code>（单 Go 二进制索引 43 款 Agent 会话，含中文文档）或仓库内轻量的 <code>blader/napkin</code>；需要团队级共享记忆、代码符号索引与企业上下文底座，则重点对照 <code>ClickHouse/loom</code> 与火山引擎 <a href="/p/openviking/" target="_blank" rel="noopener noreferrer">OpenViking</a>；复盘历史执行轨迹看 <code>OrcaReplay</code>。</p></div>
+        <div class="info-box "><h3>🌐 浏览器、桌面控制与多渠道信息触手</h3><p>标准网页自动化与云端反检测基础设施首选 <code>browser-use</code>（122.4K+⭐）和 <code>browserbase/skills</code>；希望复用本机真实登录态标签页（当前仅 macOS）可了解 <code>ego-lite</code>；桌面屏幕/语音长期记录看 <code>screenpipe</code>；需要让 Agent 读取 X、小红书、B 站与 YouTube 公开内容，推荐结合 <a href="/p/agent-reach/" target="_blank" rel="noopener noreferrer">Agent-Reach</a>。</p></div>
         <div class="info-box "><h3>📦 企业技能注册中心、跨工具安装与安全审计</h3><p>团队私有化托管技能与 RBAC 审计可部署科大讯飞 <code>iflytek/skillhub</code> 或 <code>openclaw/clawhub</code>；多 CLI 统一同步技能看 <code>agent-install</code>（覆盖 40+ 工具）；上线前必须跑安全扫描，推荐组合 <code>snyk/agent-scan</code>、<code>berabuddies/Semia</code> 与规则治理层 <code>Meta_Kim</code>。</p></div>
       </div>
     </section>
@@ -478,9 +478,9 @@ Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME
     <section class="section-card">
       <h2>🔗 相关专题与精选详解</h2>
       <div class="related-grid">
-        <a class="related-card" href="/p/openviking/"><div><span class="related-tag">🧠 火山引擎开源 · 43.1K+ ⭐</span><h3>volcengine/OpenViking</h3><p>Agent Context Database 深度指南：统一管理 memory、resources 与 skills。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/p/clawx/"><div><span class="related-tag">🖥️ 中文桌面入口 · 7.6K+ ⭐</span><h3>ValueCell-ai/ClawX</h3><p>OpenClaw 可视化桌面图形界面详解：告别纯命令行编排 Agent 工作流。</p></div><span class="related-go">前往查看 →</span></a>
-        <a class="related-card" href="/p/agent-reach/"><div><span class="related-tag">🌐 多渠道联网触手</span><h3>Panniantong/Agent-Reach</h3><p>免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube 的安全边界与实践。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/openviking/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🧠 火山引擎开源 · 43.1K+ ⭐</span><h3>volcengine/OpenViking</h3><p>Agent Context Database 深度指南：统一管理 memory、resources 与 skills。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/clawx/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🖥️ 中文桌面入口 · 7.6K+ ⭐</span><h3>ValueCell-ai/ClawX</h3><p>OpenClaw 可视化桌面图形界面详解：告别纯命令行编排 Agent 工作流。</p></div><span class="related-go">前往查看 →</span></a>
+        <a class="related-card" href="/p/agent-reach/" target="_blank" rel="noopener noreferrer"><div><span class="related-tag">🌐 多渠道联网触手</span><h3>Panniantong/Agent-Reach</h3><p>免官方 API 让 AI Agent 读搜 X、小红书、B 站与 YouTube 的安全边界与实践。</p></div><span class="related-go">前往查看 →</span></a>
       </div>
     </section>
 
@@ -494,7 +494,7 @@ Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME
         <p>持续人工核验真实可用的中文及高价值英文 Skills，点个 Star 方便随时回查。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -504,15 +504,15 @@ Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">🏆 热门与高潜</a>
-    <a href="/c/platform/">📣 平台运营</a>
-    <a href="/c/dev/">💻 开发效率</a>
-    <a href="/c/creative/">🎨 内容创作</a>
-    <a href="/c/academic/">🔬 学术科研</a>
-    <a href="/c/agent/">🤖 AI Agent</a>
-    <a href="/c/finance/">💰 金融/商业</a>
-    <a href="/c/chinese/">🌏 中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融/商业</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
@@ -700,6 +700,8 @@ Copy-Item -Recurse -Force &quot;claude-code-skills-zh\skills\*&quot; &quot;$HOME
         var dLink = document.createElement('a');
         dLink.className = 'cat-detail-btn';
         dLink.href = item.detailUrl;
+        dLink.target = '_blank';
+        dLink.rel = 'noopener noreferrer';
         dLink.textContent = '📖 中文详解';
         links.appendChild(dLink);
       }

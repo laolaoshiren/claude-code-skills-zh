@@ -252,12 +252,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -268,9 +268,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#original">原创中文技能</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">原创中文技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">security-audit</span>
     </nav>
@@ -391,9 +391,9 @@ db.query("SELECT id, name FROM users WHERE email = ?", [email]);</div>
         <div class="info-box is-bad">
           <h3>🚫 不适用场景（交由对应技能处理）</h3>
           <ul class="prose-list">
-            <li><code>package.json</code> / <code>lockfile</code> / <code>requirements.txt</code> / <code>go.mod</code> / <code>Cargo.lock</code> 等第三方依赖 CVE 与许可证核验 → 请转 <a href="/skills/dep-auditor/">dep-auditor</a>（本技能严禁凭版本号猜测 CVE）；</li>
-            <li>梳理 <code>.env*</code> 变量清单与 <code>.gitignore</code> / 客户端前缀泄露 → 请转 <a href="/skills/env-manager/">env-manager</a>；</li>
-            <li>常规功能 Bug 与代码可读性审查 → 请转 <a href="/skills/zh-code-reviewer/">zh-code-reviewer</a>；</li>
+            <li><code>package.json</code> / <code>lockfile</code> / <code>requirements.txt</code> / <code>go.mod</code> / <code>Cargo.lock</code> 等第三方依赖 CVE 与许可证核验 → 请转 <a href="/skills/dep-auditor/" target="_blank" rel="noopener noreferrer">dep-auditor</a>（本技能严禁凭版本号猜测 CVE）；</li>
+            <li>梳理 <code>.env*</code> 变量清单与 <code>.gitignore</code> / 客户端前缀泄露 → 请转 <a href="/skills/env-manager/" target="_blank" rel="noopener noreferrer">env-manager</a>；</li>
+            <li>常规功能 Bug 与代码可读性审查 → 请转 <a href="/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">zh-code-reviewer</a>；</li>
             <li>针对线上或外部目标的主动渗透测试、端口扫描或漏洞利用 → 严禁执行。</li>
           </ul>
         </div>
@@ -490,7 +490,7 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
       <div class="faq-list">
         <div class="faq-item">
           <h3>security-audit 和 dep-auditor 的职责分工是什么？</h3>
-          <p><code>security-audit</code> 专注业务源码与配置的静态安全审计（注入、越权、硬编码密钥、XSS、SSRF、反序列化等），严禁凭版本号猜测第三方包 CVE；<code>package.json</code>、<code>lockfile</code>、<code>requirements.txt</code>、<code>go.mod</code>、<code>Cargo.lock</code> 等第三方依赖漏洞与许可证事实核验应交给 <a href="/skills/dep-auditor/">dep-auditor</a>。</p>
+          <p><code>security-audit</code> 专注业务源码与配置的静态安全审计（注入、越权、硬编码密钥、XSS、SSRF、反序列化等），严禁凭版本号猜测第三方包 CVE；<code>package.json</code>、<code>lockfile</code>、<code>requirements.txt</code>、<code>go.mod</code>、<code>Cargo.lock</code> 等第三方依赖漏洞与许可证事实核验应交给 <a href="/skills/dep-auditor/" target="_blank" rel="noopener noreferrer">dep-auditor</a>。</p>
         </div>
         <div class="faq-item">
           <h3>执行 security-audit 时会自动修改业务代码或向服务发测试攻击包吗？</h3>
@@ -510,7 +510,7 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
     <section class="section-card">
       <h2>🔗 相关安全与审查原创技能</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/dep-auditor/">
+        <a class="related-card" href="/skills/dep-auditor/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 依赖审计</span>
             <h3>dep-auditor</h3>
@@ -518,7 +518,7 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/env-manager/">
+        <a class="related-card" href="/skills/env-manager/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 环境变量</span>
             <h3>env-manager</h3>
@@ -526,7 +526,7 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/zh-code-reviewer/">
+        <a class="related-card" href="/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 代码审查</span>
             <h3>zh-code-reviewer</h3>
@@ -547,7 +547,7 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
         <p>22 个原创中文技能与 452+ 人工核验资源持续更新，支持按场景跨分类实时搜索。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -557,9 +557,9 @@ cp -r claude-code-skills-zh/skills/security-audit/* ~/.claude/skills/security-au
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/#original">原创技能</a>
-    <a href="/#skills">精选目录</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/#original" target="_blank" rel="noopener noreferrer">原创技能</a>
+    <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>

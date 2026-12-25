@@ -342,12 +342,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/c/star/">🏆 热门与高潜</a>
-      <a href="/c/dev/">💻 开发编程</a>
-      <a href="/c/chinese/">🇨🇳 中文专属</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发编程</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -358,9 +358,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/c/star/">热门与高潜</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">JuliusBrussee/caveman</span>
     </nav>
@@ -372,7 +372,7 @@
         <span class="pill pill-green">🇨🇳 含中文原生替代方案对比</span>
       </div>
       <h1><span class="accent-text">Caveman</span> 中文深度指南：极简省 Token 技能与 <code>trim-2</code> 本地代理</h1>
-      <p class="hero-lead"><strong>JuliusBrussee/caveman</strong> 最初以「用最少的词说清技术问题」走红，现已演化为一套面向 30+ 编码 Agent 的 <strong>Skill + 本地压缩代理</strong> 工具链（v5.x）。它不只靠 <code>/caveman</code> 缩减输出文字，还引入 3.6 MB 本地模型 <code>trim-2</code> 在工具返回日志进入上下文前先行裁剪，且原始输出全部留在本地磁盘可随时回取。本页如实拆解其六大组件与隐私边界，并直说中文场景为何更建议搭配或改用本仓原创 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a>。</p>
+      <p class="hero-lead"><strong>JuliusBrussee/caveman</strong> 最初以「用最少的词说清技术问题」走红，现已演化为一套面向 30+ 编码 Agent 的 <strong>Skill + 本地压缩代理</strong> 工具链（v5.x）。它不只靠 <code>/caveman</code> 缩减输出文字，还引入 3.6 MB 本地模型 <code>trim-2</code> 在工具返回日志进入上下文前先行裁剪，且原始输出全部留在本地磁盘可随时回取。本页如实拆解其六大组件与隐私边界，并直说中文场景为何更建议搭配或改用本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a>。</p>
 
       <div class="metrics-strip">
         <div class="metric-item">
@@ -395,7 +395,7 @@
 
       <div class="hero-actions">
         <a href="#selector" class="btn btn-primary">🧭 中英文选型与命令生成器</a>
-        <a href="/skills/zh-concise-mode/" class="btn btn-cyan">🇨🇳 查看中文原生版 zh-concise-mode</a>
+        <a href="/skills/zh-concise-mode/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🇨🇳 查看中文原生版 zh-concise-mode</a>
         <a href="https://github.com/JuliusBrussee/caveman" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
       </div>
     </header>
@@ -445,7 +445,7 @@
         <pre class="widget-cmd-box" id="widget-cmd"><code></code></pre>
         <div class="widget-foot">
           <span class="os-note" id="widget-extra-hint"></span>
-          <a href="/skills/zh-concise-mode/" class="btn btn-secondary" id="widget-cta-link">查看 zh-concise-mode 详情 →</a>
+          <a href="/skills/zh-concise-mode/" class="btn btn-secondary" id="widget-cta-link" target="_blank" rel="noopener noreferrer">查看 zh-concise-mode 详情 →</a>
         </div>
       </div>
     </section>
@@ -461,7 +461,7 @@
         </div>
         <div class="info-box is-good">
           <h3>中文开发者的务实组合方案</h3>
-          <p><strong>分工最顺手：</strong>输出表达层改用本仓原生中文技能 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a>（去掉“好的没问题/希望能帮到你”等客套，按「结论 → 最小代码/命令 → 风险」组织自然中文，对外写文档自动豁免）；如果你同时想压掉 <code>pytest / go test / JSON</code> 等超大工具返回日志，再开启 Caveman 的本地输入压缩代理（<code>Read less</code>），把输出口吻关闭即可。</p>
+          <p><strong>分工最顺手：</strong>输出表达层改用本仓原生中文技能 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a>（去掉“好的没问题/希望能帮到你”等客套，按「结论 → 最小代码/命令 → 风险」组织自然中文，对外写文档自动豁免）；如果你同时想压掉 <code>pytest / go test / JSON</code> 等超大工具返回日志，再开启 Caveman 的本地输入压缩代理（<code>Read less</code>），把输出口吻关闭即可。</p>
         </div>
       </div>
 
@@ -487,7 +487,7 @@
 
       <div class="callout callout-cyan">
         <div class="callout-title">🌐 想把 Caveman 里的单项英文技能改造成中文团队版？</div>
-        <p>如果你特别需要 <code>caveman-review</code> 或 <code>caveman-commit</code> 的流程约束，但希望它在中文提问下稳定触发并用中文汇报，可以用本仓原创 <a href="/skills/skill-translator/"><code>skill-translator</code></a> 无损本地化对应 <code>SKILL.md</code>，自动锁死 CLI 参数并做 Windows PowerShell 兼容预检：</p>
+        <p>如果你特别需要 <code>caveman-review</code> 或 <code>caveman-commit</code> 的流程约束，但希望它在中文提问下稳定触发并用中文汇报，可以用本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 无损本地化对应 <code>SKILL.md</code>，自动锁死 CLI 参数并做 Windows PowerShell 兼容预检：</p>
         <div class="code-block">
           <div class="code-header">
             <span class="code-title">使用 skill-translator 本地化单项英文技能</span>
@@ -597,7 +597,7 @@ caveman shrink -- pnpm test
 # 排查配置故障（一行一问题并附修复命令）
 caveman doctor</code></pre>
           </div>
-          <p>中文团队小技巧：若装了完整代理但不想让 AI 讲英文电报体，执行 <code>caveman off output</code> 关掉英文语音层，同时配合本仓 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a> 负责中文输出精简。</p>
+          <p>中文团队小技巧：若装了完整代理但不想让 AI 讲英文电报体，执行 <code>caveman off output</code> 关掉英文语音层，同时配合本仓 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 负责中文输出精简。</p>
         </div>
       </div>
     </section>
@@ -644,7 +644,7 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
         </article>
         <article class="faq-item">
           <h3>Q2：为什么我不建议纯中文团队把 <code>/caveman</code> 当日常唯一模式？</h3>
-          <p>英文电报体对删掉冠词和系动词很自然，但中文表达依赖清晰的因果与限定词；在排查生产故障、评估数据库迁移风险时，强行写成「文言文」或断句电报体容易增加沟通误解。中文工作流直接用 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a> 能在保住可读性的前提下压掉 40%–60% 套话。</p>
+          <p>英文电报体对删掉冠词和系动词很自然，但中文表达依赖清晰的因果与限定词；在排查生产故障、评估数据库迁移风险时，强行写成「文言文」或断句电报体容易增加沟通误解。中文工作流直接用 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 能在保住可读性的前提下压掉 40%–60% 套话。</p>
         </article>
         <article class="faq-item">
           <h3>Q3：<code>trim-2</code> 把日志裁掉后，会不会让 Agent 漏看关键报错堆栈？</h3>
@@ -660,7 +660,7 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
     <section class="section-card">
       <h2>🔗 相关技能与专题推荐</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/zh-concise-mode/">
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 中文省 Token 首选</span>
             <h3>zh-concise-mode</h3>
@@ -668,7 +668,7 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
           </div>
           <span class="related-go">查看原创技能 →</span>
         </a>
-        <a class="related-card" href="/skills/skill-translator/">
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🌐 本仓原创 · 技能本地化与预检</span>
             <h3>skill-translator</h3>
@@ -676,7 +676,7 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
           </div>
           <span class="related-go">查看原创技能 →</span>
         </a>
-        <a class="related-card" href="/p/everything-claude-code/">
+        <a class="related-card" href="/p/everything-claude-code/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">⚙️ 全栈配置体系 · 热门精选</span>
             <h3>everything-claude-code</h3>
@@ -697,7 +697,7 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
         <p>持续人工核验高星第三方技能与原创中文技能，官网支持按场景与中文文档筛选检索。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/c/star/" class="btn btn-secondary">← 返回热门与高潜专题</a>
+        <a href="/c/star/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回热门与高潜专题</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -707,10 +707,10 @@ npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">热门与高潜</a>
-    <a href="/c/dev/">开发编程</a>
-    <a href="/c/chinese/">中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发编程</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>

@@ -216,12 +216,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -232,9 +232,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#original">原创中文技能</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">原创中文技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">ds-mapper</span>
     </nav>
@@ -402,17 +402,17 @@
             </tr>
             <tr>
               <td>需要深入生成 <code>docs/</code> 架构设计、API 手册或运维配置文档</td>
-              <td><a href="/skills/zh-docgen/"><code>zh-docgen</code></a></td>
+              <td><a href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer"><code>zh-docgen</code></a></td>
               <td>面向长期维护的技术文档编写与增量更新，附 Mermaid 图与参数表</td>
             </tr>
             <tr>
               <td>需要撰写或重写开源仓库展示首页 <code>README.md</code></td>
-              <td><a href="/skills/zh-readme/"><code>zh-readme</code></a></td>
+              <td><a href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer"><code>zh-readme</code></a></td>
               <td>面向外部开发者的项目门面、安装命令与卖点说明</td>
             </tr>
             <tr>
               <td>摸清结构后想盘点老模块坏味道与拆分路线图</td>
-              <td><a href="/skills/refactor-advisor/"><code>refactor-advisor</code></a></td>
+              <td><a href="/skills/refactor-advisor/" target="_blank" rel="noopener noreferrer"><code>refactor-advisor</code></a></td>
               <td>基于真实复杂度与测试护栏制定 P1–P3 分阶段重构方案</td>
             </tr>
           </tbody>
@@ -476,7 +476,7 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
         </div>
         <div class="faq-item">
           <h3>可以把生成的结构地图进一步扩展成正式的 docs/ 文档吗？</h3>
-          <p>非常适合串联使用：先用 <code>ds-mapper</code> 30 秒摸清全局目录边界与入口文件，再用 <a href="/skills/zh-docgen/"><code>zh-docgen</code></a> 针对重点模块生成详细的架构设计与 API 手册。</p>
+          <p>非常适合串联使用：先用 <code>ds-mapper</code> 30 秒摸清全局目录边界与入口文件，再用 <a href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer"><code>zh-docgen</code></a> 针对重点模块生成详细的架构设计与 API 手册。</p>
         </div>
       </div>
     </section>
@@ -484,7 +484,7 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
     <section class="section-card">
       <h2>🔗 同类原创技能站内互链</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/zh-docgen/">
+        <a class="related-card" href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 技术文档</span>
             <h3>zh-docgen</h3>
@@ -492,7 +492,7 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/zh-readme/">
+        <a class="related-card" href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 开源首页</span>
             <h3>zh-readme</h3>
@@ -500,7 +500,7 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/refactor-advisor/">
+        <a class="related-card" href="/skills/refactor-advisor/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 重构顾问</span>
             <h3>refactor-advisor</h3>
@@ -521,7 +521,7 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
         <p>22 个原创中文技能与 452+ 人工核验资源持续更新，支持按场景跨分类实时搜索。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -531,9 +531,9 @@ cp -r claude-code-skills-zh/skills/ds-mapper/* ~/.claude/skills/ds-mapper/</code
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/#original">原创技能</a>
-    <a href="/#skills">精选目录</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/#original" target="_blank" rel="noopener noreferrer">原创技能</a>
+    <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>

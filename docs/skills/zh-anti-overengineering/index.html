@@ -307,12 +307,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/c/star/">🏆 热门高潜</a>
-      <a href="/c/dev/">💻 开发效率</a>
-      <a href="/c/chinese/">🌏 中文专属</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门高潜</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -323,9 +323,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#original">原创中文技能</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">原创中文技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">zh-anti-overengineering</span>
     </nav>
@@ -571,7 +571,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
       <div class="faq-list">
         <article class="faq-item">
           <h3>Q1：它和 `zh-code-reviewer`、`refactor-advisor` 应该如何配合？</h3>
-          <p>写代码前和写代码中用 <code>zh-anti-overengineering</code> 控制假设与 Diff 范围；写完准备合并前用 <a href="/skills/zh-code-reviewer/">zh-code-reviewer</a> 做只读 diff 缺陷审查；专门治理历史技术债时用 <a href="/skills/refactor-advisor/">refactor-advisor</a> 制定分阶段重构计划。</p>
+          <p>写代码前和写代码中用 <code>zh-anti-overengineering</code> 控制假设与 Diff 范围；写完准备合并前用 <a href="/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">zh-code-reviewer</a> 做只读 diff 缺陷审查；专门治理历史技术债时用 <a href="/skills/refactor-advisor/" target="_blank" rel="noopener noreferrer">refactor-advisor</a> 制定分阶段重构计划。</p>
         </article>
         <article class="faq-item">
           <h3>Q2：如果需求本身比较模糊，Agent 会直接停下来问个没完吗？</h3>
@@ -583,7 +583,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
         </article>
         <article class="faq-item">
           <h3>Q4：能不能同时配合 `zh-concise-mode` 一起用？</h3>
-          <p>非常适合叠加：一个通过 <a href="/skills/zh-concise-mode/">zh-concise-mode</a> 压缩对话回复废话，一个通过 <code>zh-anti-overengineering</code> 压缩代码里的冗余抽象与无关 diff。</p>
+          <p>非常适合叠加：一个通过 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">zh-concise-mode</a> 压缩对话回复废话，一个通过 <code>zh-anti-overengineering</code> 压缩代码里的冗余抽象与无关 diff。</p>
         </article>
       </div>
     </section>
@@ -591,7 +591,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
     <section class="section-card">
       <h2>🔗 相关高价值技能与专题推荐</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/zh-code-reviewer/">
+        <a class="related-card" href="/skills/zh-code-reviewer/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🔍 本仓原创 · 只读 PR 审查</span>
             <h3>zh-code-reviewer</h3>
@@ -599,7 +599,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
           </div>
           <span class="related-go">查看原创详解 →</span>
         </a>
-        <a class="related-card" href="/skills/refactor-advisor/">
+        <a class="related-card" href="/skills/refactor-advisor/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🏗️ 本仓原创 · 技术债治理</span>
             <h3>refactor-advisor</h3>
@@ -607,7 +607,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
           </div>
           <span class="related-go">查看原创详解 →</span>
         </a>
-        <a class="related-card" href="/skills/zh-concise-mode/">
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">⚡ 本仓原创 · 省 Token 模式</span>
             <h3>zh-concise-mode</h3>
@@ -618,7 +618,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
       </div>
       <div class="callout callout-cyan">
         <div class="callout-title">💻 探索更多开发效率与工程规范技能</div>
-        <p>在 <a href="/c/dev/">开发效率专题（/c/dev/）→</a> 浏览 150+ 覆盖测试、审查、重构与架构设计的精选技能。</p>
+        <p>在 <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率专题（/c/dev/）→</a> 浏览 150+ 覆盖测试、审查、重构与架构设计的精选技能。</p>
       </div>
     </section>
 
@@ -632,7 +632,7 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
         <p>持续维护 490+ 人工核验精选技能与 22 个原创中文技能，复制即装。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -642,10 +642,10 @@ cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</co
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">热门高潜</a>
-    <a href="/c/dev/">开发效率</a>
-    <a href="/c/chinese/">中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门高潜</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>

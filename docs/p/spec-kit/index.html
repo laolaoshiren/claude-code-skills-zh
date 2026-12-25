@@ -339,12 +339,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/c/star/">🏆 热门与高潜</a>
-      <a href="/c/dev/">💻 开发编程</a>
-      <a href="/c/chinese/">🇨🇳 中文专属</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发编程</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -355,9 +355,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/c/star/">热门与高潜</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">github/spec-kit</span>
     </nav>
@@ -626,8 +626,8 @@ uv --version</code></pre>
         <div class="callout-title">🇨🇳 中文文档现状与双语协同技巧</div>
         <ul class="prose-list">
           <li><strong>入门先看 <code>README.zh-CN.md</code></strong>：原仓已提供官方简体中文总览，但 GitHub Pages 深入文档与默认生成的指令模板仍以英文为主。</li>
-          <li><strong>直接写中文规格 + 防过度设计</strong>：调用 <code>/speckit-specify</code> 与 <code>/speckit-plan</code> 时可直接用中文描述业务边界与合规约束；为了防止 AI 在 Plan 阶段堆砌不必要的抽象层，建议叠加本仓原创 <a href="/skills/zh-anti-overengineering/"><code>zh-anti-overengineering</code></a>（要求先亮假设、守住最小 Diff 边界）。</li>
-          <li><strong>需要中文模板？两种正道</strong>：团队长期复用推荐写一个中文 <code>Preset</code> 或项目级覆盖模板；个人想把生成的 <code>.claude/skills/speckit-*/SKILL.md</code> 转为更自然的中文触发指令，可用本仓 <a href="/skills/skill-translator/"><code>skill-translator</code></a> 无损本地化。</li>
+          <li><strong>直接写中文规格 + 防过度设计</strong>：调用 <code>/speckit-specify</code> 与 <code>/speckit-plan</code> 时可直接用中文描述业务边界与合规约束；为了防止 AI 在 Plan 阶段堆砌不必要的抽象层，建议叠加本仓原创 <a href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer"><code>zh-anti-overengineering</code></a>（要求先亮假设、守住最小 Diff 边界）。</li>
+          <li><strong>需要中文模板？两种正道</strong>：团队长期复用推荐写一个中文 <code>Preset</code> 或项目级覆盖模板；个人想把生成的 <code>.claude/skills/speckit-*/SKILL.md</code> 转为更自然的中文触发指令，可用本仓 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 无损本地化。</li>
         </ul>
       </div>
 
@@ -642,7 +642,7 @@ uv --version</code></pre>
       <div class="faq-list">
         <article class="faq-item">
           <h3>Q1：小需求或改一行样式，也要走完 Spec Kit 六步流程吗？</h3>
-          <p>不需要。Spec Kit 适合中等以上的新功能开发、多人协作需要文档留痕，或者需求容易产生歧义的复杂模块。改几行明确的小需求直接用 <a href="/skills/zh-anti-overengineering/"><code>zh-anti-overengineering</code></a> 约束最小改动即可，避免为了流程而增加多余文档成本。</p>
+          <p>不需要。Spec Kit 适合中等以上的新功能开发、多人协作需要文档留痕，或者需求容易产生歧义的复杂模块。改几行明确的小需求直接用 <a href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer"><code>zh-anti-overengineering</code></a> 约束最小改动即可，避免为了流程而增加多余文档成本。</p>
         </article>
         <article class="faq-item">
           <h3>Q2：为什么 <code>/speckit-implement</code> 后面还要加一步 <code>/speckit-converge</code>？</h3>
@@ -654,7 +654,7 @@ uv --version</code></pre>
         </article>
         <article class="faq-item">
           <h3>Q4：Spec Kit 和 <code>obra/superpowers</code> 可以配合使用吗？</h3>
-          <p>两者在「先澄清需求再编码」上高度重合，不建议在同一任务里同时触发两套完整规划流程，容易互相抢路由。更实用的分工是：团队需要沉淀规范化 <code>.specify/</code> 文档、Bug 报告与企业 Preset 时选 Spec Kit；个人全栈项目追求 Git Worktree + 红绿 TDD 自动节奏时选 <a href="/p/superpowers/"><code>obra/superpowers</code></a>。</p>
+          <p>两者在「先澄清需求再编码」上高度重合，不建议在同一任务里同时触发两套完整规划流程，容易互相抢路由。更实用的分工是：团队需要沉淀规范化 <code>.specify/</code> 文档、Bug 报告与企业 Preset 时选 Spec Kit；个人全栈项目追求 Git Worktree + 红绿 TDD 自动节奏时选 <a href="/p/superpowers/" target="_blank" rel="noopener noreferrer"><code>obra/superpowers</code></a>。</p>
         </article>
       </div>
     </section>
@@ -662,7 +662,7 @@ uv --version</code></pre>
     <section class="section-card">
       <h2>🔗 相关工程方法论与中文技能推荐</h2>
       <div class="related-grid">
-        <a class="related-card" href="/p/superpowers/">
+        <a class="related-card" href="/p/superpowers/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">⚡ 编码 Agent 方法论 · 327.9K+ ⭐</span>
             <h3>obra/superpowers</h3>
@@ -670,7 +670,7 @@ uv --version</code></pre>
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/zh-anti-overengineering/">
+        <a class="related-card" href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 最小改动纪律</span>
             <h3>zh-anti-overengineering</h3>
@@ -678,7 +678,7 @@ uv --version</code></pre>
           </div>
           <span class="related-go">查看原创技能 →</span>
         </a>
-        <a class="related-card" href="/p/anthropics-skills/">
+        <a class="related-card" href="/p/anthropics-skills/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🏛️ Anthropic 官方标准库</span>
             <h3>anthropics/skills</h3>
@@ -699,7 +699,7 @@ uv --version</code></pre>
         <p>按开发编程、热门高潜、中文专属等专题持续维护，方便随时检索对比。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/c/dev/" class="btn btn-secondary">← 浏览开发编程专题</a>
+        <a href="/c/dev/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览开发编程专题</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -709,10 +709,10 @@ uv --version</code></pre>
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/c/star/">热门与高潜</a>
-    <a href="/c/dev/">开发编程</a>
-    <a href="/c/chinese/">中文专属</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发编程</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
   </div>
   <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>

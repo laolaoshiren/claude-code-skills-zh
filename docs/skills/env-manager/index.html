@@ -231,12 +231,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -247,9 +247,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#original">原创中文技能</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">原创中文技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">env-manager</span>
     </nav>
@@ -426,7 +426,7 @@ SENDGRID_API_KEY=              # 必填，生产环境通过 Secrets 注入</pre
           <ul class="prose-list">
             <li>默认不自动删除或改写真实 <code>.env</code>；写入任何模板或 Schema 前必须先展示差异并获确认；</li>
             <li>静态扫描未发现引用的变量仅标「待人工确认候选」，严禁自动删除（可能由 CI/容器/框架隐式读取）；</li>
-            <li>全仓库注入/越权漏洞审计 → 请转 <a href="/skills/security-audit/">security-audit</a>；第三方依赖 CVE 核查 → 请转 <a href="/skills/dep-auditor/">dep-auditor</a>。</li>
+            <li>全仓库注入/越权漏洞审计 → 请转 <a href="/skills/security-audit/" target="_blank" rel="noopener noreferrer">security-audit</a>；第三方依赖 CVE 核查 → 请转 <a href="/skills/dep-auditor/" target="_blank" rel="noopener noreferrer">dep-auditor</a>。</li>
           </ul>
         </div>
       </div>
@@ -501,7 +501,7 @@ cp -r claude-code-skills-zh/skills/env-manager/* ~/.claude/skills/env-manager/</
     <section class="section-card">
       <h2>🔗 相关安全与测试原创技能</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/security-audit/">
+        <a class="related-card" href="/skills/security-audit/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 源码安全</span>
             <h3>security-audit</h3>
@@ -509,7 +509,7 @@ cp -r claude-code-skills-zh/skills/env-manager/* ~/.claude/skills/env-manager/</
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/dep-auditor/">
+        <a class="related-card" href="/skills/dep-auditor/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 依赖审计</span>
             <h3>dep-auditor</h3>
@@ -517,7 +517,7 @@ cp -r claude-code-skills-zh/skills/env-manager/* ~/.claude/skills/env-manager/</
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/api-tester/">
+        <a class="related-card" href="/skills/api-tester/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 接口测试</span>
             <h3>api-tester</h3>
@@ -538,7 +538,7 @@ cp -r claude-code-skills-zh/skills/env-manager/* ~/.claude/skills/env-manager/</
         <p>22 个原创中文技能与 452+ 人工核验资源持续更新，支持按场景跨分类实时搜索。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -548,9 +548,9 @@ cp -r claude-code-skills-zh/skills/env-manager/* ~/.claude/skills/env-manager/</
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/#original">原创技能</a>
-    <a href="/#skills">精选目录</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/#original" target="_blank" rel="noopener noreferrer">原创技能</a>
+    <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>

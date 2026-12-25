@@ -160,12 +160,12 @@
 
 <nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
     <div class="nav-links">
-      <a href="/">🏠 首页</a>
-      <a href="/#original">🎁 原创技能</a>
-      <a href="/#skills">🔍 精选目录</a>
-      <a href="/#install">📦 安装指南</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+      <a href="/#skills" target="_blank" rel="noopener noreferrer">🔍 精选目录</a>
+      <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
   </div>
@@ -176,9 +176,9 @@
   <main class="container">
 
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <a href="/#original">原创中文技能</a>
+      <a href="/#original" target="_blank" rel="noopener noreferrer">原创中文技能</a>
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
       <span class="breadcrumb-current">error-translator</span>
     </nav>
@@ -323,17 +323,17 @@ if (!traceId) {
             </tr>
             <tr>
               <td><strong>ESLint 规则报错诊断与限定范围修复</strong></td>
-              <td><a href="/skills/eslint-fix/"><code>eslint-fix</code></a></td>
+              <td><a href="/skills/eslint-fix/" target="_blank" rel="noopener noreferrer"><code>eslint-fix</code></a></td>
               <td>锁定项目本地 ESLint 版本，先只读基线与 dry-run 预览，再限定范围修复并复验。</td>
             </tr>
             <tr>
               <td><strong>多行或大体积 .log / Docker / K8s 日志聚类排查</strong></td>
-              <td><a href="/skills/log-analyzer/"><code>log-analyzer</code></a></td>
+              <td><a href="/skills/log-analyzer/" target="_blank" rel="noopener noreferrer"><code>log-analyzer</code></a></td>
               <td>大文件流式采样、UTF-16LE/GBK 识别、高频异常聚类与 <code>traceId</code> 因果链定位。</td>
             </tr>
             <tr>
               <td><strong>汉化海外英文 SKILL.md 或 AGENTS.md 规则</strong></td>
-              <td><a href="/skills/skill-translator/"><code>skill-translator</code></a></td>
+              <td><a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a></td>
               <td>保留代码与前置命令无损本地化技能定义并做安全预检。</td>
             </tr>
           </tbody>
@@ -407,7 +407,7 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
         </div>
         <div class="faq-item">
           <h3>我要排查整个 50MB 的日志文件里为什么 502，应该用它吗？</h3>
-          <p>大体积或多行日志聚合请交给 <a href="/skills/log-analyzer/"><code>log-analyzer</code></a>；等它把源头异常行抽出来后，如果需要深入解释具体语言堆栈与代码改法，再衔接 <code>error-translator</code>。</p>
+          <p>大体积或多行日志聚合请交给 <a href="/skills/log-analyzer/" target="_blank" rel="noopener noreferrer"><code>log-analyzer</code></a>；等它把源头异常行抽出来后，如果需要深入解释具体语言堆栈与代码改法，再衔接 <code>error-translator</code>。</p>
         </div>
       </div>
     </section>
@@ -415,7 +415,7 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
     <section class="section-card">
       <h2>🔗 相关高价值技能推荐</h2>
       <div class="related-grid">
-        <a class="related-card" href="/skills/eslint-fix/">
+        <a class="related-card" href="/skills/eslint-fix/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · Lint 安全修复</span>
             <h3>eslint-fix</h3>
@@ -423,7 +423,7 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/log-analyzer/">
+        <a class="related-card" href="/skills/log-analyzer/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 大体积日志剖析</span>
             <h3>log-analyzer</h3>
@@ -431,7 +431,7 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
           </div>
           <span class="related-go">阅读深度指南 →</span>
         </a>
-        <a class="related-card" href="/skills/skill-translator/">
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="related-tag">🎁 本仓原创 · 技能本地化</span>
             <h3>skill-translator</h3>
@@ -452,7 +452,7 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
         <p>22 个原创中文技能与 452+ 人工核验资源持续更新，支持按场景跨分类实时搜索。</p>
       </div>
       <div class="bottom-cta-actions">
-        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回首页目录</a>
         <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
       </div>
     </section>
@@ -462,9 +462,9 @@ cp -r claude-code-skills-zh/skills/error-translator/* ~/.claude/skills/error-tra
 
 <footer>
   <div class="footer-links">
-    <a href="/">首页</a>
-    <a href="/#original">原创技能</a>
-    <a href="/#skills">精选目录</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/#original" target="_blank" rel="noopener noreferrer">原创技能</a>
+    <a href="/#skills" target="_blank" rel="noopener noreferrer">精选目录</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
     <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
   </div>
