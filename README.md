@@ -675,6 +675,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [wechat-article-reader](https://github.com/cathyzhang0905/wechat-article-reader) 🇨🇳 | 🇨🇳 免登录、零第三方依赖的微信公众号文章读取 Skill 与单文件 Python CLI（`wechat_article.py`，需 Python 3.8+）：在本机直接将公开 `mp.weixin.qq.com` 链接转为带元信息与本地图片的 Markdown，兼容 Claude Code / Codex，MIT 许可，附中英对照文档；仅支持公开文章，不支持付费/仅粉丝可见、评论与阅读数，请求过快可能触发微信「环境异常」验证，请遵守平台规则与版权边界（2⭐）|
 | [wechat-radar](https://github.com/cathyzhang0905/wechat-radar) 🇨🇳 | 🇨🇳 AI 微信公众号智能日报（技能版 + 定时推送完整应用，MIT 许可，全中文 README）：技能版（`skills/wechat-radar/`）仅需 Python 3.8+ 标准库与当前 Agent 完成抓新、去重与评分日报；完整应用支持定时推送至飞书 / 钉钉 / 企微 / Bark / Server酱 等渠道并接入 DeepSeek / 通义千问 / 智谱 / Ollama；需使用本人公众号（个人订阅号即可）本地扫码登录，调用公众号后台搜索而非官方公开接口，需控制抓取频率并定期重登（13⭐）|
 | [wechat-official-account-ops-skill](https://github.com/oaze-aigc/wechat-official-account-ops-skill) 🇨🇳 | 🇨🇳 微信公众号全链路运营 Skill 与排版模板（MIT 许可，全中文 README、`SKILL.md`、`templates/` 与复盘指南）：覆盖热点选题、原创解读骨架、授权真实照片来源标注、报纸感排版、草稿箱堆积治理与定时群发 SOP，适合中文个人/企业公众号运营者规范日更流程；自动接管登录态与定时群发依赖 Muse 运行环境（无 Muse 时可作流程与模板参考），需本人公众号管理员扫码登录及发表确认，不绕过微信验证且保留 AI 声明（75⭐）|
+| [zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins) | ZHITONG 多平台社媒内容分发 Skill & 远程 MCP：通过官方 API 一键定时发布短视频/图文至 YouTube、TikTok、Instagram、Facebook、X 等 15 个海外主流平台，支持 Claude Code / Codex 自动化排期 |
 
 <p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/platform/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
