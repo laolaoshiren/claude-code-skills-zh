@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mattpocock/skills 中文深度指南：356.9K+ 星工程技能库与简体中文社区版对比安装 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="356.9K+ Stars 的工程技能库 mattpocock/skills（MIT）中文深度指南：拆解 engineering / productivity 27 项实战技能、User-invoked 与 Model-invoked 分工，并重点对比简体中文社区维护版 vinvcn/mattpocock-skills-zh-CN（6.9K⭐，非官方），附一键切换安装器。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/mattpocock/skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/mattpocock-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="mattpocock/skills 中文深度指南：英文原版与简体中文社区版一键切换安装">
+<meta property="og:description" content="356.9K+ Stars 开源工程技能库（MIT）：用 /grill-with-docs、GLOSSARY.md、/tdd 与深模块审查治住 AI 盲写代码；内置英文原版 vs vinvcn 简体中文版命令切换器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/mattpocock-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="mattpocock/skills 工程技能库中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mattpocock/skills 中文深度指南：真实工程技能库 + 简体中文社区版对比">
+<meta name="twitter:description" content="拆解 Matt Pocock 四大工程痛点解法与 27 项技能清单，支持 Claude Code / Codex / npx skills 一键切中文版安装。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：TypeScript 宝石蓝 + 紫罗兰工程高光 */
+  :root {
+    --accent: #2563eb;
+    --accent2: #8b5cf6;
+    --cyan: #60a5fa;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(139, 92, 246, 0.46);
+  }
+  .btn-cyan {
+    background: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.42);
+  }
+  .btn-cyan:hover {
+    background: rgba(96, 165, 250, 0.24);
+    color: #fff;
+    border-color: #60a5fa;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(139, 92, 246, 0.16) 0%, transparent 50%);
+  }
+
+  /* 交互组件：英文原版 vs 简体中文社区版安装命令切换器 */
+  .ed-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 6px;
+  }
+  .ed-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ed-btn {
+    min-height: 38px;
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.78);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ed-btn:hover {
+    border-color: #60a5fa;
+    color: var(--text);
+  }
+  .ed-btn.is-active {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: #3b82f6;
+    color: #dbeafe;
+  }
+  .ed-btn.is-zh.is-active {
+    background: rgba(139, 92, 246, 0.24);
+    border-color: #8b5cf6;
+    color: #ede9fe;
+  }
+  .ed-output {
+    margin-top: 14px;
+    background: rgba(9, 11, 20, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.36);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .ed-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ed-chip {
+    font-family: var(--mono);
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    color: #bfdbfe;
+  }
+  .ed-chip.is-purple {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.45);
+    color: #ddd6fe;
+  }
+  .ed-summary {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+  .ed-footnote {
+    margin-top: 10px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "mattpocock/skills (Skills For Real Engineers)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/mattpocock-skills/",
+  "codeRepository": "https://github.com/mattpocock/skills",
+  "description": "Matt Pocock 开源的工程技能库（356.9K+ Stars，MIT 许可），按 engineering 与 productivity 组织为可组合的 User-invoked 与 Model-invoked 技能，覆盖需求追问、领域词汇表、TDD、排障、代码审查与架构深化；另附社区维护简体中文版 vinvcn/mattpocock-skills-zh-CN 对照指南。",
+  "author": {
+    "@type": "Person",
+    "name": "Matt Pocock",
+    "url": "https://github.com/mattpocock"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选第三方技能",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "mattpocock/skills",
+      "item": "https://claude-skills.bt199.com/p/mattpocock-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "中文开发者应该装英文原版 mattpocock/skills，还是装简体中文社区版 vinvcn/mattpocock-skills-zh-CN？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两套均为 MIT 开源。如果你习惯全英文工程对话且想第一时间跟进 Claude 官方插件市场的自动更新，选英文原版 mattpocock/skills；如果日常以中文需求沟通为主、不想自己翻译 27 项长指令，或者使用 DeepSeek Harness（dsh），社区维护的非官方简体中文版 vinvcn/mattpocock-skills-zh-CN（6.9K⭐）定期人工复核同步上游并附术语表 TRANSLATION-GLOSSARY.md，上手成本明显更低。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 README 强调每个 Agent 不能同时用 Plugin 和 npx skills 安装？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plugin 方式由客户端自动更新，npx skills（skills.sh）方式则把可编辑技能文件复制到本地目录并由你手动更新。在同一款 Agent 中同时使用两种方式安装，会导致每个技能都被加载两份，引起触发冲突与上下文浪费。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "安装完成后为什么要先运行 /setup-matt-pocock-skills？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "许多工程技能（如 /triage、/to-spec、/to-tickets、/wayfinder）需要知道当前仓库的 Issue Tracker（GitHub / GitLab / 本地文件）、标签体系与文档存放位置。每个仓库首次运行时执行一次 /setup-matt-pocock-skills，中文社区版还会同步确认中文输出约定。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "mattpocock/skills 和 obra/superpowers 定位有什么不同？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "obra/superpowers 提供强一致的五阶段工程流水线（先澄清再开 worktree、计划、子代理两阶段审查）；mattpocock/skills 更强调小粒度可组合与人为掌控节奏，避免重型框架接管流程，核心亮点在于 /grill-with-docs 持续沉淀项目共享词汇表 GLOSSARY.md 与 ADR，以及 /improve-codebase-architecture 定期巡检深模块机会。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门高潜</a>
+      <a href="/c/dev/">💻 开发效率</a>
+      <a href="/c/chinese/">🌏 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选第三方技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">mattpocock/skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🧑‍💻 356.9K+ Stars · MIT 开源</span>
+        <span class="pill pill-purple">🇨🇳 含 6.9K⭐ 简体中文社区版对照</span>
+        <span class="pill pill-green">🧩 小而可组合 · 跨模型通用</span>
+      </div>
+      <h1><span class="accent-text">mattpocock/skills</span> 中文深度指南：面向真实工程的可组合 Agent 技能库</h1>
+      <p class="hero-lead"><strong>mattpocock/skills</strong>（“Skills For Real Engineers”）由 TypeScript 领域知名开发者 Matt Pocock 开源。它不接管你的整条流程，而是把软件工程基本功拆成 <strong><code>engineering</code>（20 项）+ <code>productivity</code>（7 项）</strong>等小而可改的技能模块；原仓为英文文档，同时社区已有持续同步且附术语表的简体中文版 <code>vinvcn/mattpocock-skills-zh-CN</code>（6.9K⭐，非官方）可供直接选用。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">英文原版 Stars</div>
+          <div class="metric-value is-star">⭐ 356.9K+（核验 356,935）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">简体中文社区版</div>
+          <div class="metric-value is-cyan">vinvcn 版 6.9K⭐（非官方）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">MIT License（原版与中文版）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">目录结构</div>
+          <div class="metric-value">engineering / productivity / misc</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#switcher" class="btn btn-primary">⚡ 英文原版 vs 简体中文版安装器</a>
+        <a href="https://github.com/mattpocock/skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 英文原版 GitHub ↗</a>
+        <a href="https://github.com/vinvcn/mattpocock-skills-zh-CN" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🇨🇳 简体中文社区版 GitHub ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#switcher">原版 vs 中文版切换器</a>
+      <a href="#zh-edition">简体中文社区版详解</a>
+      <a href="#four-fixes">四大工程痛点解法</a>
+      <a href="#catalog">核心技能清单与分层</a>
+      <a href="#pitfalls">避坑提示</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="switcher">
+      <h2>⚡ 英文原版 vs 简体中文社区版安装命令切换器</h2>
+      <p class="section-intro">先选版本（英文原版或 <code>vinvcn</code> 社区简体中文版），再选你使用的客户端，直接复制核验过的安装命令：</p>
+
+      <div class="ed-label">1. 选择版本</div>
+      <div class="ed-row" role="group" aria-label="选择英文原版或简体中文社区版" id="mp-edition-row">
+        <button type="button" class="ed-btn is-active" data-edition="en" aria-pressed="true">🌐 英文原版 mattpocock/skills（356.9K⭐）</button>
+        <button type="button" class="ed-btn is-zh" data-edition="zh" aria-pressed="false">🇨🇳 简体中文社区版 vinvcn/mattpocock-skills-zh-CN（6.9K⭐ · 非官方）</button>
+      </div>
+
+      <div class="ed-label">2. 选择目标客户端 / 安装方式</div>
+      <div class="ed-row" role="group" aria-label="选择客户端" id="mp-client-row">
+        <button type="button" class="ed-btn is-active" data-client="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="ed-btn" data-client="codex" aria-pressed="false">Codex</button>
+        <button type="button" class="ed-btn" data-client="npx" aria-pressed="false">npx skills（通用可编辑）</button>
+        <button type="button" class="ed-btn" data-client="copilot" aria-pressed="false">GitHub Copilot</button>
+        <button type="button" class="ed-btn" data-client="gemini" aria-pressed="false">Gemini CLI</button>
+        <button type="button" class="ed-btn" data-client="dsh" aria-pressed="false">DeepSeek Harness (dsh)</button>
+      </div>
+
+      <div class="ed-output" aria-live="polite">
+        <div class="ed-badges">
+          <span class="ed-chip" id="mp-out-repo">mattpocock/skills</span>
+          <span class="ed-chip is-purple" id="mp-out-update">自动更新</span>
+        </div>
+        <p class="ed-summary" id="mp-out-summary"></p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title" id="mp-cmd-title">安装命令</span>
+            <button type="button" class="copy-btn" data-copy-target="mp-cmd-pre">📋 复制</button>
+          </div>
+          <pre id="mp-cmd-pre"><code></code></pre>
+        </div>
+        <p class="ed-footnote" id="mp-out-footnote"></p>
+      </div>
+    </section>
+
+    <section class="section-card" id="zh-edition">
+      <h2>🇨🇳 重点对照：社区维护简体中文版 <code>vinvcn/mattpocock-skills-zh-CN</code></h2>
+      <p class="section-intro">原仓 <code>mattpocock/skills</code> 为纯英文文档。对中文研发团队来说，除按需用 <a href="/skills/skill-translator/">skill-translator</a> 自定汉化单个技能外，还可以直接使用高活跃的社区简体中文版：</p>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📌 事实边界说明（第三方社区维护 · 非官方）</div>
+        <p><strong>vinvcn/mattpocock-skills-zh-CN</strong>（核验 <strong>6,881 Stars / 6.9K⭐</strong>，<strong>MIT License</strong>）是第三方维护的简体中文本地化仓库，<strong>并非 Matt Pocock 官方仓库</strong>。仓库定期按内容刷新同步上游，所有同步翻译均经人工审核后合入 <code>main</code>。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>锁定技术契约，只译自然语言</h3>
+          <p>采用 skill-guided content localization 策略：完整保留目录名、<code>skill name</code>、YAML frontmatter 键名、命令、代码块、路径与工具标识，不破坏任何安装与运行行为，并维护统一术语表 <code>TRANSLATION-GLOSSARY.md</code>。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>中文模型更贴合 + 额外支持 dsh</h3>
+          <p>减少中文母语者的概念转换成本与中英混杂歧义；除支持 Claude Code 插件市场、Codex 与 <code>npx skills</code> 外，还提供上游没有的 <strong>DeepSeek Harness（dsh）</strong> 插件路线（装后以 <code>/zh-&lt;name&gt;</code> 调用）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="four-fixes">
+      <h2>🧭 为什么火到 356.9K+ Stars？专治 AI 编码 4 类失败模式</h2>
+      <p class="section-intro">Matt Pocock 在 README 中明确指出：重型流程框架（如 GSD、BMAD、Spec-Kit）接管流程时会拿走工程师的控制权、让流程 Bug 难以排查。他的方案是把 4 条经典工程基本功沉淀为可单拆、可修改的小技能：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>痛点 #1：Agent 没按你想要的方向做 → 先追问对齐</h3>
+            <p>用 <code>/grill-me</code>（通用方案）或 <code>/grill-with-docs</code>（编码场景）让 Agent 顺着决策树持续追问，把边界条件和取舍在写第一行代码前全部摊平。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>痛点 #2：Agent 啰嗦且命名飘忽 → 建立共享领域词汇表</h3>
+            <p>借鉴 DDD 通用语言思想，在 <code>/grill-with-docs</code> 与 <code>/domain-modeling</code> 过程中持续维护项目 <code>GLOSSARY.md</code> 与 ADR（架构决策记录），让变量命名、文件导航与思考 Token 同步收紧。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>痛点 #3：代码跑不通、修完又破 → 固化快速反馈闭环</h3>
+            <p>搭配静态类型、浏览器验证与自动化测试：用 <code>/tdd</code> 一次推进一个垂直切片的红-绿-重构，遇到难复现缺陷或性能回退时用 <code>/diagnosing-bugs</code> 按阶段先造红灯再最小化定位。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>痛点 #4：AI 写得越快，架构越快烂成泥球 → 定期巡检深模块</h3>
+            <p>通过 <code>/to-spec</code> 在写规格前追问触及模块，并建议每隔几天跑一次 <code>/improve-codebase-architecture</code> 扫描可深化的模块（生成可视化 HTML 报告再逐项评审），用深接口替代碎片浅封装。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📚 目录结构与两类触发机制（User-invoked vs Model-invoked）</h2>
+      <p class="section-intro">仓库将技能存放在 <code>skills/engineering/</code>、<code>skills/productivity/</code>（以及实验/归档目录 <code>misc/</code>、<code>in-progress/</code>、<code>deprecated/</code>），并严格按“谁能触发”分成两层：<strong>User-invoked</strong> 仅由用户显式输入斜杠命令触发、负责流程编排；<strong>Model-invoked</strong> 可由用户调用或模型按场景自动加载、承载复用纪律（编排技能可调用纪律技能，但绝不互相嵌套编排技能）。</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">分类与触发方式</th>
+              <th scope="col">代表技能</th>
+              <th scope="col">核心作用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Engineering · User-invoked</strong>（11 项）</td>
+              <td><code>ask-matt</code>、<code>setup-matt-pocock-skills</code>、<code>grill-with-docs</code>、<code>to-spec</code>、<code>to-tickets</code>、<code>implement</code>、<code>implement-spec</code>、<code>triage</code>、<code>improve-codebase-architecture</code>、<code>wayfinder</code>、<code>retro</code></td>
+              <td>路由选型、仓库初始化、带文档/词汇表深度追问、生成规格与阻塞关系任务单、单分支并发子代理实现、定期架构深化扫描与跨会话决策地图</td>
+            </tr>
+            <tr>
+              <td><strong>Engineering · Model-invoked</strong>（9 项）</td>
+              <td><code>tdd</code>、<code>diagnosing-bugs</code>、<code>code-review</code>、<code>domain-modeling</code>、<code>codebase-design</code>、<code>prototype</code>、<code>research</code>、<code>pr</code>、<code>wizard</code></td>
+              <td>红绿重构、分阶段排障、双轴并行代码审查（规范轴 + 规格轴，互不污染）、深模块设计纪律、一次性验证原型、带引用的后台调研与交互式人工运维向导</td>
+            </tr>
+            <tr>
+              <td><strong>Productivity · User-invoked</strong>（5 项）</td>
+              <td><code>grill-me</code>、<code>handoff</code>、<code>teach</code>、<code>to-questionnaire</code>、<code>wait-what</code></td>
+              <td>非代码计划追问、把当前会话压成跨 Agent 交接文档、多会话渐进式教学、生成异步决策问卷，以及在沟通没听懂时用 <code>GLOSSARY.md</code> 词汇重讲</td>
+            </tr>
+            <tr>
+              <td><strong>Productivity · Model-invoked</strong>（2 项）</td>
+              <td><code>grilling</code>、<code>writing-for-agents</code></td>
+              <td>支撑全部追问类技能的底层访谈原语，以及编写高质量 <code>SKILL.md</code> / <code>AGENTS.md</code> / <code>CLAUDE.md</code> 的写作规范</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="pitfalls">
+      <h2>⚠️ 上手避坑与定制建议</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">🚫 两个最常见的新手踩坑点</div>
+        <ul class="prose-list">
+          <li><strong>同一客户端切勿同时装 Plugin 和 npx skills</strong>：Plugin 自动更新、<code>skills.sh</code> 复制本地可编辑文件，两种并装会让每个技能出现两份重复定义。</li>
+          <li><strong>别漏跑 <code>/setup-matt-pocock-skills</code></strong>：每个新项目仓库首次使用前务必运行一次，设定 Issue Tracker（GitHub / GitLab / 本地文件）、Triage 标签与文档目录，否则 <code>/triage</code>、<code>/to-spec</code> 等技能缺少落盘约定。</li>
+        </ul>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">🔧 团队按内部术语二次汉化或裁剪</div>
+        <p>如果你只需要英文原版中的 2–3 个技能（例如 <code>tdd</code>、<code>code-review</code>、<code>diagnosing-bugs</code>）并想套用公司内部研发规范，可以用 <code>npx skills@latest add mattpocock/skills</code> 只拉取可编辑副本，再配合本仓 <a href="/skills/skill-translator/">skill-translator</a> 做无损汉化与 Windows 兼容预检；若想直接约束 AI 改动边界，也可搭配本仓原创 <a href="/skills/zh-anti-overengineering/">zh-anti-overengineering</a>。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：不是写 TypeScript 的团队，装 mattpocock/skills 也有用吗？</h3>
+          <p>有用。尽管 Matt Pocock 以 TypeScript 闻名，但本仓库的 27 项核心技能（追问对齐、<code>GLOSSARY.md</code>、TDD、分阶段排障、双轴 Code Review、深模块巡检）均不绑定特定语言，适用于 Go、Python、Java、Rust 及全栈仓库。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：如何把某个技能锁定在指定 Git Commit，避免上游更新改动行为？</h3>
+          <p>按原仓 README 说明，使用带完整 SHA 的 <code>npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/&lt;full-sha&gt;/skills/engineering/domain-modeling --copy</code>，客户端会在 <code>skills-lock.json</code> 中记录对应提交。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：不知道当前场景该调 27 个技能里的哪一个怎么办？</h3>
+          <p>直接输入 <code>/ask-matt</code>（英文原版与中文社区版均包含该路由技能），描述你当前的任务或卡点，它会自动帮你匹配最合适的 User-invoked 技能与工作流。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：简体中文社区版和上游英文版有滞后吗？</h3>
+          <p>社区版通过定期内容刷新同步上游，并由维护者人工逐次 PR 审核（保证译文质量与术语一致），因此可能存在短期同步窗口；追求零延迟可跟英文原版，注重中文体验与术语一致可直接用 <code>vinvcn/mattpocock-skills-zh-CN</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能与专题推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/skills/skill-translator/">
+          <div>
+            <span class="related-tag">🌐 本仓原创 · 技能汉化</span>
+            <h3>skill-translator</h3>
+            <p>需要把英文原版中某个技能按团队规范自定义汉化时，保留 YAML 键名与命令并做安全预检。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-anti-overengineering/">
+          <div>
+            <span class="related-tag">🛡️ 本仓原创 · 最小 Diff 纪律</span>
+            <h3>zh-anti-overengineering</h3>
+            <p>原生简体中文编码护栏：先读实据亮假设、拒绝假想抽象、外科手术式最小改动与实跑验收。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/p/superpowers/">
+          <div>
+            <span class="related-tag">🦸 完整流水线 · 343.3K+ ⭐</span>
+            <h3>obra/superpowers</h3>
+            <p>对比另一种高星路线：强一致的五阶段工程流水线（Worktree + 计划 + 子代理两阶段审校）。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">🗂️ 按专题继续探索</div>
+        <p>浏览 <a href="/c/star/">热门与高潜专题（/c/star/）</a> 对比顶流工程方法论，或进入 <a href="/c/chinese/">中文专属专题（/c/chinese/）</a> 发掘更多高星中文本地化与原生项目。</p>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与许可声明：</strong>本页由 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于公开仓库内容核验整理。英文原版 <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills ↗</a> 版权归 <strong>Matt Pocock</strong> 所有（<strong>MIT License</strong>）；社区简体中文版 <a href="https://github.com/vinvcn/mattpocock-skills-zh-CN" target="_blank" rel="noopener noreferrer">vinvcn/mattpocock-skills-zh-CN ↗</a> 为非官方第三方本地化项目（<strong>MIT License</strong>）。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>490+ 人工核验第三方技能与 22 个原创中文技能持续维护，帮你少走选型弯路。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门高潜</a>
+    <a href="/c/dev/">开发效率</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    edition: 'en',
+    client: 'claude'
+  };
+
+  var matrix = {
+    en: {
+      repo: 'mattpocock/skills（英文原版 · 356.9K⭐）',
+      claude: {
+        update: '官方插件市场 · 默认自动更新',
+        summary: '通过 Claude 官方插件市场一键安装英文原版全套工程与效率技能，后续自动保持同步。',
+        title: 'Claude Code CLI（英文原版）',
+        cmd:
+          'claude plugin install mattpocock-skills@claude-plugins-official\n\n' +
+          '# 装完后在项目仓库内首次运行一次初始化：\n' +
+          '/setup-matt-pocock-skills',
+        footnote: '提醒：不要与 npx skills 在同一个 Claude Code 环境中混装，否则每个技能会出现两份。'
+      },
+      codex: {
+        update: 'Codex 插件 · 启动时自动更新',
+        summary: '添加 mattpocock/skills 市场并安装插件包，Codex 启动时自动拉取更新。',
+        title: 'Codex CLI（英文原版）',
+        cmd:
+          'codex plugin marketplace add mattpocock/skills\n' +
+          'codex plugin add mattpocock-skills@mattpocock\n\n' +
+          '# 首次进入项目仓库后运行：\n' +
+          '/setup-matt-pocock-skills',
+        footnote: '提醒：与 skills.sh 方式二选一，避免重复加载。'
+      },
+      npx: {
+        update: '可编辑本地副本 · 手动更新',
+        summary: '将可自由修改的 SKILL.md 副本安装到 Cursor、OpenCode、Devin、Windsurf 等任意兼容 Agent（省略 -a 可交互选择）。',
+        title: 'npx skills（跨 Agent 通用 · 英文原版）',
+        cmd:
+          'npx skills@latest add mattpocock/skills -a cursor\n' +
+          '# 交互选择时务必勾选 setup-matt-pocock-skills，后续手动更新执行：\n' +
+          'npx skills@latest update',
+        footnote: '如需把单个技能锁定在特定 Git Commit，可使用 --copy 并传入完整 SHA URL（记录在 skills-lock.json）。'
+      },
+      copilot: {
+        update: 'Copilot CLI & VS Code · 支持自动更新',
+        summary: '通过 Copilot 插件市场安装；VS Code 中也可运行「Chat: Install Plugin From Source」并填入仓库 URL。',
+        title: 'GitHub Copilot CLI（英文原版）',
+        cmd:
+          'copilot plugin marketplace add mattpocock/skills\n' +
+          'copilot plugin install mattpocock-skills@mattpocock',
+        footnote: '按官方 README，可在 ~/.copilot/settings.json 的 extraKnownMarketplaces 中开启 autoUpdate: true。'
+      },
+      gemini: {
+        update: 'Gemini CLI · 手动重跑更新',
+        summary: '分别安装 engineering 与 productivity 两个核心目录到 Gemini CLI。',
+        title: 'Gemini CLI（英文原版）',
+        cmd:
+          'gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering\n' +
+          'gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity',
+        footnote: '后续需要更新时重新执行这两条命令即可。'
+      },
+      dsh: {
+        update: '仅简体中文社区版提供 dsh 路线',
+        summary: '上游英文原版未内置 DeepSeek Harness（dsh）插件打包；如需在 dsh 中安装，请切换到上方「简体中文社区版」或使用 npx skills 通用路线。',
+        title: '建议：切至简体中文社区版或使用 npx skills',
+        cmd:
+          '# 方案 A：使用简体中文社区版专属 dsh 插件（装后用 /zh-<name> 调用）\n' +
+          'dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh\n\n' +
+          '# 方案 B：用通用 CLI 拉取英文原版\n' +
+          'npx skills@latest add mattpocock/skills',
+        footnote: '说明：dsh 插件路由是 vinvcn/mattpocock-skills-zh-CN 额外维护的能力。'
+      }
+    },
+    zh: {
+      repo: 'vinvcn/mattpocock-skills-zh-CN（社区简体中文版 · 6.9K⭐ · 非官方）',
+      claude: {
+        update: '社区自建 Marketplace · 默认自动更新',
+        summary: '通过 vinvcn 简体中文社区仓库自有 marketplace 安装，保留原技能名与命令契约，附完整中文说明与术语表。',
+        title: 'Claude Code（对话 Slash 命令或 CLI）',
+        cmd:
+          '# 在 Claude Code 对话框中执行：\n' +
+          '/plugin marketplace add vinvcn/mattpocock-skills-zh-CN\n' +
+          '/plugin install mattpocock-skills@mattpocock\n\n' +
+          '# 或在终端使用 CLI：\n' +
+          'claude plugin marketplace add vinvcn/mattpocock-skills-zh-CN\n' +
+          'claude plugin install mattpocock-skills@mattpocock',
+        footnote: '装完后在项目内运行 /setup-matt-pocock-skills 完成 tracker、标签、文档目录与中文输出约定配置。'
+      },
+      codex: {
+        update: 'Codex 插件 · 社区中文市场',
+        summary: '将 vinvcn 简体中文社区仓库注册为 Codex 插件市场并安装整套中文版技能。',
+        title: 'Codex CLI（简体中文社区版）',
+        cmd:
+          'codex plugin marketplace add vinvcn/mattpocock-skills-zh-CN\n' +
+          'codex plugin add mattpocock-skills@mattpocock\n\n' +
+          '# 首次进入项目仓库后运行：\n' +
+          '/setup-matt-pocock-skills',
+        footnote: '提醒：每个 Agent 只选 Plugin 或 npx skills 其一，切勿重复安装。'
+      },
+      npx: {
+        update: '跨 Agent 通用 · 可编辑中文副本',
+        summary: '交互选择要安装的中文技能及目标编码 Agent（Claude Code / Codex / Cursor 等），首次请务必勾选 setup-matt-pocock-skills。',
+        title: 'npx skills（简体中文社区版）',
+        cmd:
+          'npx skills@latest add vinvcn/mattpocock-skills-zh-CN\n\n' +
+          '# 安装完成后在 Agent 内运行初始化：\n' +
+          '/setup-matt-pocock-skills',
+        footnote: '说明：安装路径统一为 vinvcn/mattpocock-skills-zh-CN，术语决策见仓库 TRANSLATION-GLOSSARY.md。'
+      },
+      copilot: {
+        update: '建议优先使用 npx skills 通用路线',
+        summary: '简体中文社区版核心核验入口为 npx skills、Claude Code、Codex 与 DeepSeek Harness（dsh）；Copilot 用户可通过 npx skills 交互选择或参照原仓流程指向中文仓库。',
+        title: '通用 npx skills 安装中文版',
+        cmd:
+          'npx skills@latest add vinvcn/mattpocock-skills-zh-CN\n' +
+          '# 在交互菜单中选择对应 Agent 与需要安装的中文技能',
+        footnote: '提示：具体客户端最新支持清单可对照 vinvcn/mattpocock-skills-zh-CN 仓库 README。'
+      },
+      gemini: {
+        update: '按目录安装中文版技能',
+        summary: '通过 Gemini CLI 或 npx skills 拉取简体中文社区版的 engineering 与 productivity 技能目录。',
+        title: 'Gemini CLI（简体中文社区版）',
+        cmd:
+          'gemini skills install https://github.com/vinvcn/mattpocock-skills-zh-CN.git --path skills/engineering\n' +
+          'gemini skills install https://github.com/vinvcn/mattpocock-skills-zh-CN.git --path skills/productivity',
+        footnote: '也可以改用 npx skills@latest add vinvcn/mattpocock-skills-zh-CN 交互式按需勾选。'
+      },
+      dsh: {
+        update: '中文社区版专属能力 · /zh-<name> 调用',
+        summary: '上游英文原版没有的专属安装路线：在 DeepSeek Harness（dsh）中安装为中文插件，安装后以 /zh-<name>（如 /zh-grilling）调用任意技能。',
+        title: 'DeepSeek Harness (dsh) 专属命令',
+        cmd:
+          'dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh\n\n' +
+          '# 调用示例（以 /zh-<name> 前缀触发）：\n' +
+          '/zh-grilling',
+        footnote: '详细参数与更新说明请查阅仓库内的 dsh-plugin/README.md。'
+      }
+    }
+  };
+
+  function render() {
+    var ed = matrix[state.edition];
+    var item = ed[state.client];
+    document.getElementById('mp-out-repo').textContent = ed.repo;
+    document.getElementById('mp-out-update').textContent = item.update;
+    document.getElementById('mp-out-summary').textContent = item.summary;
+    document.getElementById('mp-cmd-title').textContent = item.title;
+    var codeEl = document.createElement('code');
+    codeEl.textContent = item.cmd;
+    document.getElementById('mp-cmd-pre').replaceChildren(codeEl);
+    document.getElementById('mp-out-footnote').textContent = item.footnote;
+  }
+
+  function bindGroup(rowId, attr, key) {
+    var row = document.getElementById(rowId);
+    if (!row) return;
+    row.querySelectorAll('.ed-btn[' + attr + ']').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state[key] = btn.getAttribute(attr);
+        row.querySelectorAll('.ed-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+  }
+
+  bindGroup('mp-edition-row', 'data-edition', 'edition');
+  bindGroup('mp-client-row', 'data-client', 'client');
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

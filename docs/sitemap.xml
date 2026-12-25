@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://claude-skills.bt199.com/p/anthropics-skills/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://claude-skills.bt199.com/p/archify/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -69,6 +75,12 @@
   <url>
     <loc>https://claude-skills.bt199.com/p/baoyu-skills/</loc>
     <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://claude-skills.bt199.com/p/caveman/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -91,6 +103,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://claude-skills.bt199.com/p/gstack/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://claude-skills.bt199.com/p/hyperframes/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -103,8 +121,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://claude-skills.bt199.com/p/khazix-skills/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://claude-skills.bt199.com/p/larksuite-cli/</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://claude-skills.bt199.com/p/mattpocock-skills/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -129,6 +159,12 @@
   <url>
     <loc>https://claude-skills.bt199.com/p/openviking/</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://claude-skills.bt199.com/p/spec-kit/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -259,8 +295,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://claude-skills.bt199.com/skills/zh-anti-overengineering/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://claude-skills.bt199.com/skills/zh-code-reviewer/</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://claude-skills.bt199.com/skills/zh-concise-mode/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zh-concise-mode：中文极简省 Token / 反废话输出模式 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="原创 Claude Code Skill：针对简体中文语境设计的三档省 Token 输出协议（L1 清爽 / L2 极简 / L3 极致），去掉客套话与复述，严格锁定代码块、命令、报错原文、数值与安全警告不被删改，对外写文档自动豁免。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="original-skill" content="zh-concise-mode">
+<link rel="canonical" href="https://claude-skills.bt199.com/skills/zh-concise-mode/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="zh-concise-mode：中文极简省 Token / 反废话输出模式">
+<meta property="og:description" content="三档压缩中文开发与排障回复，L2 默认约省 40%–60% 篇幅，严格保护代码、命令、行号报错与安全红线。">
+<meta property="og:url" content="https://claude-skills.bt199.com/skills/zh-concise-mode/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="zh-concise-mode 中文极简省 Token 模式详解">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="zh-concise-mode：中文极简省 Token / 反废话输出模式">
+<meta name="twitter:description" content="专为简体中文开发者设计的 L1/L2/L3 三档输出压缩协议，兼容 Claude Code / Codex / Cursor / Gemini CLI。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：锐利黑曜石 + 疾光翡翠绿 / 电光青 */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #06b6d4;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #06b6d4);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(6, 182, 212, 0.44);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #34d399, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(6, 182, 212, 0.14) 0%, transparent 50%);
+  }
+
+  /* 交互组件：中文三档压缩实时对照预览器 */
+  .preview-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    min-width: 72px;
+  }
+  .mode-btn {
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.78);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  .mode-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+  .mode-btn.is-active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #d1fae5;
+  }
+  .preview-stage {
+    background: rgba(8, 12, 18, 0.9);
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .preview-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .stat-chip.is-saving {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+  }
+  .stat-chip.is-lock {
+    background: rgba(6, 182, 212, 0.14);
+    border-color: rgba(6, 182, 212, 0.42);
+    color: #67e8f9;
+  }
+  .preview-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .preview-line {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    line-height: 1.72;
+  }
+  .preview-line.is-fluff {
+    color: #94a3b8;
+    border-left: 3px solid rgba(255, 118, 117, 0.55);
+    padding-left: 10px;
+  }
+  .protected-box {
+    background: #060b10;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .protected-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #22d3ee;
+    letter-spacing: 0.02em;
+    margin-bottom: 5px;
+  }
+  .protected-code {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: #a7f3d0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .preview-rule-note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    font-size: 0.83rem;
+    color: var(--text2);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "zh-concise-mode",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/skills/zh-concise-mode/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh/tree/main/skills/zh-concise-mode",
+  "description": "中文极简省 Token / 反废话输出模式：为中文开发者提供 L1 清爽、L2 极简（默认）、L3 极致三档回复压缩协议，严格锁定代码块、命令、文件路径行号、报错原文、精确数值与安全风险门禁不被删改。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "原创中文技能",
+      "item": "https://claude-skills.bt199.com/#original"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "zh-concise-mode",
+      "item": "https://claude-skills.bt199.com/skills/zh-concise-mode/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "zh-concise-mode 和英文高星项目 JuliusBrussee/caveman 有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "caveman 源自英文电报体思路，靠删除英文冠词和系动词压缩输出，并附带本地工具输出压缩代理；直接套到中文语境容易出现生硬机翻腔。zh-concise-mode 原生面向简体中文开发与排障语境，保留自然中文短句与结构，重点清除客套寒暄、复述提问与重复总结，并明文锁定 5 类不可压缩技术资产。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "开启极简模式后，AI 会不会顺手省掉关键报错原文或危险操作警告？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。SKILL.md 规定了 5 类不可压缩保护清单，无论在 L1、L2 还是 L3 档位，所有代码块、Shell/PowerShell 命令、文件路径与行号、报错原文、精确数值、不可逆操作警告以及未验证假设都禁止删改、截断或模糊化。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "需要让 AI 写 README、技术文章或 PR 说明时，怎么避免它写得干巴巴？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "zh-concise-mode 内置了自动豁免规则：撰写对外 README、技术博客、PR 说明、公告、邮件、面向非技术读者的文档或用户要求一步步详细教学时，默认禁用压缩并恢复完整自然表达；也可以随时输入 /normal 或「恢复正常模式」手动退出。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L1、L2、L3 三个档位日常怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "未指定档位时默认启用 L2 极简模式，适合日常排障、Code Review 和多轮迭代，约压缩 40% 至 60% 篇幅。需要自然完整语句做方案讨论时切 /concise L1；高频调试、批量核查或上下文额度吃紧时切 /concise L3，只保留结论、最小代码命令和阻塞风险。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门高潜</a>
+      <a href="/c/dev/">💻 开发效率</a>
+      <a href="/c/chinese/">🌏 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#original">原创中文技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">zh-concise-mode</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🎁 本仓原创</span>
+        <span class="pill pill-cyan">⚡ 中文省 Token 协议</span>
+        <span class="pill pill-amber">🔒 5 类技术资产零删改</span>
+      </div>
+      <h1><span class="accent-text">zh-concise-mode</span>：中文极简省 Token / 反废话输出模式</h1>
+      <p class="hero-lead">面向中文开发与排障场景的输出压缩技能：砍掉“好的，没问题”“这是一个非常常见的问题”和末尾套话，提供 <strong>L1 清爽 / L2 极简（默认）/ L3 极致</strong>三档压缩，同时用硬性保护清单锁定代码块、命令、行号报错、精确数值与安全警告 100% 不失真。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">技能定位</div>
+          <div class="metric-value is-cyan">中文效率优化原创技能</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">默认压缩效果</div>
+          <div class="metric-value">L2 约减少 40%–60% 篇幅</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">源文件入口</div>
+          <div class="metric-value"><a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-concise-mode/SKILL.md" target="_blank" rel="noopener noreferrer">skills/zh-concise-mode/SKILL.md ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#preview" class="btn btn-primary">⚡ 体验三档压缩对照器</a>
+        <a href="#install" class="btn btn-secondary">📦 复制安装命令</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-concise-mode/SKILL.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📄 查看 SKILL.md 源码 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#preview">三档实时对照器</a>
+      <a href="#levels">L1 / L2 / L3 档位规则</a>
+      <a href="#protected">5 类不可压缩保护清单</a>
+      <a href="#workflow">执行与自动豁免机制</a>
+      <a href="#install">4 种安装方式</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="preview">
+      <h2>⚡ 中文三档压缩实时对照预览器</h2>
+      <p class="section-intro">在两个高频中文开发排障场景之间切换，并对比「普通模式」与 <code>L1 / L2 / L3</code> 的真实输出长度与受保护代码块保留状态：</p>
+
+      <div class="preview-controls">
+        <div class="ctrl-row" role="group" aria-label="选择排障场景" id="cm-scenario-row">
+          <span class="ctrl-label">测试场景</span>
+          <button type="button" class="mode-btn is-active" data-scenario="ps51" aria-pressed="true">场景 1：PowerShell 5.1 报错排查</button>
+          <button type="button" class="mode-btn" data-scenario="slowsql" aria-pressed="false">场景 2：接口慢查询定位</button>
+        </div>
+        <div class="ctrl-row" role="group" aria-label="选择输出压缩档位" id="cm-level-row">
+          <span class="ctrl-label">压缩档位</span>
+          <button type="button" class="mode-btn" data-level="normal" aria-pressed="false">普通模式（未启用）</button>
+          <button type="button" class="mode-btn" data-level="l1" aria-pressed="false">L1 清爽</button>
+          <button type="button" class="mode-btn is-active" data-level="l2" aria-pressed="true">L2 极简（默认）</button>
+          <button type="button" class="mode-btn" data-level="l3" aria-pressed="false">L3 极致</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" aria-live="polite">
+        <div class="preview-stats" id="cm-stats"></div>
+        <div class="preview-body" id="cm-body"></div>
+        <div class="preview-rule-note" id="cm-rule-note"></div>
+      </div>
+
+      <h3>对应当前档位的触发口令</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">💬 对话框快速切换指令</span>
+          <button type="button" class="copy-btn" data-copy-target="cm-prompt-code">📋 复制</button>
+        </div>
+        <pre id="cm-prompt-code"><code>/concise L2 请帮我排查 PowerShell 5.1 执行 npm test &amp;&amp; npm run build 报错，直接给原因和最小修复命令。</code></pre>
+      </div>
+    </section>
+
+    <section class="section-card" id="levels">
+      <h2>📊 L1 / L2 / L3 三档压缩规则一览</h2>
+      <p class="section-intro">与英文电报体靠删除冠词、系动词压缩不同，<code>zh-concise-mode</code> 保留简体中文自然语序，通过消除低信息密度寒暄、复述与套话来节省上下文与阅读时间：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">档位</th>
+              <th scope="col">别名</th>
+              <th scope="col">压缩规则</th>
+              <th scope="col">适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>L1</strong></td>
+              <td>清爽</td>
+              <td>删去开场寒暄（“好的，没问题”“这是一个很好的问题”）、复述用户问题与末尾客套；保留完整中文短句和清晰分点</td>
+              <td>日常开发问答、架构与方案讨论</td>
+            </tr>
+            <tr>
+              <td><strong>L2（默认）</strong></td>
+              <td>极简</td>
+              <td>结论先行；用 <code>原因 → 修复</code>、短句列表、紧凑表格替代长段落；每条只说新信息，约压缩 40%–60% 篇幅</td>
+              <td>排障定位、Code Review、多轮迭代</td>
+            </tr>
+            <tr>
+              <td><strong>L3</strong></td>
+              <td>极致</td>
+              <td>只保留 <code>结论</code> + <code>最小代码/命令</code> + <code>阻塞风险</code>；不写背景说明与备选展开（除非存在二选一风险）</td>
+              <td>高频调试、批量检查、Token 额度吃紧</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="protected">
+      <h2>🔒 不可压缩保护清单（安全红线）</h2>
+      <p class="section-intro">无论处于 <code>L1</code>、<code>L2</code> 还是 <code>L3</code>，以下 5 类关键技术信息<strong>绝对禁止省略、改写、截断或模糊化</strong>：</p>
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>1. 可执行资产</h3>
+          <p>所有代码块、Shell / PowerShell 命令、配置键名、正则表达式、SQL 与 API 路径必须原样保留，绝不因省字数缩写参数或省略边界判断。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>2. 定位证据</h3>
+          <p>文件路径、行号、函数/类名、Git commit SHA 与终端报错原文原字保留，方便你直接跳转定位或二次检索。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>3. 精确数值</h3>
+          <p>版本号、耗时（ms）、内存/字节数、HTTP 状态码、配额与测试通过/失败计数不得模糊成“大约较快”或“少量失败”。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>4. 安全与风险门禁</h3>
+          <p>涉及删除、覆盖、强推、生产变更、数据库迁移等不可逆操作的警告、前置确认要求、权限边界与开源许可限制必须完整保留。</p>
+        </div>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">5. 诚实不确定性（安全永远高于简短）</div>
+        <p>未验证项、前提假设和失败原因必须明说，禁止为了追求字数短而把猜测写成确定结论；当存在数据丢失等高风险分支时，必须先说明风险并请求确认。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="workflow">
+      <h2>🧭 4 步执行流与自动豁免机制</h2>
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>确认档位与豁免条件</h3>
+            <p>检查你是否指定 <code>/concise L1|L2|L3</code> 或 <code>/normal</code>；未指定时默认进入 L2。若本次任务是对外内容交付，自动跳过压缩。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>先读真实上下文，不因简短跳过核查</h3>
+            <p>压缩只作用于“回复表达层”，绝不缩水前期代码读取、日志核对与命令验证步骤。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>按「结论 → 证据/操作 → 风险/验证」输出</h3>
+            <p>第一行直接给核心结论或修复动作；中间放最小可复制的代码块、命令或对照表；末尾只写边界条件与验证命令，无风险则直接收尾，不补“希望能帮到你”。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>出稿自检保护清单</h3>
+            <p>发送前核对是否误删任何命令、报错原文、精确数值或不可逆操作确认门禁。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">📌 哪些场景会自动禁用极简模式？</div>
+        <ul class="prose-list">
+          <li><strong>对外内容交付默认豁免</strong>：撰写面向外部读者的 README、技术博客、PR 说明、公告、邮件或面向非技术用户的文档时，保持自然完整表达，避免读起来生硬残缺。</li>
+          <li><strong>明确要求逐步教学时豁免</strong>：输入 <code>/normal</code>、<code>恢复正常模式</code>、<code>详细解释</code> 或要求“一步步教我”时立即退出压缩模式。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 4 种安装方式（兼容 Windows PowerShell 5.1+）</h2>
+      <p class="section-intro">支持随原创中文技能包整套安装，也支持只单装 <code>zh-concise-mode</code>：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code 2.1+ 插件市场</h3>
+            <span class="pill pill-green">含全部 22 个原创</span>
+          </div>
+          <p class="os-note">在 Claude Code 对话框中执行两条 slash 命令，一次获得包括 <code>zh-concise-mode</code> 在内的全部原创中文技能。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code Slash Command</span>
+              <button type="button" class="copy-btn" data-copy-target="cm-install-plugin">📋 复制</button>
+            </div>
+            <pre id="cm-install-plugin"><code>/plugin marketplace add laolaoshiren/claude-code-skills-zh
+/plugin install zh-skills@claude-code-skills-zh</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 2：npx skills 按需单装（跨 Agent）</h3>
+            <span class="pill pill-cyan">只装单个 Skill</span>
+          </div>
+          <p class="os-note">适用于 Claude Code、Codex、Cursor、Gemini CLI（需本机已安装 Node.js）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">npx skills CLI</span>
+              <button type="button" class="copy-btn" data-copy-target="cm-install-npx">📋 复制</button>
+            </div>
+            <pre id="cm-install-npx"><code>npx skills add laolaoshiren/claude-code-skills-zh --skill zh-concise-mode</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 3：Windows PowerShell 5.1+ 手动单装</h3>
+            <span class="pill pill-amber">逐行无 &amp;&amp; 报错</span>
+          </div>
+          <p class="os-note">兼容 Windows 自带 PowerShell 5.1 与 PowerShell 7+。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell</span>
+              <button type="button" class="copy-btn" data-copy-target="cm-install-win">📋 复制</button>
+            </div>
+            <pre id="cm-install-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-concise-mode" "$HOME\.claude\skills\"</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 4：macOS / Linux 终端手动单装</h3>
+            <span class="pill pill-green">Bash / Zsh</span>
+          </div>
+          <p class="os-note">复制到 <code>~/.claude/skills/</code>（若用于 Codex 可改为 <code>~/.agents/skills/</code>）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS / Linux Shell</span>
+              <button type="button" class="copy-btn" data-copy-target="cm-install-unix">📋 复制</button>
+            </div>
+            <pre id="cm-install-unix"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+mkdir -p ~/.claude/skills
+cp -r claude-code-skills-zh/skills/zh-concise-mode ~/.claude/skills/</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：它和 128K+ 星的英文省 Token 项目 JuliusBrussee/caveman 怎么选？</h3>
+          <p>如果你以英文沟通为主、并且需要本地代理压缩长工具输出，建议看 <a href="/p/caveman/">JuliusBrussee/caveman 深度指南</a>；如果你日常用中文提问排障、不想看生硬电报体机翻腔，<code>zh-concise-mode</code> 纯 Markdown 零依赖安装即可上手，且天然适配中文语序与对外文档自动豁免。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：开启 L3 极致模式会影响推理准确度或跳过验证吗？</h3>
+          <p>不会。工作流第 2 步明确要求先读真实代码与上下文，不可因追求简短省略排查或把猜测写成结论；它只删掉礼貌寒暄、复述与背景展开，保留结论、最小代码命令和阻塞风险。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：想临时恢复正常口吻怎么操作？</h3>
+          <p>直接在对话中发 <code>/normal</code>、<code>恢复正常模式</code> 或 <code>详细解释</code> 即可切回；撰写 README、技术文章、邮件或 PR 说明时也会自动退出压缩。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：能和代码规范、代码审查类 Skill 叠加使用吗？</h3>
+          <p>可以。常见组合是把 <code>zh-concise-mode</code> 与 <a href="/skills/zh-anti-overengineering/">zh-anti-overengineering</a> 或 <a href="/skills/zh-code-reviewer/">zh-code-reviewer</a> 同时装进全局技能目录：一个管输出零废话，一个管代码最小改动与严谨审查。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能与专题推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/caveman/">
+          <div>
+            <span class="related-tag">🦴 英文极简省 Token · 128.6K+ ⭐</span>
+            <h3>JuliusBrussee/caveman</h3>
+            <p>海外爆火的极简回复技能 + 本地工具输出压缩代理，了解英文电报体与本地压缩思路。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-anti-overengineering/">
+          <div>
+            <span class="related-tag">🛡️ 本仓原创 · 编码纪律</span>
+            <h3>zh-anti-overengineering</h3>
+            <p>控制输出废话之后再管住代码膨胀：先亮假设、拒绝假想抽象、严格守住最小 Diff。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/">
+          <div>
+            <span class="related-tag">🌐 本仓原创 · 技能本地化</span>
+            <h3>skill-translator</h3>
+            <p>把海外高星英文 SKILL.md 无损转为中文触发版，附高危命令与 Windows/GBK 预检。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+      </div>
+      <div class="callout callout-green">
+        <div class="callout-title">🌏 更多中文原生技能专题</div>
+        <p>想继续筛选原生中文文档、国内平台与办公效率技能？前往 <a href="/c/chinese/">中文专属精选专题（/c/chinese/）→</a>。</p>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>来源与许可：</strong><code>zh-concise-mode</code> 为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">laolaoshiren/claude-code-skills-zh</a> 原创技能，采用 <strong>MIT License</strong> 开源。完整源码见 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-concise-mode/SKILL.md" target="_blank" rel="noopener noreferrer">skills/zh-concise-mode/SKILL.md ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续维护 490+ 人工核验精选技能与 22 个原创中文技能，按场景分类、复制即装。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门高潜</a>
+    <a href="/c/dev/">开发效率</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    scenario: 'ps51',
+    level: 'l2'
+  };
+
+  var scenarios = {
+    ps51: {
+      promptTask: '请帮我排查 PowerShell 5.1 执行 npm test && npm run build 报错，直接给原因和最小修复命令。',
+      levels: {
+        normal: {
+          chars: 196,
+          saving: '基准 0%',
+          ruleNote: '普通模式包含寒暄、背景铺垫与末尾客套；核心修复命令其实只占不到三分之一篇幅。',
+          items: [
+            { type: 'fluff', text: '你好！这是一个在 Windows 开发中非常常见的问题，别担心，我来帮你一步步解释原因并给出解决方案。' },
+            { type: 'text', text: '出现这个报错的原因是 Windows 系统自带的 PowerShell 5.1 版本并不支持像 Linux bash 或 PowerShell 7 那样使用 && 来串联多个命令。要解决这个问题，你可以把 && 改成分号 ;，并结合 $LASTEXITCODE 来判断上一条命令是否执行成功：' },
+            { type: 'protected', tag: '🔒 受保护命令（100% 锁定）', text: 'npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm run build' },
+            { type: 'fluff', text: '除此之外，如果你后续经常使用类似的链式语法，也可以考虑升级到 PowerShell 7（pwsh）或者改用 Git Bash。希望这些说明能帮到你，有其他问题随时告诉我！' }
+          ]
+        },
+        l1: {
+          chars: 112,
+          saving: '约省 43%',
+          ruleNote: 'L1 清爽：去掉开头寒暄与结尾客套，保留自然完整的中文短句与清晰分点。',
+          items: [
+            { type: 'text', text: 'Windows 自带的 PowerShell 5.1 不支持 && 命令链式语法，因此执行会直接报语法错误。' },
+            { type: 'text', text: '可以改用分号 ; 并在中间检查 $LASTEXITCODE，确保测试失败时不会继续构建：' },
+            { type: 'protected', tag: '🔒 受保护命令（100% 锁定）', text: 'npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm run build' },
+            { type: 'text', text: '如果希望继续使用 &&，可改用 PowerShell 7（pwsh）或 Git Bash。' }
+          ]
+        },
+        l2: {
+          chars: 68,
+          saving: '约省 65%',
+          ruleNote: 'L2 极简（默认）：结论先行 + 原因 → 修复结构，保留 100% 精确命令与备选方案。',
+          items: [
+            { type: 'text', text: '原因：Windows PowerShell 5.1 不支持 && 链式语法。' },
+            { type: 'text', text: '修复：改用 ; 并检查 $LASTEXITCODE：' },
+            { type: 'protected', tag: '🔒 受保护命令（100% 锁定）', text: 'npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm run build' },
+            { type: 'text', text: '替代：切换 PowerShell 7（pwsh）或 Git Bash。' }
+          ]
+        },
+        l3: {
+          chars: 39,
+          saving: '约省 80%',
+          ruleNote: 'L3 极致：仅保留结论 + 最小命令，省略背景解释与次要替代说明。',
+          items: [
+            { type: 'text', text: '结论：PS 5.1 不支持 &&，改用 ; + $LASTEXITCODE：' },
+            { type: 'protected', tag: '🔒 受保护命令（100% 锁定）', text: 'npm test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm run build' }
+          ]
+        }
+      }
+    },
+    slowsql: {
+      promptTask: '排查订单列表接口 /api/v1/orders P95 飙到 2400ms 的原因，给出最小索引修复和上线风险。',
+      levels: {
+        normal: {
+          chars: 268,
+          saving: '基准 0%',
+          ruleNote: '普通模式复述了提问并铺垫了数据库索引原理，真正需要立刻确认的行号、耗时与锁表风险被埋在后半段。',
+          items: [
+            { type: 'fluff', text: '好的，没问题！我们来一起仔细排查一下 /api/v1/orders 接口 P95 耗时升高的问题。在电商或订单系统里，列表接口变慢通常和缺少联合索引导致全表扫描有关。' },
+            { type: 'text', text: '经过查看代码，发现 src/repos/orderRepo.ts:84 在按 tenant_id 和 created_at 倒序查询时，EXPLAIN 显示走了全表扫描（type=ALL，rows=1,840,000），导致 P95 达到 2400ms。建议为 orders 表新增联合索引：' },
+            { type: 'protected', tag: '🔒 受保护证据 + SQL + 风险门禁（100% 锁定）', text: '定位：src/repos/orderRepo.ts:84 | EXPLAIN type=ALL, rows=1,840,000 | P95=2400ms\nSQL：CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);\n风险：生产表 184 万行，禁止省略 CONCURRENTLY，避免写锁阻塞线上建单；执行前须先在预发核对执行计划并经人工确认。' },
+            { type: 'fluff', text: '加完索引之后你可以再观察一下监控指标，应该会有明显改善。如果有任何需要进一步协助的地方，欢迎随时告诉我！' }
+          ]
+        },
+        l1: {
+          chars: 162,
+          saving: '约省 40%',
+          ruleNote: 'L1 清爽：去掉寒暄和泛泛原理，清晰给出定位、SQL 与线上加索引风险。',
+          items: [
+            { type: 'text', text: '接口 /api/v1/orders P95 达到 2400ms，根因是 src/repos/orderRepo.ts:84 按 tenant_id 与 created_at 排序未命中联合索引，触发全表扫描（rows=1,840,000）。' },
+            { type: 'protected', tag: '🔒 受保护证据 + SQL + 风险门禁（100% 锁定）', text: 'SQL：CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);\n验证：EXPLAIN (ANALYZE, BUFFERS) 核对是否转为 Index Scan。' },
+            { type: 'text', text: '风险：线上表 184 万行，必须保留 CONCURRENTLY 防止锁表，并先在预发确认后执行。' }
+          ]
+        },
+        l2: {
+          chars: 118,
+          saving: '约省 56%',
+          ruleNote: 'L2 极简（默认）：单行归因 + 完整锁定文件行号、数值、SQL 与生产锁表警告。',
+          items: [
+            { type: 'text', text: '根因：src/repos/orderRepo.ts:84 缺 (tenant_id, created_at) 联合索引，全表扫描 1,840,000 行（P95=2400ms）。' },
+            { type: 'protected', tag: '🔒 受保护 SQL + 风险门禁（100% 锁定）', text: '修复：CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);\n验证：预发跑 EXPLAIN (ANALYZE, BUFFERS) 确认转为 Index Scan。\n风险：禁去 CONCURRENTLY（防 184 万行表写锁）；上线前须人工确认。' }
+          ]
+        },
+        l3: {
+          chars: 94,
+          saving: '约省 65%',
+          ruleNote: 'L3 极致：篇幅压缩到最低，但行号、1,840,000 行基数、CONCURRENTLY 与锁表确认门禁一条未省。',
+          items: [
+            { type: 'text', text: '结论：src/repos/orderRepo.ts:84 全表扫描（rows=1,840,000，P95=2400ms）。' },
+            { type: 'protected', tag: '🔒 受保护 SQL + 阻塞风险（100% 锁定）', text: 'CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);\n阻塞风险：禁省 CONCURRENTLY（防锁表）；先预发 EXPLAIN 验证并确认后执行。' }
+          ]
+        }
+      }
+    }
+  };
+
+  function render() {
+    var sc = scenarios[state.scenario];
+    var data = sc.levels[state.level];
+
+    var statsEl = document.getElementById('cm-stats');
+    var bodyEl = document.getElementById('cm-body');
+    var noteEl = document.getElementById('cm-rule-note');
+    var promptEl = document.getElementById('cm-prompt-code');
+
+    var c1 = document.createElement('span');
+    c1.className = 'stat-chip';
+    c1.textContent = '示例正文约 ' + data.chars + ' 字符';
+
+    var c2 = document.createElement('span');
+    c2.className = 'stat-chip is-saving';
+    c2.textContent = '相对普通模式：' + data.saving;
+
+    var c3 = document.createElement('span');
+    c3.className = 'stat-chip is-lock';
+    c3.textContent = '🔒 代码 / 数值 / 风险门禁：100% 完整保留';
+
+    statsEl.replaceChildren(c1, c2, c3);
+
+    var nodes = [];
+    data.items.forEach(function (item) {
+      if (item.type === 'protected') {
+        var box = document.createElement('div');
+        box.className = 'protected-box';
+        var tag = document.createElement('span');
+        tag.className = 'protected-tag';
+        tag.textContent = item.tag;
+        var pre = document.createElement('pre');
+        pre.className = 'protected-code';
+        pre.textContent = item.text;
+        box.appendChild(tag);
+        box.appendChild(pre);
+        nodes.push(box);
+      } else {
+        var p = document.createElement('p');
+        p.className = item.type === 'fluff' ? 'preview-line is-fluff' : 'preview-line';
+        p.textContent = item.text;
+        nodes.push(p);
+      }
+    });
+    bodyEl.replaceChildren.apply(bodyEl, nodes);
+
+    noteEl.textContent = '说明：' + data.ruleNote;
+
+    var prefix = state.level === 'normal'
+      ? '/normal '
+      : '/concise ' + state.level.toUpperCase() + ' ';
+    var codeNode = document.createElement('code');
+    codeNode.textContent = prefix + sc.promptTask;
+    promptEl.replaceChildren(codeNode);
+  }
+
+  function bindRow(rowId, attr, stateKey) {
+    var row = document.getElementById(rowId);
+    if (!row) return;
+    row.querySelectorAll('.mode-btn[' + attr + ']').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state[stateKey] = btn.getAttribute(attr);
+        row.querySelectorAll('.mode-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+  }
+
+  bindRow('cm-scenario-row', 'data-scenario', 'scenario');
+  bindRow('cm-level-row', 'data-level', 'level');
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

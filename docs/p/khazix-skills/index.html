@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khazix Skills 中文深度指南：24.6K+ Stars 数字生命卡兹克 7 大实战 AI Skills 按需单装与边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="数字生命卡兹克开源的 KKKKhazix/khazix-skills（24.6K+ Stars，MIT 许可）深度指南：拆解 agent-cast 多模型协作、leader 目标七问、storage-analyzer 三色清盘、aihot 资讯、neat-freak 文档记忆对齐、hv-analysis 横纵深研与 khazix-writer 7 大中文实战技能及按需单装命令。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/KKKKhazix/khazix-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/khazix-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Khazix Skills 中文深度指南：7 大原生中文实战 Agent Skills 按需选装">
+<meta property="og:description" content="24.6K+ Stars 原生中文开源技能合集（MIT）：覆盖多模型协作、/goal 目标任务书、跨平台磁盘三色清理、AI 热点日报、/neat 洁癖收尾、横纵研报与公众号写作。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/khazix-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="KKKKhazix/khazix-skills 数字生命卡兹克 7 大实战技能中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khazix Skills 中文深度指南：7 大实战技能按需单装与避坑">
+<meta name="twitter:description" content="原生中文 README + Agent Skills 标准（Claude Code / Codex 等 40+ 工具）：内置 7 项技能按需单装与触发口令生成器。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：赛博青蓝 + 霓虹紫罗兰 */
+  :root {
+    --accent: #06b6d4;
+    --accent2: #c084fc;
+    --cyan: #22d3ee;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0891b2, #9333ea);
+    box-shadow: 0 4px 18px rgba(6, 182, 212, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(192, 132, 252, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0891b2, #9333ea);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.19) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(192, 132, 252, 0.16) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .widget-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .skill-chip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kz-skill-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 19, 0.78);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .kz-skill-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .kz-skill-btn[aria-pressed="true"] {
+    background: rgba(6, 182, 212, 0.18);
+    border-color: #22d3ee;
+    color: #ecfeff;
+    box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.35);
+  }
+  .kz-skill-code {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #c084fc;
+    margin-bottom: 2px;
+  }
+  .kz-skill-name {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kz-mode-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 19, 0.78);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    min-height: 35px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .kz-mode-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .kz-mode-btn[aria-pressed="true"] {
+    background: rgba(192, 132, 252, 0.2);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+  .kz-panel {
+    margin-top: 14px;
+    background: rgba(8, 10, 16, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .kz-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .kz-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kz-badge {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #a5f3fc;
+    background: rgba(6, 182, 212, 0.16);
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .kz-req-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #e9d5ff;
+    background: rgba(192, 132, 252, 0.16);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .kz-summary {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .kz-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .kz-subblock {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .kz-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(6, 182, 212, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .kz-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #cffafe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .kz-boundary {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(253, 203, 110, 0.08);
+    border: 1px solid rgba(253, 203, 110, 0.35);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .kz-boundary strong {
+    color: var(--amber);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .kz-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kz-skill-btn,
+    .kz-mode-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Khazix Skills (KKKKhazix/khazix-skills)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/khazix-skills/",
+  "codeRepository": "https://github.com/KKKKhazix/khazix-skills",
+  "description": "数字生命卡兹克开源的 7 个原生中文实战 Agent Skills 合集（MIT，含 .claude-plugin/marketplace.json）：涵盖 agent-cast 多模型协作、leader 目标任务书、storage-analyzer 三色清盘、aihot 日报查询、neat-freak 文档记忆对齐、hv-analysis 横纵研究与 khazix-writer 写作，兼容 Claude Code、Codex 及 40+ Agent。",
+  "author": {
+    "@type": "Person",
+    "name": "数字生命卡兹克 (KKKKhazix)",
+    "url": "https://github.com/KKKKhazix"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KKKKhazix/khazix-skills",
+      "item": "https://claude-skills.bt199.com/p/khazix-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "手动安装 Khazix Skills 时，只复制单个 SKILL.md 文件行不行？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不行。作者在 README 中明确强调必须将整个技能文件夹一起放进 skills 目录（例如 ~/.claude/skills/agent-cast/ 或 ~/.agents/skills/storage-analyzer/），因为技能目录里还附带运行脚本和参考资料，仅复制单个 SKILL.md 无法正常工作。同时避免插件整装与手动复制同时安装，否则技能列表会出现重复项。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "agent-cast 多模型协作需要把 API Key 配在配置文件里吗？安全边界是什么？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不需要存密钥。agent-cast 仅依赖 Python 3.9+（零第三方依赖），直接调度你本机已经安装并登录好的 15 款 CLI/ACP 工具（如 Codex、Claude Code、Gemini CLI、Kimi Code、Qwen Code 等），配置文件 ~/.config/agent-cast/ 不保存任何密钥。安全红线方面，只读审查依赖提示词约束与事后目录比对而非操作系统硬沙箱，因此严禁拿它去审查来历不明的外部代码或陌生仓库。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "storage-analyzer 扫描和清理硬盘会不会误删系统文件或个人数据？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "storage-analyzer 全程先只读扫描并生成本地交互式 HTML 报告，绝不后台静默删除。它把清理项锁死为三色分级：绿灯纯缓存允许删除，黄灯用户数据仅提供打开文件夹与移废纸篓，红灯运行中应用核心数据与系统文件永远不提供删除按钮；本地服务绑定 localhost 随机端口与一次性校验口令，闲置 30 分钟自动退出。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "老教程里提过的 skill-manage 自演进三件套为什么在这个仓库找不到？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "作者已在 README 明确说明：早期教程里提到的 skill-manage / 自演进管理器三件套不在此仓库分发，当前本仓库正式维护并经过三端 CI 校验的就是 agent-cast、leader、storage-analyzer、aihot、neat-freak、hv-analysis 与 khazix-writer 这 7 个技能。另外通用中文写作技能维护在独立仓库 KKKKhazix/human-writing，与这里的个人风格 khazix-writer 定位不同。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门与高潜</a>
+      <a href="/c/dev/">💻 开发编程</a>
+      <a href="/c/chinese/">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/chinese/">中文专属</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">KKKKhazix/khazix-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 原生简体中文主文档</span>
+        <span class="pill pill-cyan">MIT License · 24.6K+ Stars</span>
+        <span class="pill pill-purple">7 大实战技能 · 40+ Agents 兼容</span>
+      </div>
+      <h1><span class="accent-text">Khazix Skills</span> 中文深度指南：数字生命卡兹克 7 大实战技能按需选装</h1>
+      <p class="hero-lead"><strong>KKKKhazix/khazix-skills</strong> 是国内 AI 创作者<strong>数字生命卡兹克</strong>从日常真实工作流沉淀出来的 7 个开源 Agent Skills：横跨多模型互相审校（<code>agent-cast</code>）、长程 <code>/goal</code> 目标任务书（<code>leader</code>）、三色分级磁盘清理（<code>storage-analyzer</code>）、免 Key 热点日报（<code>aihot</code>）、项目文档与记忆收尾（<code>neat-freak</code>）、万字横纵调研报告（<code>hv-analysis</code>）以及个人风格公众号写作（<code>khazix-writer</code>）。全部遵循 Agent Skills 开放标准，并在 Ubuntu / macOS / Windows 三端跑自动化校验。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 24.6K+（核验 24,630）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">作者与许可</div>
+          <div class="metric-value">KKKKhazix · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">插件与跨平台</div>
+          <div class="metric-value is-cyan">含 <code>marketplace.json</code> · 三端 CI</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容工具</div>
+          <div class="metric-value">Claude Code / Codex / Cursor / Kimi 等 40+</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#skill-builder" class="btn btn-primary">🧰 7 大技能按需单装命令器</a>
+        <a href="https://github.com/KKKKhazix/khazix-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/KKKKhazix/khazix-skills/releases" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🔖 查看完整包 Releases ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#skill-builder">7 大技能单装命令器</a>
+      <a href="#catalog">7 项技能深度拆解</a>
+      <a href="#combos">按角色推荐组合</a>
+      <a href="#safety">安装避坑与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="skill-builder">
+      <h2>🧰 7 大实战技能按需单装命令生成器</h2>
+      <p class="section-intro">按需只装你真正用得上的单项技能，既省上下文又不怕重名；点击下方任意技能与安装模式，自动生成对应的安装命令和实测中文触发口令：</p>
+
+      <div class="widget-label" id="kz-skill-label">1. 选择 7 大技能之一</div>
+      <div class="skill-chip-grid" id="kz-skill-grid" role="group" aria-labelledby="kz-skill-label">
+        <button type="button" class="kz-skill-btn" data-skill="agent-cast" aria-pressed="true">
+          <span class="kz-skill-code">agent-cast</span>
+          <span class="kz-skill-name">🎭 多模型协作</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="leader" aria-pressed="false">
+          <span class="kz-skill-code">leader</span>
+          <span class="kz-skill-name">🧭 领导（目标定义）</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="storage-analyzer" aria-pressed="false">
+          <span class="kz-skill-code">storage-analyzer</span>
+          <span class="kz-skill-name">💽 清理垃圾（三色清盘）</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="aihot" aria-pressed="false">
+          <span class="kz-skill-code">aihot</span>
+          <span class="kz-skill-name">🔥 AI HOT 资讯查询</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="neat-freak" aria-pressed="false">
+          <span class="kz-skill-code">neat-freak</span>
+          <span class="kz-skill-name">🧹 洁癖（/neat 收尾）</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="hv-analysis" aria-pressed="false">
+          <span class="kz-skill-code">hv-analysis</span>
+          <span class="kz-skill-name">🔭 横纵分析法研报</span>
+        </button>
+        <button type="button" class="kz-skill-btn" data-skill="khazix-writer" aria-pressed="false">
+          <span class="kz-skill-code">khazix-writer</span>
+          <span class="kz-skill-name">✍️ 卡兹克风格写作</span>
+        </button>
+      </div>
+
+      <div class="widget-label" id="kz-mode-label">2. 选择安装方式 / 宿主环境</div>
+      <div class="pill-row" id="kz-mode-row" role="group" aria-labelledby="kz-mode-label">
+        <button type="button" class="kz-mode-btn" data-mode="agent-ask" aria-pressed="true">Agent 对话一键单装（推荐）</button>
+        <button type="button" class="kz-mode-btn" data-mode="cc-win" aria-pressed="false">Claude Code 手动 (PowerShell)</button>
+        <button type="button" class="kz-mode-btn" data-mode="cc-unix" aria-pressed="false">Claude Code 手动 (macOS/Linux)</button>
+        <button type="button" class="kz-mode-btn" data-mode="agents-std" aria-pressed="false">Codex / Gemini / Copilot 手动</button>
+        <button type="button" class="kz-mode-btn" data-mode="cc-plugin" aria-pressed="false">Claude Code 插件整装（全 7 项）</button>
+        <button type="button" class="kz-mode-btn" data-mode="codex-plugin" aria-pressed="false">Codex CLI 插件整装（全 7 项）</button>
+      </div>
+
+      <div class="kz-panel" aria-live="polite">
+        <div class="kz-panel-head">
+          <div class="kz-badges">
+            <span class="kz-badge" id="kz-badge">agent-cast · Agent 对话一键单装</span>
+            <span class="kz-req-badge" id="kz-req">前置：Python 3.9+（零第三方依赖）</span>
+          </div>
+        </div>
+        <p class="kz-summary" id="kz-summary"></p>
+        <div class="kz-code-grid">
+          <div class="kz-subblock">
+            <div class="kz-subhead">
+              <span id="kz-install-title">安装命令（复制发给 Agent 或终端）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="kz-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="kz-pre" id="kz-install-pre"><code></code></pre>
+          </div>
+          <div class="kz-subblock">
+            <div class="kz-subhead">
+              <span>常用中文触发口令（安装后直接说）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="kz-trigger-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="kz-pre" id="kz-trigger-pre"><code></code></pre>
+          </div>
+        </div>
+        <div class="kz-boundary" id="kz-boundary"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📋 7 大实战技能全景拆解（按原仓目录核验）</h2>
+      <p class="section-intro">这 7 个技能覆盖研发协作、系统维护、资讯检索与深度创作四条高频线，各自带有配套脚本或自检清单：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Khazix Skills 7 个开源技能核心能力、前置条件与边界一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">技能名</th>
+              <th scope="col">核心能力与工作机制</th>
+              <th scope="col">前置条件与适用边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>agent-cast</code><br><strong>多模型协作</strong></td>
+              <td>让主助手随时调度本机其他命令行 AI 独立出方案（<code>plan</code>）、挑毛病（<code>check</code>）、在干净副本接活（<code>work</code>）、审未提交 Diff（<code>review</code>）或并行征求意见（<code>ask</code>），主助手回代码核实并保留最终拍板权。自动识别 15 个工具（Codex、Claude Code、Antigravity、智谱 ZCode、OpenClaw 及 ACP 接入的 Gemini CLI、OpenCode、Kimi Code、Qwen Code、DeepSeek Harness 等）。</td>
+              <td>需 Python 3.9+（零外部依赖）；被叫模型必须已装本地 CLI 并登录。非系统级硬沙箱，<strong>严禁用于审查陌生/不受信任的外部仓库</strong>。</td>
+            </tr>
+            <tr>
+              <td><code>leader</code><br><strong>领导（目标定义）</strong></td>
+              <td>先把项目跑一遍实测命令（第零问），再按「目的 / 完成态 / 证据 / 反作弊 / 地界 / 取舍 / 未知」目标七问，最多追问 5 个决策点，产出可直接粘进 Claude Code / Codex <code>/goal</code> 模式的纯 Markdown 目标任务书，堵死 AI 删测试凑变绿等偷懒捷径。</td>
+              <td>纯 Markdown 产出，无 <code>/goal</code> 的工具也能直接粘贴运行。注意 <code>/goal</code> 不会自动放行命令权限，跑通宵前需手动评估并设置执行权限。</td>
+            </tr>
+            <tr>
+              <td><code>storage-analyzer</code><br><strong>清理垃圾</strong></td>
+              <td>一句话扫整机磁盘，在浏览器打开交互式 HTML 报告：给出具体路径、内容说明、删除影响与 🟢🟡🔴 三色分级（绿灯缓存可删、黄灯用户数据仅打开/移废纸篓、红灯系统与核心数据永无删按钮）。</td>
+              <td>支持 macOS / Windows / Linux（Ubuntu+GNOME 实测）；只读扫描不静默删除，本地清理服务绑定 localhost 随机端口+一次性口令，闲置 30 分钟自动退出。</td>
+            </tr>
+            <tr>
+              <td><code>aihot</code><br><strong>AI HOT 资讯查询</strong></td>
+              <td>零 API Key、零 MCP，用自然中文拉取 <code>aihot.news</code> 今日/指定日期 AI HOT 日报、周报/月报、按热度排序的最热事件与来龙去脉，以及 Codex / Claude / Antigravity 额度重置动态。</td>
+              <td>镜像官方 2.0.0 固定包，查询整理在服务端完成；需 Agent 具备联网权限。日报为精编成品，最新动态为实时滚动条目。</td>
+            </tr>
+            <tr>
+              <td><code>neat-freak</code><br><strong>洁癖（<code>/neat</code>）</strong></td>
+              <td>干完活跑 <code>/neat</code>，分三层对齐项目知识：项目根 <code>CLAUDE.md / AGENTS.md</code>、给人类看的 <code>docs/ &amp; README</code> 与 Agent 跨会话记忆，并审计规则路径是否有效、文件是否同源。</td>
+              <td>无 Git 小项目也管；无版本管理或未明确授权删除时仅列清单等确认，平台自动记忆默认只读，防范文件内容注入指令。</td>
+            </tr>
+            <tr>
+              <td><code>hv-analysis</code><br><strong>横纵分析法</strong></td>
+              <td>并行跑「纵向时间深度（诞生到当下）+ 横向同期竞品对比」，交叉输出带编号出处（区分一手/二手/自述，诚实标出缺失与矛盾）的排版 PDF + Markdown（可选 HTML 或存 Obsidian），完整版约 1–3 万字。</td>
+              <td>必须联网查证，需读写文件权限。不适合简单名词解释（杀鸡用牛刀），也不负责写公众号文风。</td>
+            </tr>
+            <tr>
+              <td><code>khazix-writer</code><br><strong>卡兹克写作</strong></td>
+              <td>按「数字生命卡兹克」公众号口吻、节奏与四层自检写长文，禁用「赋能/抓手/闭环」「首先…其次」「说白了/本质上」，绝不替用户瞎编亲身经历（缺真实细节留括号提醒自填）。</td>
+              <td>强个人立场风格，不适合偏好公文腔或通用中性文笔的场景；通用中文写作请看作者另一仓库 <code>KKKKhazix/human-writing</code>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="combos">
+      <h2>🎯 中文用户按角色推荐组合（不必 7 个全装）</h2>
+      <p class="section-intro">插件整装（7 个技能都带 <code>khazix-skills:</code> 前缀）适合想一次体验完的用户；如果担心上下文负担，按角色挑 2–3 个单装更清爽：</p>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>💻 工程研发最小组合</h3>
+          <p><code>agent-cast</code> + <code>leader</code> + <code>neat-freak</code></p>
+          <p><strong>闭环链路：</strong>先用 <code>leader</code> 写好反作弊目标任务书 → 关键方案和 Diff 用 <code>agent-cast</code> 拉另一模型交叉审校 → 收工前跑 <code>/neat</code> 把文档、规则和记忆全部拉齐。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>📝 深度调研与专栏创作者</h3>
+          <p><code>aihot</code> + <code>hv-analysis</code> + <code>khazix-writer</code></p>
+          <p><strong>闭环链路：</strong>早上用 <code>aihot</code> 扫热点选题 → 挑重点公司/产品丢给 <code>hv-analysis</code> 出带信源编号的横纵研报 → 再按需要交给写作或配图技能（如 <code>baoyu-skills</code>）成稿。</p>
+        </div>
+        <div class="info-box">
+          <h3>🖥️ 本机日常提效单品</h3>
+          <p><code>storage-analyzer</code> + <code>aihot</code></p>
+          <p><strong>零侵入收益：</strong>不改任何业务代码仓库，一个用来定期体检 C 盘/Mac 空间防误删，一个用来每天一句话追 AI 圈进展和额度重置动态。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="safety">
+      <h2>🛡️ 安装避坑与安全边界清单</h2>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📦 完整目录与防重复安装提醒</div>
+        <ul class="prose-list">
+          <li><strong>务必复制整个技能目录</strong>：不要只下载单个 <code>SKILL.md</code>，仓库里大部分技能依赖同目录脚本与 <code>references/</code>；直接看 GitHub 主仓或官方 <a href="https://github.com/KKKKhazix/khazix-skills/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>，避免某些同步滞后的第三方市场漏掉辅助脚本。</li>
+          <li><strong>插件安装与手动复制二选一</strong>：通过 <code>/plugin install khazix-skills@khazix-skills</code> 或 <code>codex plugin add</code> 安装的技能会带 <code>khazix-skills:</code> 前缀；如果之前手动复制过同名目录，先删旧目录以免列表出现两份重复技能。</li>
+          <li><strong>纯网页对话框无法使用</strong>：磁盘扫描、联网核查、生成 PDF 与调用本机其他 CLI 均要求 Agent 具备本地文件读写、终端或联网能力。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 权限与隔离边界</div>
+        <ul class="prose-list">
+          <li><strong><code>agent-cast</code> 只用于可信项目</strong>：其只读模式依靠提示词约束和运行后目录比对，并非容器或 OS 级硬沙箱，不要用来跑陌生第三方代码。</li>
+          <li><strong><code>leader</code> 长程自动跑前的权限确认</strong>：让 Agent 无人值守跑通宵前，先检查路径白名单、最大轮次上限与备份分支，避免自动放行模式下误改范围外文件。</li>
+          <li><strong>跨平台回收站差异</strong>：<code>storage-analyzer</code> 的黄灯「移废纸篓」在 macOS/Windows/Linux 不同桌面环境表现略有差异，首次使用时建议先用一个小测试文件确认位置。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我和 <code>JimLiu/baoyu-skills</code> 相比，两个中文高星合集有什么分工？</h3>
+          <p>两者几乎零重叠、非常互补：<a href="/p/baoyu-skills/"><code>baoyu-skills</code></a> 聚焦公众号排版发布、小红书卡片、文章配图、封面图与 SVG 图表等「多模态排版与分发」；<code>khazix-skills</code> 聚焦多模型交叉评审、长程目标制定、项目文档/记忆对齐、磁盘清理、AI 热点与万字深度调研，属于「思考、工程收尾与研究工具箱」。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：插件装好后怎么开启自动更新？</h3>
+          <p>Claude Code 对第三方插件市场默认不自动更新。你可以在终端运行 <code>claude plugin update khazix-skills@khazix-skills</code> 手动更新，或者在 <code>/plugin</code> 的 Marketplaces 里选中 <code>khazix-skills</code> 打开 <code>Enable auto-update</code>；Codex 用户执行 <code>codex plugin marketplace upgrade khazix-skills</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：<code>agent-cast</code> 在 Windows 上支持多模型协作吗？</h3>
+          <p>支持。原仓说明 15 款工具在 macOS 上全数实机跑通，Windows 与 Linux 也已完成跨平台适配并通过三端 CI 测试。只要本机装好 Python 3.9+ 以及你想叫来配合的工具命令行版（如 <code>codex</code>、<code>gemini</code> 等）并完成登录即可调用。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：装完 <code>khazix-skills</code> 觉得日常回复太长，想压省 Token 怎么办？</h3>
+          <p><code>neat-freak</code> 负责项目文档和记忆的长期保鲜，而日常问答输出篇幅可以搭配本仓原创 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a>：平时排查开 <code>/concise</code> 省去寒暄复述，调用 <code>hv-analysis</code> 或 <code>khazix-writer</code> 写长报告/长文时自动恢复完整表达。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 中文生态相关高价值技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/baoyu-skills/">
+          <div>
+            <span class="related-tag">✍️ 中文多模态创作 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>宝玉开源的 22 个自媒体配图与发布技能，与 <code>hv-analysis</code> / <code>khazix-writer</code> 组成调研→写作→配图→公众号发布全链路。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/archify/">
+          <div>
+            <span class="related-tag">📐 可交互架构图 · 99.7K+ ⭐</span>
+            <h3>tt-a1i/archify</h3>
+            <p>搭配 <code>neat-freak</code> 收尾或技术专栏写作，一键把代码库和 PR 生成离线可交互 HTML 架构图。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简模式</span>
+            <h3>zh-concise-mode</h3>
+            <p>日常排障与多模型评审时开启 L2 极简模式省去套话，写研报或长文时自动切回完整中文表达。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>KKKKhazix/khazix-skills</code> 官方中文 README 与仓库目录整理。项目版权归原作者 <strong>数字生命卡兹克（@KKKKhazix）</strong> 所有（其中 <code>aihot/</code> 镜像自 AIHOT 官方发行包），采用 <strong>MIT License</strong> 开源，完整源码与更新说明请访问 <a href="https://github.com/KKKKhazix/khazix-skills" target="_blank" rel="noopener noreferrer">github.com/KKKKhazix/khazix-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 探索更多中文专属 Agent Skills</h2>
+        <p>站内「中文专属」专题持续收录原生中文文档与国内平台高频场景技能，支持按需复制即装。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/chinese/" class="btn btn-secondary">← 浏览中文专属专题</a>
+        <a href="/c/star/" class="btn btn-primary">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门与高潜</a>
+    <a href="/c/dev/">开发编程</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    skill: 'agent-cast',
+    mode: 'agent-ask'
+  };
+
+  var skills = {
+    'agent-cast': {
+      title: 'agent-cast（多模型协作）',
+      req: '前置：Python 3.9+（零依赖）+ 本机已登录目标 CLI',
+      summary: '让主 AI 助手调度本机已装的其他 15 款 CLI/ACP 工具（Codex、Claude Code、Gemini CLI、Kimi Code、Qwen Code 等）一起出独立方案、查漏洞、干净副本干活或审未提交 Diff。',
+      triggers: '这个方案也让 Gemini 独立出一份\n让 GPT 看看我的方案\n这块交给 Codex 来做\n让 GPT 审一下刚才的改动\n问问 Gemini 怎么看',
+      boundary: '只读模式依赖提示约束+事后目录比对，并非系统级硬沙箱；严禁用于审查来历不明的外部代码或陌生仓库。配置存于 ~/.config/agent-cast/，不存密钥。'
+    },
+    'leader': {
+      title: 'leader（领导 / 目标定义）',
+      req: '前置：可读写项目目录（纯 Markdown 输出，通用）',
+      summary: '先亲手进代码库实测命令，再通过目标七问（目的、完成态、证据、反作弊、地界、取舍、未知）打磨出可贴进 /goal 长程运行的任务书，防止 AI 走捷径跑偏。',
+      triggers: '帮我给 agent 写个目标\n帮我详细拆一下这个目标\n写个 goal 提示词\n让 agent 自己跑这个项目',
+      boundary: '/goal 不会帮你切换命令权限；若准备让 Agent 无人值守跑通宵，发任务书前务必人工核对路径白名单、最大轮次并按需开启自动放行权限。'
+    },
+    'storage-analyzer': {
+      title: 'storage-analyzer（清理垃圾）',
+      req: '前置：本地文件与命令执行权限（支持 macOS / Windows / Linux）',
+      summary: '一句话扫描整机磁盘并打开交互式 HTML 报告，每项给出真实路径、用途说明、删除影响与绿/黄/红三色分级，一键安全清理或移废纸篓。',
+      triggers: '帮我看看存储\nC 盘满了\n清理一下磁盘\n看下电脑空间\nstorage analysis',
+      boundary: '全程先只读扫描绝不静默删文件；绿灯可删、黄灯仅移废纸篓、红灯永无删除按钮；本地服务绑定 localhost 随机端口+一次性口令，闲置 30 分钟自动退出。'
+    },
+    'aihot': {
+      title: 'aihot（AI HOT 资讯查询）',
+      req: '前置：Agent 具备联网能力（零 API Key / 零 MCP）',
+      summary: '用自然中文一句话从 aihot.news 拉今日或指定日期 AI HOT 日报、周报/月报、按热度排行的热点来龙去脉，以及 Codex / Claude / Antigravity 额度重置动态。',
+      triggers: '今天 AI 圈有什么新东西\n现在 AI 圈最热的事件是什么\n看一下 5 月 6 号的 AI 日报\n最近一周的 AI 论文\n最近 OpenAI 有什么发布',
+      boundary: '问「日报」拉的是精编成品，问「最新动态」拉的是实时滚动条目；查询与整理在服务端完成，直接镜像官方 2.0.0 固定包。'
+    },
+    'neat-freak': {
+      title: 'neat-freak（洁癖收尾）',
+      req: '前置：本地代码仓库或小项目目录读写权限',
+      summary: '任务完成后跑 /neat，分三层对齐 CLAUDE.md / AGENTS.md、docs/ & README 与 Agent 跨会话记忆，并审计项目规则路径是否仍有效。',
+      triggers: '/neat\n跑一下洁癖\n把文档和记忆整理一下\n新人接手，帮我做个 clean handoff',
+      boundary: '没建 Git 的项目也支持，但无版本控制或未明确要求删除时绝不擅自删文件（只列清单等你拍板）；平台自动生成记忆默认只读，防范文件内容注入命令。'
+    },
+    'hv-analysis': {
+      title: 'hv-analysis（横纵分析法）',
+      req: '前置：Agent 具备联网检索与本地写文件权限',
+      summary: '并行追踪「纵向发展历程 + 横向同期竞品」，输出带编号出处（标注一手/二手/自述与信息缺口）的 1–3 万字排版 PDF + Markdown 深度研报（可选 HTML/Obsidian）。',
+      triggers: '研究一下 Cursor 这家公司\n帮我做个竞品分析\n这个产品到底是怎么回事\n帮我做个 deep research',
+      boundary: '适合系统调研与前期深挖素材，不适合简单名词解释（杀鸡用牛刀），也不用于直接成稿公众号文章。'
+    },
+    'khazix-writer': {
+      title: 'khazix-writer（卡兹克写作）',
+      req: '前置：提供原始素材（PDF / 语音转写 / 链接 / 提纲）',
+      summary: '按「数字生命卡兹克」公众号口吻、节奏与四层自检写长文，禁用「赋能/抓手/闭环」「首先…其次」「说白了/本质上」等套话。',
+      triggers: '帮我写篇文章\n把这个素材写成长文\n按我的风格写一下\n帮我续写',
+      boundary: '强个人风格立场，且绝不替你编造亲身经历（缺真实细节会留括号提示自行补充）；如需要通用中性中文写作，请改用 KKKKhazix/human-writing。'
+    }
+  };
+
+  var modes = {
+    'agent-ask': {
+      label: 'Agent 对话一键单装',
+      title: '直接发给 Claude Code / Codex / Cursor 等 Agent',
+      build: function (s) {
+        return '帮我安装这个 skill：https://github.com/KKKKhazix/khazix-skills/tree/main/' + s;
+      }
+    },
+    'cc-win': {
+      label: 'Claude Code 手动 (PowerShell)',
+      title: 'Windows PowerShell 5.1+ 复制整个技能目录（全局）',
+      build: function (s) {
+        return '# 请复制整个文件夹，不要只复制单个 SKILL.md\n' +
+          'git clone --depth 1 https://github.com/KKKKhazix/khazix-skills.git\n' +
+          'New-Item -ItemType Directory -Force "$HOME\\.claude\\skills" | Out-Null\n' +
+          'Copy-Item -Recurse -Force ".\\khazix-skills\\' + s + '" "$HOME\\.claude\\skills\\"\n' +
+          '# 若仅在当前项目启用，把目标目录改为 .\\.claude\\skills\\';
+      }
+    },
+    'cc-unix': {
+      label: 'Claude Code 手动 (macOS/Linux)',
+      title: 'macOS / Linux Shell 复制整个技能目录',
+      build: function (s) {
+        return '# 请复制整个文件夹，保留配套脚本与参考资料\n' +
+          'git clone --depth 1 https://github.com/KKKKhazix/khazix-skills.git\n' +
+          'mkdir -p ~/.claude/skills\n' +
+          'cp -r khazix-skills/' + s + ' ~/.claude/skills/\n' +
+          '# 仅当前项目可用时目标改为 .claude/skills/';
+      }
+    },
+    'agents-std': {
+      label: 'Codex / Gemini / Copilot 手动',
+      title: '通用 Agent Skills 标准目录（~/.agents/skills/）',
+      build: function (s) {
+        return '# macOS / Linux（仅单项目可用目标改为 .agents/skills/）：\n' +
+          'git clone --depth 1 https://github.com/KKKKhazix/khazix-skills.git\n' +
+          'mkdir -p ~/.agents/skills\n' +
+          'cp -r khazix-skills/' + s + ' ~/.agents/skills/\n\n' +
+          '# Windows PowerShell 5.1+：\n' +
+          '# New-Item -ItemType Directory -Force "$HOME\\.agents\\skills" | Out-Null\n' +
+          '# Copy-Item -Recurse -Force ".\\khazix-skills\\' + s + '" "$HOME\\.agents\\skills\\"';
+      }
+    },
+    'cc-plugin': {
+      label: 'Claude Code 插件整装（全 7 项）',
+      title: 'Claude Code 对话框安装（带 khazix-skills: 前缀）',
+      build: function (s) {
+        return '# 一次安装全部 7 个技能（请勿再手动复制以免重复）：\n' +
+          '/plugin marketplace add KKKKhazix/khazix-skills\n' +
+          '/plugin install khazix-skills@khazix-skills\n\n' +
+          '# 装后名称带前缀，如 khazix-skills:' + s + '\n' +
+          '# 终端手动更新：claude plugin update khazix-skills@khazix-skills';
+      }
+    },
+    'codex-plugin': {
+      label: 'Codex CLI 插件整装（全 7 项）',
+      title: 'Codex CLI 终端插件安装与更新命令',
+      build: function (s) {
+        return '# 在终端安装全部 7 个技能（装后带 khazix-skills: 前缀）：\n' +
+          'codex plugin marketplace add KKKKhazix/khazix-skills\n' +
+          'codex plugin add khazix-skills@khazix-skills\n\n' +
+          '# 当前选中技能插件名：khazix-skills:' + s + '\n' +
+          '# 后续升级：codex plugin marketplace upgrade khazix-skills';
+      }
+    }
+  };
+
+  var badgeEl = document.getElementById('kz-badge');
+  var reqEl = document.getElementById('kz-req');
+  var summaryEl = document.getElementById('kz-summary');
+  var installTitleEl = document.getElementById('kz-install-title');
+  var installPreEl = document.getElementById('kz-install-pre');
+  var triggerPreEl = document.getElementById('kz-trigger-pre');
+  var boundaryEl = document.getElementById('kz-boundary');
+
+  function render() {
+    var sk = skills[state.skill];
+    var md = modes[state.mode];
+
+    document.querySelectorAll('#kz-skill-grid .kz-skill-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-skill') === state.skill ? 'true' : 'false');
+    });
+    document.querySelectorAll('#kz-mode-row .kz-mode-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+
+    badgeEl.textContent = state.skill + ' · ' + md.label;
+    reqEl.textContent = sk.req;
+    summaryEl.textContent = sk.summary;
+    installTitleEl.textContent = md.title;
+
+    var installCode = document.createElement('code');
+    installCode.textContent = md.build(state.skill);
+    installPreEl.replaceChildren(installCode);
+
+    var triggerCode = document.createElement('code');
+    triggerCode.textContent = sk.triggers;
+    triggerPreEl.replaceChildren(triggerCode);
+
+    var labelStrong = document.createElement('strong');
+    labelStrong.textContent = '边界与避坑：';
+    var boundaryText = document.createTextNode(sk.boundary);
+    boundaryEl.replaceChildren(labelStrong, boundaryText);
+  }
+
+  document.querySelectorAll('#kz-skill-grid .kz-skill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.skill = btn.getAttribute('data-skill');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#kz-mode-row .kz-mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

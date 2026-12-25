@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zh-anti-overengineering：中文防过度工程与最小改动编码纪律 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="原创 Claude Code Skill：约束编码 Agent 四类常见失控行为——先读实据亮假设、拒绝为假想未来提前抽象、守住外科手术式最小 Diff 边界，并以可运行命令完成验收闭环。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="original-skill" content="zh-anti-overengineering">
+<link rel="canonical" href="https://claude-skills.bt199.com/skills/zh-anti-overengineering/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="zh-anti-overengineering：中文防过度工程与最小改动编码纪律">
+<meta property="og:description" content="4 条硬性工程纪律管住 AI 乱加抽象层与顺手污染 Diff：先亮假设、拒绝假想抽象、最小 Diff、实跑命令闭环验收。">
+<meta property="og:url" content="https://claude-skills.bt199.com/skills/zh-anti-overengineering/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="zh-anti-overengineering 中文防过度工程与最小改动编码纪律">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="zh-anti-overengineering：中文防过度工程与最小改动编码纪律">
+<meta name="twitter:description" content="先读实据亮假设、拒绝假想抽象、守住最小 Diff 边界并可验证闭环，兼容 Claude Code / Codex / Cursor / Gemini CLI。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：精密钢蓝 + 琥珀工程护栏 */
+  :root {
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --cyan: #f59e0b;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(59, 130, 246, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(59, 130, 246, 0.5);
+  }
+  .btn-cyan {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.42);
+  }
+  .btn-cyan:hover {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fff;
+    border-color: #f59e0b;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.13) 0%, transparent 50%);
+  }
+
+  /* 交互组件：过度工程自检与最小改动生成器 */
+  .guard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .guard-btn {
+    min-height: 38px;
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.78);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  .guard-btn:hover {
+    border-color: #60a5fa;
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+  .guard-btn.is-active {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: #3b82f6;
+    color: #dbeafe;
+  }
+  .guard-task-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.34);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+  }
+  .guard-task-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .guard-task-assumption {
+    font-size: 0.82rem;
+    color: #fcd34d;
+    font-family: var(--mono);
+  }
+  .diff-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) {
+    .diff-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+  .diff-card {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: rgba(9, 12, 20, 0.88);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .diff-card.is-bad {
+    border-color: rgba(255, 118, 117, 0.42);
+    background: rgba(255, 118, 117, 0.05);
+  }
+  .diff-card.is-good {
+    border-color: rgba(59, 130, 246, 0.45);
+    background: rgba(59, 130, 246, 0.06);
+  }
+  .diff-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .diff-card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .diff-metric {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .diff-card.is-bad .diff-metric {
+    color: #fca5a5;
+    border-color: rgba(255, 118, 117, 0.42);
+  }
+  .diff-card.is-good .diff-metric {
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.45);
+  }
+  .diff-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .diff-list li {
+    font-size: 0.87rem;
+    color: var(--text2);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+  .diff-card.is-bad .diff-list li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: #f87171;
+    font-weight: 800;
+  }
+  .diff-card.is-good .diff-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #60a5fa;
+    font-weight: 800;
+  }
+  .diff-verify-box {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.34);
+    border-radius: 9px;
+    padding: 9px 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "zh-anti-overengineering",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/skills/zh-anti-overengineering/",
+  "codeRepository": "https://github.com/laolaoshiren/claude-code-skills-zh/tree/main/skills/zh-anti-overengineering",
+  "description": "中文防过度工程与最小改动编码纪律：动手前先读真实代码并亮出关键假设，拒绝为假想未来需求提前抽象，严格守住外科手术式最小 Diff 边界不顺手改无关代码，并以可复现命令闭环验收。",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code-skills-zh",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "原创中文技能",
+      "item": "https://claude-skills.bt199.com/#original"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "zh-anti-overengineering",
+      "item": "https://claude-skills.bt199.com/skills/zh-anti-overengineering/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "开启 zh-anti-overengineering 后，会不会让 AI 为了偷懒把必要的校验和单测也删了？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。SKILL.md 在安全与边界章节明确声明：本技能追求的是最小必要复杂度，绝不是省略必要的输入校验、错误处理、安全检查或回归测试；同时纪律 4 强制要求把需求转成可运行测试或命令，实跑通过后才能交付。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "当我真的想做架构大重构或抽取公共 SDK 时，这个技能会不会跟我对着干？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。技能内置明确豁免规则：当你显式要求全局格式化、架构重构、抽取公共 SDK 或搭建扩展框架时，Agent 会服从你的明确目标而不机械阻拦，但依然保持「先亮假设」和「验证闭环」两条纪律。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它和 zh-code-reviewer、refactor-advisor 有什么分工区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "zh-anti-overengineering 是动手写代码前的行为护栏，管住 AI 不要瞎猜、乱抽象、乱改无关文件；zh-code-reviewer 是改完之后的只读 git diff 缺陷审查；refactor-advisor 专职扫描存量代码库的长期坏味道并制定分阶段重构路线图。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "读代码时 AI 顺带发现了历史遗留 Bug 或坏味道怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按纪律 3 要求，不得越权顺手删改无关历史代码污染本次 PR Diff，而是把观察结果写入交付模板末尾的「顺带观察（未改动）」小节，交由你决定是否另开任务处理。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门高潜</a>
+      <a href="/c/dev/">💻 开发效率</a>
+      <a href="/c/chinese/">🌏 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#original">原创中文技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">zh-anti-overengineering</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-purple">🎁 本仓原创</span>
+        <span class="pill pill-cyan">📐 最小 Diff 工程纪律</span>
+        <span class="pill pill-amber">🛡️ 4 条硬性护栏</span>
+      </div>
+      <h1><span class="accent-text">zh-anti-overengineering</span>：中文防过度工程与最小改动编码纪律</h1>
+      <p class="hero-lead">专治编码 Agent 写功能、修 Bug 时的四类失控毛病：<strong>不问清歧义就猜着写、为假想未来需求堆抽象层、顺手改无关代码弄脏 Diff、没跑测试就口头说完成</strong>。先读实据亮假设，再落最小改动，最后用真实命令闭环验收。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">技能定位</div>
+          <div class="metric-value is-cyan">代码质量护栏原创技能</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心护栏</div>
+          <div class="metric-value">亮假设 · 简抽象 · 最小 Diff · 实跑验</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">源文件入口</div>
+          <div class="metric-value"><a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-anti-overengineering/SKILL.md" target="_blank" rel="noopener noreferrer">skills/zh-anti-overengineering/SKILL.md ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#guardrail" class="btn btn-primary">🧪 打开过度工程自检器</a>
+        <a href="#install" class="btn btn-secondary">📦 复制安装命令</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-anti-overengineering/SKILL.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📄 查看 SKILL.md 源码 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#guardrail">过度工程自检器</a>
+      <a href="#disciplines">4 条硬性工程纪律</a>
+      <a href="#delivery">标准交付模板</a>
+      <a href="#install">4 种安装方式</a>
+      <a href="#boundaries">豁免与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="guardrail">
+      <h2>🧪 过度工程自检与最小改动生成器</h2>
+      <p class="section-intro">切换 3 个真实生产开发场景，直观对比编码 Agent 常见的「❌ 过度抽象 + 脏 Diff 反例」与启用 <code>zh-anti-overengineering</code> 后的「✅ 最小改动正例」，并一键复制对应约束口令：</p>
+
+      <div class="guard-tabs" role="group" aria-label="选择研发任务场景" id="aoe-scenario-row">
+        <button type="button" class="guard-btn is-active" data-scenario="retry" aria-pressed="true">场景 1：超时重试（fetchUser）</button>
+        <button type="button" class="guard-btn" data-scenario="validate" aria-pressed="false">场景 2：新增字段校验</button>
+        <button type="button" class="guard-btn" data-scenario="legacy" aria-pressed="false">场景 3：遗留函数修 Bug</button>
+      </div>
+
+      <div aria-live="polite">
+        <div class="guard-task-banner">
+          <div class="guard-task-title" id="aoe-task-title"></div>
+          <div class="guard-task-assumption" id="aoe-assumption"></div>
+        </div>
+
+        <div class="diff-compare">
+          <div class="diff-card is-bad">
+            <div class="diff-card-head">
+              <span class="diff-card-title">❌ 过度抽象反例</span>
+              <span class="diff-metric" id="aoe-bad-metric"></span>
+            </div>
+            <ul class="diff-list" id="aoe-bad-list"></ul>
+          </div>
+
+          <div class="diff-card is-good">
+            <div class="diff-card-head">
+              <span class="diff-card-title">✅ 最小 Diff 正例</span>
+              <span class="diff-metric" id="aoe-good-metric"></span>
+            </div>
+            <ul class="diff-list" id="aoe-good-list"></ul>
+            <div class="diff-verify-box" id="aoe-verify-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>对应当前场景的可复制触发口令</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">💬 约束编码 Agent 的中文指令</span>
+          <button type="button" class="copy-btn" data-copy-target="aoe-prompt-code">📋 复制</button>
+        </div>
+        <pre id="aoe-prompt-code"><code></code></pre>
+      </div>
+    </section>
+
+    <section class="section-card" id="disciplines">
+      <h2>📐 四条硬性工程纪律（从读码到验收全链路约束）</h2>
+      <p class="section-intro"><code>zh-anti-overengineering</code> 不靠空泛口号，而是给编码 Agent 装上 4 道可检查的动作护栏：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>先读实据、先亮假设（Think Before Coding）</h3>
+            <p>严禁凭文件名或记忆盲写：动手前必须先读目标文件、直接调用方与关联测试。需求存在关键歧义（错误码、空值语义、兼容性、幂等边界）时，用 3–5 行列出理解与 2 个备选方案请用户拍板；发现已有工具函数可复用时优先复用。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>拒绝假想抽象（Simplicity First）</h3>
+            <p>只解决当前明确需求：不为「以后也许要换存储 / 多租户 / 插件化」提前写单实现接口、抽象基类、策略工厂或配置开关；不在内部函数重复套多层无意义 <code>try/catch</code>。执行「200 行自检」：缩成更直接的 50 行如果不损失真实需求与安全性，立刻简化。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>外科手术式最小 Diff（Surgical Changes）</h3>
+            <p>每一行 diff 必须可追溯到当前任务。严禁顺手重排未触及文件的 import、空行、引号风格或改写邻近正常代码；读代码发现历史坏味道只在交付说明中提示、绝不越权删改；但自己改动产生的无用 import、变量或临时文件必须清干净。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>可验证闭环（Goal-Driven Verification）</h3>
+            <p>修 Bug 先写可复现红灯测试再转绿；加功能覆盖正常与关键边界并跑项目测试 / 类型检查 / lint；改配置或脚本跑 <code>--dry-run</code> 或双平台回归。严禁口头说「应该没问题」，必须附上实际执行的命令与结果，跑不了的检查如实列出未验证项。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="delivery">
+      <h2>📋 标准化中文交付模板与自查流程</h2>
+      <p class="section-intro">提交代码前，技能要求 Agent 先运行 <code>git diff --stat</code> 与 <code>git diff</code> 逐块自检是否引入无关格式改动或单处调用抽象，再按固定四段汇报：</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">标准交付输出结构（来自 SKILL.md）</span>
+          <button type="button" class="copy-btn" data-copy-target="aoe-tpl">📋 复制</button>
+        </div>
+        <pre id="aoe-tpl"><code>### 关键假设与范围
+- 已确认范围：&lt;仅改动哪些模块/文件&gt;
+- 前提假设：&lt;若无歧义可写“无额外假设”&gt;
+
+### 最小改动说明
+- `path/to/file.ts`：&lt;改动原因与核心逻辑&gt;
+
+### 验证结果
+- `&lt;实际执行的测试/构建/lint 命令&gt;`：通过 / 失败说明
+- 未验证项：&lt;若全部通过可写“无”&gt;
+
+### 顺带观察（未改动）
+- &lt;可选：若阅读代码时发现无关历史问题，仅记录不越权修改&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 4 种安装方式（含 Windows PowerShell 5.1+）</h2>
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code 2.1+ 插件市场</h3>
+            <span class="pill pill-purple">整包 22 个原创</span>
+          </div>
+          <p class="os-note">在 Claude Code 对话框中依次运行两条 slash 命令，一键装齐全部原创中文技能。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code Slash Command</span>
+              <button type="button" class="copy-btn" data-copy-target="aoe-install-plugin">📋 复制</button>
+            </div>
+            <pre id="aoe-install-plugin"><code>/plugin marketplace add laolaoshiren/claude-code-skills-zh
+/plugin install zh-skills@claude-code-skills-zh</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 2：npx skills 按需单装</h3>
+            <span class="pill pill-cyan">只装单个 Skill</span>
+          </div>
+          <p class="os-note">适合 Claude Code、Codex、Cursor、Gemini CLI 用户（需要本机已装 Node.js）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">npx skills CLI</span>
+              <button type="button" class="copy-btn" data-copy-target="aoe-install-npx">📋 复制</button>
+            </div>
+            <pre id="aoe-install-npx"><code>npx skills add laolaoshiren/claude-code-skills-zh --skill zh-anti-overengineering</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 3：Windows PowerShell 5.1+ 手动单装</h3>
+            <span class="pill pill-amber">零 &amp;&amp; 报错</span>
+          </div>
+          <p class="os-note">兼容 Windows PowerShell 5.1 与 PowerShell 7+，逐行复制即可执行。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell</span>
+              <button type="button" class="copy-btn" data-copy-target="aoe-install-win">📋 复制</button>
+            </div>
+            <pre id="aoe-install-win"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\zh-anti-overengineering" "$HOME\.claude\skills\"</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 4：macOS / Linux 终端手动单装</h3>
+            <span class="pill pill-green">Bash / Zsh</span>
+          </div>
+          <p class="os-note">复制到 <code>~/.claude/skills/</code>（若用于 Codex 可改为 <code>~/.agents/skills/</code>）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS / Linux Shell</span>
+              <button type="button" class="copy-btn" data-copy-target="aoe-install-unix">📋 复制</button>
+            </div>
+            <pre id="aoe-install-unix"><code>git clone https://github.com/laolaoshiren/claude-code-skills-zh.git
+mkdir -p ~/.claude/skills
+cp -r claude-code-skills-zh/skills/zh-anti-overengineering ~/.claude/skills/</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 豁免场景与安全红线</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">📌 明确豁免：何时不机械阻拦大改动</div>
+        <p>当你<strong>明确指令</strong>要求全局代码格式化、架构大重构、抽取公共 SDK 或搭建插件化框架时，技能服从你的显式目标，不强行卡死最小 Diff；但仍保留「先亮假设」与「命令实跑验收」两条纪律。</p>
+      </div>
+      <div class="callout callout-red">
+        <div class="callout-title">🔒 安全与质量底线</div>
+        <ul class="prose-list">
+          <li><strong>高危变更先确认</strong>：涉及修改数据库 Schema、CI 配置、Git 历史或外部服务时，仍必须先说明影响面与回滚方案，经用户确认后再执行。</li>
+          <li><strong>最小必要复杂度 ≠ 偷工减料</strong>：严禁以“保持简短”为由删掉必要的输入校验、错误处理、安全检查或回归测试。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：它和 `zh-code-reviewer`、`refactor-advisor` 应该如何配合？</h3>
+          <p>写代码前和写代码中用 <code>zh-anti-overengineering</code> 控制假设与 Diff 范围；写完准备合并前用 <a href="/skills/zh-code-reviewer/">zh-code-reviewer</a> 做只读 diff 缺陷审查；专门治理历史技术债时用 <a href="/skills/refactor-advisor/">refactor-advisor</a> 制定分阶段重构计划。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：如果需求本身比较模糊，Agent 会直接停下来问个没完吗？</h3>
+          <p>不会。纪律 1 要求只在存在关键歧义（错误码、空值语义、幂等或兼容边界）时，用 3–5 行列出自己的理解和 2 个备选方案让你拍板；需求本身清晰时直接进入最小实现。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：为什么强调“不顺手格式化无关文件”？</h3>
+          <p>AI 顺手跑一次全文件格式化或把老代码的 <code>var</code> 改成 <code>const</code>，会让 Git blame 和 PR Code Review 淹没在几十行噪声里，大幅拉高评审成本与合并冲突概率。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：能不能同时配合 `zh-concise-mode` 一起用？</h3>
+          <p>非常适合叠加：一个通过 <a href="/skills/zh-concise-mode/">zh-concise-mode</a> 压缩对话回复废话，一个通过 <code>zh-anti-overengineering</code> 压缩代码里的冗余抽象与无关 diff。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能与专题推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/skills/zh-code-reviewer/">
+          <div>
+            <span class="related-tag">🔍 本仓原创 · 只读 PR 审查</span>
+            <h3>zh-code-reviewer</h3>
+            <p>基于真实 git diff 输出「阻塞缺陷 / 重要改进 / 可选建议」三级中文报告，无主观打分。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/skills/refactor-advisor/">
+          <div>
+            <span class="related-tag">🏗️ 本仓原创 · 技术债治理</span>
+            <h3>refactor-advisor</h3>
+            <p>只读扫描存量模块的坏味道与耦合热点，先看测试护栏再出分阶段重构路线图。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/">
+          <div>
+            <span class="related-tag">⚡ 本仓原创 · 省 Token 模式</span>
+            <h3>zh-concise-mode</h3>
+            <p>中文三档极简输出协议，砍掉寒暄复述同时锁定代码块、报错与安全警告。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">💻 探索更多开发效率与工程规范技能</div>
+        <p>在 <a href="/c/dev/">开发效率专题（/c/dev/）→</a> 浏览 150+ 覆盖测试、审查、重构与架构设计的精选技能。</p>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>来源与许可：</strong><code>zh-anti-overengineering</code> 为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">laolaoshiren/claude-code-skills-zh</a> 原创技能，采用 <strong>MIT License</strong> 开源。完整源码见 <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-anti-overengineering/SKILL.md" target="_blank" rel="noopener noreferrer">skills/zh-anti-overengineering/SKILL.md ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续维护 490+ 人工核验精选技能与 22 个原创中文技能，复制即装。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门高潜</a>
+    <a href="/c/dev/">开发效率</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var scenarios = {
+    retry: {
+      title: '任务：给 fetchUser() 增加 1 次超时重试',
+      assumption: '前置假设：仅对超时错误重试；非幂等写请求不重试',
+      badMetric: '新增 3 文件 · 改写全文件格式',
+      badPoints: [
+        '新建 retry/RetryStrategy.ts、retry/ExponentialBackoffPolicy.ts、retry/RetryExecutorFactory.ts 三个单实现抽象文件',
+        '顺手对 fetchUser.ts 全文件执行 Prettier 格式化，并把无关函数的 var 全部改成 const',
+        '违背纪律 2（假想抽象）与纪律 3（顺手污染无关 Diff），PR 审查噪声激增'
+      ],
+      goodMetric: '仅改 1 源码 + 1 单测 · +10 行逻辑',
+      goodPoints: [
+        '先读 fetchUser.ts 与调用方，确认它是只读幂等查询且项目已有 TimeoutError 类型',
+        '仅在 fetchUser() 内增加约 10 行清晰的一次超时重试逻辑，未动文件其余任何一行',
+        '在对应测试文件补 2 个单测：首次超时后重试成功、二次仍超时抛出原错误'
+      ],
+      verify: '验收命令：npm test -- fetchUser.test.ts（2 passed）\ngit diff --stat：2 files changed, 28 insertions(+), 2 deletions(-)',
+      prompt: '按最小改动实现、防过度工程：给 fetchUser() 增加 1 次超时重试。先读真实代码并亮出你的假设（仅对超时重试，非幂等写请求不重试），不要新建抽象工厂或顺手格式化无关代码，补齐超时成功与二次失败 2 个单测，跑完 npm test 后按标准交付模板汇报。'
+    },
+    validate: {
+      title: '任务：在注册接口增加中国大陆手机号格式校验',
+      assumption: '前置假设：遵循仓库现有校验位置与 400 错误码结构',
+      badMetric: '自造 DSL 校验引擎 · 重复 try/catch',
+      badPoints: [
+        '新写一套通用 RuleEngine + PluginValidatorRegistry，顺带预留国际区号与多租户开关',
+        '在 controller、service、repo 三层各套一遍重复的空值判断与 try/catch',
+        '没有检查仓库是否已有 zod / class-validator 规则，直接重复造轮子'
+      ],
+      goodMetric: '复用既有校验层 · 零新依赖',
+      goodPoints: [
+        '先读注册接口与现有 schema 文件，复用仓库已有的表单校验器与统一 400 错误响应结构',
+        '仅在入口校验 schema 增加手机号格式规则，不侵入内部 service/repo 层',
+        '在注册接口单测中补充合法手机号、位数错误与空字符串 3 个边界用例'
+      ],
+      verify: '验收命令：npm test -- register.test.ts && npm run typecheck\n顺带观察（未改动）：旧邮箱正则允许末尾空格，已记录但不顺手修改。',
+      prompt: '按最小改动实现、控制 diff 范围：给用户注册接口增加手机号格式校验。动手前先核查项目现有校验方案和错误码格式并亮出假设，不要自造通用校验框架，只改必要文件并补边界单测，实跑测试和类型检查后交付。'
+    },
+    legacy: {
+      title: '任务：修复遗留 calcOrderTotal() 的分位四舍五入精度 Bug',
+      assumption: '前置假设：金额单位为分（整数）或统一按项目既有 Decimal 规则',
+      badMetric: '顺手重写整份订单模块 · 无红灯复现',
+      badPoints: [
+        '嫌历史文件太长，顺手把 calcOrderTotal() 所在的 400 行旧文件拆成 5 个模块并重命名变量',
+        '改完代码直接口头宣称“精度问题已修复，应该没问题”，未写复现用例验证',
+        '引入额外回归风险，评审人无法分辨哪几行是为了修精度 Bug'
+      ],
+      goodMetric: '先红后绿 · 精准 6 行修复',
+      goodPoints: [
+        '先读 calcOrderTotal() 与所有调用方，确认历史金额约定并写出稳定复现浮点误差的失败单测',
+        '仅修正 calcOrderTotal() 内导致精度漂移的计算行，不触碰同文件其他老函数',
+        '把同文件发现的未用旧工具函数写入「顺带观察（未改动）」，交由团队另排任务清理'
+      ],
+      verify: '验收命令：pytest tests/test_order_total.py（复现用例由红转绿，全量 14 passed）\ngit diff --check：无空白符或无关改动。',
+      prompt: '防过度工程、不要重构无关代码：修复 calcOrderTotal() 的四舍五入精度 Bug。先读调用链确认金额单位假设，先写能复现该 Bug 的失败测试，再做外科手术式最小修复；如果发现历史遗留坏味道只在交付报告「顺带观察」里列出，不要越权重构。'
+    }
+  };
+
+  function render(key) {
+    var sc = scenarios[key];
+    document.getElementById('aoe-task-title').textContent = sc.title;
+    document.getElementById('aoe-assumption').textContent = sc.assumption;
+    document.getElementById('aoe-bad-metric').textContent = sc.badMetric;
+    document.getElementById('aoe-good-metric').textContent = sc.goodMetric;
+    document.getElementById('aoe-verify-box').textContent = sc.verify;
+
+    var badList = document.getElementById('aoe-bad-list');
+    var badNodes = sc.badPoints.map(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      return li;
+    });
+    badList.replaceChildren.apply(badList, badNodes);
+
+    var goodList = document.getElementById('aoe-good-list');
+    var goodNodes = sc.goodPoints.map(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      return li;
+    });
+    goodList.replaceChildren.apply(goodList, goodNodes);
+
+    var codeEl = document.createElement('code');
+    codeEl.textContent = sc.prompt;
+    document.getElementById('aoe-prompt-code').replaceChildren(codeEl);
+  }
+
+  var row = document.getElementById('aoe-scenario-row');
+  if (row) {
+    row.querySelectorAll('.guard-btn[data-scenario]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-scenario');
+        row.querySelectorAll('.guard-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        render(key);
+      });
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  render('retry');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anthropics/skills 中文深度指南：Anthropic 官方 19 项 Agent Skills、插件市场与汉化实战 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="211.9K+ Stars 的 Anthropic 官方 Agent Skills 公开仓库 anthropics/skills 中文解析：完整拆解 19 个技能目录（docx/pdf/pptx/xlsx、frontend-design、mcp-builder、skill-creator、claude-api 等）、5 个插件组、混合开源许可核查要点与 skill-translator 本地化方案。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/anthropics/skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/anthropics-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="anthropics/skills 中文深度指南：Anthropic 官方 19 项 Agent Skills 与安装汉化">
+<meta property="og:description" content="211.9K+ Stars 官方技能示范库：覆盖 Word/PDF/PPT/Excel 文档套件、MCP 构建、前端设计与 Skill 编写模板，含按需安装与中文汉化命令生成器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/anthropics-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="anthropics/skills Anthropic 官方 Agent Skills 中文指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="anthropics/skills 中文深度指南：Anthropic 官方 19 项 Agent Skills">
+<meta name="twitter:description" content="一文看懂 Anthropic 官方 SKILL.md 范本、5 大插件组安装命令、许可边界与中文无损本地化流程。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：Anthropic 暖陶土赤橙 + 奶油琥珀高光 */
+  :root {
+    --accent: #d97757;
+    --accent2: #f59e0b;
+    --cyan: #fbbf24;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #c25e3e, #d97757);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(217, 119, 87, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(245, 158, 11, 0.44);
+  }
+  .btn-cyan {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.42);
+  }
+  .btn-cyan:hover {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fff;
+    border-color: #f59e0b;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #f29d7e, #fde68a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(217, 119, 87, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.14) 0%, transparent 50%);
+  }
+
+  /* 交互组件：官方技能按需选择 & 安装/汉化命令生成器 */
+  .picker-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 6px;
+  }
+  .picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pick-btn {
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.76);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .pick-btn:hover {
+    border-color: #f59e0b;
+    color: var(--text);
+  }
+  .pick-btn.is-active {
+    background: rgba(217, 119, 87, 0.22);
+    border-color: #d97757;
+    color: #ffedd5;
+  }
+  .picker-output {
+    margin-top: 14px;
+    background: rgba(12, 10, 14, 0.88);
+    border: 1px solid rgba(217, 119, 87, 0.36);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .picker-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .picker-badge {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(217, 119, 87, 0.18);
+    border: 1px solid rgba(217, 119, 87, 0.45);
+    color: #fed7aa;
+  }
+  .picker-bundle {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fde68a;
+  }
+  .picker-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+  .picker-note {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #fcd34d;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Anthropic Agent Skills (anthropics/skills)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "en",
+  "url": "https://claude-skills.bt199.com/p/anthropics-skills/",
+  "codeRepository": "https://github.com/anthropics/skills",
+  "description": "Anthropic 官方公开的 Agent Skills 示范仓库（211.9K+ Stars），包含 19 个自包含技能目录（docx/pdf/pptx/xlsx、frontend-design、mcp-builder、skill-creator、claude-api、doc-coauthoring 等）、Agent Skills 规范与起步模板，支持 Claude Code 插件市场、Claude.ai 与 Claude API。",
+  "author": {
+    "@type": "Organization",
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "精选第三方技能",
+      "item": "https://claude-skills.bt199.com/#skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "anthropics/skills",
+      "item": "https://claude-skills.bt199.com/p/anthropics-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "anthropics/skills 有中文文档吗？中文提问能直接触发吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "该仓库为纯英文官方文档与英文 SKILL.md，没有官方中文版本。在 Claude Code 中用中文提及 PDF、Word、PPT、MCP 等词时模型通常能理解，但长句中文触发率不如原生中文描述；建议先按需安装所需技能，再用本仓原创的 skill-translator 无损本地化为中英双语触发版。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这个仓库的开源许可证统一吗？商用前需要注意什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库根目录没有单一 LICENSE 文件（GitHub API 的 licenseInfo 为空），而是由各技能目录单独声明并附带 THIRD_PARTY_NOTICES.md。当前 README 说明许多技能（含 docx、pdf、pptx、xlsx）以 Apache 2.0 开源，同时不同子目录与历史版本存在开源与源码可见混合条款，并附带演示与教育用途免责声明。商用二次分发前请逐一核对目标技能目录内的许可文件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "应该一次装完整个插件包，还是用 npx skills 按需单装？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "如果你经常在 Claude Code 中处理办公文档，直接通过插件市场安装 document-skills@anthropic-agent-skills（仅含 docx/pdf/pptx/xlsx 4 项）最省心；如果只想拿 frontend-design、mcp-builder 或 skill-creator 一两个技能，或者需要在 Codex、Cursor、Gemini CLI 中使用，用 npx skills 按需单装可以避免多余的 skill 元数据占用上下文。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么中文开发者在自己写 Skill 前值得先读一遍 anthropics/skills？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为它是定义 Agent Skills 规范（agentskills.io）的一手范本：根目录的 template/ 展示了最小 frontmatter 写法，skills/skill-creator 与 skills/docx 等目录展示了复杂技能如何把指令、脚本与参考资源分层组织，能帮你少走很多结构弯路。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门高潜</a>
+      <a href="/c/dev/">💻 开发效率</a>
+      <a href="/c/chinese/">🌏 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/#skills">精选第三方技能</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">anthropics/skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏛️ Anthropic 官方仓库</span>
+        <span class="pill pill-purple">🌐 纯英文文档（附汉化路径）</span>
+        <span class="pill pill-cyan">📦 19 个技能目录 · 5 个插件组</span>
+      </div>
+      <h1><span class="accent-text">anthropics/skills</span> 中文深度指南：官方 Agent Skills 范本与 19 项技能拆解</h1>
+      <p class="hero-lead"><strong>anthropics/skills</strong> 是 Anthropic 公开维护的官方 Agent Skills 示范仓库（遵循 <code>agentskills.io</code> 规范）。仓库共收录 <strong>19 个自包含技能目录</strong>、<code>spec/</code> 规范文档与 <code>template/</code> 起步模板，既包含驱动 Claude 文档能力的 <code>docx / pdf / pptx / xlsx</code> 套件，也包含 <code>frontend-design</code>、<code>mcp-builder</code>、<code>skill-creator</code> 与 <code>claude-api</code> 等一手范本。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 211.9K+（核验 211,897）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档语言</div>
+          <div class="metric-value">纯英文（建议按需汉化）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">技能与插件规模</div>
+          <div class="metric-value is-cyan">19 个技能目录 · 5 个插件组</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">许可说明</div>
+          <div class="metric-value">子目录独立许可（多为 Apache 2.0）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#generator" class="btn btn-primary">⚡ 官方技能安装与汉化生成器</a>
+        <a href="https://github.com/anthropics/skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="/skills/skill-translator/" class="btn btn-cyan">🌐 搭配 skill-translator 无损汉化</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#generator">安装与汉化命令器</a>
+      <a href="#catalog">19 项技能全清单</a>
+      <a href="#structure">仓库结构与范本价值</a>
+      <a href="#license">许可边界与中文适配</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="generator">
+      <h2>⚡ 官方技能按需选择 &amp; 安装 / 汉化命令生成器</h2>
+      <p class="section-intro">先选分组与具体技能，再切换宿主机模式（<strong>Claude Code 插件市场</strong> / <strong>npx skills 跨客户端单装</strong> / <strong>搭配 skill-translator 汉化</strong>），一键复制对应真实命令：</p>
+
+      <div class="picker-label">1. 选择插件分组（按 .claude-plugin/marketplace.json 实际分组）</div>
+      <div class="picker-row" role="group" aria-label="选择官方技能分组" id="as-cat-row">
+        <button type="button" class="pick-btn is-active" data-cat="docs" aria-pressed="true">📄 文档套件 (document-skills · 4)</button>
+        <button type="button" class="pick-btn" data-cat="dev" aria-pressed="false">💻 开发与工程 (example-skills · 4)</button>
+        <button type="button" class="pick-btn" data-cat="design" aria-pressed="false">🎨 前端与视觉 (example-skills · 5)</button>
+        <button type="button" class="pick-btn" data-cat="enterprise" aria-pressed="false">🏢 协作与独立插件 (6)</button>
+      </div>
+
+      <div class="picker-label">2. 选择具体技能目录（共 19 项核验目录）</div>
+      <div class="picker-row" role="group" aria-label="选择具体技能" id="as-skill-row"></div>
+
+      <div class="picker-label">3. 选择使用方式</div>
+      <div class="picker-row" role="group" aria-label="选择安装或汉化方式" id="as-mode-row">
+        <button type="button" class="pick-btn is-active" data-mode="plugin" aria-pressed="true">Claude Code 插件市场</button>
+        <button type="button" class="pick-btn" data-mode="npx" aria-pressed="false">npx skills 按需单装</button>
+        <button type="button" class="pick-btn" data-mode="translate" aria-pressed="false">skill-translator 无损汉化</button>
+      </div>
+
+      <div class="picker-output" aria-live="polite">
+        <div class="picker-meta">
+          <span class="picker-badge" id="as-out-skill">skills/pdf</span>
+          <span class="picker-bundle" id="as-out-bundle">document-skills@anthropic-agent-skills</span>
+        </div>
+        <p class="picker-desc" id="as-out-desc"></p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title" id="as-cmd-title">生成命令</span>
+            <button type="button" class="copy-btn" data-copy-target="as-cmd-pre">📋 复制</button>
+          </div>
+          <pre id="as-cmd-pre"><code></code></pre>
+        </div>
+        <p class="picker-note" id="as-out-note"></p>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📚 19 个官方技能目录与 5 个插件组完整拆解</h2>
+      <p class="section-intro">根据仓库根目录 <code>skills/</code> 与 <code>.claude-plugin/marketplace.json</code> 核验，全部 19 项技能打包为以下 5 个可独立安装的插件组：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">插件名（@anthropic-agent-skills）</th>
+              <th scope="col">包含技能目录</th>
+              <th scope="col">中文开发者典型价值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>document-skills</strong>（4 项）</td>
+              <td><code>docx</code>、<code>pdf</code>、<code>pptx</code>、<code>xlsx</code></td>
+              <td>直接参考驱动 Claude 文档创建与编辑的复杂技能结构，适合需要自动化生成/解析 Word、PDF 表单、PPT 与 Excel 报表的团队</td>
+            </tr>
+            <tr>
+              <td><strong>example-skills</strong>（工程 4 项）</td>
+              <td><code>mcp-builder</code>、<code>skill-creator</code>、<code>web-artifacts-builder</code>、<code>webapp-testing</code></td>
+              <td>高频开发必备：构建 MCP Server、编写与优化自定义 <code>SKILL.md</code>、生成交互 Web Artifact 及浏览器端到端测试</td>
+            </tr>
+            <tr>
+              <td><strong>example-skills</strong>（设计 5 项）</td>
+              <td><code>frontend-design</code>、<code>canvas-design</code>、<code>algorithmic-art</code>、<code>theme-factory</code>、<code>slack-gif-creator</code></td>
+              <td><code>frontend-design</code> 是社区引用最广的前端审美提示范本；其余覆盖画布海报、算法艺术、主题配色与动图生成</td>
+            </tr>
+            <tr>
+              <td><strong>example-skills</strong>（协作 3 项）</td>
+              <td><code>doc-coauthoring</code>、<code>brand-guidelines</code>、<code>internal-comms</code></td>
+              <td>结构化文档共创工作流（<code>doc-coauthoring</code>）、品牌视觉约束与企业内部通告模板，适合参考改造成中文团队规范</td>
+            </tr>
+            <tr>
+              <td><strong>3 个独立单技能插件</strong></td>
+              <td><code>claude-api</code>、<code>academy-guide</code>、<code>discernment-nudge</code></td>
+              <td><code>claude-api</code> 覆盖 Claude API / SDK 开发文档；<code>academy-guide</code> 推荐官方课程；<code>discernment-nudge</code> 在实质回复后追加 2–3 条事实核查与逻辑追问</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="structure">
+      <h2>🏗️ 为什么自己写 Skill 前，应该先看这个仓库的 3 个目录？</h2>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>📐 <code>spec/</code> 开放规范</h3>
+          <p>收录 Agent Skills 规范（关联 <code>agentskills.io</code>），说明动态按需加载机制与目录结构标准，避免写出跨客户端失效的非标技能。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🧱 <code>template/</code> 最小模板</h3>
+          <p>展示最精简的 <code>SKILL.md</code> 骨架：frontmatter 仅强制 <code>name</code>（小写连字符）与 <code>description</code> 两个字段，零多余样板。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🔌 <code>.claude-plugin/</code> 市场清单</h3>
+          <p><code>marketplace.json</code> 给出官方多插件打包与 <code>strict: false</code> 声明范本，适合中文团队搭建内部私有插件市场时直接对照。</p>
+        </div>
+      </div>
+
+      <h3>三条官方入口对比（来自仓库 README）</h3>
+      <ul class="prose-list">
+        <li><strong>Claude Code</strong>：执行 <code>/plugin marketplace add anthropics/skills</code> 后，通过 <code>/plugin install document-skills@anthropic-agent-skills</code> 或交互菜单按组安装，装完后直接用自然语言提及即可触发。</li>
+        <li><strong>Claude.ai</strong>：这些示例技能已面向 Claude.ai 付费方案开放，也可在设置中上传自定义技能压缩包。</li>
+        <li><strong>Claude API</strong>：通过 Skills API 调用官方预置技能或上传自有技能，适合集成到自动化后端流水线。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="license">
+      <h2>⚠️ 纯英文现状、混合许可与官方免责声明</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">📜 许可条款核对（混合开源 / 源码可见注意事项）</div>
+        <ul class="prose-list">
+          <li><strong>根目录无单一 LICENSE 文件</strong>：GitHub 仓库顶层 <code>licenseInfo</code> 为空，改为由各子目录独立声明并附 <code>THIRD_PARTY_NOTICES.md</code>。</li>
+          <li><strong>README 现行说明与历史差异</strong>：仓库 README 说明许多技能（含 <code>skills/docx</code>、<code>skills/pdf</code>、<code>skills/pptx</code>、<code>skills/xlsx</code>）以 <strong>Apache 2.0</strong> 开源；但因仓库历史上存在开源与源码可见（source-available）混合许可且不同技能子目录含独立通知，商用二次分发前务必打开目标技能文件夹核对其自身 <code>LICENSE.txt</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。</li>
+          <li><strong>官方免责声明</strong>：README 明确标注 <em>“These skills are provided for demonstration and educational purposes only”</em>，且与 Claude 线上产品实际内置实现可能存在差异，关键生产任务前必须在自己环境中充分测试。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🌐 中文团队本地化建议（避免机翻翻坏）</div>
+        <p>该仓库为纯英文文档，直接全量机翻容易损坏 YAML frontmatter 键名、脚本路径或 Python/Shell 示例命令。建议先用 <code>npx skills add anthropics/skills --skill &lt;名称&gt;</code> 只拉取你需要的 1–3 个技能，再配合本仓原创的 <a href="/skills/skill-translator/">skill-translator</a> 执行无损中文触发重构、Windows PowerShell 预检与 1:1 结构对账，同时保留原仓库署名与许可声明。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：anthropics/skills 和 anthropics/claude-plugins-official 有什么区别？</h3>
+          <p><code>anthropics/skills</code> 聚焦 Agent Skills 标准示范（19 个自包含 <code>SKILL.md</code> 目录 + <code>spec/</code> + <code>template/</code>）；<code>claude-plugins-official</code> 则是 Claude Code 官方插件目录，涵盖更广的插件注册、权限声明与第三方生态入口。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：装完 document-skills 插件后怎么调用，需要记特定 slash 命令吗？</h3>
+          <p>不需要死记命令。按官方 README 说明，安装后直接在对话中自然提及对应任务即可，例如：“Use the PDF skill to extract the form fields from path/to/some-file.pdf”，或用中文要求“调用 pdf skill 提取该 PDF 的表单字段”。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：我在 Codex、Cursor 或 Gemini CLI 里也能用这 19 个官方技能吗？</h3>
+          <p>可以。它们遵循开放的 <code>SKILL.md</code> 目录约定，通过 <code>npx skills add anthropics/skills --skill &lt;name&gt;</code> 即可按需安装到多款编码 Agent 中；注意部分文档处理脚本依赖本机 Python 或 LibreOffice/Poppler 环境，首次使用前先阅读对应目录内的 <code>SKILL.md</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：想学完整的工程方法论或规格驱动开发，这个仓库够用吗？</h3>
+          <p><code>anthropics/skills</code> 偏单点示范与规范范本，不包含完整的多阶段工程流水线。如果你想落地端到端规格驱动与红绿 TDD，可以搭配查看 <a href="/p/superpowers/">obra/superpowers</a> 或 <a href="/p/spec-kit/">github/spec-kit</a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高价值技能与专题推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/skills/skill-translator/">
+          <div>
+            <span class="related-tag">🌐 本仓原创 · 无损汉化</span>
+            <h3>skill-translator</h3>
+            <p>把 anthropics/skills 里的英文 SKILL.md 转为中文触发版，锁定 YAML/命令并做 Windows 兼容性预检。</p>
+          </div>
+          <span class="related-go">查看原创详解 →</span>
+        </a>
+        <a class="related-card" href="/p/superpowers/">
+          <div>
+            <span class="related-tag">🦸 工程方法论 · 343.3K+ ⭐</span>
+            <h3>obra/superpowers</h3>
+            <p>15 个可组合 Agentic 工程技能，把需求澄清、Git Worktree、计划拆解与 TDD 串成闭环。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/spec-kit/">
+          <div>
+            <span class="related-tag">💫 GitHub 官方 · 156.8K+ ⭐</span>
+            <h3>github/spec-kit</h3>
+            <p>GitHub 官方规格驱动开发工具包，把需求、架构计划、任务拆解与编码实现串联起来。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+      <div class="callout callout-amber">
+        <div class="callout-title">🏆 查看更多高星标杆仓库</div>
+        <p>在 <a href="/c/star/">热门与高潜专题（/c/star/）→</a> 集中对比 50 个高星开源 Agent Skills 与大厂实践项目。</p>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于 <code>anthropics/skills</code> 公开 README、目录树与 <code>.claude-plugin/marketplace.json</code> 整理的中文导读。原仓库版权归 <strong>Anthropic</strong> 及相关贡献者所有，各技能许可请以仓库内对应子目录及 <code>THIRD_PARTY_NOTICES.md</code> 为准：<a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">github.com/anthropics/skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>490+ 人工核验第三方技能与 22 个原创中文技能持续更新，一站检索复制即装。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/" class="btn btn-secondary">← 返回首页目录</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门高潜</a>
+    <a href="/c/dev/">开发效率</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var catalog = {
+    docs: [
+      { id: 'pdf', plugin: 'document-skills', desc: 'PDF 解析、表单字段提取、拆分合并与版式检查技能，展示复杂生产文档技能的脚本与参考分层组织方式。' },
+      { id: 'docx', plugin: 'document-skills', desc: 'Word (.docx) 创建、结构化编辑、批注修订与格式校验技能，适合需要输出规范文档的办公自动化场景。' },
+      { id: 'pptx', plugin: 'document-skills', desc: 'PowerPoint (.pptx) 演示文稿生成与版面调整技能，可学习官方如何用脚本把控幻灯片视觉与布局检查。' },
+      { id: 'xlsx', plugin: 'document-skills', desc: 'Excel (.xlsx) 工作簿建模、公式计算与数据表格生成技能，适合财务/运营报表自动化参考。' }
+    ],
+    dev: [
+      { id: 'mcp-builder', plugin: 'example-skills', desc: 'MCP（Model Context Protocol）Server 设计与构建指南，覆盖工具粒度设计、协议校验与可测试性范本。' },
+      { id: 'skill-creator', plugin: 'example-skills', desc: '官方 Skill 编写、评估与触发描述调优指南，自研中文技能前最值得先读一遍的元技能。' },
+      { id: 'webapp-testing', plugin: 'example-skills', desc: 'Web 应用自动化验证与端到端页面测试工作流技能，示范如何让 Agent 先起服务再测真实交互。' },
+      { id: 'web-artifacts-builder', plugin: 'example-skills', desc: '面向复杂单页交互 Web Artifact 的打包构建流程，适合生成带完整前端工程结构的独立演示页。' }
+    ],
+    design: [
+      { id: 'frontend-design', plugin: 'example-skills', desc: '社区最常引用的前端视觉审美技能，约束字体排版、色板与动效细节，避免千篇一律的 AI 模板感。' },
+      { id: 'canvas-design', plugin: 'example-skills', desc: '视觉海报与画布排版设计技能，适合生成高完成度的静态视觉物料与设计稿参考。' },
+      { id: 'algorithmic-art', plugin: 'example-skills', desc: '生成式算法艺术与参数化图形创作技能，展示创意编码场景下的指令组织方法。' },
+      { id: 'theme-factory', plugin: 'example-skills', desc: '统一主题样式与多套视觉配色方案工具集，可给演示文稿或网页快速切换整套视觉皮肤。' },
+      { id: 'slack-gif-creator', plugin: 'example-skills', desc: '面向 Slack 等协作工具的轻量 GIF 动图生成技能，示范媒体产物尺寸与帧率约束。' }
+    ],
+    enterprise: [
+      { id: 'claude-api', plugin: 'claude-api', desc: '独立官方插件：Claude API 与官方 SDK 文档指引技能，减少写接口集成代码时的过时参数幻觉。' },
+      { id: 'doc-coauthoring', plugin: 'example-skills', desc: '结构化文档共创工作流，引导 Agent 与人分阶段澄清背景、拆大纲并迭代定稿。' },
+      { id: 'brand-guidelines', plugin: 'example-skills', desc: '品牌视觉与口径规范应用示例，中文团队可参照结构替换为自己的企业 VI 指南。' },
+      { id: 'internal-comms', plugin: 'example-skills', desc: '企业内部通告、周报与跨部门同步文档模板示例，适合参考改造成中文办公规范。' },
+      { id: 'discernment-nudge', plugin: 'discernment-nudge', desc: '独立官方插件：在实质性回答后自动附带 2–3 条简短追问，提醒用户核查关键事实与隐含前提。' },
+      { id: 'academy-guide', plugin: 'academy-guide', desc: '独立官方插件：按问题推荐对应的 Claude Academy 课程、教程与官方用例。' }
+    ]
+  };
+
+  var state = {
+    cat: 'docs',
+    skillId: 'pdf',
+    mode: 'plugin'
+  };
+
+  function getSelectedSkill() {
+    var list = catalog[state.cat];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === state.skillId) return list[i];
+    }
+    state.skillId = list[0].id;
+    return list[0];
+  }
+
+  function renderSkillButtons() {
+    var row = document.getElementById('as-skill-row');
+    var list = catalog[state.cat];
+    var btns = list.map(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick-btn' + (item.id === state.skillId ? ' is-active' : '');
+      btn.setAttribute('data-skill', item.id);
+      btn.setAttribute('aria-pressed', item.id === state.skillId ? 'true' : 'false');
+      btn.textContent = item.id;
+      btn.addEventListener('click', function () {
+        state.skillId = item.id;
+        renderSkillButtons();
+        renderOutput();
+      });
+      return btn;
+    });
+    row.replaceChildren.apply(row, btns);
+  }
+
+  function renderOutput() {
+    var item = getSelectedSkill();
+    var pluginFull = item.plugin + '@anthropic-agent-skills';
+    document.getElementById('as-out-skill').textContent = 'skills/' + item.id;
+    document.getElementById('as-out-bundle').textContent = pluginFull;
+    document.getElementById('as-out-desc').textContent = item.desc;
+
+    var cmdTitle = '';
+    var cmdText = '';
+    var noteText = '';
+
+    if (state.mode === 'plugin') {
+      cmdTitle = 'Claude Code 插件市场安装（Slash Commands）';
+      cmdText =
+        '/plugin marketplace add anthropics/skills\n' +
+        '/plugin install ' + pluginFull;
+      noteText = '说明：Claude Code 按插件组安装（' + item.plugin + '），装完后在对话中直接提及 ' + item.id + ' 对应任务即可触发。';
+    } else if (state.mode === 'npx') {
+      cmdTitle = 'npx skills 按需单装（跨 Claude Code / Codex / Cursor / Gemini CLI）';
+      cmdText = 'npx skills add anthropics/skills --skill ' + item.id;
+      noteText = '说明：只拉取单个 skills/' + item.id + ' 目录，不额外装入同组其他技能；使用前请核查该目录内的 LICENSE 文件与本地脚本依赖。';
+    } else {
+      cmdTitle = '先单装再用 skill-translator 无损转为中文触发版';
+      cmdText =
+        '# 1. 按需装入英文原版与本仓 skill-translator\n' +
+        'npx skills add anthropics/skills --skill ' + item.id + '\n' +
+        'npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator\n\n' +
+        '# 2. 在 Agent 中发送中文汉化口令（先输出 SKILL.zh.md 不覆盖原文件）：\n' +
+        '请用 skill-translator 把刚安装的 ' + item.id + ' 技能的 SKILL.md 本地化为中文触发版，锁定 YAML 键名与全部代码块/路径，先做安全与 Windows PowerShell 兼容性预检，保留原仓库出处与许可声明，输出到 SKILL.zh.md。';
+      noteText = '说明：原仓为纯英文文档，经 skill-translator 重构双语触发描述后，中文日常提问命中率更稳，且不破坏原命令参数。';
+    }
+
+    document.getElementById('as-cmd-title').textContent = cmdTitle;
+    var codeEl = document.createElement('code');
+    codeEl.textContent = cmdText;
+    document.getElementById('as-cmd-pre').replaceChildren(codeEl);
+    document.getElementById('as-out-note').textContent = noteText;
+  }
+
+  document.getElementById('as-cat-row').querySelectorAll('.pick-btn[data-cat]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.cat = btn.getAttribute('data-cat');
+      state.skillId = catalog[state.cat][0].id;
+      document.getElementById('as-cat-row').querySelectorAll('.pick-btn').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderSkillButtons();
+      renderOutput();
+    });
+  });
+
+  document.getElementById('as-mode-row').querySelectorAll('.pick-btn[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      document.getElementById('as-mode-row').querySelectorAll('.pick-btn').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderOutput();
+    });
+  });
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  renderSkillButtons();
+  renderOutput();
+})();
+</script>
+</body>
+</html>

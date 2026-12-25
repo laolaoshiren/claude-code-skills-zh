@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gstack 中文深度指南：145.7K+ Stars Garry Tan 一人产品团队角色工作流与实测评估 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="garrytan/gstack（145.7K+ Stars，MIT 许可）中文实战指南：详解 YC 掌门人 Garry Tan 开源的 /office-hours、/autoplan、/plan-ceo-review、/plan-eng-review、/review、/gstack-ship 与高危命令防护，附公开评测真相与中文独立开发者适配建议。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/garrytan/gstack">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/gstack/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="gstack 中文深度指南：用角色斜杠命令把 Claude Code 变成一人产品研发团队">
+<meta property="og:description" content="145.7K+ Stars MIT 开源项目：覆盖产品质疑、CEO/工程评审、多模型 Code Review、高危命令护栏与带证据发 PR，含一人产品团队角色切换器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/gstack/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="garrytan/gstack Claude Code 角色化工程与产品工作流中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gstack 中文深度指南：Garry Tan 的角色化 AI 工程流水线">
+<meta name="twitter:description" content="只留跑赢对照组的技能、公开输掉的数据：拆解 /office-hours、/review、/gstack-ship 与 98.1% 拦截率的高危命令护栏。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：YC 焦橙 + 钴蓝工程视角 */
+  :root {
+    --accent: #f97316;
+    --accent2: #38bdf8;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    box-shadow: 0 4px 18px rgba(249, 115, 22, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #ea580c, #0284c7);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.19) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .widget-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0 12px;
+  }
+  .widget-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+  }
+  .host-switch {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .host-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.78);
+    color: var(--text2);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .host-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .host-btn[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .role-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(12, 12, 18, 0.78);
+    color: var(--text2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .role-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .role-btn[aria-pressed="true"] {
+    background: rgba(249, 115, 22, 0.17);
+    border-color: #fb923c;
+    color: #fff7ed;
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35);
+  }
+  .role-tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #38bdf8;
+    margin-bottom: 3px;
+  }
+  .role-title {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .role-panel {
+    background: rgba(9, 11, 16, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .role-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .role-badge {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fed7aa;
+    background: rgba(249, 115, 22, 0.18);
+    border: 1px solid rgba(251, 146, 60, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .pack-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .role-focus {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .role-cmd-box {
+    background: #06080d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.68;
+    color: #e0f2fe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .role-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .role-insight-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    color: var(--text2);
+  }
+  .role-insight-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.82rem;
+    margin-bottom: 3px;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .role-insight-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 500px) {
+    .role-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-btn,
+    .host-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "gstack (garrytan/gstack)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/gstack/",
+  "codeRepository": "https://github.com/garrytan/gstack",
+  "description": "Y Combinator 总裁兼 CEO Garry Tan 开源的 Claude Code / Codex CLI 角色化工程与产品工作流（MIT）：提供 /office-hours、/autoplan、/plan-ceo-review、/plan-eng-review、/review、/gstack-ship 及破坏性命令防护钩子，并持续公开对照评测与淘汰清单。",
+  "author": {
+    "@type": "Person",
+    "name": "Garry Tan",
+    "url": "https://github.com/garrytan"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "热门与高潜",
+      "item": "https://claude-skills.bt199.com/c/star/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "garrytan/gstack",
+      "item": "https://claude-skills.bt199.com/p/gstack/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "gstack 一次性装 64 个技能会不会把 Claude Code 上下文撑爆？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不会。./setup 默认只链接精简核心包（/office-hours、/autoplan、/plan-ceo-review、/plan-eng-review、/review、/gstack-ship、/careful、/freeze、/unfreeze 与 /gstack-upgrade），会话启动被动 frontmatter 仅约 1,705–1,779 tokens，比全部 64 个顶级技能轻 79%。设计评审、构建检查、上线部署、周复盘和浏览器操作都属于 opt-in 扩展包，需要时再用 --add-include 或 --pack 开启。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "gstack 的多模型审查会额外花多少钱？一定要同时有 Claude 和 Codex 账号吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不强制同时拥有两家账号：当本机同时登录了另一家宿主 CLI（例如在 Claude Code 里时本机也登录了 Codex CLI）且未关闭外部评审时，/review 和 /gstack-ship 会自动触发异构第二模型复核；否则自动降级为单模型运行。成本方面，官方 30 个埋错 PR 基准测得 /gstack-ship 首轮评审面板在 Opus 5.5 上抓错率 78.9% 对单次纯读 42.2%，但费用约 2.4 倍（$1.60 vs $0.66），在已饱和的简单任务上完整发布流水线甚至可能带来 7x–11x 额外 API 支出，因此小改动不建议无脑全套跑。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "gstack 的高危命令护栏（destructive-command guard）会修改我的 Claude Code 全局配置吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "会的。执行 ./setup 默认会在 ~/.claude/settings.json 注册两个钩子：针对 Bash/PowerShell 的 PreToolUse 破坏性命令防护，以及 Stop 阶段的时间线清理钩子。如果你不想挂载这些钩子，可在安装或更新时加上 --no-destructive-guard 或 --no-timeline-stop-hook 关闭。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "gstack 文档全是英文，中文独立开发者怎么上手最有效？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "官方最推荐的入门方式不是通读全部 64 个技能，而是先在本地已有改动分支上直接跑一次 /review，准备好开 PR 时跑一次 /gstack-ship，想做新产品前跑一次 /office-hours——这三个命令就能判断它适不适合你。如果希望团队在中文对话中更顺畅触发对应角色提示词，可以用本仓 skill-translator 对核心 SKILL.md 做无损本地化。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门与高潜</a>
+      <a href="/c/dev/">💻 开发编程</a>
+      <a href="/c/chinese/">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/star/">热门与高潜</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">garrytan/gstack</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🌐 英文文档 · 145.7K+ Stars</span>
+        <span class="pill pill-cyan">MIT License · Claude Code / Codex CLI</span>
+        <span class="pill pill-green">📊 公开对照评测 · 淘汰无效技能</span>
+      </div>
+      <h1><span class="accent-text">gstack</span> 中文深度指南：Garry Tan 的一人产品研发团队工作流</h1>
+      <p class="hero-lead"><strong>garrytan/gstack</strong> 由 Y Combinator 总裁兼 CEO Garry Tan 开源，目标很务实：<strong>交付可信赖的 Agent 生成代码</strong>。它通过一组角色化斜杠命令串联「创意质疑 → 产品与架构评审 → 生产级 Diff 审查 → 附带验证证据开 PR」，并自带高危 Shell 命令护栏。更重要的是，gstack 坚持公开对照评测（<code>gstack-evals</code>），<strong>跑不赢裸模型的技能会被直接删除</strong>（例如 <code>/investigate</code> 与 <code>/cso</code> 已被淘汰）。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 145.7K+（核验 145,680）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">作者与许可</div>
+          <div class="metric-value">Garry Tan · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">被动上下文开销</div>
+          <div class="metric-value is-cyan">核心包仅 ~1,705 tokens（减负 79%）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">前置依赖</div>
+          <div class="metric-value">Git + Bun v1.4.2+（Win 需 Node.js）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#role-switcher" class="btn btn-primary">🎭 一人产品团队角色切换器</a>
+        <a href="https://github.com/garrytan/gstack" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="/skills/skill-translator/" class="btn btn-cyan">🌐 用 skill-translator 本地化</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#role-switcher">角色模式切换器</a>
+      <a href="#benchmarks">实测数据与反面结论</a>
+      <a href="#packs">核心包 vs 按需扩展包</a>
+      <a href="#install">安装、Hooks 与诊断</a>
+      <a href="#localize">英文文档中文适配</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="role-switcher">
+      <h2>🎭 一人产品团队角色模式切换器</h2>
+      <p class="section-intro">按你当前所处的研发环节切换角色视角，同时可在 Claude Code（<code>/</code>）与 Codex CLI（<code>$</code>）语法之间一键切换，查看真实触发命令、所属安装包与中文独立开发者落地要点：</p>
+
+      <div class="widget-top-bar">
+        <span class="widget-label" id="role-grid-label">选择角色模式（均核验自原仓 README）</span>
+        <div class="host-switch" role="group" aria-label="选择命令语法宿主">
+          <button type="button" class="host-btn" data-host="claude" aria-pressed="true">Claude Code (/)</button>
+          <button type="button" class="host-btn" data-host="codex" aria-pressed="false">Codex CLI ($)</button>
+        </div>
+      </div>
+
+      <div class="role-grid" id="role-grid" role="group" aria-labelledby="role-grid-label">
+        <button type="button" class="role-btn" data-role="office" aria-pressed="true">
+          <span class="role-tag">01 · Core 默认</span>
+          <span class="role-title">💡 创始人 Office Hours</span>
+        </button>
+        <button type="button" class="role-btn" data-role="ceo" aria-pressed="false">
+          <span class="role-tag">02 · Core 默认</span>
+          <span class="role-title">👔 CEO 产品与自动规划</span>
+        </button>
+        <button type="button" class="role-btn" data-role="eng" aria-pressed="false">
+          <span class="role-tag">03 · Core 默认</span>
+          <span class="role-title">🏗️ 工程架构评审</span>
+        </button>
+        <button type="button" class="role-btn" data-role="review" aria-pressed="false">
+          <span class="role-tag">04 · Core 默认</span>
+          <span class="role-title">🔍 生产级 Code Review</span>
+        </button>
+        <button type="button" class="role-btn" data-role="ship" aria-pressed="false">
+          <span class="role-tag">05 · Core + Release</span>
+          <span class="role-title">🚀 验证与带证据发 PR</span>
+        </button>
+        <button type="button" class="role-btn" data-role="guard" aria-pressed="false">
+          <span class="role-tag">06 · Core + Ops</span>
+          <span class="role-title">🛡️ 安全护栏与周复盘</span>
+        </button>
+      </div>
+
+      <div class="role-panel" aria-live="polite">
+        <div class="role-panel-head">
+          <div class="role-badges">
+            <span class="role-badge" id="role-badge">/office-hours</span>
+            <span class="pack-badge" id="role-pack">核心默认安装（Core）</span>
+          </div>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" data-copy-target="role-cmd">📋 复制命令</button>
+            <span class="copy-status" role="status"></span>
+          </span>
+        </div>
+        <p class="role-focus" id="role-focus"></p>
+        <pre class="role-cmd-box" id="role-cmd"><code></code></pre>
+        <div class="role-insight-grid">
+          <div class="role-insight-card">
+            <strong>原仓实测与边界说明</strong>
+            <span id="role-evidence"></span>
+          </div>
+          <div class="role-insight-card">
+            <strong>中文独立开发者适配建议</strong>
+            <span id="role-indie-tip"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="benchmarks">
+      <h2>📊 公开对照评测与「删掉输家」原则</h2>
+      <p class="section-intro">与多数只贴漂亮演示的 Prompt 仓库不同，gstack 把每轮评估（包括没跑赢裸模型、成本飙升的负面结果）全部写在首页和 <code>gstack-evals</code> 中。中文开发者引入前应重点看清这四组数据：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">gstack 核心能力公开基准测试结果与限制条件</caption>
+          <thead>
+            <tr>
+              <th scope="col">评测对象</th>
+              <th scope="col">公开数据</th>
+              <th scope="col">作者明确披露的局限与成本代价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>/gstack-ship</code> 首轮评审面板</strong></td>
+              <td>30 个埋错 PR（每组 90 次）：Claude Opus 5.5 抓错率 <strong>78.9%</strong> vs 单次纯读 42.2%（+36.7 个百分点）；GPT-6.2 Sol 64.4% vs 51.1%。</td>
+              <td>费用约 <strong>2.4×</strong>（Opus $1.60 vs $0.66）；与「两次纯读 + 异构第二模型复核」相比未显出统计优势；在已饱和的简单任务上（Dec 14 GPT-6.3 Astra 抽查），完整发布流带来 <strong>7.43×–10.99×</strong> 额外 API 费用。</td>
+            </tr>
+            <tr>
+              <td><strong>破坏性命令护栏（<code>PreToolUse</code> Hook）</strong></td>
+              <td>回放 254,322 条 Agent Bash 命令：拦截 <strong>98.1%</strong> 破坏性命令（930/948），误拦无害命令仅 <strong>0.39%</strong>（981/253,084）。</td>
+              <td>98% 破坏性样本来自容器运维基准；在无头模式（headless）下确认提示会降级为警告，仅硬拦截规则继续生效。</td>
+            </tr>
+            <tr>
+              <td><strong>规划类评审（<code>/plan-ceo-review</code> 等）</strong></td>
+              <td>强制产品与架构思考，减少方向跑偏。</td>
+              <td>作者坦承规划类技能<strong>尚未在基准中测出显著量化增益</strong>，建议把它们当成「强迫自己想清楚的思考框架」。</td>
+            </tr>
+            <tr>
+              <td><strong>已被淘汰删除的技能</strong></td>
+              <td><code>/investigate</code> 与 <code>/cso</code> 已被移出主包（详见 <code>docs/cut-skills.md</code>）。</td>
+              <td><code>/investigate</code> 对照测试无显著增益；<code>/cso</code> 在三次测试中发现的真实安全问题反而少于一句普通的「audit this repo for security problems」。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="packs">
+      <h2>📦 默认核心包 vs 按需扩展包（控制上下文不膨胀）</h2>
+      <p class="section-intro">gstack 拥有 64 个顶级技能，但默认安装只启用最精干的 <strong>Core</strong> 集合（仅约 1,705 tokens 被动 frontmatter），其余按角色打包为 opt-in 扩展：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>默认安装（Core 包）</h3>
+          <ul class="prose-list">
+            <li><code>/office-hours</code>：新想法入口，先反驳你的初始设定，产出供后续技能共读的设计文档。</li>
+            <li><code>/autoplan</code>：自动出方案并经另一家模型预审一次，一次性用大白话请你拍板。</li>
+            <li><code>/plan-ceo-review</code> &amp; <code>/plan-eng-review</code>：分别从产品价值与架构/边界/测试计划视角把关。</li>
+            <li><code>/review</code> &amp; <code>/gstack-ship</code>：审本地 Diff 修生产 Bug；跑测试+多评审+文档检查并开带证据 PR。</li>
+            <li><code>/careful</code>、<code>/freeze</code>、<code>/unfreeze</code> &amp; <code>/gstack-upgrade</code>：高危命令警告、编辑冻结控制与升级。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>按需开启（Opt-in Packs）</h3>
+          <ul class="prose-list">
+            <li><code>design</code> 包：<code>/plan-design-review</code>（按维度 0–10 打分并修订设计计划）。</li>
+            <li><code>release</code> 包：<code>/build-check</code>（跑 typecheck/lint/build/单测直到全绿）、<code>/land-and-deploy</code>（合 PR 并盯部署健康）。</li>
+            <li><code>ops</code> 包：<code>/retro</code>（周度复盘：发版统计、测试健康度与周报）。</li>
+            <li><code>dev-tools</code> / <code>browser</code> 包：<code>/guard</code>（编辑范围锁）、<code>/browse</code>（无头浏览器操作，需按 README 在 <code>CLAUDE.md</code> 写入规则）。</li>
+            <li>并行多线程：Capy 下用 <code>/captain</code>；无 Capy 可用 <code>crew/bin/gstack-crew</code> 跑本地 Git worktree。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">按需追加 Opt-in 技能或切换扩展包列表</span>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" data-copy-target="cmd-gstack-packs">📋 复制</button>
+            <span class="copy-status" role="status"></span>
+          </span>
+        </div>
+        <pre id="cmd-gstack-packs"><code># 保留已有设置，仅追加常用研发/发布/复盘扩展技能：
+~/.claude/skills/gstack/setup --add-include plan-design-review,build-check,land-and-deploy,retro,guard
+
+# 或按 pack 名称一次性设定扩展列表（--pack full 启用全部包）：
+~/.claude/skills/gstack/setup --pack design,release,ops,dev-tools</code></pre>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>⚙️ 安装方式、Hooks 说明与故障自检</h2>
+      <p class="section-intro">安装需本机具备 <strong>Git</strong> 与 <strong>Bun v1.4.2+</strong>（安装脚本拒绝低于 1.3.3 的 Bun），Windows 用户另需 <strong>Node.js</strong>（仓库根目录提供 <code>setup.ps1</code>）。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：一句话让 Agent 自动安装（官方首选）</h3>
+            <span class="pill pill-cyan">Claude Code / Codex / Capy</span>
+          </div>
+          <p class="os-note">在 Claude Code、Codex CLI 或 Capy 新对话中直接发送下方指令，Agent 会按宿主类型克隆并执行 <code>setup</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Agent 对话一键安装</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-gstack-auto">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-gstack-auto"><code>Install gstack from https://github.com/garrytan/gstack</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Claude Code 插件市场 / 手动 Shell</h3>
+            <span class="pill pill-purple">macOS / Linux / WSL</span>
+          </div>
+          <p class="os-note">也可以通过 Claude Code 插件命令安装后再运行一次初始化编译工具，或直接手动 <code>git clone</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code 手动 / 插件安装</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-gstack-cc">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-gstack-cc"><code># 手动安装到 Claude Code（默认安装 Core + 高危命令 Hook）
+git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack &amp;&amp; cd ~/.claude/skills/gstack &amp;&amp; ./setup
+
+# 或者在 Claude Code 对话中使用插件市场：
+# /plugin marketplace add garrytan/gstack
+# /plugin install gstack@gstack
+# /gstack:gstack-setup</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 3：Codex CLI 完整接入</h3>
+            <span class="pill pill-green">以 $ 语法调用</span>
+          </div>
+          <p class="os-note">已给 Claude Code 装过时无需重复克隆，直接对已有目录执行 <code>setup --host codex</code> 即可。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Codex CLI 安装</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-gstack-codex">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-gstack-codex"><code>git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack &amp;&amp; cd ~/gstack &amp;&amp; ./setup --host codex
+# 若已为 Claude Code 安装，直接复用：
+# ~/.claude/skills/gstack/setup --host codex</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>自检诊断与隐私/钩子开关</h3>
+            <span class="pill pill-amber">零成本排查</span>
+          </div>
+          <p class="os-note">遇到路径或工具异常先跑 <code>gstack-doctor</code>；如不希望写入全局钩子或跨模型发送代码评审，务必按需关闭。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">诊断与可选配置</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-gstack-diag">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-gstack-diag"><code># 运行免费诊断（打印每项异常及对应修复命令）
+~/.claude/skills/gstack/bin/gstack-doctor
+
+# 可选：开启 PR 提交记录回执页脚（附 commit SHA、测试与评审结果）
+~/.claude/skills/gstack/bin/gstack-config set pr_receipt_footer true
+
+# 安装时关闭默认 Hooks：
+# ./setup --no-destructive-guard --no-timeline-stop-hook</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="localize">
+      <h2>🌐 英文文档现状、隐私边界与中文适配建议</h2>
+      <div class="callout callout-cyan">
+        <div class="callout-title">🇨🇳 用 <code>skill-translator</code> 渐进式汉化核心角色</div>
+        <p><code>garrytan/gstack</code> 全仓为英文文档与英文提示词。好在 Claude / Codex 理解英文指令并按你的中文提问回复并无障碍；若你希望把最常用的 <code>review</code>、<code>office-hours</code>、<code>plan-eng-review</code> 改写成符合团队中文术语的定制技能（同时检查跨平台脚本兼容性），可以先用本仓原创 <a href="/skills/skill-translator/"><code>skill-translator</code></a> 无损生成本地中文版预览：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title">按需本地化单个 gstack 技能（不覆盖原仓文件）</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="cmd-gstack-tr">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre id="cmd-gstack-tr"><code>npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+# 在对话中告诉 Agent：
+用 skill-translator 将 ~/.claude/skills/gstack/office-hours/SKILL.md 转为中文触发版，输出到 SKILL.zh.md 预览，不要修改原始仓库文件。</code></pre>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔒 跨模型代码外发与隐私提醒</div>
+        <ul class="prose-list">
+          <li><strong>遥测默认关闭</strong>：只有你显式 opt-in 才会发送遥测。</li>
+          <li><strong>跨模型评审默认开启</strong>：若本机同时登录了 Claude Code 和 Codex CLI，<code>/review</code>、<code>/autoplan</code> 和 <code>/gstack-ship</code> 会自动用你自己的另一家登录态把代码 Diff 发去复核。涉及公司保密源码、仅允许单一合规模型商时，请先按原仓 <code>docs/privacy.md</code> 关闭第二模型外部评审与更新检查。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：gstack 和 <code>github/spec-kit</code>、<code>obra/superpowers</code> 三者怎么选？</h3>
+          <p><code>spec-kit</code> 偏「规格文档资产化与团队流程治理」（Preset/Bundle/内网 Catalog）；<code>superpowers</code> 偏「单人编码全过程红绿 TDD 与 Worktree 纪律」；<code>gstack</code> 最强的是<strong>发 PR 前的生产级 Diff 审查、破坏性命令护栏以及一人产品团队角色视角（Office Hours / CEO / Eng / Ship）</strong>。独立开发者可以优先体验 gstack 的 <code>/review</code> + <code>/careful</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>/gstack-ship</code> 每次跑都会很贵吗？</h3>
+          <p>看任务规模。官方公开实测表明：在包含潜在逻辑 Bug 的重要功能 PR 上，<code>/gstack-ship</code> 的多评审面板能把抓错率从 42.2% 提到 78.9%（约 2.4× 成本）；但在已经干净的小改动上硬跑全套流程会产生 7× 以上额外 token 支出。建议「改文案/小修用普通提交，核心业务与发版前跑 <code>/review</code> + <code>/gstack-ship</code>」。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Windows 原生环境可以跑 gstack 吗？</h3>
+          <p>仓库根目录内置了 <code>setup.ps1</code>，并注明 Windows 环境除 Git 和 Bun v1.4.2+ 外还需安装 Node.js；另外高危命令 Hook 覆盖 Bash 与 PowerShell。若遇到路径或权限问题，先执行 <code>./setup --status</code> 或运行 <code>gstack-doctor</code> 定位，也可以在 WSL2 中使用标准 Linux 安装路径。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：没有 Capy 账号，也能跑并行多线程 Agent 团队吗？</h3>
+          <p>可以。虽然 <code>/captain</code> 面向 Capy 平台，但仓库同时提供了本地替代工具 <code>crew/bin/gstack-crew</code>，支持在本地 Claude Code 或 Codex CLI 中基于 Git worktree 跑并行任务（详见原仓 <code>docs/captain-without-capy.md</code>）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关高星工作流与工具推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/superpowers/">
+          <div>
+            <span class="related-tag">⚡ 编码工程方法论 · 327.9K+ ⭐</span>
+            <h3>obra/superpowers</h3>
+            <p>如果更看重编码过程中的红绿 TDD 与子代理两阶段审校，可与 gstack 横向对比选型。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/spec-kit/">
+          <div>
+            <span class="related-tag">🌱 规格驱动开发 · 156.8K+ ⭐</span>
+            <h3>github/spec-kit</h3>
+            <p>GitHub 官方 SDD 脚手架与企业级 Preset/Catalog 体系，适合多人研发把需求文档化。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/">
+          <div>
+            <span class="related-tag">🌐 本仓原创 · 技能无损汉化</span>
+            <h3>skill-translator</h3>
+            <p>把 gstack 的英文核心角色 SKILL.md 转为中文触发版，并同步完成高危命令与 Windows 兼容预检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>garrytan/gstack</code> 仓库 README 与公开评测记录整理。项目版权归原作者 <strong>Garry Tan</strong> 及贡献者所有，采用 <strong>MIT License</strong> 开源，完整源码与评测仓库请访问 <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com/garrytan/gstack ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验全球高星工程工作流与中文原创技能，拒绝空泛宣传，只留可验证的实操路径。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/star/" class="btn btn-secondary">← 返回热门与高潜专题</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门与高潜</a>
+    <a href="/c/dev/">开发编程</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    host: 'claude',
+    role: 'office'
+  };
+
+  var roles = {
+    office: {
+      cmd: 'office-hours',
+      pack: '核心默认安装（Core）',
+      focus: '新点子动笔写代码前先过一轮「创始人质疑」：挑战你的产品切入点与隐含前提，并写出一份可供后续规划/开发技能直接读取的设计文档。',
+      evidence: '官方入门四大必试技能之一：先纠偏方向，避免花几小时写出没人要的功能原型。',
+      indieTip: '独立开发者极易陷入「自嗨式做功能」，直接用中文把你的产品想法丢给它，并要求它按「目标用户付费痛点与最小验证闭环」追问你。',
+      buildCmd: function (p) {
+        return '# 在写第一行代码前先反驳和收敛需求：\n' +
+          '我想做一个给个人日历生成每日简报的小工具。\n' +
+          p + 'office-hours';
+      }
+    },
+    ceo: {
+      cmd: 'plan-ceo-review / autoplan',
+      pack: '核心默认安装（Core）',
+      focus: '/plan-ceo-review 跳出字面需求寻找更高价值的产品形态；/autoplan 则整合并生成一份权衡清晰的计划（若配了第二家模型先预审一遍），用大白话一次性请你确认。',
+      evidence: '原仓坦诚规划类技能尚未在基准中测出显著量化分数差，核心价值是强制暴露权衡项，让你在编码前拍板。',
+      indieTip: '国内做副业或出海 SaaS 时，可在提示里补充你的变现形态与部署预算，避免方案里塞进重型云服务。',
+      buildCmd: function (p) {
+        return '# 视角 A：用 CEO 视角重审需求边界\n' +
+          p + 'plan-ceo-review\n\n' +
+          '# 视角 B：直接生成一份带权衡说明的单一审批计划\n' +
+          p + 'autoplan';
+      }
+    },
+    eng: {
+      cmd: 'plan-eng-review',
+      pack: '核心默认安装（Core）',
+      focus: '工程架构把关：在写代码前锁定模块边界、数据流、异常与并发边缘情况，以及明确的测试验证计划。',
+      evidence: '适合与 /plan-ceo-review 互补：前者管「值不值得做」，后者管「会不会写出一堆并发/边界炸弹」。',
+      indieTip: '一人全栈最怕写完才发现数据结构返工；在中文指令里要求它顺带输出「不做什么」清单，防止过度设计。',
+      buildCmd: function (p) {
+        return '# 基于刚确认的设计文档锁定架构、数据流与测试计划：\n' +
+          p + 'plan-eng-review';
+      }
+    },
+    review: {
+      cmd: 'review',
+      pack: '核心默认安装（Core）',
+      focus: '官方推荐「零门槛第一试」：直接在本地已有改动分支上运行（无需 push），专抓能过 CI 却会在生产出错的逻辑 Bug，自动修明显问题，关键风险（如竞态条件）向你确认。',
+      evidence: '早期多专家模式在 30 个密封 PR 抓到 33.3% 阻断缺陷 vs 裸模型 0%，现已重构为更轻量的双审单轮默认流程以压低误报和费用。',
+      indieTip: '最适合每天下班或提交大改动前跑一次；涉及私有业务仓库且不希望代码发去第二家模型商时，记得按 docs/privacy.md 关闭异构复核。',
+      buildCmd: function (p) {
+        return '# 无需 push，直接审查当前本地 git diff：\n' +
+          p + 'review';
+      }
+    },
+    ship: {
+      cmd: 'gstack-ship (+ release pack)',
+      pack: 'Core 默认（/build-check 与 /land-and-deploy 属 opt-in release 包）',
+      focus: '/gstack-ship 一键跑测试、触发多评审面板（支持异构第二模型）与文档检查，最后开出自带测试和审查记录的 PR；需要自动修构建或盯上线可追加 release 扩展包。',
+      evidence: '30 个埋错 PR 上 Opus 5.5 抓错率 78.9% vs 单次纯读 42.2%（约 2.4× 成本）；但在简单干净改动上额外开销可达 7×–11×，请按 PR 重要程度择机启用。',
+      indieTip: '核心版本发版、支付/鉴权改动前强烈推荐跑 /gstack-ship；平时改文档或小样式直接普通 git commit 即可省 Token。',
+      buildCmd: function (p) {
+        return '# 在 Agent 对话中执行带证据发 PR：\n' +
+          p + 'gstack-ship\n\n' +
+          '# 如需追加 /build-check 与 /land-and-deploy（终端运行一次）：\n' +
+          '~/.claude/skills/gstack/setup --add-include build-check,land-and-deploy';
+      }
+    },
+    guard: {
+      cmd: 'careful / guard / retro',
+      pack: 'Core 默认（/careful）+ opt-in（/guard, /retro）',
+      focus: '/careful 通过 PreToolUse Hook 拦住高危破坏性 Shell 命令（如误删/强推）；/guard（dev-tools 包）加编辑范围锁；/retro（ops 包）按周汇总发版与测试健康度。',
+      evidence: '254,322 条历史 Bash 命令回放测得破坏性命令拦截率 98.1%（930/948），无害误拦率仅 0.39%。',
+      indieTip: '开着高自主权限让 Agent 跑任务时，默认的高危命令护栏是最值回票价的安全网；若跑 CI 无头模式请注意确认提示会降级为警告。',
+      buildCmd: function (p) {
+        return '# 高危命令预警（Claude Code 默认挂载，也可手动强调）：\n' +
+          p + 'careful\n\n' +
+          '# 若需每周复盘与编辑锁，先在终端追加扩展：\n' +
+          '~/.claude/skills/gstack/setup --add-include retro,guard\n' +
+          '# 周末复盘调用：\n' +
+          p + 'retro';
+      }
+    }
+  };
+
+  var badgeEl = document.getElementById('role-badge');
+  var packEl = document.getElementById('role-pack');
+  var focusEl = document.getElementById('role-focus');
+  var cmdEl = document.getElementById('role-cmd');
+  var evidenceEl = document.getElementById('role-evidence');
+  var indieEl = document.getElementById('role-indie-tip');
+
+  function render() {
+    var prefix = state.host === 'claude' ? '/' : '$';
+    var r = roles[state.role];
+
+    document.querySelectorAll('.host-btn[data-host]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-host') === state.host ? 'true' : 'false');
+    });
+    document.querySelectorAll('.role-btn[data-role]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-role') === state.role ? 'true' : 'false');
+    });
+
+    badgeEl.textContent = (state.host === 'claude' ? 'Claude Code: /' : 'Codex CLI: $') + r.cmd;
+    packEl.textContent = r.pack;
+    focusEl.textContent = r.focus;
+    evidenceEl.textContent = r.evidence;
+    indieEl.textContent = r.indieTip;
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = r.buildCmd(prefix);
+    cmdEl.replaceChildren(codeNode);
+  }
+
+  document.querySelectorAll('.host-btn[data-host]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.host = btn.getAttribute('data-host');
+      render();
+    });
+  });
+
+  document.querySelectorAll('.role-btn[data-role]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.role = btn.getAttribute('data-role');
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

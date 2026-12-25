@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Spec Kit 中文深度指南：156.8K+ Stars 规格驱动开发（SDD）工具包与全流程命令 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="github/spec-kit（156.8K+ Stars，MIT 许可）中文实战指南：详解 specify CLI 初始化、六阶段 SDD 规格驱动开发工作流、Bug 修复与创意评估扩展、Preset/Bundle 团队定制及 Windows PowerShell 7+ 避坑说明。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/github/spec-kit">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/spec-kit/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="GitHub Spec Kit 中文深度指南：规格驱动开发（SDD）全流程与多 Agent 适配">
+<meta property="og:description" content="156.8K+ Stars GitHub 官方开源工具包（MIT）：通过 specify CLI 与六步 SDD 命令落地先写规格再写代码，内置 5 大编码 Agent 命令生成器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/spec-kit/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="GitHub Spec Kit 规格驱动开发工具包中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GitHub Spec Kit 中文深度指南：用 SDD 管住编码 Agent 的需求跑偏">
+<meta name="twitter:description" content="支持 Claude Code / Codex / Cursor / Copilot / Gemini CLI：从宪章、规格、技术方案、任务拆解到实现收敛的一站式命令指南。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：GitHub 翡翠绿 + 工程靛蓝 */
+  :root {
+    --accent: #22c55e;
+    --accent2: #6366f1;
+    --cyan: #34d399;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #04130a;
+    box-shadow: 0 4px 18px rgba(34, 197, 94, 0.34);
+  }
+  .btn-primary:hover {
+    color: #04130a;
+    box-shadow: 0 8px 26px rgba(99, 102, 241, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #15803d, #4f46e5);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(34, 197, 94, 0.18) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(99, 102, 241, 0.16) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .widget-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sdd-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.78);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 13px;
+    min-height: 36px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .sdd-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .sdd-btn[aria-pressed="true"] {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: #4ade80;
+    color: #dcfce7;
+  }
+  .phase-rail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .phase-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.76);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .phase-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .phase-btn[aria-pressed="true"] {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: #818cf8;
+    color: #e0e7ff;
+  }
+  .phase-step {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #4ade80;
+    margin-bottom: 2px;
+  }
+  .phase-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .sdd-panel {
+    background: rgba(9, 11, 17, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .sdd-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .sdd-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .sdd-badge {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .sdd-env-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .sdd-tip {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .sdd-cmd-box {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.68;
+    color: #dcfce7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .sdd-meta-row {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sdd-meta-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    color: var(--text2);
+  }
+  .sdd-meta-card strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 3px;
+    font-size: 0.82rem;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 820px) {
+    .phase-rail {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sdd-meta-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .phase-rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sdd-btn,
+    .phase-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GitHub Spec Kit (github/spec-kit)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/spec-kit/",
+  "codeRepository": "https://github.com/github/spec-kit",
+  "description": "GitHub 官方开源的规格驱动开发（Spec-Driven Development, SDD）工具包与 specify CLI（MIT），提供宪章、规格、计划、任务拆解、实现收敛核心流程，以及 Bug 修复与创意评估扩展、Preset、Workflow 与私有目录支持。",
+  "author": {
+    "@type": "Organization",
+    "name": "GitHub",
+    "url": "https://github.com/github"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "热门与高潜",
+      "item": "https://claude-skills.bt199.com/c/star/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "github/spec-kit",
+      "item": "https://claude-skills.bt199.com/p/spec-kit/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "GitHub Spec Kit 和 obra/superpowers 有什么区别，应该怎么选？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "两者都反对“直接让 AI 瞎写代码”，但侧重点不同：github/spec-kit 是文档与流程脚手架工具包，通过 specify CLI 把宪章、规格、计划、任务和收敛检查沉淀成仓库内可审查、可版本化的 Markdown 资产，并支持 Preset、Extension、Bundle 与企业内网离线目录；obra/superpowers 则是偏重编码过程纪律的 Skill 方法论，强调需求澄清、Git worktree 隔离、红绿 TDD 与子代理审校。国内多人团队需要落盘中文规格与评审留痕时适合 Spec Kit，个人高效 TDD 推进适合 Superpowers。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "已有老项目也能接入 Spec Kit 吗？必须从零建新仓吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "可以在已有仓库中接入。初始化时在项目根目录执行 specify init --here --integration <agent>（如 claude、copilot、codex、cursor、gemini），只写入 .specify/ 及对应 Agent 的技能或命令文件，不会覆盖你的业务源码。如果只想做单次 Bug 修复或创意评估，甚至无需先跑完整个 SDD 流程，直接安装 bug 或 assess 扩展即可独立使用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 用户安装 Spec Kit 最容易踩什么坑？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "官方明确列出三个前置条件：Python 3.11+、uv，以及在 Windows 上使用默认 PowerShell 脚本时必须安装 PowerShell 7+（pwsh）。Windows 自带的 PowerShell 5.1 无法直接满足默认脚本要求，建议先通过 winget install Microsoft.PowerShell 安装 pwsh 后再运行 specify init。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Spec Kit 有中文文档吗？中文团队怎么用最顺手？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "主仓英文文档与 GitHub Pages 手册为主，但仓库根目录自带官方简体中文 README.zh-CN.md，方便快速上手。实际在 Agent 对话里调用 /speckit-constitution 和 /speckit-specify 时可以直接输入中文业务需求；若想把生成的模板与命令提示词彻底本地化为团队规范，可利用 Spec Kit 内置的 Preset / 项目级本地覆盖机制，或用本仓 skill-translator 对生成的 SKILL.md 做无损中文定制。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门与高潜</a>
+      <a href="/c/dev/">💻 开发编程</a>
+      <a href="/c/chinese/">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/star/">热门与高潜</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">github/spec-kit</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🌱 GitHub 官方开源 · 156.8K+ Stars</span>
+        <span class="pill pill-cyan">MIT License · 含 README.zh-CN.md</span>
+        <span class="pill pill-purple">SDD 规格驱动开发</span>
+      </div>
+      <h1><span class="accent-text">GitHub Spec Kit</span> 中文深度指南：规格驱动开发（SDD）全流程工具包</h1>
+      <p class="hero-lead"><strong>github/spec-kit</strong> 是 GitHub 官方开源的 AI 研发流程工具包：通过 <code>specify</code> CLI 与一组可组合的模板、扩展和预设，把编码 Agent 从「想到哪写到哪」拉回「先立项目宪章 → 写清需求规格 → 敲定技术方案 → 拆解任务 → 实现并收敛验收」的工程轨道。对国内研发团队来说，它最大的价值在于把口头中文需求固化成仓库里可评审、可追溯的规格文档，减少多轮返工。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 156.8K+（核验 156,822）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">维护方与许可</div>
+          <div class="metric-value">GitHub · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心依赖</div>
+          <div class="metric-value is-cyan">Python 3.11+ · <code>uv</code> · Win 需 PS 7+</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档语言</div>
+          <div class="metric-value">英文手册为主（附 <code>README.zh-CN.md</code>）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#sdd-builder" class="btn btn-primary">🧭 SDD 流程命令生成器</a>
+        <a href="https://github.com/github/spec-kit" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/github/spec-kit/blob/main/README.zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 查看仓内中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#sdd-builder">SDD 命令生成器</a>
+      <a href="#processes">3 大独立流程入口</a>
+      <a href="#primitives">企业可组合机制</a>
+      <a href="#install">安装与 Windows 避坑</a>
+      <a href="#localize">中文团队落地与边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="sdd-builder">
+      <h2>🧭 SDD 规格驱动开发流程命令生成器</h2>
+      <p class="section-intro">先选你使用的编码 Agent，再切换六个核心开发阶段，直接生成对应语法的可复制命令与中文团队实战提示（注：除第 1 步初始化在终端执行外，第 2–6 步均在 Agent 对话框逐条执行、每步人工审查后再进入下一步）：</p>
+
+      <div class="widget-label" id="sdd-agent-label">1. 选择宿主编码 Agent</div>
+      <div class="pill-row" id="sdd-agent-row" role="group" aria-labelledby="sdd-agent-label">
+        <button type="button" class="sdd-btn" data-agent="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="sdd-btn" data-agent="codex" aria-pressed="false">Codex CLI</button>
+        <button type="button" class="sdd-btn" data-agent="cursor" aria-pressed="false">Cursor</button>
+        <button type="button" class="sdd-btn" data-agent="copilot" aria-pressed="false">GitHub Copilot</button>
+        <button type="button" class="sdd-btn" data-agent="gemini" aria-pressed="false">Gemini CLI</button>
+      </div>
+
+      <div class="widget-label" id="sdd-phase-label">2. 选择 SDD 开发阶段</div>
+      <div class="phase-rail" id="sdd-phase-row" role="group" aria-labelledby="sdd-phase-label">
+        <button type="button" class="phase-btn" data-phase="init" aria-pressed="true">
+          <span class="phase-step">01 · CLI</span>
+          <span class="phase-name">初始化</span>
+        </button>
+        <button type="button" class="phase-btn" data-phase="constitution" aria-pressed="false">
+          <span class="phase-step">02 · 一次</span>
+          <span class="phase-name">宪章</span>
+        </button>
+        <button type="button" class="phase-btn" data-phase="specify" aria-pressed="false">
+          <span class="phase-step">03 · 需求</span>
+          <span class="phase-name">规格</span>
+        </button>
+        <button type="button" class="phase-btn" data-phase="plan" aria-pressed="false">
+          <span class="phase-step">04 · 架构</span>
+          <span class="phase-name">计划</span>
+        </button>
+        <button type="button" class="phase-btn" data-phase="tasks" aria-pressed="false">
+          <span class="phase-step">05 · 拆解</span>
+          <span class="phase-name">任务拆解</span>
+        </button>
+        <button type="button" class="phase-btn" data-phase="implement" aria-pressed="false">
+          <span class="phase-step">06 · 闭环</span>
+          <span class="phase-name">实现</span>
+        </button>
+      </div>
+
+      <div class="sdd-panel" aria-live="polite">
+        <div class="sdd-panel-head">
+          <div class="sdd-badges">
+            <span class="sdd-badge" id="sdd-badge">Claude Code · 01 初始化</span>
+            <span class="sdd-env-badge" id="sdd-where">运行位置：终端 Shell</span>
+          </div>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" data-copy-target="sdd-cmd">📋 复制命令</button>
+            <span class="copy-status" role="status"></span>
+          </span>
+        </div>
+        <p class="sdd-tip" id="sdd-tip"></p>
+        <pre class="sdd-cmd-box" id="sdd-cmd"><code></code></pre>
+        <div class="sdd-meta-row">
+          <div class="sdd-meta-card">
+            <strong>宿主落盘与调用语法</strong>
+            <span id="sdd-host-note"></span>
+          </div>
+          <div class="sdd-meta-card">
+            <strong>中文团队防踩坑提示</strong>
+            <span id="sdd-zh-note"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="processes">
+      <h2>🧩 三大独立流程入口：不止 SDD，还能单独修 Bug 与评估创意</h2>
+      <p class="section-intro">原仓明确强调：以下三个流程是<strong>相互独立的入口，并非强制串联</strong>。SDD 内置在核心包中，Bug 修复和创意评估则是按需安装的官方扩展：</p>
+
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>1. 规格驱动开发（核心内置）</h3>
+          <p>适合从 0 到 1 或新增核心功能。先定一次 <code>constitution</code>，每个特性依次走 <code>specify → plan → tasks → implement → converge</code>，循环实现与收敛直到输出 <code>Converged</code>。</p>
+        </div>
+        <div class="info-box">
+          <h3>2. 结构化 Bug 修复（<code>bug</code> 扩展）</h3>
+          <p>无需先走 SDD！在项目目录运行 <code>specify extension add bug</code>，随后在对话中依次执行 <code>assess → fix → test</code>。报告落盘在 <code>.specify/bugs/&lt;slug&gt;/</code>，终判分 <code>verified / partial / failed</code>，仅 <code>verified</code> 才算验证通过。</p>
+        </div>
+        <div class="info-box">
+          <h3>3. 证据驱动创意评估（<code>assess</code> 扩展）</h3>
+          <p>适合立项前调研是否值得投入，无需源码仓库。安装 <code>specify extension add assess</code> 后执行 <code>intake → research → define → shape → decide</code>，产出 <code>go / needs-clarification / kill</code> 决策；确认 <code>go</code> 后可将 <code>decision.md</code> 直接交给 <code>specify</code>。</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">按需安装官方 Bug 修复与创意评估扩展（以 Copilot/Claude 斜杠语法为例）</span>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" data-copy-target="cmd-sk-ext">📋 复制</button>
+            <span class="copy-status" role="status"></span>
+          </span>
+        </div>
+        <pre id="cmd-sk-ext"><code># 终端安装 Bug 修复扩展
+specify extension add bug
+
+# Agent 对话依次执行（每步人工确认）：
+/speckit-bug-assess "提交空密码时登录表单崩溃" slug=login-crash
+/speckit-bug-fix slug=login-crash
+/speckit-bug-test slug=login-crash
+
+# 终端安装创意评估扩展（立项前调研）
+specify extension add assess
+# Agent 对话：/speckit-assess-intake "支持离线编辑并在重连时自动同步" slug=offline-mode</code></pre>
+      </div>
+    </section>
+
+    <section class="section-card" id="primitives">
+      <h2>🏗️ 为什么大团队看重 Spec Kit：可组合扩展与内网离线机制</h2>
+      <p class="section-intro">除了开箱即用的六步命令，Spec Kit 把企业研发治理拆成了几个正交原语，让团队可以只改一小块而不必 fork 整套工具：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">GitHub Spec Kit 可组合架构原语说明</caption>
+          <thead>
+            <tr>
+              <th scope="col">核心机制</th>
+              <th scope="col">作用与典型场景</th>
+              <th scope="col">对应 CLI 检索命令</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Integration</strong></td>
+              <td>将同一套规格流程映射到不同编码 Agent（Claude Code、Codex、Cursor、Copilot、Gemini CLI 等），跨工具切换无需重写流程。</td>
+              <td><code>specify init --integration &lt;key&gt;</code></td>
+            </tr>
+            <tr>
+              <td><strong>Extension &amp; Hooks</strong></td>
+              <td>追加自定义命令、质量门禁、外部工具联动，或在 Spec Kit 命令前后响应 Agent 生命周期事件。</td>
+              <td><code>specify extension search</code></td>
+            </tr>
+            <tr>
+              <td><strong>Preset &amp; 项目覆盖</strong></td>
+              <td>替换模板、术语或方法论（例如强制要求金融/政企合规追溯字段），单项目小改用项目级本地覆盖即可。</td>
+              <td><code>specify preset search</code></td>
+            </tr>
+            <tr>
+              <td><strong>Workflow &amp; Overlay</strong></td>
+              <td>自动化串联提示词、门禁与 Shell 检查；通过 Overlay 调整已装工作流而不必 fork 上游。</td>
+              <td><code>specify workflow search</code></td>
+            </tr>
+            <tr>
+              <td><strong>Bundle &amp; Private Catalog</strong></td>
+              <td>把团队标准化的扩展、预设和工作流打包成角色 Bundle；支持企业私有源鉴权与<strong>防火墙后离线部署（Air-gapped）</strong>。</td>
+              <td><code>specify bundle search</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装步骤与 Windows PowerShell 7+ 必看提醒</h2>
+      <p class="section-intro">官方前置依赖为 <strong>Python 3.11+</strong> 与 <strong><code>uv</code></strong>，支持 Linux、macOS 与 Windows。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>安装 specify CLI 与初始化新项目</h3>
+            <span class="pill pill-green">全平台通用</span>
+          </div>
+          <p class="os-note">用 <code>uv tool install</code> 全局安装 CLI 后，按实际使用的 Agent 指定 <code>--integration</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">终端命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-sk-init">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-sk-init"><code># 1. 安装 specify-cli
+uv tool install specify-cli
+
+# 2. 新建项目（以 Claude Code 为例，可换 copilot / codex / cursor / gemini）
+specify init my-project --integration claude
+cd my-project
+
+# 或在已有仓库根目录直接初始化：
+specify init --here --integration claude</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>Windows 环境前置检查（关键避坑）</h3>
+            <span class="pill pill-amber">需 PowerShell 7+</span>
+          </div>
+          <p class="os-note">原仓 README 明确声明：Windows 默认生成的 PowerShell 辅助脚本需要 <strong>PowerShell 7+（<code>pwsh</code>）</strong>，系统自带的 PowerShell 5.1 不受支持。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows 检查与安装 pwsh / uv</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-sk-win">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-sk-win"><code># 检查 PowerShell 版本（需 7.x）
+$PSVersionTable.PSVersion
+
+# 若仍为 5.1，建议先安装 PowerShell 7：
+winget install --id Microsoft.PowerShell --source winget
+
+# 在新打开的 pwsh 窗口中确认 Python 与 uv：
+python --version
+uv --version</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="localize">
+      <h2>🛡️ 中文团队落地建议与安全边界</h2>
+
+      <div class="callout callout-green">
+        <div class="callout-title">🇨🇳 中文文档现状与双语协同技巧</div>
+        <ul class="prose-list">
+          <li><strong>入门先看 <code>README.zh-CN.md</code></strong>：原仓已提供官方简体中文总览，但 GitHub Pages 深入文档与默认生成的指令模板仍以英文为主。</li>
+          <li><strong>直接写中文规格 + 防过度设计</strong>：调用 <code>/speckit-specify</code> 与 <code>/speckit-plan</code> 时可直接用中文描述业务边界与合规约束；为了防止 AI 在 Plan 阶段堆砌不必要的抽象层，建议叠加本仓原创 <a href="/skills/zh-anti-overengineering/"><code>zh-anti-overengineering</code></a>（要求先亮假设、守住最小 Diff 边界）。</li>
+          <li><strong>需要中文模板？两种正道</strong>：团队长期复用推荐写一个中文 <code>Preset</code> 或项目级覆盖模板；个人想把生成的 <code>.claude/skills/speckit-*/SKILL.md</code> 转为更自然的中文触发指令，可用本仓 <a href="/skills/skill-translator/"><code>skill-translator</code></a> 无损本地化。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 社区 Catalog 安全审查提醒（原仓官方免责）</div>
+        <p>Spec Kit 支持通过 <code>specify extension search</code>、<code>preset search</code>、<code>workflow search</code> 发现社区组件，但 GitHub 官方在 README 中明确提示：<strong>目录收录不等于安全审计或官方背书</strong>。在安装或运行任何第三方社区 Extension / Workflow（尤其是包含 Shell 步骤或 Hook 的组件）之前，务必先人工检查源码。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：小需求或改一行样式，也要走完 Spec Kit 六步流程吗？</h3>
+          <p>不需要。Spec Kit 适合中等以上的新功能开发、多人协作需要文档留痕，或者需求容易产生歧义的复杂模块。改几行明确的小需求直接用 <a href="/skills/zh-anti-overengineering/"><code>zh-anti-overengineering</code></a> 约束最小改动即可，避免为了流程而增加多余文档成本。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么 <code>/speckit-implement</code> 后面还要加一步 <code>/speckit-converge</code>？</h3>
+          <p>因为单轮实现经常只完成 80% 的规格条目或遗漏边界条件。<code>converge</code> 负责把当前代码与既定规格、任务清单逐项核对，发现未达标项就退回继续 <code>implement</code>，循环直到收敛器明确报告 <code>Converged</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：公司内网无法直连外网下载社区组件，能用 Spec Kit 吗？</h3>
+          <p>可以。Spec Kit 原生支持本地路径源与企业自托管私有 Catalog（Air-gapped 部署），可以把审核过的团队 Preset、Extension 与 Bundle 放在内部仓库统一分发。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：Spec Kit 和 <code>obra/superpowers</code> 可以配合使用吗？</h3>
+          <p>两者在「先澄清需求再编码」上高度重合，不建议在同一任务里同时触发两套完整规划流程，容易互相抢路由。更实用的分工是：团队需要沉淀规范化 <code>.specify/</code> 文档、Bug 报告与企业 Preset 时选 Spec Kit；个人全栈项目追求 Git Worktree + 红绿 TDD 自动节奏时选 <a href="/p/superpowers/"><code>obra/superpowers</code></a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关工程方法论与中文技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/superpowers/">
+          <div>
+            <span class="related-tag">⚡ 编码 Agent 方法论 · 327.9K+ ⭐</span>
+            <h3>obra/superpowers</h3>
+            <p>15 个工程技能串联澄清、Worktree 隔离、红绿 TDD 与子代理两阶段审校，与 Spec Kit 形成理念对照。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-anti-overengineering/">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 最小改动纪律</span>
+            <h3>zh-anti-overengineering</h3>
+            <p>配合 Spec Kit 约束计划与实现阶段：先亮假设、拒绝假想抽象、严格守住最小 Diff 并跑命令闭环验收。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/p/anthropics-skills/">
+          <div>
+            <span class="related-tag">🏛️ Anthropic 官方标准库</span>
+            <h3>anthropics/skills</h3>
+            <p>了解官方 Agent Skills 规范结构与参考实现，方便理解 Spec Kit 生成的 <code>SKILL.md</code> 与扩展机制。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>github/spec-kit</code> 官方仓库 README 与公开文档核验整理。项目版权归 <strong>GitHub</strong> 及社区贡献者所有，采用 <strong>MIT License</strong> 开源，完整文档见 <a href="https://github.github.io/spec-kit/" target="_blank" rel="noopener noreferrer">github.github.io/spec-kit ↗</a> 与 <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">github.com/github/spec-kit ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>按开发编程、热门高潜、中文专属等专题持续维护，方便随时检索对比。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/dev/" class="btn btn-secondary">← 浏览开发编程专题</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门与高潜</a>
+    <a href="/c/dev/">开发编程</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    agent: 'claude',
+    phase: 'init'
+  };
+
+  var agents = {
+    claude: {
+      name: 'Claude Code',
+      key: 'claude',
+      prefix: '/speckit-',
+      hostNote: '写入 .claude/skills/speckit-<cmd>/SKILL.md；对话中用 /speckit-* 调用。若只允许手动触发，初始化时可追加 --integration-options="--no-model-invocation"。'
+    },
+    codex: {
+      name: 'Codex CLI',
+      key: 'codex',
+      prefix: '$speckit-',
+      hostNote: '配置 Codex 专用技能目录与指令绑定；对话中按 Codex 技能语法用 $speckit-* 触发（具体以初始化生成的说明为准）。'
+    },
+    cursor: {
+      name: 'Cursor',
+      key: 'cursor',
+      prefix: '/speckit-',
+      hostNote: '为 Cursor 工作区生成对应的规则与命令结构；在 Agent 对话框中使用 /speckit-* 逐阶段执行。'
+    },
+    copilot: {
+      name: 'GitHub Copilot',
+      key: 'copilot',
+      prefix: '/speckit-',
+      hostNote: '原仓 README 默认示例宿主；使用 Copilot 默认技能斜杠语法 /speckit-* 逐步驱动 SDD 流程。'
+    },
+    gemini: {
+      name: 'Gemini CLI',
+      key: 'gemini',
+      prefix: '/speckit.',
+      hostNote: '在 .gemini/commands/speckit.<cmd>.toml 中生成 TOML 命令文件，对话内以点号语法 /speckit.<cmd> 调用。'
+    }
+  };
+
+  var phases = {
+    init: {
+      label: '01 初始化',
+      where: '运行位置：终端 Shell（Windows 请用 PowerShell 7+）',
+      tip: '先用 uv 安装 specify-cli，再为新项目或已有仓库初始化对应宿主集成。',
+      zhNote: '老项目接入请用 --here，先确认 git status 干净再运行，方便一眼审查生成了哪些文件。',
+      buildCmd: function (a) {
+        return '# 1. 安装 specify CLI（需 Python 3.11+ 与 uv）\n' +
+          'uv tool install specify-cli\n\n' +
+          '# 2. 新建项目并绑定 ' + a.name + '\n' +
+          'specify init my-project --integration ' + a.key + '\n' +
+          'cd my-project\n\n' +
+          '# 如果是在已有代码仓库中接入，请改用：\n' +
+          '# specify init --here --integration ' + a.key;
+      }
+    },
+    constitution: {
+      label: '02 宪章',
+      where: '运行位置：' ,
+      tip: '每个项目只需建立一次项目宪章：明确代码规范、测试底线、安全红线和中文交付约定，后续所有规格与计划都会自动遵循。',
+      zhNote: '建议在宪章里直接写明「文档与注释使用简体中文、禁止过度抽象、每个接口需附带可复现测试」，一次定好后续少反复叮嘱。',
+      buildCmd: function (a) {
+        return a.prefix + 'constitution 制定项目开发原则：以代码可维护性、最小改动、单元测试覆盖与中文规格文档为核心；接口错误码统一规范，禁止引入未经确认的第三方依赖。';
+      }
+    },
+    specify: {
+      label: '03 规格',
+      where: '运行位置：',
+      tip: '专注写清「做什么、给谁用、验收标准是什么」，先不急着锁定底层实现细节，让 Agent 生成结构化需求规格供你审查。',
+      zhNote: '把中文口头需求里最容易扯皮的边界（权限、空状态、并发/幂等、导入导出上限）直接写进这一步，审查通过后再往下走。',
+      buildCmd: function (a) {
+        return a.prefix + 'specify 构建一个支持按日期分组的本地相册管理器，每个相册提供网格缩略图预览、关键词筛选与标签批量编辑，不依赖外部云存储。';
+      }
+    },
+    plan: {
+      label: '04 计划',
+      where: '运行位置：',
+      tip: '这一步把确认好的需求规格落到具体技术栈、模块划分、数据模型与测试策略，形成可审查的技术实现方案。',
+      zhNote: '评审计划时可对照 zh-anti-overengineering 原则，砍掉为「假想未来需求」提前设计的单实现抽象层。',
+      buildCmd: function (a) {
+        return a.prefix + 'plan 使用 Vite + 原生 TypeScript 实现前端，图片文件保留本地目录，元数据与标签索引存于 SQLite，避免引入重型状态管理框架。';
+      }
+    },
+    tasks: {
+      label: '05 任务拆解',
+      where: '运行位置：',
+      tip: '把技术方案拆解成粒度清晰、有先后依赖关系的任务清单，确保每一步实现都能独立验证而不失控。',
+      zhNote: '如果生成的任务列表过于庞大，人工在这里直接删减或合并任务，比等代码写完再大改省 10 倍时间。',
+      buildCmd: function (a) {
+        return a.prefix + 'tasks';
+      }
+    },
+    implement: {
+      label: '06 实现与收敛',
+      where: '运行位置：',
+      tip: '先按任务清单逐步落地代码，再用 converge 对照规格逐项核验收敛；若未收敛则继续修复并复跑，直至输出 Converged。',
+      zhNote: '强烈建议每步完成后跑 git diff 与项目单测，确认只改了任务范围内的文件，再进入收敛检查。',
+      buildCmd: function (a) {
+        return '# 第一步：按任务清单执行实现\n' +
+          a.prefix + 'implement\n\n' +
+          '# 第二步：对照规格做收敛检查（循环直至报告 Converged）\n' +
+          a.prefix + 'converge';
+      }
+    }
+  };
+
+  var badgeEl = document.getElementById('sdd-badge');
+  var whereEl = document.getElementById('sdd-where');
+  var tipEl = document.getElementById('sdd-tip');
+  var cmdEl = document.getElementById('sdd-cmd');
+  var hostNoteEl = document.getElementById('sdd-host-note');
+  var zhNoteEl = document.getElementById('sdd-zh-note');
+
+  function render() {
+    var a = agents[state.agent];
+    var p = phases[state.phase];
+
+    document.querySelectorAll('#sdd-agent-row .sdd-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-agent') === state.agent ? 'true' : 'false');
+    });
+    document.querySelectorAll('#sdd-phase-row .phase-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-phase') === state.phase ? 'true' : 'false');
+    });
+
+    badgeEl.textContent = a.name + ' · ' + p.label;
+    whereEl.textContent = state.phase === 'init' ? p.where : '运行位置：' + a.name + ' 对话框（非终端）';
+    tipEl.textContent = p.tip;
+    hostNoteEl.textContent = a.hostNote;
+    zhNoteEl.textContent = p.zhNote;
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = p.buildCmd(a);
+    cmdEl.replaceChildren(codeNode);
+  }
+
+  document.querySelectorAll('#sdd-agent-row .sdd-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.agent = btn.getAttribute('data-agent');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#sdd-phase-row .phase-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.phase = btn.getAttribute('data-phase');
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caveman 中文深度指南：128.6K+ Stars 极简省 Token 技能与本地压缩代理（含中文替代选型） | Claude Code Skills 中文精选集</title>
+<meta name="description" content="JuliusBrussee/caveman（128.6K+ Stars，Apache-2.0）中文深度指南：拆解 Say less 极简语音、trim-2 本地输入压缩代理（实测省 42.9% 会话成本）、Auto 路由与 Blocks 脚本复用，客观分析英文电报体在中文语境的局限并对比原创中文替代技能 zh-concise-mode。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/JuliusBrussee/caveman">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/caveman/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Caveman 中文深度指南：极简省 Token 技能、trim-2 本地压缩代理与中文场景选型">
+<meta property="og:description" content="128.6K+ Stars Apache-2.0 项目：覆盖 /caveman、/ultracave、/megacave、/caveman-compress 与 trim-2 压缩代理，附中英文场景选型与安装命令生成器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/caveman/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="JuliusBrussee/caveman 极简省 Token 技能与本地代理中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caveman 中文深度指南：省 Token 技能与本地代理实测解析">
+<meta name="twitter:description" content="英文项目省 Token 该装 caveman，中文排障开发更推荐原生中文版 zh-concise-mode——一篇看清 6 大模块、隐私边界与实测数据。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：火山玄武岩 + 余烬橙金 */
+  :root {
+    --accent: #ea580c;
+    --accent2: #fbbf24;
+    --cyan: #fb923c;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 191, 36, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(251, 191, 36, 0.12) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .picker-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+  }
+  .mode-card-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(15, 13, 18, 0.78);
+    color: var(--text2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  }
+  .mode-card-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .mode-card-btn[aria-pressed="true"] {
+    background: rgba(234, 88, 12, 0.16);
+    border-color: #fb923c;
+    color: #fff7ed;
+    box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.35);
+  }
+  .mode-card-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 4px;
+  }
+  .mode-card-title {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .mode-card-desc {
+    display: block;
+    font-size: 0.83rem;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .widget-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opt-btn {
+    border: 1px solid var(--border);
+    background: rgba(12, 11, 16, 0.76);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    min-height: 34px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .opt-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .opt-btn[aria-pressed="true"] {
+    background: rgba(234, 88, 12, 0.22);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .widget-panel {
+    margin-top: 16px;
+    background: rgba(10, 10, 14, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .widget-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .widget-badge {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fed7aa;
+    background: rgba(234, 88, 12, 0.18);
+    border: 1px solid rgba(251, 146, 60, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .widget-note {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .widget-cmd-box {
+    background: #07070b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.68;
+    color: #ffedd5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .widget-foot {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+    min-width: 1px;
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  .token-compare {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .token-card {
+    background: rgba(10, 10, 15, 0.62);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .token-card-cmd {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+  .token-card-num {
+    font-size: 0.78rem;
+    color: var(--text3);
+    margin: 2px 0 6px;
+  }
+  .token-card-text {
+    font-size: 0.86rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  @media (max-width: 720px) {
+    .picker-mode-grid,
+    .token-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mode-card-btn,
+    .opt-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Caveman (JuliusBrussee/caveman)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "en",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://claude-skills.bt199.com/p/caveman/",
+  "codeRepository": "https://github.com/JuliusBrussee/caveman",
+  "description": "面向 Claude Code、Codex、Gemini CLI 等 30+ 编码 Agent 的省 Token 技能集与本地压缩代理（Apache-2.0），提供 Say less 极简语音、trim-2 工具输出压缩（原始输出全留盘可恢复）、Auto 模型路由与 Blocks 脚本复用。",
+  "author": {
+    "@type": "Person",
+    "name": "Julius Brussee",
+    "url": "https://github.com/JuliusBrussee"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "热门与高潜",
+      "item": "https://claude-skills.bt199.com/c/star/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JuliusBrussee/caveman",
+      "item": "https://claude-skills.bt199.com/p/caveman/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Caveman 真的能把整体账单直接省掉 65% 吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "不能一概而论。纯输出压缩（Say less）只缩减自然语言解释，不改代码块和工具调用；作者公开实测显示，在“Answer concisely.”基线上 /caveman 中位再省约 3%、/ultracave 再省约 35%（n=10），而且规则本身占约 1,160 输入 token。真正带来大幅降本的是 v5.0 的本地输入压缩代理 Read less（trim-2）：32 个 Sonnet 5.5 基准任务全通过，平均减少 16.3% 输入 token、57.2% 缓存写入和 42.9% 会话费用，但短小紧凑代码或全文件审查收益有限甚至略增。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中文开发和排障直接用 Caveman 合适吗？有什么替代方案？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "Caveman 的核心规则以英文受控语法 ASD-STE100 为基础，文档也是全英文；中文强套英文删冠词电报体会显得生硬，/megacave 的文言文模式（例如“新參照致重繪”）也更偏向趣味演示，不利于多人协作和复杂排障。如果日常以中文问答为主，建议直接安装本仓原生中文技能 zh-concise-mode（提供 L1 清爽 / L2 极简 / L3 极致三档，并锁定代码块、报错原文和安全警告）；需要压工具输出日志时再单独搭配 Caveman 的本地压缩代理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "按次计费的工具（如 GitHub Copilot）装 Caveman 输出模式有用吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "作者在 README 中明确提醒：如果你的订阅按请求次数计费（如 GitHub Copilot），缩短模型输出文字不会帮你省钱；只有在按 token 计费的 API 账单、或经常触达长会话上下文上限与配额窗口（如 Claude Pro/Max、Codex）时，省 token 的收益才直观。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Caveman 的 CLI 和 Auto 模式会上传我的代码和 Prompt 吗？",
+      "acceptedAnswer": {
+        "@type": "AcceptedAnswer",
+        "text": "分三层：仅装纯 Skill 时完全在本地运行、不发额外数据（/caveman-compress 会把待压缩文件发给你自己配置的模型商）；完整 CLI 默认发送匿名使用统计（命令、token 计数、随机 ID、OS 和 IP，不含代码、Prompt 或文件路径），可用 caveman telemetry off 或 DO_NOT_TRACK=1 永久关闭；只有你主动 caveman login 并选中 Auto 路由时，才会将当前请求上下文发往 Caveman Cloud 做路由判断，可用 caveman off routing 关闭。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/">🏠 首页</a>
+      <a href="/c/star/">🏆 热门与高潜</a>
+      <a href="/c/dev/">💻 开发编程</a>
+      <a href="/c/chinese/">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/star/">热门与高潜</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">JuliusBrussee/caveman</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🌐 英文文档 · 128.6K+ Stars</span>
+        <span class="pill pill-cyan">Apache-2.0 · Skill + 本地压缩代理</span>
+        <span class="pill pill-green">🇨🇳 含中文原生替代方案对比</span>
+      </div>
+      <h1><span class="accent-text">Caveman</span> 中文深度指南：极简省 Token 技能与 <code>trim-2</code> 本地代理</h1>
+      <p class="hero-lead"><strong>JuliusBrussee/caveman</strong> 最初以「用最少的词说清技术问题」走红，现已演化为一套面向 30+ 编码 Agent 的 <strong>Skill + 本地压缩代理</strong> 工具链（v5.x）。它不只靠 <code>/caveman</code> 缩减输出文字，还引入 3.6 MB 本地模型 <code>trim-2</code> 在工具返回日志进入上下文前先行裁剪，且原始输出全部留在本地磁盘可随时回取。本页如实拆解其六大组件与隐私边界，并直说中文场景为何更建议搭配或改用本仓原创 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a>。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 128.6K+（核验 128,606）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">Apache-2.0（主仓全开源）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心运行条件</div>
+          <div class="metric-value is-cyan">Skill: Node 18+ · 代理: Node 22.13+</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档与中文替代</div>
+          <div class="metric-value">英文为主 · 中文看 <code>zh-concise-mode</code></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#selector" class="btn btn-primary">🧭 中英文选型与命令生成器</a>
+        <a href="/skills/zh-concise-mode/" class="btn btn-cyan">🇨🇳 查看中文原生版 zh-concise-mode</a>
+        <a href="https://github.com/JuliusBrussee/caveman" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#selector">中英文选型命令器</a>
+      <a href="#zh-reality">中文语境实话实说</a>
+      <a href="#six-rocks">六大模块与实测数据</a>
+      <a href="#skills-list">内置技能与常用命令</a>
+      <a href="#privacy">隐私遥测与适用边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="selector">
+      <h2>🧭 中英文场景选型与安装命令生成器</h2>
+      <p class="section-intro">先选你的真实工作语言与诉求：英文仓库或想压缩工具日志选 <code>caveman</code>，日常简体中文开发排障优先选本仓原创 <code>zh-concise-mode</code>，实时生成可直接复制的安装与触发指令：</p>
+
+      <div class="picker-mode-grid" role="group" aria-label="选择省 Token 路线">
+        <button type="button" class="mode-card-btn" id="mode-caveman" data-mode="caveman" aria-pressed="true">
+          <span class="mode-card-kicker">🌐 英文项目 / 工具输出压缩</span>
+          <span class="mode-card-title">JuliusBrussee/caveman</span>
+          <span class="mode-card-desc">适合英文代码库、英文 Code Review，或用本地 <code>trim-2</code> 代理裁剪冗长测试日志与大文件读入。</span>
+        </button>
+        <button type="button" class="mode-card-btn" id="mode-zh" data-mode="zh" aria-pressed="false">
+          <span class="mode-card-kicker">🇨🇳 简体中文开发与排障（本仓原创）</span>
+          <span class="mode-card-title">/skills/zh-concise-mode/</span>
+          <span class="mode-card-desc">专为简体中文设计的 L1/L2/L3 三档去废话协议：自然简洁不机翻，锁死代码块、报错原文与安全门禁。</span>
+        </button>
+      </div>
+
+      <div class="widget-label" id="sub-label-1">1. 选择安装形态</div>
+      <div class="pill-row" id="sub-row-1" role="group" aria-labelledby="sub-label-1"></div>
+
+      <div class="widget-label" id="sub-label-2">2. 选择默认使用模式</div>
+      <div class="pill-row" id="sub-row-2" role="group" aria-labelledby="sub-label-2"></div>
+
+      <div class="widget-panel" aria-live="polite">
+        <div class="widget-panel-head">
+          <span class="widget-badge" id="widget-badge">caveman · 仅装 Skill · /caveman</span>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" data-copy-target="widget-cmd">📋 复制全部命令</button>
+            <span class="copy-status" role="status"></span>
+          </span>
+        </div>
+        <p class="widget-note" id="widget-note"></p>
+        <pre class="widget-cmd-box" id="widget-cmd"><code></code></pre>
+        <div class="widget-foot">
+          <span class="os-note" id="widget-extra-hint"></span>
+          <a href="/skills/zh-concise-mode/" class="btn btn-secondary" id="widget-cta-link">查看 zh-concise-mode 详情 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="zh-reality">
+      <h2>🇨🇳 实话实说：为什么英文电报体在中文里容易别扭？</h2>
+      <p class="section-intro">Caveman 的「Say less」语音设计灵感来自航空维修受控英语 <strong>ASD-STE100</strong>（去掉冠词、系动词与寒暄，一句一意）。把同套策略搬到中文日常开发时，有三个现实落差需要提前看清：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-bad">
+          <h3>英文电报体直译到中文的痛点</h3>
+          <p>英文靠删 <code>the / a / is / that you are</code> 省词，中文原本就没有冠词；硬学「穴居人断句」反而会变成残缺主谓或生硬翻译腔。原仓 <code>/megacave</code> 提供的文言文压缩（如 <code>新參照致重繪。useMemo。</code>）确实能从 63 token 压到 13 token，但在多步排查、架构权衡和风险提醒里可读性明显下降。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>中文开发者的务实组合方案</h3>
+          <p><strong>分工最顺手：</strong>输出表达层改用本仓原生中文技能 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a>（去掉“好的没问题/希望能帮到你”等客套，按「结论 → 最小代码/命令 → 风险」组织自然中文，对外写文档自动豁免）；如果你同时想压掉 <code>pytest / go test / JSON</code> 等超大工具返回日志，再开启 Caveman 的本地输入压缩代理（<code>Read less</code>），把输出口吻关闭即可。</p>
+        </div>
+      </div>
+
+      <h3>原仓 README 三档英文 / 文言输出示例对照（tiktoken o200k 实测）</h3>
+      <p class="section-intro">同一道 React 重渲染排查题，普通回复需 <strong>63 tokens</strong>，三档技能压缩结果如下（代码标识 <code>useMemo</code> 均原样保留）：</p>
+      <div class="token-compare">
+        <div class="token-card">
+          <div class="token-card-cmd">/caveman</div>
+          <div class="token-card-num">20 tokens（标准英文精简）</div>
+          <div class="token-card-text">New object ref each render, so React re-renders. Wrap the prop in <code>useMemo</code>.</div>
+        </div>
+        <div class="token-card">
+          <div class="token-card-cmd">/ultracave</div>
+          <div class="token-card-num">14 tokens（极简短语）</div>
+          <div class="token-card-text">Inline object prop, new ref, re-render. <code>useMemo</code>.</div>
+        </div>
+        <div class="token-card">
+          <div class="token-card-cmd">/megacave</div>
+          <div class="token-card-num">13 tokens（文言文演示）</div>
+          <div class="token-card-text">新參照致重繪。<code>useMemo</code>。</div>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🌐 想把 Caveman 里的单项英文技能改造成中文团队版？</div>
+        <p>如果你特别需要 <code>caveman-review</code> 或 <code>caveman-commit</code> 的流程约束，但希望它在中文提问下稳定触发并用中文汇报，可以用本仓原创 <a href="/skills/skill-translator/"><code>skill-translator</code></a> 无损本地化对应 <code>SKILL.md</code>，自动锁死 CLI 参数并做 Windows PowerShell 兼容预检：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title">使用 skill-translator 本地化单项英文技能</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="cmd-translate-caveman">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre id="cmd-translate-caveman"><code># 先安装本仓 skill-translator
+npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+
+# 在 Agent 对话中输入：
+用 skill-translator 把 ~/.claude/skills/caveman-review/SKILL.md 本地化为中文触发版，先输出到 SKILL.zh.md 预览，不要覆盖原文件。</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="six-rocks">
+      <h2>🪨 六大组件拆解与公开实测边界（v5.x）</h2>
+      <p class="section-intro">Caveman 难得的一点是<strong>把输掉的数据和前提限制直接写在 README 里</strong>：例如提醒「不要压缩你自己的输入 Prompt」（Adobe Research 论文 CAVEWOMAN 发现改写用户 Prompt 会拉低回答质量），因此 Caveman 只动模型输出与工具返回，绝不改写用户输入。</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Caveman 六大核心组件功能与官方实测说明</caption>
+          <thead>
+            <tr>
+              <th scope="col">组件（Rock）</th>
+              <th scope="col">解决什么问题</th>
+              <th scope="col">原仓披露的实测与边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Say less（输出语音）</strong></td>
+              <td>用受控短句约束模型回复，保留否定词、数字、代码、路径与报错原文不变；遇安全警告或不可逆操作自动切回完整句子。</td>
+              <td>相对「Answer concisely.」基线，<code>/caveman</code> 中位多省 3%、<code>/ultracave</code> 多省 35%（n=10）；规则自身占约 1,160 输入 token。JetBrains 86 项任务 A/B 测得无显著质量下降（p=0.82）、输出少 8.5%。</td>
+            </tr>
+            <tr>
+              <td><strong>Read less（<code>trim-2</code> 本地压缩代理）</strong></td>
+              <td>v5.0 核心：内置 3.6 MB 本地模型读取你的问题，在日志、测试输出、JSON/CSV、长文档进入模型前只保留相关行与折叠摘要；历史工具输出按缓存经济性折叠；<strong>原始全文留在本地磁盘，可由 <code>caveman_retrieve</code> 拉回</strong>。</td>
+              <td>32 个 Sonnet 5.5 基准任务全通过（32/32，0 次缓存失效）：输入 token 降 <strong>16.3%</strong>、缓存写入降 <strong>57.2%</strong>、会话费用降 <strong>42.9%</strong>；但全文件审查对照组成本为 <strong>-2.5%</strong>（略有增加）。暂不支持 Bedrock / Vertex 上的 <code>trim-2</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>Auto（自动模型与推理深度路由）</strong></td>
+              <td>简单问题降推理档位/换轻量模型，难题再用旗舰模型（需 <code>caveman login</code> 免费账号）。</td>
+              <td>85 项 SWE 编码任务中期试跑：费用为 Opus 5.5 xhigh 的 <strong>0.46×</strong>（耗时减半），但 ±7 分置信区间尚未最终定论，且未与 Opus medium 对比。</td>
+            </tr>
+            <tr>
+              <td><strong>Blocks（<code>caveman-blocks</code>）</strong></td>
+              <td>把 Agent 反复手写的一次性解析脚本沉淀为可复用块，内置 <code>test-summary</code>、<code>json-peek</code>、<code>first-error</code>、<code>grep-defs</code> 等 8 个块。</td>
+              <td>单个 326 用例 <code>go test -v</code> 输出从 397（<code>tail -20</code>）降到 <strong>76 tokens</strong>；但短文件 bare grep 等两项被原生写法反超。当前为预发布版（v0.1.0-rc.5），仅 Python，暂无沙箱隔离。</td>
+            </tr>
+            <tr>
+              <td><strong>Waste fixes（浪费体检 + 缓存保活）</strong></td>
+              <td><code>caveman learn</code> 扫描本地历史定位 token 浪费点，<code>caveman learn implement</code> 逐个 diff 确认应用；暂停期间按历史习惯为 Anthropic Prompt Cache 保活。</td>
+              <td>尚未发布正式对照基准，所有保活记录可在 <code>caveman stats</code> 中审计。</td>
+            </tr>
+            <tr>
+              <td><strong>Browse（<code>caveman browse &lt;url&gt;</code>）</strong></td>
+              <td>基于 <code>chromedp</code> 返回压缩后的网页结构给 Agent。</td>
+              <td>200 行数据表从 Playwright 快照的 15,704 tokens 降到 <strong>121 tokens</strong>；但极小表单页面反而大 2.3×。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="skills-list">
+      <h2>⚡ 内置技能清单与常用终端命令（按仓库实测核验）</h2>
+      <p class="section-intro">除了主代理，仓库 <code>skills/</code> 目录还提供一批独立可调用的 Agent 技能与命令行工具：</p>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Agent 内斜杠技能</h3>
+          <ul class="prose-list">
+            <li><code>/caveman</code> · <code>/ultracave</code> · <code>/megacave</code>：切换三档压缩强度；<code>/caveman status</code> 查状态，<code>/caveman off</code> 或说 <code>stop caveman</code> 退出。</li>
+            <li><code>/caveman-commit</code>：生成一行式 Conventional Commit 提交信息。</li>
+            <li><code>/caveman-review</code>：逐行输出审查结论（例如 <code>L42: 🔴 null deref. Guard it.</code>）。</li>
+            <li><code>/caveman-compress &lt;file&gt;</code>：压缩 <code>CLAUDE.md</code> 等长记忆文件并自动保留备份（5 个样本文件从 6,198 压到 4,138 tokens，标题、代码块与路径不变）。</li>
+            <li><code>/caveman-stats</code> · <code>/caveman-help</code>：查看当前会话 token 统计与全部模式速查。</li>
+            <li><code>cavecrew</code> 与工程约束技能：含 <code>investigate-first</code>、<code>lean-build</code>、<code>surgical-patch</code>、<code>safe-refactor</code>、<code>migration</code>、<code>verify-and-stop</code>。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>终端管理与开关命令</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">常用 CLI 诊断与单项开关</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cmd-caveman-cli">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="cmd-caveman-cli"><code># 查看启用了哪些组件、接入了哪些 Agent
+caveman status
+
+# 按需关闭单个组件（output/input/waste-fixes/routing/scripts/browse）
+caveman off output
+caveman off browse
+
+# 在自己的真实任务上做 A/B 对照测试
+caveman trial -- claude
+
+# 压缩单次嘈杂测试命令的输出
+caveman shrink -- pnpm test
+
+# 排查配置故障（一行一问题并附修复命令）
+caveman doctor</code></pre>
+          </div>
+          <p>中文团队小技巧：若装了完整代理但不想让 AI 讲英文电报体，执行 <code>caveman off output</code> 关掉英文语音层，同时配合本仓 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a> 负责中文输出精简。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="privacy">
+      <h2>🛡️ 隐私边界、遥测关闭与卸载方法</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">🔒 三层数据流向说明（安装前务必看清）</div>
+        <ul class="prose-list">
+          <li><strong>纯 Skill 模式（最干净）</strong>：通过 <code>npx skills add JuliusBrussee/caveman -g</code> 安装，仅在本地生效，不发任何额外遥测；唯一例外是调用 <code>/caveman-compress</code> 时会把待压缩文件发给你自己配置的模型商。</li>
+          <li><strong>完整 CLI 代理默认开启匿名遥测</strong>：记录运行命令、token 计数、Blocks 使用次数、随机安装 ID、操作系统与 IP（不上传 Prompt、源码、文件路径或自定义脚本）。介意遥测请立刻执行 <code>caveman telemetry off</code> 或设置环境变量 <code>DO_NOT_TRACK=1</code>。</li>
+          <li><strong>Auto 路由需登录 Caveman Cloud</strong>：未登录不会激活、也不会发送任何数据；登录并选中 Auto 后，会将当前提问（含附带的 <code>CLAUDE.md</code> 或 <code>@</code> 文件）、前一次提问及回复末尾发往 Caveman Cloud 做路由选择（免费套餐可能留存用于改进路由）。关闭命令：<code>caveman off routing</code> 与 <code>caveman providers cloud off</code>。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🧹 安全回退与彻底卸载命令</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title">关闭遥测 / 彻底卸载</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="cmd-caveman-uninstall">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre id="cmd-caveman-uninstall"><code># 1. 永久关闭 CLI 与 Blocks 匿名遥测
+caveman telemetry off
+
+# 2. 仅卸载通过 skills CLI 安装的纯技能
+npx skills remove JuliusBrussee/caveman -g
+
+# 3. 卸载完整安装版本（npm 12+ 需补 --allow-git=root）
+npx -y github:JuliusBrussee/caveman -- --uninstall</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：只装 Skill 和装完整 <code>@caveman-ai/cli</code> 差别大吗？</h3>
+          <p>差别很大。纯 Skill 只负责让模型说话更简短（Say less）以及提供 <code>/caveman-commit</code>、<code>/caveman-review</code> 等提示词约束，不修改工具返回结果，也不占后台代理；完整 CLI（需 Node.js 22.13+）额外提供 <code>trim-2</code> 输入日志压缩、缓存折叠和 <code>caveman learn</code> 诊断，降本幅度更高但会接管本地模型请求链路。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么我不建议纯中文团队把 <code>/caveman</code> 当日常唯一模式？</h3>
+          <p>英文电报体对删掉冠词和系动词很自然，但中文表达依赖清晰的因果与限定词；在排查生产故障、评估数据库迁移风险时，强行写成「文言文」或断句电报体容易增加沟通误解。中文工作流直接用 <a href="/skills/zh-concise-mode/"><code>zh-concise-mode</code></a> 能在保住可读性的前提下压掉 40%–60% 套话。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：<code>trim-2</code> 把日志裁掉后，会不会让 Agent 漏看关键报错堆栈？</h3>
+          <p>Caveman 每次裁剪都会先将完整原始输出落在本地磁盘，并在折叠处附上带计数与行号范围的摘要；如果模型发现缺信息，可以随时调用 <code>caveman_retrieve</code> 拉回原文。此外，如果你要求「完整审查整个文件」，<code>trim-2</code> 会按 fail-closed 原则原样透传，也可在 <code>~/.caveman/caveman.yaml</code> 中设置 <code>trim_level: off</code> 关闭。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：Windows PowerShell 5.1 能装吗？需要注意什么？</h3>
+          <p>可以。仅装纯 Skill 需 Node.js 18+，完整 CLI 需 Node.js 22.13+；原仓提供 PowerShell 5.1+ 安装脚本 <code>irm https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.ps1 | iex</code>。注意执行远端脚本前建议先浏览该脚本源码确认改动范围，或改用更透明的 <code>npx skills add JuliusBrussee/caveman -g</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关技能与专题推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/skills/zh-concise-mode/">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文省 Token 首选</span>
+            <h3>zh-concise-mode</h3>
+            <p>专为简体中文设计的 L1/L2/L3 三档极简输出协议：砍掉寒暄复述、锁定代码块与安全红线，无英文电报腔。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/">
+          <div>
+            <span class="related-tag">🌐 本仓原创 · 技能本地化与预检</span>
+            <h3>skill-translator</h3>
+            <p>把 caveman-review 等英文 SKILL.md 无损转为中文触发版，先做高危命令与 Windows/GBK 体检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/p/everything-claude-code/">
+          <div>
+            <span class="related-tag">⚙️ 全栈配置体系 · 热门精选</span>
+            <h3>everything-claude-code</h3>
+            <p>如果除了省 Token 还想系统配置 Claude Code 的 Hooks、子代理、安全策略与上下文治理，可对照阅读。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于原仓 README 与目录结构人工核验整理。项目版权归原作者 <strong>Julius Brussee</strong> 及贡献者所有，主仓采用 <strong>Apache-2.0 License</strong>（第三方依赖声明见原仓 <code>NOTICE</code> 与 <code>LICENSING.md</code>），完整源码请访问 <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener noreferrer">github.com/JuliusBrussee/caveman ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 收藏中文 Claude Code Skills 精选集</h2>
+        <p>持续人工核验高星第三方技能与原创中文技能，官网支持按场景与中文文档筛选检索。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/star/" class="btn btn-secondary">← 返回热门与高潜专题</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往 GitHub 点 Star</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/c/star/">热门与高潜</a>
+    <a href="/c/dev/">开发编程</a>
+    <a href="/c/chinese/">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    mode: 'caveman',
+    install: 'skill-only',
+    preset: 'caveman'
+  };
+
+  var config = {
+    caveman: {
+      installLabel: '1. 选择 Caveman 安装方式',
+      presetLabel: '2. 选择常用触发模式',
+      installs: [
+        { id: 'skill-only', label: '仅装 Skill（零代理/零遥测）' },
+        { id: 'full-cli', label: '完整 CLI + trim-2 代理' },
+        { id: 'claude-plugin', label: 'Claude Code 插件市场' },
+        { id: 'win-ps', label: 'Windows PowerShell 5.1+' }
+      ],
+      presets: [
+        { id: 'caveman', label: '标准 /caveman' },
+        { id: 'ultracave', label: '极致 /ultracave' },
+        { id: 'megacave', label: '文言 /megacave' },
+        { id: 'compress', label: '压记忆 /caveman-compress' }
+      ],
+      ctaText: '查看原生中文替代 zh-concise-mode →',
+      ctaHref: '/skills/zh-concise-mode/'
+    },
+    zh: {
+      installLabel: '1. 选择 zh-concise-mode 安装方式',
+      presetLabel: '2. 选择中文压缩档位',
+      installs: [
+        { id: 'npx-single', label: 'npx skills 按需单装（推荐）' },
+        { id: 'zh-plugin', label: 'Claude Code 插件整包' },
+        { id: 'zh-win', label: 'Windows PowerShell 5.1+' },
+        { id: 'zh-unix', label: 'macOS / Linux 手动' }
+      ],
+      presets: [
+        { id: 'L1', label: 'L1 清爽（日常问答）' },
+        { id: 'L2', label: 'L2 极简（默认推荐）' },
+        { id: 'L3', label: 'L3 极致（高频排障）' }
+      ],
+      ctaText: '打开 zh-concise-mode 完整技能页 →',
+      ctaHref: '/skills/zh-concise-mode/'
+    }
+  };
+
+  var installCommands = {
+    'skill-only': '# 仅安装 Skill，不装本地代理，零遥测（需 Node.js 18+）\nnpx skills add JuliusBrussee/caveman -g',
+    'full-cli': '# 安装完整 CLI + trim-2 本地压缩代理（需 Node.js 22.13+）\nnpx @caveman-ai/cli@latest\n# 如不需要匿名统计，建议立即关闭遥测：\ncaveman telemetry off',
+    'claude-plugin': '# 在 Claude Code 对话框依次输入（自动在会话与子代理生效）：\n/plugin marketplace add JuliusBrussee/caveman\n/plugin install caveman@caveman',
+    'win-ps': '# Windows PowerShell 5.1+（建议先审查脚本内容再执行）\nirm https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.ps1 | iex',
+    'npx-single': '# 按需只装 zh-concise-mode（Claude Code / Codex / Cursor / Gemini CLI 通用）\nnpx skills add laolaoshiren/claude-code-skills-zh --skill zh-concise-mode',
+    'zh-plugin': '# 在 Claude Code 对话框中安装完整中文原创技能包：\n/plugin marketplace add laolaoshiren/claude-code-skills-zh\n/plugin install zh-skills@claude-code-skills-zh',
+    'zh-win': '# Windows PowerShell 5.1+ 手动单装（零 && 兼容问题）\ngit clone https://github.com/laolaoshiren/claude-code-skills-zh.git\nNew-Item -ItemType Directory -Force "$HOME\\.claude\\skills" | Out-Null\nCopy-Item -Recurse -Force ".\\claude-code-skills-zh\\skills\\zh-concise-mode" "$HOME\\.claude\\skills\\"',
+    'zh-unix': '# macOS / Linux 手动单装（Codex 用户目标目录改为 ~/.agents/skills/）\ngit clone https://github.com/laolaoshiren/claude-code-skills-zh.git\nmkdir -p ~/.claude/skills\ncp -r claude-code-skills-zh/skills/zh-concise-mode ~/.claude/skills/'
+  };
+
+  var triggerDetails = {
+    caveman: {
+      note: '适合英文仓库问答与 Code Review：按 ASD-STE100 原则精简英文句式，保留代码、命令与报错原文；中文复杂排障建议换用右侧 zh-concise-mode。',
+      trigger: '# 在 Claude Code 中启用（Codex 用 $caveman），退出输入 stop caveman：\n/caveman\n\n# 如已装完整代理但想用中文回复，可只关掉英文语音层保留输入压缩：\ncaveman off output',
+      hint: '提示：按请求次数计费的订阅（如 Copilot）缩短输出文字不省钱，但输入压缩可缓解上下文溢出。'
+    },
+    ultracave: {
+      note: '极致英文短语压缩（原仓实测相对“Answer concisely.”中位再降约 35% 输出），适合高频循环调试。',
+      trigger: '# 在 Agent 对话中切换极致档，完成后随时退出：\n/ultracave\n# 恢复正常表达：\nstop caveman',
+      hint: '提示：遇到安全警告或不可逆变更时，Caveman 规则要求自动切回完整句子。'
+    },
+    megacave: {
+      note: '文言文极简风格（例如“新參照致重繪”），token 极短，但团队协作与严谨排障时易产生歧义，仅推荐个人体验或极度吃紧场景。',
+      trigger: '# 在 Agent 对话中启用文言文极简模式：\n/megacave\n# 随时切回普通表达：\nstop caveman',
+      hint: '提示：需要自然简体中文省 Token 且不牺牲可读性，请切到右侧 zh-concise-mode。'
+    },
+    compress: {
+      note: '用于压缩冗长的 CLAUDE.md / AGENTS.md 记忆文件（自动保留原文件备份，标题、代码块与路径不变），原仓 5 份样例实测 6,198 → 4,138 tokens。',
+      trigger: '# 在 Agent 对话中压缩指定记忆文件（会先自动备份原文件）：\n/caveman-compress CLAUDE.md',
+      hint: '隐私提醒：/caveman-compress 会把待压缩文件内容发给你当前配置的模型服务商。'
+    },
+    L1: {
+      note: 'L1 清爽模式：只删开场寒暄、复述提问与结尾客套，保留自然完整的中文短句与分点，适合日常开发讨论。',
+      trigger: '# 在 Agent 对话中直接输入以下任一口令：\n/concise L1\n# 或自然中文：开启清爽模式，少说客套话直接分点回答\n# 恢复正常：/normal',
+      hint: '保护红线：代码块、命令、文件路径、行号、报错原文与安全警告 100% 锁定不压缩。'
+    },
+    L2: {
+      note: 'L2 极简模式（默认）：结论先行，用「原因 → 修复」和紧凑列表替代长段落，篇幅约压缩 40%–60%，最适合中文排障与 Code Review。',
+      trigger: '# 在 Agent 对话中激活默认 L2 极简模式：\n/concise\n# 或直接说：开启极简模式，直接给结论和修复命令\n# 撰写对外 README/博客时会自动豁免，也可手动输入 /normal 退出',
+      hint: '优势：零后台代理、零遥测、专为简体中文语境设计，没有英文电报腔。'
+    },
+    L3: {
+      note: 'L3 极致模式：只输出「结论 + 最小代码/命令 + 阻塞风险」，适合上下文吃紧或连续批量排查。',
+      trigger: '# 在 Agent 对话中切到极致档：\n/concise L3\n# 或说：省 token 模式 L3，只给结论、最小改动命令和风险\n# 恢复详细解释：/normal',
+      hint: '安全原则：即使在 L3 下，涉及删除、强推、数据库迁移等不可逆风险也必须完整提示。'
+    }
+  };
+
+  var row1 = document.getElementById('sub-row-1');
+  var row2 = document.getElementById('sub-row-2');
+  var label1 = document.getElementById('sub-label-1');
+  var label2 = document.getElementById('sub-label-2');
+  var badgeEl = document.getElementById('widget-badge');
+  var noteEl = document.getElementById('widget-note');
+  var cmdEl = document.getElementById('widget-cmd');
+  var hintEl = document.getElementById('widget-extra-hint');
+  var ctaEl = document.getElementById('widget-cta-link');
+
+  function renderPills(container, items, currentId, onPick) {
+    var nodes = items.map(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = item.label;
+      btn.setAttribute('aria-pressed', item.id === currentId ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        onPick(item.id);
+      });
+      return btn;
+    });
+    container.replaceChildren.apply(container, nodes);
+  }
+
+  function renderWidget() {
+    var cfg = config[state.mode];
+    label1.textContent = cfg.installLabel;
+    label2.textContent = cfg.presetLabel;
+
+    document.querySelectorAll('.mode-card-btn[data-mode]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+
+    renderPills(row1, cfg.installs, state.install, function (id) {
+      state.install = id;
+      renderWidget();
+    });
+    renderPills(row2, cfg.presets, state.preset, function (id) {
+      state.preset = id;
+      renderWidget();
+    });
+
+    var installObj = cfg.installs.find(function (x) { return x.id === state.install; }) || cfg.installs[0];
+    var presetObj = cfg.presets.find(function (x) { return x.id === state.preset; }) || cfg.presets[0];
+    var detail = triggerDetails[state.preset];
+
+    badgeEl.textContent = (state.mode === 'caveman' ? 'caveman' : 'zh-concise-mode') + ' · ' + installObj.label + ' · ' + presetObj.label;
+    noteEl.textContent = detail.note;
+    hintEl.textContent = detail.hint;
+    ctaEl.textContent = cfg.ctaText;
+    ctaEl.setAttribute('href', cfg.ctaHref);
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = installCommands[state.install] + '\n\n' + detail.trigger;
+    cmdEl.replaceChildren(codeNode);
+  }
+
+  document.querySelectorAll('.mode-card-btn[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextMode = btn.getAttribute('data-mode');
+      if (nextMode === state.mode) return;
+      state.mode = nextMode;
+      state.install = config[nextMode].installs[0].id;
+      state.preset = nextMode === 'zh' ? 'L2' : config[nextMode].presets[0].id;
+      renderWidget();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  function copyFromTarget(btn) {
+    var targetId = btn.getAttribute('data-copy-target');
+    var el = targetId ? document.getElementById(targetId) : null;
+    if (!el) return;
+    var text = (el.textContent || '').trim();
+    if (!text) return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () {
+        showCopyFeedback(btn, true);
+      }).catch(function () {
+        showCopyFeedback(btn, legacyCopy(text));
+      });
+    } else {
+      showCopyFeedback(btn, legacyCopy(text));
+    }
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyFromTarget(btn);
+    });
+  });
+
+  renderWidget();
+})();
+</script>
+</body>
+</html>
