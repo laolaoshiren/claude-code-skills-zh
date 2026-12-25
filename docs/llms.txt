@@ -1,6 +1,6 @@
 # Claude Code Skills 中文精选集（claude-code-skills-zh）
 
-> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 479+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
+> 面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库，收录 490+ 个精选技能，按场景分类并提供中文说明，另含 22 个可直接安装的原创中文技能。MIT 许可，持续更新，由 laolaoshiren 维护。
 
 ## 关键事实
 
