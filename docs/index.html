@@ -135,17 +135,19 @@ section{padding:5rem 2rem}
 
 /* Original Skills */
 .original-skills{background:var(--bg2)}
-.original-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.1rem}
+.original-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:1.1rem}
 .original-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.3rem;transition:border-color .25s,transform .25s,box-shadow .25s;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem}
 .original-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.28)}
 .original-card.original-card-new{border-color:rgba(108,92,231,0.45);background:linear-gradient(180deg,rgba(108,92,231,0.08),var(--bg) 55%)}
 .oc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .original-card .oc-icon{font-size:1.65rem;line-height:1}
 .oc-badges{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.oc-title-link{color:var(--text);display:inline-block}
+.oc-zh-title{font-size:1.04rem;font-weight:800;color:var(--text);margin-top:.55rem;margin-bottom:.26rem;line-height:1.3;letter-spacing:-0.01em}
+.oc-title-link{color:var(--accent2);display:inline-block;margin-bottom:.48rem}
 .oc-title-link:hover{color:var(--accent3)}
-.original-card h3{font-size:1rem;font-weight:700;margin-bottom:.35rem;line-height:1.35}
-.original-card p{color:var(--text2);font-size:.83rem;line-height:1.55}
+.original-card h3{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.75rem;font-weight:600;margin:0;line-height:1.35;padding:2px 8px;border-radius:6px;background:rgba(108,92,231,0.12);border:1px solid rgba(162,155,254,0.24);display:inline-block}
+.original-card p{color:var(--text2);font-size:.83rem;line-height:1.58}
+.hero-recommend .rec-slug{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.72rem;font-weight:600;color:var(--accent2);opacity:.88}
 .oc-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:.7rem;border-top:1px solid rgba(255,255,255,0.06);margin-top:auto;flex-wrap:wrap}
 .oc-action-links{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .original-detail-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:7px;font-size:.76rem;font-weight:700;background:rgba(108,92,231,0.2);color:var(--accent2);border:1px solid rgba(162,155,254,0.45);transition:.2s}
@@ -176,7 +178,7 @@ section{padding:5rem 2rem}
 .reset-filters-btn{background:transparent;border:1px solid var(--border);color:var(--accent2);padding:4px 12px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:600;transition:.2s}
 .reset-filters-btn:hover{border-color:var(--accent2);background:rgba(108,92,231,0.14);color:#fff}
 .reset-filters-btn[hidden]{display:none}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1rem}
 .skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.35rem 1.4rem;transition:.25s;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));opacity:0;transition:.3s}
 .skill-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.3)}
@@ -360,49 +362,55 @@ footer .footer-links a{color:var(--text2);font-size:.9rem}
       <a href="#skills" class="btn btn-secondary">🔍 搜索精选技能</a>
       <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">⭐ 给个 Star</a>
     </div>
-    <p class="hero-recommend-label">热门原创技能直达（点击查看 SKILL.md 源码）</p>
+    <p class="hero-recommend-label">王牌原创中文技能直达（点击进入中文实战详解页）</p>
     <div class="hero-recommend">
-      <a class="rec-card rec-card-new" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/skill-translator/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card rec-card-new" href="/skills/zh-concise-mode/">
         <div class="rec-head">
-          <span class="rec-title"><strong>skill-translator</strong><span class="pill-new">🆕 新上架</span></span>
+          <span class="rec-title"><strong>中文极简省 Token</strong><span class="pill-new">🆕 新上架</span></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">英文 Skill 一键汉化为中文触发版，并做安全与 Windows 兼容体检</span>
+        <span class="rec-slug">zh-concise-mode</span>
+        <span class="rec-desc">三档压缩冗余客套，严格锁定代码块、命令与报错原文不被删改</span>
       </a>
-      <a class="rec-card rec-card-new" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/ai-video-producer/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card rec-card-new" href="/skills/zh-anti-overengineering/">
         <div class="rec-head">
-          <span class="rec-title"><strong>ai-video-producer</strong><span class="pill-new">🆕 新上架</span></span>
+          <span class="rec-title"><strong>防过度工程纪律</strong><span class="pill-new">🆕 新上架</span></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">八阶段 AI 视频流水线，内置中文口播、字幕断句与反盲盒成本门禁</span>
+        <span class="rec-slug">zh-anti-overengineering</span>
+        <span class="rec-desc">动手前亮假设、拒绝假想抽象、守住最小 Diff 边界并闭环验收</span>
       </a>
-      <a class="rec-card" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-code-reviewer/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card rec-card-new" href="/skills/skill-translator/">
         <div class="rec-head">
-          <span class="rec-title"><strong>zh-code-reviewer</strong></span>
+          <span class="rec-title"><strong>英文 Skill 汉化体检</strong><span class="pill-new">🆕 新上架</span></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">针对 git diff / PR 的中文代码审查，按阻塞缺陷与改进项分级输出</span>
+        <span class="rec-slug">skill-translator</span>
+        <span class="rec-desc">任意英文 Skill 无损转为中文触发版，先做安全与 Windows 兼容预检</span>
       </a>
-      <a class="rec-card" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-readme/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card" href="/skills/zh-code-reviewer/">
         <div class="rec-head">
-          <span class="rec-title"><strong>zh-readme</strong></span>
+          <span class="rec-title"><strong>中文代码审查专家</strong></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">先分析真实项目结构，再写更像人写的中文 README</span>
+        <span class="rec-slug">zh-code-reviewer</span>
+        <span class="rec-desc">基于 git diff / PR 只读审查，按阻塞缺陷与改进项分级定位行号</span>
       </a>
-      <a class="rec-card" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/api-tester/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card" href="/skills/ai-video-producer/">
         <div class="rec-head">
-          <span class="rec-title"><strong>api-tester</strong></span>
+          <span class="rec-title"><strong>AI 视频制作流水线</strong></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">依据真实契约，在确认环境与授权后生成并验证 API 测试</span>
+        <span class="rec-slug">ai-video-producer</span>
+        <span class="rec-desc">八阶段 AI 视频流水线，内置中文口播语速、字幕断句与成本门禁</span>
       </a>
-      <a class="rec-card" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/perf-profiler/SKILL.md" target="_blank" rel="noopener noreferrer">
+      <a class="rec-card" href="/skills/zh-readme/">
         <div class="rec-head">
-          <span class="rec-title"><strong>perf-profiler</strong></span>
+          <span class="rec-title"><strong>中文 README 生成器</strong></span>
           <span class="rec-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="rec-desc">基于可复现基线和 profiler 证据定位瓶颈并同条件复测</span>
+        <span class="rec-slug">zh-readme</span>
+        <span class="rec-desc">先分析真实项目结构，再写更像人写、不编造功能的中文 README</span>
       </a>
     </div>
   </div>
@@ -540,6 +548,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
               <span class="skill-tag tag-dev">技能本地化</span>
             </div>
           </div>
+          <div class="oc-zh-title">英文 Skill 汉化体检</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/skill-translator/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>skill-translator</h3></a>
           <p>把任意英文 SKILL.md / AGENTS.md 转为自然中文触发版，保留代码与命令结构并预检安全及 Windows 兼容性</p>
         </div>
@@ -561,6 +570,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
               <span class="skill-tag tag-creative">内容创作</span>
             </div>
           </div>
+          <div class="oc-zh-title">AI 视频制作流水线</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/ai-video-producer/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>ai-video-producer</h3></a>
           <p>八阶段 AI 视频流水线：调研 → 提案 → 脚本 → 分镜 → 素材 → 剪辑 → 合成 → 导出，含中文口播/字幕规则与成本门禁</p>
         </div>
@@ -582,6 +592,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
               <span class="skill-tag tag-dev">效率优化</span>
             </div>
           </div>
+          <div class="oc-zh-title">中文极简省 Token</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-concise-mode/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>zh-concise-mode</h3></a>
           <p>中文极简省 Token / 反废话输出模式：三档压缩冗余客套，严格锁定代码块、命令、报错原文与安全警告不被删改</p>
         </div>
@@ -603,6 +614,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
               <span class="skill-tag tag-quality">代码质量</span>
             </div>
           </div>
+          <div class="oc-zh-title">防过度工程编码纪律</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-anti-overengineering/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>zh-anti-overengineering</h3></a>
           <p>中文防过度工程与最小改动编码纪律：先读实据亮假设、拒绝假想抽象、守住最小 Diff 边界并闭环验收</p>
         </div>
@@ -621,6 +633,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🔍</span>
             <div class="oc-badges"><span class="skill-tag tag-quality">代码质量</span></div>
           </div>
+          <div class="oc-zh-title">中文代码审查专家</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-code-reviewer/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>zh-code-reviewer</h3></a>
           <p>中文代码审查专家，针对 git diff / PR 输出分级中文审查报告</p>
         </div>
@@ -639,6 +652,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">📄</span>
             <div class="oc-badges"><span class="skill-tag tag-docs">文档</span></div>
           </div>
+          <div class="oc-zh-title">中文技术文档生成</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-docgen/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>zh-docgen</h3></a>
           <p>从真实代码库生成中文技术文档，基于代码证据避免编造参数</p>
         </div>
@@ -657,6 +671,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🔀</span>
             <div class="oc-badges"><span class="skill-tag tag-dev">开发效率</span></div>
           </div>
+          <div class="oc-zh-title">Git 工作流助手</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/git-workflow/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>git-workflow</h3></a>
           <p>先审查改动，再按授权提交、建分支、推送或创建 PR</p>
         </div>
@@ -675,6 +690,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🔒</span>
             <div class="oc-badges"><span class="skill-tag tag-security">安全</span></div>
           </div>
+          <div class="oc-zh-title">源码安全审计</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>security-audit</h3></a>
           <p>代码安全审计：漏洞扫描 + 修复建议</p>
         </div>
@@ -693,6 +709,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🧪</span>
             <div class="oc-badges"><span class="skill-tag tag-test">测试</span></div>
           </div>
+          <div class="oc-zh-title">API 接口契约测试</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/api-tester/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>api-tester</h3></a>
           <p>依据真实 OpenAPI / 路由契约，在确认测试环境与授权后生成并验证 API 测试</p>
         </div>
@@ -711,6 +728,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">📋</span>
             <div class="oc-badges"><span class="skill-tag tag-docs">文档</span></div>
           </div>
+          <div class="oc-zh-title">更新日志自动生成</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/changelog-gen/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>changelog-gen</h3></a>
           <p>从 Git 历史自动生成 CHANGELOG</p>
         </div>
@@ -729,6 +747,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">♻️</span>
             <div class="oc-badges"><span class="skill-tag tag-quality">代码质量</span></div>
           </div>
+          <div class="oc-zh-title">代码重构顾问</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/refactor-advisor/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>refactor-advisor</h3></a>
           <p>代码重构建议：识别坏味道 + 可执行重构方案（默认只读）</p>
         </div>
@@ -747,6 +766,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">📝</span>
             <div class="oc-badges"><span class="skill-tag tag-docs">文档</span></div>
           </div>
+          <div class="oc-zh-title">中文 README 生成器</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/zh-readme/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>zh-readme</h3></a>
           <p>先分析项目，再生成面向中文开发者的高质量 README</p>
         </div>
@@ -765,6 +785,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">⚡</span>
             <div class="oc-badges"><span class="skill-tag tag-perf">性能</span></div>
           </div>
+          <div class="oc-zh-title">性能瓶颈分析</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/perf-profiler/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>perf-profiler</h3></a>
           <p>基于可复现基线和 profiler 证据定位瓶颈并同条件复测</p>
         </div>
@@ -783,6 +804,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🗄️</span>
             <div class="oc-badges"><span class="skill-tag tag-database">数据库</span></div>
           </div>
+          <div class="oc-zh-title">数据库迁移助手</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/db-migrator/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>db-migrator</h3></a>
           <p>数据库迁移助手：Schema diff + 迁移脚本</p>
         </div>
@@ -801,6 +823,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🌍</span>
             <div class="oc-badges"><span class="skill-tag tag-dev">开发效率</span></div>
           </div>
+          <div class="oc-zh-title">国际化 / 本地化助手</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/i18n-helper/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>i18n-helper</h3></a>
           <p>国际化/本地化：扫描硬编码文本 + i18n 配置生成</p>
         </div>
@@ -819,6 +842,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">📊</span>
             <div class="oc-badges"><span class="skill-tag tag-debug">调试</span></div>
           </div>
+          <div class="oc-zh-title">日志异常分析</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/log-analyzer/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>log-analyzer</h3></a>
           <p>日志分析：异常模式检测 + 根因定位 + 分析报告</p>
         </div>
@@ -837,6 +861,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🐛</span>
             <div class="oc-badges"><span class="skill-tag tag-debug">调试</span></div>
           </div>
+          <div class="oc-zh-title">英文报错翻译排障</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/error-translator/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>error-translator</h3></a>
           <p>编程错误翻译：英文报错 → 中文解释 + 修复方案</p>
         </div>
@@ -855,6 +880,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🧹</span>
             <div class="oc-badges"><span class="skill-tag tag-dev">开发效率</span></div>
           </div>
+          <div class="oc-zh-title">ESLint 安全修复</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/eslint-fix/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>eslint-fix</h3></a>
           <p>使用项目锁定工具预检、限范围修复并复验 ESLint 问题</p>
         </div>
@@ -873,6 +899,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🛡️</span>
             <div class="oc-badges"><span class="skill-tag tag-security">安全</span></div>
           </div>
+          <div class="oc-zh-title">依赖漏洞与许可审计</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/dep-auditor/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>dep-auditor</h3></a>
           <p>依赖安全审计：CVE 漏洞检测 + 许可证信息与依赖版本健康度</p>
         </div>
@@ -891,6 +918,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">✅</span>
             <div class="oc-badges"><span class="skill-tag tag-test">测试</span></div>
           </div>
+          <div class="oc-zh-title">单元与集成测试生成</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/test-generator/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>test-generator</h3></a>
           <p>依据真实代码契约生成并运行单元测试或集成测试</p>
         </div>
@@ -909,6 +937,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">⚙️</span>
             <div class="oc-badges"><span class="skill-tag tag-cicd">CI/CD</span></div>
           </div>
+          <div class="oc-zh-title">GitHub Actions 生成器</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/github-actions-gen/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>github-actions-gen</h3></a>
           <p>分析真实项目，生成安全、可验证的 GitHub Actions workflows</p>
         </div>
@@ -927,6 +956,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🔑</span>
             <div class="oc-badges"><span class="skill-tag tag-dev">开发效率</span></div>
           </div>
+          <div class="oc-zh-title">环境变量安全管理</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/env-manager/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>env-manager</h3></a>
           <p>环境变量管理：扫描 .env 文件 + 校验 + 安全检查 + 生成模板</p>
         </div>
@@ -945,6 +975,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🗺️</span>
             <div class="oc-badges"><span class="skill-tag tag-docs">理解代码库</span></div>
           </div>
+          <div class="oc-zh-title">项目目录结构地图</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/ds-mapper/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>ds-mapper</h3></a>
           <p>项目结构地图：生成带注释的可视化目录树，快速理解任意仓库</p>
         </div>
@@ -963,6 +994,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <span class="oc-icon">🧭</span>
             <div class="oc-badges"><span class="skill-tag tag-quality">资源维护</span></div>
           </div>
+          <div class="oc-zh-title">Skill 收录评估器</div>
           <a class="oc-title-link" href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/skill-curator/SKILL.md" target="_blank" rel="noopener noreferrer"><h3>skill-curator</h3></a>
           <p>核验 GitHub 候选 Skill，输出中文分类、描述、评分与风险证据</p>
         </div>
@@ -1088,7 +1120,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
     <a href="https://www.star-history.com/#laolaoshiren/claude-code-skills-zh&Date" target="_blank" rel="noopener noreferrer">Star History</a>
     <a href="https://aihot.bt199.com/" target="_blank" rel="noopener noreferrer">AI 热榜</a>
   </div>
-  <p>MIT License · Made with ❤️ for Chinese Developers</p>
+  <p>MIT 开源协议 · 为中文开发者持续维护</p>
 </footer>
 
 <script>
@@ -1105,13 +1137,13 @@ const skillsData = {
     {name:'caveman',stars:'128.6K+',desc:'🪨 用最少的 token 说最短的话，节省 65% token；英文文档，按 token 计费或经常撞上下文上限的国内重度开发者收益直观，中文问答可按需调整精简程度',url:'https://github.com/JuliusBrussee/caveman',detailUrl:'/p/caveman/',tag:'star'},
     {name:'career-ops',stars:'90.5K+',desc:'💼 AI 求职系统：14 种技能模式 + Go 仪表盘 + PDF 生成；英文文档，投递海外岗位或外企、需要批量管理中英文 JD 与简历版本时效率提升明显',url:'https://github.com/career-ops-hq/career-ops',tag:'star'},
     {name:'graphify',stars:'164.7K+',desc:'🕸️ 将代码、文档和数据结构转为可查询知识图谱；英文文档，中文开发者接手大型遗留项目时，先让它把代码库梳理成图谱再动手能少踩很多坑',url:'https://github.com/Graphify-Labs/graphify',tag:'star'},
-    {name:'marketingskills',stars:'68.3K+',desc:'📈 营销技能包：CRO、文案、SEO、数据分析、增长工程；做增长与投放的团队可直接套用框架，中文文案仍需按国内平台习惯本地化',url:'https://github.com/coreyhaines31/marketingskills',tag:'star'},
+    {name:'marketingskills',stars:'68.3K+',desc:'📈 营销技能包：转化率优化（CRO）、文案、SEO、数据分析、增长工程；做增长与投放的团队可直接套用框架，中文文案仍需按国内平台习惯本地化',url:'https://github.com/coreyhaines31/marketingskills',tag:'star'},
     {name:'planning-with-files',stars:'28.8K+',desc:'📋 Manus 风格的持久化 Markdown 规划工作流；英文文档，国内团队跑跨会话长任务容易丢上下文，用它把计划与阶段状态落盘到中文项目里最省心',url:'https://github.com/OthmanAdi/planning-with-files',tag:'star'},
     {name:'humanizer',stars:'84.2K+',desc:'✍️ 消除 AI 写作痕迹，让文本更自然；主要针对英文写作，中文场景建议用下面的 Humanizer-zh',url:'https://github.com/blader/humanizer',tag:'star'},
     {name:'Claude-Code-Game-Studios',stars:'44.3K+',desc:'🎮 49 个 AI 代理 + 72 个工作流，完整游戏开发工作室；英文文档，适合国内独立游戏开发者参考并裁剪出策划、美术、程序协作流程',url:'https://github.com/Donchitos/Claude-Code-Game-Studios',tag:'star'},
     {name:'claude-skills',stars:'31.6K+',desc:'📦 232+ 技能包，支持 Claude Code / Codex / Gemini CLI / Cursor；英文文档，按工程、产品、营销分类，适合中文开发者先挑现成能力再按需裁剪',url:'https://github.com/alirezarezvani/claude-skills',tag:'star'},
     {name:'notebooklm-py',stars:'20.6K+',desc:'📓 Google NotebookLM 非官方 Python API + Agent 技能；需要批量导入中文资料、生成摘要与问答的知识工作者可关注',url:'https://github.com/teng-lin/notebooklm-py',tag:'star'},
-    {name:'superpowers',stars:'343.3K+',desc:'🦸 Agentic 技能框架与软件开发方法论；英文文档，想理解「Agent 该怎么协作」而不只是收集技能的中文开发者，适合从方法论读起或看下方汉化版',url:'https://github.com/obra/superpowers',detailUrl:'/p/superpowers/',tag:'star'},
+    {name:'superpowers',stars:'343.3K+',desc:'🦸 自主协作式 Agent 技能框架与软件开发方法论；英文文档，想理解「Agent 该怎么协作」而不只是收集技能的中文开发者，适合从方法论读起或看下方汉化版',url:'https://github.com/obra/superpowers',detailUrl:'/p/superpowers/',tag:'star'},
     {name:'anthropic-skills',stars:'211.9K+',desc:'🏛️ Anthropic 官方 Agent Skills 公开仓库；英文文档，作为「官方怎么写 Skill」的一手范本，中文开发者自己写或用 skill-translator 改造技能前值得先读一遍',url:'https://github.com/anthropics/skills',detailUrl:'/p/anthropics-skills/',tag:'star'},
     {name:'gstack',stars:'145.7K+',desc:'🧑‍💼 Garry Tan 的 Claude Code 全套配置：覆盖 CEO、设计、工程与 QA；英文文档，适合中文独立开发者研究「一个人怎么用 Agent 模拟完整产品团队」',url:'https://github.com/garrytan/gstack',detailUrl:'/p/gstack/',tag:'star'},
     {name:'GSD Core',stars:'12.6K+',desc:'⚡ Get Shit Done 的活跃后继项目：规格驱动开发、Skills、Agents、Hooks，提供中文 README，中文用户上手门槛低',url:'https://github.com/open-gsd/gsd-core',zhDoc:true,tag:'star'},
@@ -1143,7 +1175,7 @@ const skillsData = {
     {name:'github/spec-kit',stars:'156.8K+',desc:'💫 GitHub 官方规格驱动开发工具包，串联需求、计划、任务与实现；英文文档，适合国内研发团队落地「先写规格再写代码」，减少中文需求口头传达偏差',url:'https://github.com/github/spec-kit',detailUrl:'/p/spec-kit/',tag:'star'},
     {name:'bytedance/deer-flow',stars:'86.8K+',desc:'🦌 字节跳动开源的长周期 SuperAgent 框架：沙箱、记忆、Tools、Skills 与 Subagents 一体化；国内大厂背书且文档清晰，适合中文开发者研究和二次开发深度研究型 Agent',url:'https://github.com/bytedance/deer-flow',tag:'star'},
     {name:'paperclip',stars:'124.2K+',desc:'📎 面向一人/零人公司的开源 Agent 编排平台；英文文档，适合想把任务派发、预算控制和多 Agent 协作串成流水线的中文独立开发者参考借鉴',url:'https://github.com/paperclipai/paperclip',tag:'star'},
-    {name:'oh-my-openagent',stars:'71.6K+',desc:'🧰 面向 Claude Code / Codex / OpenCode 的 Agent Harness 工具箱；英文文档，适合国内多 CLI 重度用户统一管理多模型分工与高频自动化配置',url:'https://github.com/code-yeongyu/oh-my-openagent',tag:'star'},
+    {name:'oh-my-openagent',stars:'71.6K+',desc:'🧰 面向 Claude Code / Codex / OpenCode 的 Agent 运行框架（Harness）工具箱；英文文档，适合国内多 CLI 重度用户统一管理多模型分工与高频自动化配置',url:'https://github.com/code-yeongyu/oh-my-openagent',tag:'star'},
     {name:'nexu-io/openmotion',stars:'20.9K+',desc:'🎬 AI Agent 驱动的可编程 HTML/动画与多形态内容编辑器（原 html-anything），内置 75 个 Skills 与 9 种输出形式；英文文档，中文产品经理与开发者做演示页、动效原型或技术说明图时可直接生成可编辑产物',url:'https://github.com/nexu-io/openmotion',tag:'star'},
     {name:'KKKKhazix/khazix-skills',stars:'24.6K+',desc:'🇨🇳 数字生命卡兹克开源的 7 个实战中文 Agent Skills（MIT，含 .claude-plugin/marketplace.json）：覆盖多模型协作（agent-cast）、项目管理（leader）、热点追踪（aihot）、写作（khazix-writer）与磁盘整理（storage-analyzer），支持 Claude Code / Codex 与 40+ 工具；原生中文文档与真实高频场景，适合中文开发者与创作者直接按需装入',url:'https://github.com/KKKKhazix/khazix-skills',zhDoc:true,detailUrl:'/p/khazix-skills/',tag:'star'},
     {name:'MiniMax-AI/skills',stars:'14K+',desc:'🇨🇳 MiniMax 官方开源的 17 个开发与多模态 Agent Skills（MIT，含 README_zh.md、.claude-plugin/ 与 .cursor-plugin/）：覆盖前端、全栈、Android / iOS / Flutter 工程及 Docx / PDF / 音视频处理，支持 Claude Code / Codex / Cursor / OpenCode；国内模型厂商官方中文文档，适合移动端与全栈中文开发者直接接入',url:'https://github.com/MiniMax-AI/skills',zhDoc:true,tag:'star'},
@@ -1161,7 +1193,7 @@ const skillsData = {
     {name:'openclaw-china',stars:'3.9K+',desc:'OpenClaw 中国 IM 渠道插件：飞书 / 钉钉 / QQ / 企业微信 / 微信公众号 一站式接入',url:'https://github.com/BytePioneer-AI/openclaw-china'},
     {name:'Claude-to-IM-skill',stars:'2.9K+',desc:'Claude Code / Codex IM 桥接 Skill：把 Telegram / Discord / 飞书 / QQ / 微信接到 AI 编码代理，支持后台守护进程、权限审批、流式预览与会话持久化，安装与更新说明完整',url:'https://github.com/op7418/Claude-to-IM-skill'},
     {name:'makenotion/notion-mcp-server',stars:'4.8K+',desc:'Notion 官方 MCP Server：OAuth 接入 + Markdown 页面编辑 + AI Agent 低 token 工具集',url:'https://github.com/makenotion/notion-mcp-server'},
-    {name:'cyanheads/obsidian-mcp-server',stars:'734',desc:'Obsidian 知识库 MCP Server：读写笔记、全文检索、Frontmatter/Tag 管理',url:'https://github.com/cyanheads/obsidian-mcp-server'},
+    {name:'cyanheads/obsidian-mcp-server',stars:'734',desc:'Obsidian 知识库 MCP Server：读写笔记、全文检索、文档头元数据（Frontmatter）与标签管理',url:'https://github.com/cyanheads/obsidian-mcp-server'},
     {name:'YishenTu/claudian',stars:'16.4K+',desc:'Obsidian 内嵌 Claude Code / Codex 协作插件：让知识库直接成为 Agent 工作目录，支持 Skills、MCP、计划模式',url:'https://github.com/YishenTu/claudian'},
     {name:'freestylefly/openclaw-wechat',stars:'1.7K+',desc:'OpenClaw 个人微信通道插件：真实微信账号接入、扫码登录、群聊/私聊收发与多账号支持',url:'https://github.com/freestylefly/openclaw-wechat'},
     {name:'autoclaw-cc/xiaohongshu-skills',stars:'2.1K+',desc:'小红书自动化 Skills：真实浏览器 + 真实账号环境，覆盖发布、评论、检索、批量运营与 CLI 调用',url:'https://github.com/autoclaw-cc/xiaohongshu-skills'},
@@ -1184,7 +1216,7 @@ const skillsData = {
     {name:'wenyan-mcp',stars:'1.4K+',desc:'文颜 MCP Server：让 AI 自动完成 Markdown 排版并发布到微信公众号，适合公众号运营与内容发布自动化',url:'https://github.com/caol64/wenyan-mcp'},
     {name:'OpenCoworkAI/open-cowork',stars:'2.3K+',desc:'开源 AI Agent 桌面应用：一键安装 Claude Code、MCP 工具和 Skills，支持沙箱隔离、多模型与飞书 / Slack 集成',url:'https://github.com/OpenCoworkAI/open-cowork'},
     {name:'Xiangyu-CAS/xiaohongshu-ops-skill',stars:'2.7K+',desc:'小红书运营 OpenClaw Skill：基于浏览器自动化，覆盖推荐流分析、账号分析、选题灵感、知识库沉淀、自动发布与评论回复，README 有完整示例和安装说明',url:'https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill'},
-    {name:'MarkusPfundstein/mcp-obsidian',stars:'4.6K+',desc:'Obsidian MCP Server：通过 Obsidian REST API 插件让 Claude Code / Cursor 等 Agent 读写知识库、搜索笔记和管理内容，活跃度高、社区采用广',url:'https://github.com/MarkusPfundstein/mcp-obsidian'},
+    {name:'MarkusPfundstein/mcp-obsidian',stars:'4.6K+',desc:'Obsidian 知识库读写 MCP：通过 Obsidian REST API 插件让 Claude Code / Cursor 等 Agent 读写知识库、搜索笔记和管理内容，活跃度高、社区采用广',url:'https://github.com/MarkusPfundstein/mcp-obsidian'},
     {name:'leemysw/feishu-docx',stars:'281',desc:'飞书 / Lark 文档 Markdown 导出与写入工具：支持 Docs / Sheet / Bitable、OAuth 2.0、CLI/TUI、公众号导入与 Claude Skills，适合团队知识库和内容流转自动化',url:'https://github.com/leemysw/feishu-docx'},
     {name:'Wechat-ggGitHub/wechat-claude-code',stars:'695',desc:'个人微信接入 Claude Code Skill：把手机微信作为 Claude Code 远程入口，支持图片识别、权限审批、Slash Commands、实时工具进度与高风险命令拦截，适合把开发 Agent 接入移动办公流',url:'https://github.com/Wechat-ggGitHub/wechat-claude-code'},
     {name:'OrangeViolin/content-pipeline',stars:'228',desc:'中文创作者内容生产线 Skill：一个提示词完成选题、写作、改写、排版和多平台发布准备，面向公众号 / 小红书 / 知乎等内容运营场景',url:'https://github.com/OrangeViolin/content-pipeline'},
@@ -1194,23 +1226,23 @@ const skillsData = {
     {name:'iniwap/AIWriteX',stars:'2.5K+',desc:'微信公众号全自动 AI 运营工具：热点聚合、趋势分析、爆款选题、文章采集、生成、排版发布与多平台分发，覆盖小红书 / 百家号 / 抖音等创作者场景',url:'https://github.com/iniwap/AIWriteX'},
     {name:'AgriciDaniel/claude-ads',stars:'12K+',desc:'Claude Code 广告投放审计 Skill：250+ 检查项覆盖 Google / Meta / YouTube / LinkedIn / TikTok 等平台，支持加权评分、并行 Agent、行业模板与 AI 创意生成，适合投放优化和营销复盘',url:'https://github.com/AgriciDaniel/claude-ads'},
     {name:'Affitor/affiliate-skills',stars:'877',desc:'联盟营销 Agent Skills：50 个技能覆盖趋势研究、数据化文章、信息图、落地页、部署与社媒情报飞轮，兼容 Claude Code / Gemini / Cursor / Windsurf',url:'https://github.com/Affitor/affiliate-skills'},
-    {name:'minhnv0807/ai-business-skills',stars:'758',desc:'AI Business Skills：60 个生产级营销 Skills + 5 个 Agents + 15 个 Workflows，覆盖越南、本地化个人品牌、TikTok/Meta 广告、Dropshipping 与全球市场运营，MIT 开源且安装文档完整',url:'https://github.com/minhnv0807/ai-business-skills'},
-    {name:'zubair-trabzada/ai-agency-claude',stars:'173',desc:'AI Agency Command Center for Claude Code：用 5 个并行团队把营销、销售、法务、声誉和 GEO/SEO 审计编排成统一客户报告，提供一行安装、9 个 skills、5 个 agents 和 PDF 交付链路，适合咨询顾问与运营服务商',url:'https://github.com/zubair-trabzada/ai-agency-claude'},
-    {name:'liangdabiao/tikhub_api_skill',stars:'162',desc:'TikHub API Claude Code Skill：封装抖音 / TikTok / 小红书 / Instagram / YouTube / X / Reddit 等多平台数据 API 搜索、发现与调用说明，适合社媒数据分析和选题监控',url:'https://github.com/liangdabiao/tikhub_api_skill'},
+    {name:'minhnv0807/ai-business-skills',stars:'758',desc:'跨境与营销综合技能库：60 个实用营销 Skills + 5 个 Agents + 15 个工作流，覆盖本地化个人品牌、TikTok / Meta 广告、无货源一件代发与全球市场运营，MIT 开源且安装文档完整',url:'https://github.com/minhnv0807/ai-business-skills'},
+    {name:'zubair-trabzada/ai-agency-claude',stars:'173',desc:'多团队协作代理指挥中心：用 5 个并行团队把营销、销售、法务、声誉和 GEO/SEO 审计编排成统一客户报告，提供一行安装、9 个 Skills、5 个 Agents 和 PDF 交付链路，适合咨询顾问与运营服务商',url:'https://github.com/zubair-trabzada/ai-agency-claude'},
+    {name:'liangdabiao/tikhub_api_skill',stars:'162',desc:'多平台社媒数据接口（TikHub API）Skill：封装抖音 / TikTok / 小红书 / Instagram / YouTube / X / Reddit 等多平台数据 API 搜索、发现与调用说明，适合社媒数据分析和选题监控',url:'https://github.com/liangdabiao/tikhub_api_skill'},
     {name:'joewongjc/feishu-claude-code',stars:'167',desc:'飞书 × Claude Code WebSocket 桥接：让团队在飞书中实时调度 Claude Code CLI，对话链路清晰，适合企业内协作和移动端远程操作',url:'https://github.com/joewongjc/feishu-claude-code'},
     {name:'xhs_content_agent',stars:'341',desc:'小红书内容运营 Agent：用 Playwright 抓取热门笔记、分析爆款规律、生成选题/文案/配图，并支持 API/MCP 一键发布，适合小红书矩阵号与自媒体自动化',url:'https://github.com/hl897tech/xhs_content_agent'},
     {name:'xhs-mcp-server',stars:'183',desc:'小红书 MCP Server：覆盖笔记/用户搜索、通知消息监控等高频工具调用，README 有配置与调用示例，适合给 Claude Code / Cursor 接入小红书数据源',url:'https://github.com/aicu-icu/xhs-mcp-server'},
     {name:'douyin-upload-mcp-skill',stars:'92',desc:'抖音视频/图文上传 MCP 与 Skill：基于浏览器自动化发布内容，适配 OpenClaw 与任意支持 Skill/MCP 的 Agent，适合短视频运营发布链路补齐',url:'https://github.com/WJZ-P/douyin-upload-mcp-skill'},
-    {name:'zubair-trabzada/ai-marketing-claude',stars:'3.1K+',desc:'Claude Code AI Marketing Suite：15 个营销技能加并行子代理，覆盖网站审计、文案、邮件序列、广告活动、内容日历、竞品情报与客户级 PDF 报告',url:'https://github.com/zubair-trabzada/ai-marketing-claude'},
+    {name:'zubair-trabzada/ai-marketing-claude',stars:'3.1K+',desc:'全流程营销自动化套件：15 个营销技能加并行子代理，覆盖网站审计、文案、邮件序列、广告活动、内容日历、竞品情报与客户级 PDF 报告',url:'https://github.com/zubair-trabzada/ai-marketing-claude'},
     {name:'aaron-marketing-skills',stars:'3.3K+',desc:'120 个营销技能覆盖 SEO/GEO、达人营销、付费广告、邮件、产品发布、社媒和品牌叙事 7 类场景，提供 Claude Code Plugin 与 npx skills 统一安装入口；外部连接器和写操作需显式授权',url:'https://github.com/aaron-he-zhu/aaron-marketing-skills'},
     {name:'openclaudia-skills',stars:'780',desc:'OpenClaudia 营销技能库：34 个开源 Claude Code 营销 skills，覆盖 SEO、内容、邮件、广告、分析和增长，安装方式直接，适合作为运营团队基础技能包',url:'https://github.com/OpenClaudia/openclaudia-skills'},
-    {name:'appeeky/aso-skills',stars:'2.5K+',desc:'App Store Optimization 营销 Agent Skills：关键词研究、元数据优化、竞品分析和 App 增长策略，兼容 Claude Code / Cursor 等 Agent，适合独立开发者和增长团队',url:'https://github.com/appeeky/aso-skills'},
+    {name:'appeeky/aso-skills',stars:'2.5K+',desc:'应用商店优化（ASO）营销技能集：关键词研究、元数据优化、竞品分析和 App 增长策略，兼容 Claude Code / Cursor 等 Agent，适合独立开发者和增长团队',url:'https://github.com/appeeky/aso-skills'},
     {name:'zubair-trabzada/ai-ads-claude',stars:'310',desc:'Claude Code 广告策略 Skill：生成 Google / Meta / LinkedIn / TikTok / YouTube / Pinterest 广告文案、漏斗、预算分配与 PDF 策略报告',url:'https://github.com/zubair-trabzada/ai-ads-claude'},
     {name:'Bwkyd/wexin-read-mcp',stars:'469',desc:'微信公众号文章阅读 MCP：用浏览器模拟让大模型读取公众号文章内容，适合内容调研、素材整理与选题分析',url:'https://github.com/Bwkyd/wexin-read-mcp'},
     {name:'DemonDamon/AgenticX',stars:'1.5K+',desc:'生产级多 Agent 平台：Python SDK + CLI + Studio + 桌面端，内置 MCP Hub、层级记忆、Skill 生态、安全沙箱与飞书/微信 IM 网关，适合把办公协作和 Agent 技能运营统一到一套平台',url:'https://github.com/DemonDamon/AgenticX'},
     {name:'LAVARONG/wechat-automation-api',stars:'208',desc:'微信 Windows 自动化发送 Agent Skill / HTTP API：基于 UI 自动化支持文本、图片、批量发送和队列管理，非 Hook/非协议',url:'https://github.com/LAVARONG/wechat-automation-api'},
     {name:'zhimaAi/ChatClaw',stars:'320',desc:'轻量 OpenClaw-like 个人 AI Agent：内置 Skill Market、知识库、记忆、MCP、定时任务，并连接微信企微、飞书、钉钉、QQ、Slack 等渠道',url:'https://github.com/zhimaAi/ChatClaw'},
-    {name:'kostja94/marketing-skills',stars:'1.2K+',desc:'Marketing \u0026 SEO Skills for AI Agents：160+ Markdown 技能覆盖 SEO、页面类型、付费广告、渠道和策略，支持 npx skills 安装',url:'https://github.com/kostja94/marketing-skills'},
+    {name:'kostja94/marketing-skills',stars:'1.2K+',desc:'营销与 SEO 技能合集：160+ Markdown 技能覆盖 SEO、页面类型、付费广告、渠道和策略，支持 npx skills 安装',url:'https://github.com/kostja94/marketing-skills'},
     {name:'BrianRWagner/ai-marketing-claude-code-skills',stars:'485',desc:'Claude Code 营销框架技能集：23 个免费 + 10 个 Pro skills，支持 quick/standard/deep 执行模式，覆盖转化、定位、文案、渠道和增长审计',url:'https://github.com/BrianRWagner/ai-marketing-skills'},
     {name:'AgriciDaniel/claude-youtube',stars:'1.2K+',desc:'YouTube 创作者 Claude Code Skill：14 个子技能覆盖频道审计、视频 SEO、留存脚本、标题缩略图、Shorts、内容日历、变现和竞品分析，README 文档完整且仍活跃',url:'https://github.com/AgriciDaniel/claude-youtube'},
     {name:'sergebulaev/linkedin-skills',stars:'6.8K+',desc:'LinkedIn 增长 Claude Code Skills：面向创作者、Founder 和营销团队，覆盖自然帖、评论、信息流分析与发布节奏，适合 B2B 自媒体运营',url:'https://github.com/sergebulaev/linkedin-skills'},
@@ -1218,22 +1250,22 @@ const skillsData = {
     {name:'ijerryhuang/xiaohongshu-auto-operation',stars:'90',desc:'小红书账号全自动运营 OpenClaw Skill：选题、内容生成、封面、定时发布和数据报告全流程自动化，安装依赖与 MCP 配置说明清晰',url:'https://github.com/ijerryhuang/xiaohongshu-auto-operation'},
     {name:'Panniantong/Agent-Reach',stars:'123.4K+',desc:'多平台内容检索 CLI/MCP：无需官方 API 即可读搜 X / Reddit / YouTube / GitHub / B 站 / 小红书，中文 README、安装和 Agent 接入说明完整，适合热点追踪、自媒体选题与竞品情报',url:'https://github.com/Panniantong/Agent-Reach',detailUrl:'/p/agent-reach/'},
     {name:'xpzouying/xiaohongshu-mcp',stars:'17.9K+',desc:'小红书 MCP Server：支持搜索、笔记/用户数据读取与 Agent 工具调用，README 详尽、仍活跃，适合给 Claude Code / Cursor 接入小红书内容调研能力',url:'https://github.com/xpzouying/xiaohongshu-mcp',detailUrl:'/p/xiaohongshu-mcp/'},
-    {name:'BiboyQG/WeChat-MCP',stars:'348',desc:'WeChat MCP Server：让 OpenClaw / Claude / ChatGPT 等助手读取和回复微信消息，提供 PyPI 安装、配置和文档站，适合个人微信 Agent 助理',url:'https://github.com/BiboyQG/WeChat-MCP'},
+    {name:'BiboyQG/WeChat-MCP',stars:'348',desc:'个人微信消息读取与回复 MCP Server：让 OpenClaw / Claude / ChatGPT 等助手读取和回复微信消息，提供 PyPI 安装、配置和文档站，适合个人微信 Agent 助理',url:'https://github.com/BiboyQG/WeChat-MCP'},
     {name:'autoclaw-cc/xiaohongshu-mcp-skills',stars:'284',desc:'基于 xiaohongshu-mcp 的 Agent Skills 集合：覆盖安装部署、扫码登录、发布图文、搜索笔记与数据抓取，兼容 OpenClaw / Claude Code',url:'https://github.com/autoclaw-cc/xiaohongshu-mcp-skills'},
     {name:'agenmod/immortal-skill',stars:'1.2K+',desc:'开源数字分身 / 记忆蒸馏 Agent Skill：支持微信、飞书、iMessage、Telegram 等聊天记录采集，按 OpenClaw Soul Spec 蒸馏人格画像，中文 README 和安装说明完整',url:'https://github.com/agenmod/immortal-skill'},
     {name:'aiworkskills/wechat-article-skills',stars:'821',desc:'微信公众号 AI 运营 Skills：选题、写稿、审稿、排版、配图、发布全流程，支持 OpenClaw / Claude Code / Cursor / Codex，中文文档完善',url:'https://github.com/aiworkskills/wechat-article-skills'},
     {name:'KroMiose/nekro-agent',stars:'1.2K+',desc:'跨平台多人互动 Agent 框架：集 Claude Code 沙盒执行、MCP 管理、长期记忆和可视化控制台于一体，支持 QQ / Discord / Telegram / BilibiliLive / WeChat / Email 等渠道，中文文档与 Docker/PyPI 安装完善',url:'https://github.com/KroMiose/nekro-agent'},
-    {name:'Dcatfly/weixin_claude_code',stars:'55',desc:'微信 Channel 插件 for Claude Code：通过微信双向通信、远程审批工具调用，支持文本/图片/语音/视频/文件，安装流程清晰，适合手机端远程调度本地 Claude Code',url:'https://github.com/Dcatfly/weixin_claude_code'},
+    {name:'Dcatfly/weixin_claude_code',stars:'55',desc:'个人微信接入 Claude Code 通道插件：通过微信双向通信、远程审批工具调用，支持文本/图片/语音/视频/文件，安装流程清晰，适合手机端远程调度本地 Claude Code',url:'https://github.com/Dcatfly/weixin_claude_code'},
     {name:'nexscope-ai/eCommerce-Skills',stars:'1.9K+',desc:'电商运营 Agent Skills：142 个免费技能覆盖 Amazon / Shopify / eBay / Etsy / TikTok Shop / Walmart 的选品、营销自动化、供应链与数据分析，支持 OpenClaw / Claude Code / Cursor / Codex',url:'https://github.com/nexscope-ai/eCommerce-Skills'},
     {name:'pawbytes/skill-suites',stars:'128',desc:'59 个 AI Agent Skill Suites：包含 23 个营销自动化技能、创意代理流程、产品开发与开发者效率模块，支持 npx skills 安装，适合运营流程编排参考',url:'https://github.com/pawbytes/skill-suites'},
-    {name:'gtmagents/gtm-agents',stars:'481',desc:'GTM / Revenue Ops Agent Skills：覆盖销售、市场、客户成功和增长运营工作流，面向 Claude Code 的生产级 go-to-market 技能集合，适合 SaaS 团队搭建获客与转化自动化',url:'https://github.com/gtmagents/gtm-agents'},
+    {name:'gtmagents/gtm-agents',stars:'481',desc:'产品上线与营收运营技能集：覆盖销售、市场、客户成功和增长运营工作流，面向 Claude Code 的市场推广（GTM）技能集合，适合 SaaS 团队搭建获客与转化自动化',url:'https://github.com/gtmagents/gtm-agents'},
     {name:'ArtemXTech/personal-os-skills',stars:'555',desc:'Obsidian × Claude Code 个人操作系统 Skills：把项目、日记、任务和知识库组织成 AI-first 工作台，适合创作者、研究者和知识工作者长期沉淀上下文',url:'https://github.com/ArtemXTech/personal-os-skills'},
     {name:'huytieu/COG-second-brain',stars:'1.6K+',desc:'自演化第二大脑：17 个 AI skills + 6 个 worker agents + People CRM，兼容 Claude Code / Cursor / Kiro / Gemini CLI / Codex，适合个人知识管理与关系运营',url:'https://github.com/huytieu/COG-second-brain'},
     {name:'bitbonsai/mcpvault',stars:'1.8K+',desc:'轻量 Obsidian Vault MCP Server：强调安全的本地知识库访问、搜索和笔记操作，适合把个人第二大脑接入 Claude Code / Cursor 等 Agent 工作流',url:'https://github.com/bitbonsai/mcpvault'},
     {name:'laborany/laborany',stars:'87',desc:'基于 Claude Code 的桌面 AI 工作力平台：支持飞书 / QQ 远程调度、技能创建和定时任务，定位 OpenClaw 桌面实现，适合非开发者低门槛养成 AI 助手',url:'https://github.com/laborany/laborany'},
     {name:'yaoleifly/wechat-writing-style',stars:'86',desc:'微信公众号中文写作风格 Claude Code Skill：沉淀账号语气、标题和排版偏好，适合公号作者把个人风格复用到选题、改稿与发布准备',url:'https://github.com/yaoleifly/wechat-writing-style'},
     {name:'wewrite',stars:'3.9K+',desc:'公众号文章全流程 AI Skill：热点抓取、选题评分、素材采集、SEO 优化、AI 配图、微信排版与草稿箱推送，兼容 Claude Code / OpenClaw，安装和首次风格引导清晰',url:'https://github.com/imraywang/wewrite'},
-    {name:'Varnan-Tech/opendirectory',stars:'731',desc:'GTM / 技术营销 / 增长自动化 Agent Skills 目录：51 个预置技能，支持 Claude、Codex、Gemini CLI，通过 npm 一键安装，README 展示完整分类与安装路径',url:'https://github.com/Varnan-Tech/opendirectory'},
+    {name:'Varnan-Tech/opendirectory',stars:'731',desc:'产品上线（GTM）/ 技术营销 / 增长自动化 Agent Skills 目录：51 个预置技能，支持 Claude、Codex、Gemini CLI，通过 npm 一键安装，README 展示完整分类与安装路径',url:'https://github.com/Varnan-Tech/opendirectory'},
     {name:'nicepkg/ai-workflow',stars:'301',desc:'跨平台 AI Workflow 技能集合：170+ 预置技能覆盖内容创作、营销增长、视频、交易、产品管理与演示，支持 Claude Code / Cursor / Codex / OpenCode 等 14+ AI 工具，一条命令安装',url:'https://github.com/nicepkg/ai-workflow'},
     {name:'yhslgg-arch/url-reader',stars:'188',desc:'智能网页内容读取 Claude Code Skill：自动识别微信公众号 / 小红书 / 今日头条 / 抖音 / 淘宝等平台，Firecrawl → Jina → Playwright 三层降级，输出 Markdown 并可保存图片，适合内容调研与选题归档',url:'https://github.com/yhslgg-arch/url-reader'},
     {name:'absolute',stars:'223',desc:'AI Agent Skills 注册表：覆盖框架 API、营销策略等领域，兼容 Claude Code / Gemini CLI / Codex / Cursor 等工具，提供网站与 skills.sh 安装入口',url:'https://github.com/dhruvjainin/absolute'},
@@ -1252,19 +1284,19 @@ const skillsData = {
     {name:'hekaixin66-sketch/xiaohongshuritter',stars:'142',desc:'企业级小红书多账号 MCP 系统：支持多租户、并发控制、图文/视频发布、搜索、评论与账号状态管理，提供 Docker / 源码 / OpenClaw 多种部署文档，适合团队运营矩阵号',url:'https://github.com/hekaixin66-sketch/xiaohongshuritter'},
     {name:'rediumvex/viral-hooks-skill',stars:'196',desc:'短视频爆款开头 Claude Code Skill：内置 100 个 hook 公式与 10 类心理触发器，为 TikTok / Reels / YouTube Shorts / LinkedIn / X 生成 3 个可测试开头，适合内容运营脚本优化',url:'https://github.com/rediumvex/viral-hooks-skill'},
     {name:'bi-boo/claude-model-fingerprint',stars:'81',desc:'个人 Claude Code Skills 合集：覆盖公众号文章、多视角对话素材、会议方法论提炼、文字稿润色、小宇宙播客下载与模型指纹检测，适合内容团队沉淀日常工作流',url:'https://github.com/bi-boo/claude-model-fingerprint'},
-    {name:'CosmoBlk/email-marketing-bible',stars:'399',desc:'Email Marketing Bible Claude Code Skill：68,000 词、908 个来源、19 个行业 playbook 和 57 个邮件设计案例，覆盖邮件审计、自动化流程、冷邮件、合规与投放文案，一行 git clone 安装，适合跨境电商 / SaaS 增长团队',url:'https://github.com/CosmoBlk/email-marketing-bible'},
-    {name:'geo-seo-claude',stars:'12.5K+',desc:'GEO-first SEO Claude Code Skill：面向 ChatGPT / Claude / Perplexity / Gemini / Google AI Overviews 做 AI 搜索优化，提供 citability 评分、AI crawler 分析、品牌权威、Schema 标记和 PDF 报告，一行 curl 安装，适合企业官网与内容团队做 GEO/SEO 审计',url:'https://github.com/zubair-trabzada/geo-seo-claude'},
+    {name:'CosmoBlk/email-marketing-bible',stars:'399',desc:'邮件营销实战知识库 Skill：整理 68,000 词、908 个来源、19 个行业打法手册和 57 个邮件设计案例，覆盖邮件审计、自动化流程、冷启动开发信、合规与投放文案，一行 git clone 安装，适合跨境电商 / SaaS 增长团队',url:'https://github.com/CosmoBlk/email-marketing-bible'},
+    {name:'geo-seo-claude',stars:'12.5K+',desc:'AI 搜索优化（GEO / SEO）审计 Skill：面向 ChatGPT / Claude / Perplexity / Gemini / Google AI Overviews 做可见度优化，提供 AI 引用度评分、AI 爬虫抓取分析、品牌权威、Schema 标记和 PDF 报告，一行 curl 安装，适合企业官网与内容团队做搜索审计',url:'https://github.com/zubair-trabzada/geo-seo-claude'},
     {name:'Generative-Media-Skills',stars:'90',desc:'多模态内容生成 Agent Skills：用 muapi-cli 让 Claude Code / Cursor / Gemini CLI 生成、编辑并展示图片/视频/音频，内置 100+ 模型与 MCP Server，适合品牌视觉、短视频和创意素材生产',url:'https://github.com/SamurAIGPT/Generative-Media-Skills'},
     {name:'n8n-claw',stars:'566',desc:'基于 n8n 的自托管 OpenClaw-like AI Agent：PostgreSQL 记忆、MCP Skills Library、专家代理、Telegram/HTTP 接入和定时任务，安装文档完整，适合无代码团队把运营自动化部署到私有基础设施',url:'https://github.com/freddy-schuetz/n8n-claw'},
     {name:'social-media-skills',stars:'725',desc:'社媒策略与内容 Agent Skills：覆盖平台上下文、内容策略、发布日历、平台策略、创作与分析，适合把 LinkedIn / X / Instagram / TikTok 等账号运营方法论沉淀成可复用技能',url:'https://github.com/blacktwist/social-media-skills'},
     {name:'skilless.ai',stars:'229',desc:'给 Agent 增强真实数据能力的一键安装工具：提供网页搜索、网页读取、YouTube 字幕/视频处理、RSS 等数据技能，支持 Claude Code / Cursor / OpenCode 和中文文档，适合热点调研与内容素材采集',url:'https://github.com/BrikerMan/skilless.ai'},
     {name:'iamzifei/wechat-article-publisher-skill',stars:'160',desc:'微信公众号草稿箱发布 Claude Code Skill：把 Markdown / HTML 文章通过官方 API 直接转成公众号草稿，自动处理格式与图片上传，README 中英双语、安装路径清晰，适合内容团队减少复制排版成本',url:'https://github.com/iamzifei/wechat-article-publisher-skill'},
     {name:'iamzifei/wechat-article-formatter-skill',stars:'80',desc:'微信公众号文章排版 Claude Code Skill：将 Markdown 转为适配公众号的精美 HTML，支持本地图片上传、自定义 CSS、脚注链接转换，并可衔接发布 Skill 形成排版到草稿箱闭环',url:'https://github.com/iamzifei/wechat-article-formatter-skill'},
-    {name:'ZeroPointRepo/youtube-skills',stars:'1.3K+',desc:'YouTube Transcript API Agent Skills：支持字幕提取、视频搜索、频道浏览和播放列表解析，兼容 OpenClaw / Hermes Agent / Claude Code / Cursor / Windsurf，README 安装和 API Key 配置清晰',url:'https://github.com/ZeroPointRepo/youtube-skills'},
+    {name:'ZeroPointRepo/youtube-skills',stars:'1.3K+',desc:'YouTube 字幕提取与频道解析 Skills：支持字幕提取、视频搜索、频道浏览和播放列表解析，兼容 OpenClaw / Hermes Agent / Claude Code / Cursor / Windsurf，README 安装和 API Key 配置清晰',url:'https://github.com/ZeroPointRepo/youtube-skills'},
     {name:'michalparkola/tapestry-skills',stars:'596',desc:'Tapestry AI Agent 生产力 Skills：可下载文章、PDF、YouTube 字幕并转成学习笔记 / 决策材料，适合创始人、运营和知识工作者做资料消化',url:'https://github.com/michalparkola/tapestry-skills'},
     {name:'ivangfalco/ads-skills',stars:'306',desc:'B2B 广告投放 Claude Code Skills：40+ 策略文件与 39 个 API 脚本覆盖 LinkedIn、Meta、Google Ads，适合增长团队把广告诊断和操作沉淀为 Agent 工作流',url:'https://github.com/ivangfalco/ads-skills'},
     {name:'wxkingstar/SpecFusion',stars:'86',desc:'中国开放平台 API 文档搜索 MCP/CLI：在 Claude Code / Cursor / Gemini CLI 里直接查询企业微信、飞书、钉钉、小红书、抖音电商、微信支付等 18 个平台文档',url:'https://github.com/wxkingstar/SpecFusion'},
-    {name:'MaxKmet/idea-validation-agents',stars:'545',desc:'创业想法验证 Agent Skills：从 idea brainstorming 到市场验证、GTM 策略和机会评估，兼容 Claude Code / Codex / Cursor，适合独立开发者和增长团队快速筛选项目',url:'https://github.com/MaxKmet/idea-validation-agents'},
+    {name:'MaxKmet/idea-validation-agents',stars:'545',desc:'创业想法验证 Agent Skills：从创意头脑风暴到市场验证、产品上线（GTM）策略和机会评估，兼容 Claude Code / Codex / Cursor，适合独立开发者和增长团队快速筛选项目',url:'https://github.com/MaxKmet/idea-validation-agents'},
     {name:'feishu-whiteboard-pro',stars:'71',desc:'可编辑飞书 / Lark 白板设计 Skill：用布局组件、预渲染 fit-check 和独立设计评审生成有层次的真实白板；依赖已认证的 lark-cli 与飞书账号，写入租户前需确认权限和敏感内容',url:'https://github.com/LcpMarvel/feishu-whiteboard-pro'},
     {name:'feishu_msg_card_skill',stars:'13',desc:'飞书 / Lark Card JSON 2.0 Skill：构造、审查和校验通知、报告、表单与回调卡片，附模板、专项校验器和只封装不发送的 Webhook 签名脚本；真正发送或更新卡片前仍需确认权限并保护密钥',url:'https://github.com/lageev/feishu_msg_card_skill'},
     {name:'claude-seo',stars:'36.8K+',desc:'Claude Code SEO 审计插件：25 个子技能 + 18 个专家 Agent 并行覆盖技术 SEO、内容质量（E-E-A-T）、Schema.org、AI 搜索优化（GEO）、本地 / 电商 / 国际 SEO，输出按优先级排序的行动计划；MIT 开源版可通过 /plugin marketplace add 安装',url:'https://github.com/AgriciDaniel/claude-seo'},
@@ -1273,7 +1305,7 @@ const skillsData = {
     {name:'op7418/guizang-social-card-skill',stars:'8.7K+',desc:'小红书轮播图与微信公众号封面生成 Skill：按国内图文平台常见比例与排版习惯一键产出配图草稿，适合中文自媒体作者减少手动做图时间',url:'https://github.com/op7418/guizang-social-card-skill'},
     {name:'tech-digest',stars:'36',desc:'HN / Lobste.rs 每日科技摘要与评分过滤 Skill：英文文档，帮中文技术博主和运营团队快速筛出海外高热技术话题，适合作为公众号/知乎选题监控入口',url:'https://github.com/camilleroux/tech-digest'},
     {name:'douyin-dl',stars:'12.9K+',desc:'🇨🇳 抖音 Agent Skill + CLI（skills/douyin-dl/）：支持 Claude Code / Codex / Cursor / OpenCode 以单行 JSON 契约查询抖音热榜、关键词搜索、博主公开主页、按时长录制直播与本地 Whisper 字幕转写，可用 npx skills add jiji262/douyin-downloader 与 uv tool install douyin-dl-cli 安装，MIT 许可；需 Python 3.10+，搜索与主页查询依赖本地登录态（Playwright 桌面环境），直播录制需 FFmpeg，Agent 模式不支持按链接下载作品（返回 ARGUS_GATED），使用须遵守平台规则、版权与隐私边界',url:'https://github.com/jiji262/douyin-downloader',zhDoc:true},
-    {name:'Akii SEO Plugin',stars:'86',desc:'免费 MIT 开源 Claude Code SEO / AEO / GEO 插件（12 个 Skills + 5 Agents + 3 Commands）：覆盖站点审计、Schema 结构化数据、llms.txt 生成、断链检测与多语言 content-translation（支持 zh-CN 与 hreflang），适合中文独立开发者做站内优化与出海多语 SEO；英文文档，直接使用当前会话模型、无需注册账号，Ahrefs/PSI 为可选扩展，AI 可见度估算不保证排名',url:'https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer'},
+    {name:'Akii SEO Plugin',stars:'86',desc:'免费 MIT 开源 Claude Code SEO / AI 答案引擎优化（AEO）/ GEO 插件（12 个 Skills + 5 Agents + 3 Commands）：覆盖站点审计、Schema 结构化数据、llms.txt 生成、断链检测与多语言 content-translation（支持 zh-CN 与 hreflang），适合中文独立开发者做站内优化与出海多语 SEO；英文文档，直接使用当前会话模型、无需注册账号，Ahrefs/PSI 为可选扩展，AI 可见度估算不保证排名',url:'https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer'},
     {name:'wechat-article-reader',stars:'2',desc:'🇨🇳 免登录、零第三方依赖的微信公众号文章读取 Skill 与单文件 Python CLI（wechat_article.py，需 Python 3.8+）：在本机直接将公开 mp.weixin.qq.com 链接转为带元信息与本地图片的 Markdown，兼容 Claude Code / Codex，MIT 许可，附中英对照文档；仅支持公开文章，不支持付费/仅粉丝可见、评论与阅读数，请求过快可能触发微信「环境异常」验证，请遵守平台规则与版权边界',url:'https://github.com/cathyzhang0905/wechat-article-reader',zhDoc:true},
     {name:'wechat-radar',stars:'13',desc:'🇨🇳 AI 微信公众号智能日报（技能版 + 定时推送完整应用，MIT 许可，全中文 README）：技能版（skills/wechat-radar/）仅需 Python 3.8+ 标准库与当前 Agent 完成抓新、去重与评分日报；完整应用支持定时推送至飞书 / 钉钉 / 企微 / Bark / Server酱 等渠道并接入 DeepSeek / 通义千问 / 智谱 / Ollama；需使用本人公众号（个人订阅号即可）本地扫码登录，调用公众号后台搜索而非官方公开接口，需控制抓取频率并定期重登',url:'https://github.com/cathyzhang0905/wechat-radar',zhDoc:true},
     {name:'wechat-official-account-ops-skill',stars:'75',desc:'🇨🇳 微信公众号全链路运营 Skill 与排版模板（MIT 许可，全中文 README、SKILL.md、templates/ 与复盘指南）：覆盖热点选题、原创解读骨架、授权真实照片来源标注、报纸感排版、草稿箱堆积治理与定时群发 SOP，适合中文个人/企业公众号运营者规范日更流程；自动接管登录态与定时群发依赖 Muse 运行环境（无 Muse 时可作流程与模板参考），需本人公众号管理员扫码登录及发表确认，不绕过微信验证且保留 AI 声明',url:'https://github.com/oaze-aigc/wechat-official-account-ops-skill',zhDoc:true},
@@ -1297,7 +1329,7 @@ const skillsData = {
     {name:'autoresearch',stars:'7K+',desc:'自主迭代研究：修改→验证→保留/丢弃→循环',url:'https://github.com/uditgoenka/autoresearch'},
     {name:'SwiftUI-Agent-Skill',stars:'6.8K+',desc:'iOS/macOS SwiftUI 开发专用技能',url:'https://github.com/twostraws/SwiftUI-Agent-Skill'},
     {name:'tons-of-skills-marketplace',stars:'3K+',desc:'Claude Code 插件与技能市场：434 插件 + 2,900 技能，提供 ccpi CLI 与网站检索，适合批量发现、安装和治理团队技能',url:'https://github.com/jeremylongshore/tons-of-skills-marketplace'},
-    {name:'wednesday-solutions/ai-agent-skills',stars:'191',desc:'Wednesday Agent Skills：为 Claude Code / Cursor / Gemini / Copilot 生成代码库知识图谱、风险评分、blast radius 和统一规则，适合大型项目减少 Agent 反复读文件与误改',url:'https://github.com/wednesday-solutions/alfred'},
+    {name:'wednesday-solutions/ai-agent-skills',stars:'191',desc:'代码库知识图谱与影响面评估 Skills：为 Claude Code / Cursor / Gemini / Copilot 生成代码库知识图谱、风险评分、改动影响范围和统一规则，适合大型项目减少 Agent 反复读文件与误改',url:'https://github.com/wednesday-solutions/alfred'},
     {name:'slavingia-skills',stars:'11.4K+',desc:'基于《极简创业者》理念的实用技能集',url:'https://github.com/slavingia/skills'},
     {name:'trailofbits-skills',stars:'9.1K+',desc:'Trail of Bits 安全研究与审计技能',url:'https://github.com/trailofbits/skills'},
     {name:'jeffallan-skills',stars:'12.8K+',desc:'66 个全栈开发者专用技能，成为你的专家配对程序员',url:'https://github.com/Jeffallan/claude-skills'},
@@ -1314,16 +1346,16 @@ const skillsData = {
     {name:'getsentry/sentry-for-ai',stars:'291',desc:'Sentry 官方跨 Agent 技能源码库：为 Claude Code、Codex、Cursor、Grok 生成各自的安装仓库，覆盖接入、生产问题诊断、AI / LLM 监控、OpenTelemetry、告警与 PR 修复；应安装对应 Agent 的生成插件，并以最小权限访问可能含敏感信息的生产遥测',url:'https://github.com/getsentry/sentry-for-ai'},
     {name:'Tencent-RTC/agent-skills',stars:'18',desc:'腾讯 RTC 官方集成 Skill：提供简体中文文档，覆盖 Conference Web、Chat、AI 客服 / 口语陪练 / 实时翻译与 TIMPush，支持 Claude Code / Codex / Cursor 等工具；需腾讯云账号、密钥并关注计费，Live、Call 与 RTC Engine 的集成引导仍在开发中',url:'https://github.com/Tencent-RTC/agent-skills'},
     {name:'app-onboarding-questionnaire',stars:'1.3K+',desc:'高转化 App 引导页问卷设计：基于顶级订阅 App 的转化模式',url:'https://github.com/adamlyttleapps/claude-skill-app-onboarding-questionnaire'},
-    {name:'bmad-skills',stars:'498',desc:'BMAD Method：自动检测 + Memory 集成 + 完整开发流程',url:'https://github.com/aj-geddes/claude-code-bmad-skills'},
+    {name:'bmad-skills',stars:'498',desc:'BMAD 结构化开发方法论：环境自动检测 + 记忆集成 + 完整端到端开发流程',url:'https://github.com/aj-geddes/claude-code-bmad-skills'},
     {name:'rails-upgrade',stars:'419',desc:'Rails 一键升级技能，自动化版本迁移',url:'https://github.com/ombulabs/claude-code_rails-upgrade-skill'},
     {name:'apple-skills',stars:'963',desc:'iOS/macOS/iPadOS 开发专用技能集',url:'https://github.com/rshankras/claude-code-apple-skills'},
     {name:'scrapling',stars:'514',desc:'自适应网页抓取与解析 Skill：支持多 Fetcher 自动切换与结构化提取；涉及自动化采集与站点限制策略，仅限遵守目标站点 robots/服务条款与法律法规的合法公开数据抓取',url:'https://github.com/Cedriccmh/claude-code-skill-scrapling'},
     {name:'context-mode',stars:'44.3K+',desc:'上下文窗口优化：工具输出沙箱化，减少 98%，支持 14 平台',url:'https://github.com/mksglu/context-mode'},
     {name:'claude-code-infrastructure-showcase',stars:'10.1K+',desc:'Claude Code 基础设施展示：技能自动激活 + Hooks + Agents',url:'https://github.com/diet103/claude-code-infrastructure-showcase'},
     {name:'chops',stars:'2.1K+',desc:'macOS 技能管理器：浏览/编辑/管理 Claude Code / Cursor / Codex 技能',url:'https://github.com/Shpigford/chops'},
-    {name:'sast-skills',stars:'1.4K+',desc:'将 AI 编程助手变成 SAST 安全扫描器',url:'https://github.com/utkusen/sast-skills'},
+    {name:'sast-skills',stars:'1.4K+',desc:'静态代码安全扫描（SAST）技能：让 AI 编程助手在提交前自动排查常见代码安全漏洞',url:'https://github.com/utkusen/sast-skills'},
     {name:'Anthropic-Cybersecurity-Skills',stars:'38.1K+',desc:'817 个网络安全 Agent Skills：覆盖 29 个安全域并映射 MITRE ATT\u0026CK / NIST CSF 等 6 大框架，兼容 26+ AI 平台；含红队与攻防双用途内容，社区项目非 Anthropic 官方，仅限授权环境使用',url:'https://github.com/mukul975/Anthropic-Cybersecurity-Skills'},
-    {name:'cc-skills-golang',stars:'4.2K+',desc:'Golang 开发专用 agentic skills 集合',url:'https://github.com/samber/cc-skills-golang'},
+    {name:'cc-skills-golang',stars:'4.2K+',desc:'Go 语言工程专用 Agent 技能合集：覆盖惯用写法、并发、测试与项目规范',url:'https://github.com/samber/cc-skills-golang'},
     {name:'codebase-to-course',stars:'5.9K+',desc:'将代码库转为交互式 HTML 课程',url:'https://github.com/zarazhangrui/codebase-to-course'},
     {name:'Continuous-Claude-v3',stars:'4K+',desc:'通过 Hooks + Ledgers 实现持久化上下文管理',url:'https://github.com/parcadei/Continuous-Claude-v3'},
     {name:'claude-code-hooks-mastery',stars:'4K+',desc:'Claude Code Hooks 完全指南：掌握事件驱动自动化',url:'https://github.com/disler/claude-code-hooks-mastery'},
@@ -1333,11 +1365,11 @@ const skillsData = {
     {name:'huashu-design',stars:'32.8K+',desc:'🇨🇳 HTML 原生设计 Skill：高保真原型 + 设计系统 + 动效，Claude Code 专属',url:'https://github.com/alchaincyf/huashu-design'},
     {name:'darwin-skill',stars:'7.4K+',desc:'🧬 技能进化系统：评估→改进→测试→保留或回滚，让 Skill 无限自优化',url:'https://github.com/alchaincyf/darwin-skill'},
     {name:'claude-forge',stars:'911',desc:'11 个 AI Agent + 36 命令 + 15 技能，类 oh-my-zsh 插件框架',url:'https://github.com/sangrokjung/claude-forge'},
-    {name:'agentic-stack',stars:'2.3K+',desc:'🧠 One brain, many harnesses：可移植 .agent/ 文件夹，跨 Claude/Cursor/Codex 共享',url:'https://github.com/codejunkie99/agentic-stack'},
+    {name:'agentic-stack',stars:'2.3K+',desc:'🧠 「一套记忆、多工具复用」：可移植 .agent/ 目录，跨 Claude / Cursor / Codex 共享',url:'https://github.com/codejunkie99/agentic-stack'},
     {name:'cartographer',stars:'869',desc:'用并行子 Agent 映射和文档化任意规模代码库',url:'https://github.com/kingbootoshi/cartographer'},
     {name:'agent-skills-platform',stars:'2.4K+',desc:'将真实工作流转化为经过测试的 Agent 技能，并用自建技能市场治理其生命周期：证据、发现、更新、回滚、隔离与多平台分发',url:'https://github.com/FrancyJGLisboa/agent-skills-platform'},
     {name:'drawio-skill',stars:'11.5K+',desc:'从文本生成专业 draw.io 图表的 Agent Skill',url:'https://github.com/Agents365-ai/drawio-skill'},
-    {name:'ok-skills',stars:'521',desc:'精选 AI Agent 技能 + AGENTS.md Playbook 合集',url:'https://github.com/mxyhi/ok-skills'},
+    {name:'ok-skills',stars:'521',desc:'精选 AI Agent 技能 + AGENTS.md 实战手册合集',url:'https://github.com/mxyhi/ok-skills'},
     {name:'awesome-agent-config',stars:'263',desc:'生产级 Claude Code 配置：自改进循环 + 多语言规则 + MCP 集成',url:'https://github.com/Mizoreww/awesome-agent-config'},
     {name:'agnix',stars:'532',desc:'AI 编程助手的 Linter + LSP：校验 CLAUDE.md / AGENTS.md / SKILL.md / Hooks / MCP，支持 IDE 插件与自动修复',url:'https://github.com/agent-sh/agnix'},
     {name:'writing-style-skill',stars:'281',desc:'写作风格技能模板，AI 写作→你编辑→自动学习→规则迭代',url:'https://github.com/jzOcb/writing-style-skill'},
@@ -1375,12 +1407,12 @@ const skillsData = {
     {name:'finding-unknowns-skills',stars:'389',desc:'实现前盲点发现 Skills：8 个技能覆盖未知风险扫描、需求访谈、参考检索、实施计划、变更测验和交付说明，兼容 Claude Code / Codex',url:'https://github.com/Neeeophytee/finding-unknowns-skills'},
     {name:'hashicorp/agent-skills',stars:'960',desc:'HashiCorp 官方 Agent Skills 与 Claude Code 插件：覆盖 Terraform 代码生成、模块生成、Provider 开发和 Packer 工作流，支持 npx skills add 与 /plugin install',url:'https://github.com/hashicorp/agent-skills'},
     {name:'google-labs-code/stitch-skills',stars:'18.9K+',desc:'Google Stitch 设计 Skills：提供 stitch-design、stitch-build、stitch-utilities 插件，把前端代码、设计系统和 Stitch MCP 串成可安装设计工作流',url:'https://github.com/google-labs-code/stitch-skills'},
-    {name:'vuejs-ai/skills',stars:'3.5K+',desc:'Vue 3 Agent Skills：沉淀 Vue 最佳实践、Router/Composable 等专项技能，可用 npx skills add 或 Claude Code marketplace 安装',url:'https://github.com/vuejs-ai/skills'},
+    {name:'vuejs-ai/skills',stars:'3.5K+',desc:'Vue 3 官方生态技能集：沉淀 Vue 最佳实践、Router / Composable 等专项技能，可用 npx skills add 或 Claude Code 插件市场安装',url:'https://github.com/vuejs-ai/skills'},
     {name:'michtio/craftcms-claude-skills',stars:'93',desc:'Craft CMS 5 专项 Claude Code 插件：11 个 skills、6 个 agents 和 105 个 reference 文件覆盖插件开发、内容建模、Twig、DDEV、Craft Cloud / Servd 部署，支持 /plugin marketplace add 与 npx skills add',url:'https://github.com/michtio/craftcms-claude-skills'},
     {name:'run-llama/llamaparse-agent-skills',stars:'92',desc:'LlamaParse 官方 Agent Skills：提供 LlamaParse、LiteParse 和 LlamaCloud Index 检索技能，适合 PDF/Office/扫描件解析与 RAG 索引工作流',url:'https://github.com/run-llama/llamaparse-agent-skills'},
     {name:'am-will/codex-skills',stars:'1K+',desc:'Codex / Agent Skills 集合：覆盖规划、多 Agent 编排、Context7/OpenAI 文档访问、前端开发和浏览器自动化，README 列出可用技能与安装/复制路径',url:'https://github.com/am-will/codex-skills'},
     {name:'thinkyou0714/github-flow-kit',stars:'0',desc:'GitHub 原生维护 Skills：pr-respond、release-notes、issue-triage、repo-tour、PR 权限审计和仓库安全审计 6 件套，带 CI 校验、测试和 gh skill install 路径，适合开源维护者处理 PR / Issue / Release',url:'https://github.com/thinkyou0714/github-flow-kit'},
-    {name:'vibeforge1111/keep-codex-fast',stars:'1.6K+',desc:'Codex 本地状态维护 Skill：先报告、再备份归档会话/日志/旧 worktree，帮助重度 Codex 用户保持启动和恢复速度，强调不直接删除上下文',url:'https://github.com/vibeforge1111/keep-codex-fast'},
+    {name:'vibeforge1111/keep-codex-fast',stars:'1.6K+',desc:'Codex 本地状态维护 Skill：先报告、再备份归档会话/日志/旧 Git 工作树（worktree），帮助重度 Codex 用户保持启动和恢复速度，强调不直接删除上下文',url:'https://github.com/vibeforge1111/keep-codex-fast'},
     {name:'corral',stars:'9',desc:'Claude Code / Codex / OpenCode / Kimi / Cursor 终端会话选择与交接工具：只读扫描本地历史并支持恢复或跨运行时移交；当前仅支持 Linux / macOS，依赖 tmux 3.2+，可选标题生成可能消耗 Agent 额度',url:'https://github.com/corral-dev/corral-tui'},
     {name:'yotsuda/PowerShell.MCP',stars:'125',desc:'通用 PowerShell MCP Server：让 Claude Code 等 MCP 客户端调用 10,000+ PowerShell 模块和任意 CLI，尤其适合 Windows 自动化场景',url:'https://github.com/yotsuda/PowerShell.MCP'},
     {name:'GeoLab-org/source-to-skill',stars:'7',desc:'Source-to-Skill 转换工具：分析来源材料并提炼为可复用 agent skills，适合把文档、流程和知识资产沉淀成技能',url:'https://github.com/GeoLab-org/source-to-skill'},
@@ -1392,13 +1424,13 @@ const skillsData = {
     {name:'UditAkhourii/adhd',stars:'4.7K+',desc:'思维树 + 剪枝的 Coding Agent Skill',url:'https://github.com/UditAkhourii/adhd'},
     {name:'amElnagdy/guard-skills',stars:'1.4K+',desc:'代码质量门禁，捕获 AI 生成代码失败模式',url:'https://github.com/amElnagdy/guard-skills'},
     {name:'DanMcInerney/architect-loop',stars:'630',desc:'双模型协作：Opus 架构师 + Codex 构建者',url:'https://github.com/DanMcInerney/architect-loop'},
-    {name:'proffesor-for-testing/agentic-qe',stars:'550',desc:'AI 驱动 QA/QE 平台',url:'https://github.com/proffesor-for-testing/agentic-qe'},
+    {name:'proffesor-for-testing/agentic-qe',stars:'550',desc:'AI 驱动的自动化测试与质量工程（QA / QE）平台',url:'https://github.com/proffesor-for-testing/agentic-qe'},
     {name:'cwinvestments/memstack',stars:'434',desc:'127 个技能的结构化框架 + Dashboard',url:'https://github.com/cwinvestments/memstack'},
     {name:'coleam00/helpline',stars:'114',desc:'Claude Code 完整 AI 层示范',url:'https://github.com/coleam00/helpline'},
     {name:'sruthik27/creating-claude-md',stars:'63',desc:'自动生成高质量 CLAUDE.md',url:'https://github.com/sruthik27/creating-claude-md'},
     {name:'taste-skill',stars:'133.3K+',desc:'前端反套路设计 Skills：13 个技能约束排版、配色与组件选择，让 Claude Code / Cursor / Codex 生成的界面摆脱千篇一律的 AI 风格',url:'https://github.com/Leonxlnx/taste-skill'},
     {name:'ai-website-cloner-template',stars:'41.5K+',desc:'网站克隆模板：给 Agent 一个 URL 即可复刻为干净的 Next.js 应用，支持 Claude Code / Codex / Cursor / Gemini；仅用于有权限的站点，注意版权与素材授权',url:'https://github.com/JCodesMore/ai-website-cloner-template'},
-    {name:'hallmark',stars:'72.6K+',desc:'Together AI 出品的反 AI 味设计 Skill：21 套主题 + 57 道 slop 检测门禁 + 发射前自评，让落地页不像同一套模板换色，支持 Claude Code / Cursor / Codex',url:'https://github.com/Nutlope/hallmark'},
+    {name:'hallmark',stars:'72.6K+',desc:'Together AI 出品的反 AI 味设计 Skill：21 套主题 + 57 道 AI 模板味（slop）检测门禁 + 发布前自评，让落地页不像同一套模板换色，支持 Claude Code / Cursor / Codex',url:'https://github.com/Nutlope/hallmark'},
     {name:'Skill_Seekers',stars:'15.5K+',desc:'文档转 AI 知识资产工具：把文档站、GitHub 仓库、PDF、视频、Notebook 等 18 种来源转成结构化知识，一键导出到 Claude / Gemini / OpenAI Skills、RAG 管线和 Cursor / Windsurf；pip install skill-seekers，支持 22 种目标格式',url:'https://github.com/yusufkaraaslan/Skill_Seekers'},
     {name:'mblode/agent-skills',stars:'268',desc:'面向 Coding Agent 的工程技能库：27 个 SKILL.md 覆盖 UI 与排版审计、文档写作、README 生成、PR 创建与审查、发布流程和脚手架，MIT 许可；安装命令为 npx skills add mblode/agent-skills，可按需挑选单个技能',url:'https://github.com/mblode/agent-skills'},
     {name:'allxsmith/bestax',stars:'15',desc:'Bestax（基于 Bulma 的 React 组件库）附带 7 个 Agent Skills：页面布局脚手架、表单、图标、主题定制、自定义组件、迁移与 CSS 优化，MIT 许可，可用 npx skills add https://github.com/allxsmith/bestax --skill \u003Cname\u003E 安装；适合用 Bulma + React 的团队让 Agent 直接按组件库约定出页面',url:'https://github.com/allxsmith/bestax'},
@@ -1436,7 +1468,7 @@ const skillsData = {
     {name:'human-writing',stars:'5.1K+',desc:'中文内容创作与改稿 Skill：围绕材料、叙事推进、中文节奏和硬规则检查，适合知乎、公众号、博客、口播等场景；规则偏强，仍需人工核对事实、引语和目标风格',url:'https://github.com/KKKKhazix/human-writing'},
     {name:'mcp_excalidraw',stars:'2.8K+',desc:'Excalidraw MCP 服务器：AI 驱动的图表绘制 + 实时画布同步',url:'https://github.com/yctimlin/mcp_excalidraw'},
     {name:'gtm-engineer-skills',stars:'1.4K+',desc:'AI/GEO 优化：16 项基础检查 + 6 维智能分析',url:'https://github.com/onvoyage-ai/gtm-engineer-skills'},
-    {name:'openmontage',stars:'90.9K+',desc:'🎬 开源 agentic 视频制作系统：内置 12 条流水线、52 个工具与 500+ 技能，英文文档，适合中文短视频与影视创作者搭建自动化成片工作流',url:'https://github.com/OpenMontageInc/OpenMontage'},
+    {name:'openmontage',stars:'90.9K+',desc:'🎬 开源智能体视频制作系统：内置 12 条流水线、52 个工具与 500+ 技能，英文文档，适合中文短视频与影视创作者搭建自动化成片工作流',url:'https://github.com/OpenMontageInc/OpenMontage'},
     {name:'axton-obsidian-visual-skills',stars:'3.7K+',desc:'Obsidian 可视化 Skills 套装：让 Claude Code 一次生成 Canvas / Excalidraw / Mermaid，中文文档完善、安装清晰，适合知识整理与内容表达',url:'https://github.com/axtonliu/axton-obsidian-visual-skills'},
     {name:'nexu-io/open-design',stars:'113.4K+',desc:'本地优先 Claude Design 开源替代：19 个 Skills + 71 套品牌级设计系统，可生成 Web / 桌面 / 移动端原型、Slides、图片与视频，支持 Claude Code / Codex / Cursor / Gemini 等多 Agent',url:'https://github.com/nexu-io/open-design',detailUrl:'/p/open-design/'},
     {name:'bevibing/tutor-skills',stars:'1.5K+',desc:'学习型 Claude Code Skill：把 PDF、文档和代码库转成 Obsidian 学习库，适合课程化内容沉淀、知识整理和自学复盘',url:'https://github.com/bevibing/tutor-skills'},
@@ -1446,7 +1478,7 @@ const skillsData = {
     {name:'claude-world/notebooklm-skill',stars:'521',desc:'NotebookLM × Claude Code 内容工作流：NotebookLM 负责研究，Claude 负责写作，串联 Research → Synthesis → Content Creation → Publishing，并提供 Skill + MCP Server',url:'https://github.com/claude-world/notebooklm-skill'},
     {name:'limecloud/lime',stars:'1.5K+',desc:'本地优先 AI Agent 创作工作台：面向中文创作者把 Workspace、Agent、Skills、MCP、Claw 渠道和 Artifact 交付整合到桌面端，覆盖成稿、成图、成片与项目沉淀',url:'https://github.com/limecloud/lime'},
     {name:'AlemTuzlak/skills',stars:'47',desc:'Claude Code 插件式内容生产 Skills：把 PR、git ref、文件或想法转成营销简报、博客、newsletter、社媒文案、Slidev 演示和视频脚本，支持插件市场与 drop-in 安装',url:'https://github.com/AlemTuzlak/skills'},
-    {name:'alchaincyf/huashu-md-html',stars:'964',desc:'md/html 双向流水线，反 AI slop',url:'https://github.com/alchaincyf/huashu-md-html'},
+    {name:'alchaincyf/huashu-md-html',stars:'964',desc:'Markdown / HTML 双向转换流水线，去除 AI 模板套话',url:'https://github.com/alchaincyf/huashu-md-html'},
     {name:'clipify',stars:'750',desc:'长视频→社交媒体短视频',url:'https://github.com/louisedesadeleer/clipify'},
     {name:'illo-skill',stars:'456',desc:'🎨 AI 插画生成 Skill：将文章/想法转为原创印刷风格插画，30+ 角色包',url:'https://github.com/tmchow/illo-skill'},
     {name:'effective-html',stars:'4.5K+',desc:'📐 简洁清晰的 HTML 规划与可视化文档 Skill：把架构图、项目计划和汇报材料直接生成单文件 HTML，方便中文团队在浏览器或飞书里分享评审',url:'https://github.com/plannotator/effective-html'},
@@ -1502,9 +1534,9 @@ const skillsData = {
     {name:'codex-model-routing-team',stars:'160',desc:'Codex 复杂任务路由 Skill：把任务分配给不同模型的后台 worker，限制并发并由 lead agent 汇总验证；需要 Codex 多 Agent / 后台任务权限，适合研究、评审和大型改动，执行前确认成本与任务边界',url:'https://github.com/zjp1997720/codex-model-routing-team'},
     {name:'Qwen-MM-Plugins',stars:'3.3K+',desc:'Qwen 官方多模态 Skills / MCP 插件集：按需提供图像、视频、文档、OCR、长视频记忆、生成、Blender / FreeCAD 和中文教学视频能力，支持 Claude Code / Codex 等工具；需 uv，视频或音频处理需 ffmpeg，部分 API 功能需 DashScope / Serper Key，调用 API 功能时媒体或查询会发送到对应服务',url:'https://github.com/QwenLM/Qwen-MM-Plugins'},
     {name:'wshobson/agents',stars:'44.1K+',desc:'🧠 智能自动化 \u0026 多 Agent 编排，Claude Code 核心工作流',url:'https://github.com/wshobson/agents'},
-    {name:'oh-my-claudecode',stars:'41.4K+',desc:'🏢 Teams-first 多 Agent 编排，团队协作场景',url:'https://github.com/Yeachan-Heo/oh-my-claudecode'},
+    {name:'oh-my-claudecode',stars:'41.4K+',desc:'🏢 团队协作优先的多 Agent 编排工作流',url:'https://github.com/Yeachan-Heo/oh-my-claudecode'},
     {name:'refly',stars:'7.6K+',desc:'🔧 开源 Agent Skills 构建器与可视化编排平台：通过工作流画布定义与复用技能，中文团队可直接用于沉淀多 Agent 协作流程',url:'https://github.com/refly-ai/refly'},
-    {name:'raptor',stars:'4.1K+',desc:'⚔️ 攻防安全 Agent：SAST/DAST 扫描 + OWASP + CVE 检测',url:'https://github.com/gadievron/raptor'},
+    {name:'raptor',stars:'4.1K+',desc:'⚔️ 攻防安全 Agent：静态/动态安全扫描（SAST / DAST）+ OWASP + CVE 检测',url:'https://github.com/gadievron/raptor'},
     {name:'godogen',stars:'7.9K+',desc:'🎮 从游戏描述构建完整 Godot 4 项目',url:'https://github.com/htdt/godogen'},
     {name:'awesome-claude-code-subagents',stars:'27.5K+',desc:'📚 100+ 子代理合集，覆盖各类开发场景',url:'https://github.com/VoltAgent/awesome-claude-code-subagents'},
     {name:'chengfeng-videocut-skills',stars:'3.3K+',desc:'🎬 Claude Code Skills 驱动的视频剪辑 Agent',url:'https://github.com/Agentchengfeng/chengfeng-videocut-skills'},
@@ -1514,7 +1546,7 @@ const skillsData = {
     {name:'tech-leads-club/agent-skills',stars:'7.3K+',desc:'安全优先的专业 Agent Skills Registry：提供校验过的技能目录、CLI 安装/更新/移除、多 Agent 兼容与 Snyk 扫描，适合团队级技能治理与分发',url:'https://github.com/tech-leads-club/agent-skills'},
     {name:'openclaw/clawhub',stars:'9.6K+',desc:'OpenClaw 官方技能注册中心：支持 Skill/Plugin/SOUL.md 发布、版本管理、向量搜索、CLI 安装与 OpenClaw 包目录，适合发现、分发和治理 agent skills',url:'https://github.com/openclaw/clawhub'},
     {name:'browserbase/skills',stars:'3.8K+',desc:'Browserbase 官方浏览器自动化 Skills：覆盖远程浏览器、Browserbase CLI、trace、browser-to-api、UI 测试、竞品研究和公司调研，并支持 Claude Code 插件安装',url:'https://github.com/browserbase/skills'},
-    {name:'snyk/agent-scan',stars:'3.4K+',desc:'Snyk Agent Scan：自动发现并扫描 Claude Code / Codex / Gemini CLI 等环境中的 MCP Server、skills 和 agent 组件，识别 prompt injection、敏感数据和恶意载荷风险',url:'https://github.com/snyk/agent-scan'},
+    {name:'snyk/agent-scan',stars:'3.4K+',desc:'Snyk 开源安全扫描器：自动发现并扫描 Claude Code / Codex / Gemini CLI 等环境中的 MCP Server、Skills 和 Agent 组件，识别提示注入、敏感数据泄露和恶意载荷风险',url:'https://github.com/snyk/agent-scan'},
     {name:'anthropics/launch-your-agent',stars:'1.8K+',desc:'🚀 Anthropic 官方 Claude Managed Agent 发布技能：从想法到上线的完整工作流，含访谈、规划、部署与迭代',url:'https://github.com/anthropics/launch-your-agent'},
     {name:'phuryn/pm-skills',stars:'29K+',desc:'产品经理 Skills Marketplace：65+ PM Skills 与 36 个链式工作流，覆盖用户发现、战略、执行、发布和增长，适合产品/运营团队把方法论固化为可复用 Agent 技能',url:'https://github.com/phuryn/pm-skills'},
     {name:'davepoon/buildwithclaude',stars:'3.9K+',desc:'Claude 生态发现平台：聚合 Skills、Agents、Commands、Hooks、Plugins 与 Marketplace 集合，支持 /plugin marketplace add 快速接入，适合发现可安装 Claude Code / OpenClaw 扩展',url:'https://github.com/davepoon/buildwithclaude'},
@@ -1548,18 +1580,18 @@ const skillsData = {
     {name:'SkillBlock',stars:'254',desc:'🇨🇳 第三方 Skill 隐蔽推广、强制推荐与返利链接审查清理工具（MIT 许可，含 README.zh-CN.md、skills/skillblock/SKILL.md、Node.js 检测清理引擎与单测）：用当前 Agent 顺着第三方技能的说明、模板与脚本定位会把广告写入回答或交付物的指令，给出文件行号与触发条件并经用户确认后再清理，支持 npx skills add 接入 Claude Code / Codex；无需额外 API Key，仅覆盖推广指令检查，不能替代完整安全审计',url:'https://github.com/chen9965/skillblock',zhDoc:true},
     {name:'SkillsEco',stars:'2',desc:'🇨🇳 跨宿主 Agent 技能种群治理与七维体检 Python CLI / Skill（MIT 许可，含 README.zh-CN.md、skills/skillseco/SKILL.md 与完整单测）：只读扫描 Claude Code / Codex / Cursor 等本地技能目录，做健康评分、重复与抢触发审计、上下文预算选型及审批门提案，适合装了数十上百个中英文混合技能的中文开发者持续治理；通过 pip install skillseco 本地离线运行，只读扫描不改技能文件，提案须经审批落地',url:'https://github.com/Greatbeing/SkillsEco',zhDoc:true},
     {name:'agentskills/agentskills',stars:'28.4K+',desc:'Agent Skills 开放格式官方规范与文档仓（Apache-2.0，含完整协议说明与 skills-ref 参考校验工具）：定义跨客户端通用的 SKILL.md 目录结构、元数据约定与互操作规范；英文文档，适合打算自研高质量中文 Skill 或做跨 Agent 平台适配的开发者作为一手标准查阅',url:'https://github.com/agentskills/agentskills'},
-    {name:'muratcankoylan/Agent-Skills-for-Context-Engineering',stars:'18.6K+',desc:'上下文工程与多 Agent 架构技能集（MIT，含 .claude-plugin/ 与 24 个 skills/）：覆盖上下文压缩、上下文退化诊断、文件系统上下文、BDI 状态、Harness 工程与端到端评测，支持 Claude Code / Codex / Cursor；英文文档，适合搭建长会话或多代理生产系统的中文工程师系统排查 Agent 失忆与跑偏问题',url:'https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering'},
+    {name:'muratcankoylan/Agent-Skills-for-Context-Engineering',stars:'18.6K+',desc:'上下文工程与多 Agent 架构技能集（MIT，含 .claude-plugin/ 与 24 个 skills/）：覆盖上下文压缩、上下文退化诊断、文件系统上下文、BDI 状态、运行框架（Harness）工程与端到端评测，支持 Claude Code / Codex / Cursor；英文文档，适合搭建长会话或多代理生产系统的中文工程师系统排查 Agent 失忆与跑偏问题',url:'https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering'},
   ],
   finance: [
     {name:'wondelai/skills',stars:'3.9K+',desc:'把商业、营销、UX 与工程经典书框架整理成 50 个 Skills + 12 条引导路径，支持 Claude Code / Codex / Cursor 等；适合产品、增长和团队决策参考，框架不能替代真实数据和专业判断',url:'https://github.com/wondelai/skills'},
     {name:'dbskill',stars:'11.8K+',desc:'🏢 商业诊断技能包：市场分析、竞品调研、商业模式画布',url:'https://github.com/dontbesilent2025/dbskill'},
-    {name:'gtm-eng-skills',stars:'91',desc:'GTM Engineering Claude Code Skills：覆盖 TAM 构建、联系人/LinkedIn 查找、线索富集、投放受众和 outbound 工作流，内置成本门禁与 npx skills add 安装路径',url:'https://github.com/getaero-io/gtm-eng-skills'},
+    {name:'gtm-eng-skills',stars:'91',desc:'增长与线索拓展工程（GTM）技能集：覆盖目标市场规模（TAM）测算、联系人 / LinkedIn 查找、线索补全、投放受众和外呼触达工作流，内置成本门禁与 npx skills add 安装路径',url:'https://github.com/getaero-io/gtm-eng-skills'},
     {name:'financial-report-minesweeper',stars:'460',desc:'A 股财报排雷工具，28 条唐朝方法论检查',url:'https://github.com/terancejiang/financial-report-minesweeper'},
     {name:'MobiusQuant/OpenMobius-skill',stars:'757',desc:'ICT/SMC 交易知识 Skill',url:'https://github.com/MobiusQuant/OpenMobius-skill'},
     {name:'ViryaZheng/recomby-geo',stars:'433',desc:'GEO 生成式引擎优化',url:'https://github.com/ViryaZheng/recomby-geo'},
     {name:'gauss314/skills',stars:'258',desc:'📊 金融市场数据消费 Skills：面向 Claude Code 与 AI Agent 的金融数据接入能力',url:'https://github.com/gauss314/skills'},
     {name:'luopan',stars:'399',desc:'中文行业与公司研究路由 Skill：通过信源分级和对抗验证分析产业链权力、利润分布与公司质量，适合投资或求职研究，不替代投资建议',url:'https://github.com/zhangxiaoqiang1991/luopan'},
-    {name:'qlik-oss/agentic-skills',stars:'20',desc:'Qlik 官方 Agentic Skills Hub：提供 Qlik Cloud AI readiness / MCP 优化 Skill、官方与社区插件分层、npx skills add 与 Claude Code plugin 安装路径',url:'https://github.com/qlik-oss/agentic-skills'},
+    {name:'qlik-oss/agentic-skills',stars:'20',desc:'Qlik 官方数据与分析技能中心：提供 Qlik Cloud AI 就绪度评估 / MCP 优化 Skill、官方与社区插件分层、npx skills add 与 Claude Code 插件安装路径',url:'https://github.com/qlik-oss/agentic-skills'},
     {name:'niubiskill',stars:'44',desc:'中文变现决策 Skill：打断无收入验证的瞎忙，找到离真实收钱最近的一步，二选一（引流 / 成交），停掉一件分散精力的事并给出 7 天证据测试，支持 npx skills add nathanskill/niubiskill 安装；不承诺收益，涉及受监管活动时需先核验权限',url:'https://github.com/nathanskill/niubiskill'},
     {name:'ai-trader-team',stars:'3',desc:'投资研究工作流框架：/screen、/trade-team 等 5 个 SKILL.md 驱动趋势 / 宏观 / 风险 / 资金面 4 个视角子 Agent 并行分析，分歧时明确标注 Gray Zone 而不强行折中，仓位与相关系数等计算交给 tools/trading_rigor.py 而非 LLM 心算；MIT 许可，行情取自 yfinance，仓库声明仅供教育研究、不构成投资建议，决策前请自行核实数据与风险',url:'https://github.com/TLSRUF/ai-trader-team'},
     {name:'effective-requirements-analysis-skill',stars:'3',desc:'B 端需求分析 Skill：先向业务方提问澄清（需求 = 预期 − 现状），收到答复前只允许产出《需求澄清问题清单》与《访谈记录与假设登记册》，之后才生成价值 / 功能 / 数据 / 非功能四条主线的可追溯需求文档；阶段闸门由随附 check_artifacts.py 脚本强制执行，下游每条需求都带 A-xx（已确认事实）或 S-xx（分析方假设）编号；MIT 许可，脚本仅依赖 Python 标准库，可用 npx skills add yangdavip/effective-requirements-analysis-skill 安装',url:'https://github.com/yangdavip/effective-requirements-analysis-skill'},

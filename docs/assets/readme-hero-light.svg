@@ -79,9 +79,9 @@
 
   <!-- Left column -->
   <g transform="translate(52, 32)">
-    <rect x="0" y="0" width="296" height="26" rx="13" fill="#ede9fe" stroke="#c4b5fd"/>
-    <circle class="pulse-dot" cx="16" cy="13" r="4.2" fill="#059669"/>
-    <text x="29" y="17.2" class="mono" font-size="11.2" font-weight="700" fill="#4c1d95" letter-spacing="0.4">MIT OPEN SOURCE · CURATED IN ZH</text>
+    <rect x="0" y="0" width="224" height="26" rx="13" fill="#ede9fe" stroke="#c4b5fd"/>
+    <circle class="pulse-dot" cx="15" cy="13" r="4" fill="#059669"/>
+    <text x="27" y="17.2" class="sans" font-size="11.5" font-weight="700" fill="#4c1d95" letter-spacing="0.3">MIT 开源 · 专为中文开发者精选</text>
 
     <text x="0" y="74" class="sans" font-size="37" font-weight="800" fill="#0f172a" letter-spacing="-0.5">Claude Code Skills</text>
     <text x="0" y="116" class="sans" font-size="31" font-weight="800" fill="#6d28d9">中文精选集 &amp; 原创技能库</text>
@@ -113,7 +113,7 @@
     <circle cx="20" cy="17" r="4.6" fill="#f87171"/>
     <circle cx="35" cy="17" r="4.6" fill="#fbbf24"/>
     <circle cx="50" cy="17" r="4.6" fill="#34d399"/>
-    <text x="250" y="21" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">claude-code · 30s quickstart</text>
+    <text x="250" y="21" text-anchor="middle" class="sans" font-size="11.2" font-weight="500" fill="#94a3b8">Claude Code · 30 秒快速上手</text>
 
     <text x="20" y="64" class="mono" font-size="11.5" fill="#94a3b8"># 一键安装本仓全部原创中文技能（按场景自动触发）</text>
     <text x="20" y="88" class="mono" font-size="12.5" fill="#38bdf8">&gt;</text>

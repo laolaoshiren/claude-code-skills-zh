@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 28" width="166" height="28" role="img" aria-label="前往官网按子场景筛选">
+  <defs>
+    <linearGradient id="pillBgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="pillStrokeLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="164.5" height="26.5" rx="13.25" fill="url(#pillBgLight)" stroke="url(#pillStrokeLight)" stroke-width="1.1"/>
+  <g transform="translate(13, 7.5)" fill="none" stroke="#6d28d9" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="5.5" cy="5.5" r="4.3"/>
+    <line x1="8.8" y1="8.8" x2="12" y2="12"/>
+  </g>
+  <text x="32" y="18.2" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Segoe UI, sans-serif" font-size="12.2" font-weight="600" fill="#4c1d95">官网按子场景筛选</text>
+  <path d="M144 17.5 L151 10.5 M146.2 10.5 H151 V15.3" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
