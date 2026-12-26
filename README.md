@@ -391,6 +391,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 **页内速跳：** [🎯 10 秒抄作业](#recipes) · [⚡ 30 秒安装](#quick-start) · [🎁 原创技能 (24)](#original-skills) · [📖 顶流中文指南](#guides) · [📌 定位与对比](#compare) · [✍️ 写自己的 Skill](#how-to-create) · [❓ FAQ](#faq) · [🤝 贡献与推荐](#contributing)
 
 ---
+- **[neougc/agent-skills](https://github.com/neougc/agent-skills)** — 多模型 AI UGC 短视频广告 Skill 套件（`clone-video-ad` 逐镜头复刻、`price-check` 15 模型实时报价、`ad-formula-finder` 钩子模板），配套远程 MCP（`https://neougc.com/mcp`）。
 
 ## ⭐ 精选第三方技能
 
