@@ -1039,6 +1039,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [SkillsEco](https://github.com/Greatbeing/SkillsEco) 🇨🇳 | 🇨🇳 跨宿主 Agent 技能种群治理与七维体检 Python CLI / Skill（MIT 许可，含 `README.zh-CN.md`、`skills/skillseco/SKILL.md` 与完整单测）：只读扫描 Claude Code / Codex / Cursor 等本地技能目录，做健康评分、重复与抢触发审计、上下文预算选型及审批门提案，适合装了数十上百个中英文混合技能的中文开发者持续治理；通过 `pip install skillseco` 本地离线运行，只读扫描不改技能文件，提案须经审批落地（2⭐）|
 | [agentskills/agentskills](https://github.com/agentskills/agentskills) | Agent Skills 开放格式官方规范与文档仓（Apache-2.0，含完整协议说明与 `skills-ref` 参考校验工具）：定义跨客户端通用的 `SKILL.md` 目录结构、元数据约定与互操作规范；英文文档，适合打算自研高质量中文 Skill 或做跨 Agent 平台适配的开发者作为一手标准查阅（28.4K⭐）|
 | [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) | 上下文工程与多 Agent 架构技能集（MIT，含 `.claude-plugin/` 与 24 个 `skills/`）：覆盖上下文压缩、上下文退化诊断、文件系统上下文、BDI 状态、运行框架（Harness）工程与端到端评测，支持 Claude Code / Codex / Cursor；英文文档，适合搭建长会话或多代理生产系统的中文工程师系统排查 Agent 失忆与跑偏问题（18.6K⭐）|
+| [swarm-it](https://github.com/B1lli/swarm-it) 🇨🇳 | 🇨🇳 多 Agent 并行调度与额度节奏控制 Skill / CLI（MIT 许可，纯 Python 3.9+ 标准库零第三方依赖，附完整简体中文 `README.zh-CN.md`、`skills/swarm-it/SKILL.md` 及 0-Token 离线仿真评测）：支持 Claude Code / Codex CLI / Gemini CLI 与自定义池并行编排，提供极速交付（`speed`）与防额度过期收割（`quota`）双模式、本机 CPU/内存/磁盘 2D 护栏、写范围冲突锁与 30m/50m 缓存保活巡检；本地 CLI 输出调度计划与只读检查，不内置云端代理，也不自动触发额度重置（0⭐）|
 
 <p align="right"><a href="#quick-nav">⬆️ 返回分类导航</a> &nbsp;·&nbsp; <a href="https://claude-skills.bt199.com/c/agent/" target="_blank" rel="noopener noreferrer">🌐 在官网交互筛选 ↗</a></p>
 
