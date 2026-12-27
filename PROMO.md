@@ -9,13 +9,13 @@
 
 **正文：**
 做了个 Claude Code Skills 的中文资源站，不只是 awesome 列表，还包含可直接安装的原创中文技能：
+- 中文极简省 Token 模式（`zh-concise-mode`，三档砍废话但严锁代码/命令/报错原文）
+- 防过度工程与最小改动纪律（`zh-anti-overengineering`，先亮假设、拒绝假想抽象、守住最小 Diff）
 - 英文 Skill 汉化与安全/Windows 预检器（`skill-translator`）
 - 八阶段中文 AI 视频流水线（`ai-video-producer`）
-- 中文代码审查专家（`zh-code-reviewer`，基于 git diff 分级报告）
+- 中文代码审查专家（`zh-code-reviewer`，基于 git diff 分级只读报告）
 - 中文 README / 技术文档生成器（`zh-readme` / `zh-docgen`）
-- 安全审计与依赖体检（`security-audit` / `dep-auditor`）
-- API 测试生成器与重构顾问（`api-tester` / `refactor-advisor`）
-- Skill 收录核验器（`skill-curator`）
+- 安全审计、API 契约测试、重构顾问与目录地图（`security-audit` / `api-tester` / `refactor-advisor` / `ds-mapper`）
 ...
 
 还整理了 495+ 第三方精选资源，按场景分类，并提供项目入口、Windows/macOS/Linux 安装指引和跨工具路径速查，已同步到可搜索官网。
@@ -35,11 +35,12 @@
 最近 Claude Code Skills 生态爆发式增长，但中文资料很少，直接装英文高星 Skill 又经常遇到触发不稳、输出全英文或 Windows 终端命令报错的问题。我整理了一份中文精选集，还写了 24 个实用的原创技能：
 
 🔥 最值得先装的几个：
-1. `skill-translator` — 把任意英文 `SKILL.md` / `AGENTS.md` 无损转为中文触发版，顺带做安全与 Windows 兼容性预检
-2. `ai-video-producer` — 八阶段 AI 视频流水线，内置中文口播语速、字幕断句与防抽卡成本门禁
-3. `zh-code-reviewer` — 基于 `git diff` 输出「阻塞缺陷 / 重要改进 / 可选建议」中文只读审查报告
-4. `security-audit` / `api-tester` — 安全隐患排查与按真实契约生成并验证 API 测试
-5. `refactor-advisor` / `perf-profiler` — 识别代码坏味道、用可复现基线定位性能瓶颈
+1. `zh-concise-mode` — 中文三档省 Token / 反废话模式，压缩寒暄与铺垫，严格锁定代码块、命令、报错原文与安全警告不被删改
+2. `zh-anti-overengineering` — 防过度工程与最小改动编码纪律：动手前先亮假设、拒绝假想抽象、守住最小 Diff 并闭环验证
+3. `skill-translator` — 把任意英文 `SKILL.md` / `AGENTS.md` 无损转为中文触发版，顺带做安全与 Windows 兼容性预检
+4. `zh-code-reviewer` — 基于 `git diff` 输出「阻塞缺陷 / 重要改进 / 可选建议」中文只读审查报告
+5. `ai-video-producer` — 八阶段 AI 视频流水线，内置中文口播语速、字幕断句与防抽卡成本门禁
+6. `security-audit` / `api-tester` / `perf-profiler` — 源码安全排查、按真实契约生成 API 测试与基于基线的性能分析
 
 GitHub 地址：https://github.com/laolaoshiren/claude-code-skills-zh
 在线搜索官网：https://claude-skills.bt199.com
@@ -69,7 +70,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 ✅ 24 个原创可安装技能
 ✅ 按场景分类，中文说明，官网支持实时搜索
 
-英文 Skill 汉化体检（skill-translator）| AI 视频流水线（ai-video-producer）| 中文代码审查 | API 测试 | 性能分析...
+中文极简省 Token（zh-concise-mode）| 防过度工程纪律（zh-anti-overengineering）| 英文 Skill 汉化体检（skill-translator）| 中文代码审查 | AI 视频流水线...
 
 🔗 github.com/laolaoshiren/claude-code-skills-zh
 🌐 claude-skills.bt199.com
@@ -85,9 +86,10 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 github.com/laolaoshiren/claude-code-skills-zh
 
 不只列出了 495+ 优质资源，还带了 24 个原创技能可以直接装：
+- `zh-concise-mode`：中文三档省 Token / 反废话输出模式，砍废话但不删命令与报错原文
+- `zh-anti-overengineering`：动手前亮假设、拒绝过度抽象、守住最小 Diff 边界
 - `skill-translator`：把海外高星英文 Skill 无损转为中文触发 + 安全/Windows 体检版
-- `ai-video-producer`：面向中文口播与抖音/B 站/小红书的八阶段 AI 视频流水线
-- `zh-code-reviewer`、`api-tester`、`zh-readme`、`perf-profiler` 等日常高频研发技能
+- `zh-code-reviewer`、`ai-video-producer`、`api-tester`、`zh-readme`、`perf-profiler` 等高频研发与创作技能
 
 除了插件一键安装，也给了 Windows PowerShell 命令和 Codex / Cursor / Gemini CLI 路径速查表，上手门槛低。
 
@@ -98,7 +100,7 @@ github.com/laolaoshiren/claude-code-skills-zh
 分享个资源，做了个 Claude Code Skills 的中文精选集 📋
 
 不只列了 495+ 好用的资源，还带了 24 个原创技能可以直接装：
-英文 Skill 汉化体检（skill-translator）、AI 视频流水线（ai-video-producer）、中文代码审查、API 测试、Git 自动化...
+中文省 Token（zh-concise-mode）、防 AI 瞎改（zh-anti-overengineering）、英文 Skill 汉化体检（skill-translator）、中文代码审查、AI 视频流水线...
 
 一键安装 👇
 /plugin marketplace add laolaoshiren/claude-code-skills-zh
