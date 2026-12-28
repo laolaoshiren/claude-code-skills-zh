@@ -9,9 +9,9 @@
 - 维护者：laolaoshiren
 - 许可：MIT（收录的第三方技能遵循各自原仓库许可）
 - 分类：热门与高潜、平台运营 / 自媒体、开发效率、内容创作、学术科研、AI Agent、金融 / 商业、中文专属（官网与 README 均完整独立呈现 8 大分类并支持跨分类实时搜索）
-- 适合人群：使用 Claude Code、Google Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex、Gemini CLI 与 Hermes Agent 的中文开发者与团队
+- 适合人群：使用 Claude Code、Google Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae / Trae CN、Qoder / Qoder CN、Kiro、GitHub Copilot、Codex、Gemini CLI 与 CodeBuddy 等 AI Harness 的中文开发者与团队
 - 推荐安装方式（Claude Code 2.1+）：`/plugin marketplace add laolaoshiren/claude-code-skills-zh` 后运行 `/plugin install zh-skills@claude-code-skills-zh`
-- 按需单技能与跨工具安装：运行 `npx skills add laolaoshiren/claude-code-skills-zh --skill <技能名>`，或复制技能目录至 `~/.claude/skills/`（Windows PowerShell 为 `$HOME\.claude\skills\`）、`.agents/skills/`（Antigravity 反重力 / Codex / OpenClaw / OpenCode 通用）、`~/.gemini/config/skills/`（Antigravity 反重力全局）、`~/.cursor/skills/`（Grok Build 原 Cursor）、`~/.openclaw/skills/`、`~/.config/opencode/skills/`、`~/.codex/skills/`、`~/.gemini/skills/`
+- 按需单技能与跨 AI Harness 安装：运行 `npx skills add laolaoshiren/claude-code-skills-zh --skill <技能名>`（支持 78 款客户端），或复制技能目录至 `~/.claude/skills/`（Windows PowerShell 为 `$HOME\.claude\skills\`）、`.agents/skills/`（Antigravity 反重力 / Codex / OpenClaw / OpenCode / Qoder / Copilot 通用）、`~/.gemini/config/skills/`（Antigravity 反重力全局）、`~/.cursor/skills/`（Grok Build 原 Cursor）、`~/.openclaw/skills/`、`~/.config/opencode/skills/`、`~/.hermes/skills/`（Hermes Agent）、`.trae/skills/`（Trae / Trae CN）、`.qoder/skills/`（Qoder）、`~/.kiro/skills/`（Kiro）、`.github/skills/`（GitHub Copilot）、`~/.codex/skills/`、`~/.gemini/skills/`
 
 精选数量与原创数量由 `scripts/sync_readme_to_site.py` 自动与 README / 官网同步，实时 Star 数与最近更新日期以 README 顶部动态徽章及官网统计栏为准。
 

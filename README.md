@@ -111,7 +111,7 @@
 ### 按需只装单个技能（不占用多余上下文）
 
 ```bash
-# 通用 Skills CLI（兼容 Claude Code / Antigravity 反重力 / Grok Build(原 Cursor) / OpenClaw / OpenCode / Codex 等）
+# 通用 Skills CLI（兼容 Claude Code / Antigravity 反重力 / Grok Build(原 Cursor) / OpenClaw / OpenCode / Hermes / Trae / Qoder / Kiro 等 78 款 AI Harness）
 npx skills add laolaoshiren/claude-code-skills-zh --skill zh-concise-mode
 npx skills add laolaoshiren/claude-code-skills-zh --skill zh-anti-overengineering
 npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
@@ -140,19 +140,24 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 </details>
 
 <details>
-<summary><strong>🧭 跨工具目录路径速查（Claude Code / Antigravity 反重力 / Grok Build(原 Cursor) / OpenClaw / OpenCode / Codex / Gemini CLI）</strong></summary>
+<summary><strong>🧭 热门 AI Harness 目录路径速查（Claude Code / Antigravity 反重力 / Grok Build(原 Cursor) / OpenClaw / OpenCode / Hermes / Trae / Qoder / Kiro / Copilot / Codex / Gemini CLI）</strong></summary>
 
-| 工具 | 全局技能目录 | 项目级目录 | 安装说明 |
+| AI Harness / 编程工具 | 全局技能目录 | 项目级目录 | 安装说明 |
 |---|---|---|---|
 | **Claude Code** | `~/.claude/skills/<skill>/` | `.claude/skills/<skill>/` | 推荐 `/plugin marketplace add`，或复制含 `SKILL.md` 的目录 |
 | **Google Antigravity（反重力）** | `~/.gemini/config/skills/<skill>/` | `.agents/skills/<skill>/` | 原生发现 `SKILL.md` 按需加载，支持 Antigravity App 与 `agy` CLI |
 | **Grok Build（原 Cursor）** | `~/.cursor/skills/<skill>/` | `.cursor/skills/<skill>/` | Cursor 于 2026-11 更名为 Grok Build，原生兼容标准 `SKILL.md` 与 `npx skills add` |
 | **OpenClaw** | `~/.openclaw/skills/<skill>/` | `~/.agents/skills/<skill>/` 或 `skills/<skill>/` | 兼容开放 `SKILL.md` 标准，可配合 ClawHub 统一管理 |
-| **OpenCode** | `~/.config/opencode/skills/<skill>/` | `.opencode/skills/<skill>/` 或 `.agents/skills/<skill>/` | 终端原生多模型代理，按 YAML frontmatter 自动触发加载 |
+| **OpenCode** | `~/.config/opencode/skills/<skill>/` | `.opencode/skills/<skill>/` 或 `.agents/skills/<skill>/` | 终端原生多模型编码 Harness，按 YAML frontmatter 自动触发加载 |
+| **Hermes Agent** | `~/.hermes/skills/<skill>/` | `.hermes/skills/<skill>/` | NousResearch 开源可成长 Agent Harness，原生支持 `SKILL.md` 技能目录 |
+| **Trae / Trae CN（字节）** | `~/.trae/skills/` · `~/.trae-cn/skills/` | `.trae/skills/<skill>/` | 字节 AI IDE 与 SOLO Harness，原生读取 `SKILL.md` |
+| **Qoder / Qoder CN（阿里）** | `~/.agents/skills/<skill>/` | `.qoder/skills/` 或 `.agents/skills/` | 阿里 Harness Engineering 旗舰代理，原生联动 Spec 与 Skill |
+| **Kiro（AWS）** | `~/.kiro/skills/<skill>/` | `.kiro/skills/<skill>/` | 规格驱动开发（Spec-Driven）IDE，原生支持 `SKILL.md` 导入 |
+| **GitHub Copilot** | `~/.copilot/skills/<skill>/` | `.github/skills/` 或 `.agents/skills/` | Copilot CLI 与 Coding Agent 自动发现仓库内技能 |
 | **OpenAI Codex** | `~/.codex/skills/<skill>/` | `.agents/skills/<skill>/` | 兼容标准 `SKILL.md`，也可用 `npx skills add` 跨端同步 |
 | **Gemini CLI** | `~/.gemini/skills/<skill>/` | `.gemini/skills/<skill>/` | 将技能目录复制到对应路径，按任务意图自动匹配 |
 
-> 注：Windows 下 `~` 对应 `$HOME`（即 `%USERPROFILE%`）；`.agents/skills/` 已成为多工具共享约定目录（Antigravity 反重力 / Codex / OpenClaw / OpenCode 均支持），不同客户端对自动触发和工具权限的细节支持有差异，建议先装 1 个技能验证触发效果。
+> 注：Windows 下 `~` 对应 `$HOME`（即 `%USERPROFILE%`）；`.agents/skills/` 已成为跨 Harness 通用约定目录（Antigravity 反重力 / Codex / OpenClaw / OpenCode / Qoder / Copilot 均支持），另可通过 [npx skills 命令生成器](https://claude-skills.bt199.com/p/vercel-skills/) 同步至 CodeBuddy、Qwen Code、Kimi Code CLI、通义灵码等 78 款客户端。
 
 </details>
 
@@ -1131,11 +1136,11 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 
 **claude-code-skills-zh（Claude Code Skills 中文精选集）** 是面向中文开发者的 Claude Code Skills / Agents / Plugins 精选仓库：**495+** 个精选技能按场景分类（平台运营、开发效率、内容创作、学术科研、AI Agent、金融/商业、中文专属等），另含 **24 个**可直接安装的原创中文技能，复制即装，MIT 许可，持续更新。
 
-**English:** claude-code-skills-zh is a curated GitHub repository of 495+ Claude Code Skills, Agents and Plugins for Chinese-speaking developers, organized by scenario with Chinese documentation, plus 24 original install-ready skills (skill-translator, zh-concise-mode, zh-anti-overengineering, zh-code-reviewer, zh-readme, api-tester, and more). Compatible with Claude Code, Google Antigravity, Grok Build (formerly Cursor), OpenClaw, OpenCode, Codex, and Gemini CLI. MIT licensed, updated continuously.
+**English:** claude-code-skills-zh is a curated GitHub repository of 495+ Claude Code Skills, Agents and Plugins for Chinese-speaking developers, organized by scenario with Chinese documentation, plus 24 original install-ready skills (skill-translator, zh-concise-mode, zh-anti-overengineering, zh-code-reviewer, zh-readme, api-tester, and more). Compatible with top AI Harnesses and coding agents including Claude Code, Google Antigravity, Grok Build (formerly Cursor), OpenClaw, OpenCode, Hermes Agent, Trae, Qoder, Kiro, GitHub Copilot, Codex, and Gemini CLI. MIT licensed, updated continuously.
 
 - 仓库：https://github.com/laolaoshiren/claude-code-skills-zh
 - 官网：https://claude-skills.bt199.com
-- 适合：使用 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex、Gemini CLI 与 Hermes Agent 的中文开发者与团队
+- 适合：使用 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae / Trae CN、Qoder / Qoder CN、Kiro、GitHub Copilot、Codex 与 Gemini CLI 等 AI Harness 的中文开发者与团队
 
 ## 📊 同类仓库对比
 
@@ -1222,8 +1227,8 @@ A：优先这 6 个原创技能：[中文极简省 Token（zh-concise-mode）](s
 **Q：这些技能免费吗？**
 A：本仓库为 MIT 许可，免费使用；收录的第三方技能各自遵循原仓库许可，商用前请查看对应仓库的 LICENSE。
 
-**Q：不用 Claude Code，用 Antigravity（反重力）/ Grok Build（原 Cursor）/ OpenClaw / OpenCode / Codex / Gemini CLI 能用吗？**
-A：可以。Skills 本质是开放的 `SKILL.md` 指令模块，本仓库 [⚡ 30 秒快速安装](#quick-start) 提供了 7 款主流工具（含 Google Antigravity 反重力、Grok Build 原 Cursor、OpenClaw、OpenCode、Codex、Gemini CLI）的目录路径速查表，也可通过 `npx skills add` 一键跨端安装；不同客户端对自动触发与工具权限的细节支持不同，迁移时以目标工具当前版本说明为准。
+**Q：不用 Claude Code，用 Antigravity（反重力）/ Grok Build（原 Cursor）/ OpenClaw / OpenCode / Hermes Agent / Trae / Qoder / Kiro / GitHub Copilot 等 AI Harness 能用吗？**
+A：可以。Skills 本质是开放的 `SKILL.md` 指令模块，本仓库 [⚡ 30 秒快速安装](#quick-start) 提供了 12 款主流 AI Harness 与编程工具的目录路径速查表，也可通过 `npx skills add` 一键同步到 78 款客户端（含 CodeBuddy、Qwen Code、Kimi Code CLI）；不同客户端对自动触发与工具权限的细节支持不同，迁移时以目标工具当前版本说明为准。
 
 **Q：多久更新一次？**
 A：持续更新。顶部 `updated` 徽章标注最近更新日期，Star 与技能数量由自动维护任务定期同步。

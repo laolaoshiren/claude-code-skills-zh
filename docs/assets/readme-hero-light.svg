@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="1200" height="268" role="img" aria-labelledby="heroLightTitle heroLightDesc">
   <title id="heroLightTitle">Claude Code Skills 中文精选集</title>
-  <desc id="heroLightDesc">面向中文开发者的 Claude Code / Google Antigravity（反重力）/ Grok Build（原 Cursor）/ OpenClaw / OpenCode / Codex / Gemini CLI Skills 资源站与原创中文技能库，支持 30 秒一键插件安装与官网跨分类实时搜索。</desc>
+  <desc id="heroLightDesc">面向中文开发者的 AI Harness Skills 资源站，兼容 Claude Code / Google Antigravity（反重力）/ Grok Build（原 Cursor）/ OpenClaw / OpenCode / Hermes Agent / Trae / Qoder / Kiro / GitHub Copilot / Codex / Gemini CLI，支持 30 秒一键安装与官网跨分类实时搜索。</desc>
   <defs>
     <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
@@ -89,26 +89,44 @@
     <text x="0" y="150" class="sans" font-size="15.5" font-weight="600" fill="#475569">按场景 10 秒抄作业 · 人工核验真资产 · 拒绝广告壳子</text>
 
     <g transform="translate(0, 166)">
-      <rect x="0" y="0" width="96" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="48" y="15.8" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0f172a">Claude Code</text>
+      <rect x="0" y="0" width="92" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="46" y="15.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="700" fill="#0f172a">Claude Code</text>
 
-      <rect x="104" y="0" width="144" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="176" y="15.8" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0f172a">Antigravity 反重力</text>
+      <rect x="99" y="0" width="136" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="167" y="15.8" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0f172a">Antigravity 反重力</text>
 
-      <rect x="256" y="0" width="166" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="339" y="15.8" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#334155">Grok Build (原Cursor)</text>
+      <rect x="242" y="0" width="158" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="321" y="15.8" text-anchor="middle" class="sans" font-size="10.8" font-weight="600" fill="#334155">Grok Build (原Cursor)</text>
 
-      <rect x="0" y="31" width="82" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="41" y="46.8" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#334155">OpenClaw</text>
+      <rect x="407" y="0" width="98" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="456" y="15.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Hermes Agent</text>
 
-      <rect x="90" y="31" width="82" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="131" y="46.8" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#334155">OpenCode</text>
+      <rect x="512" y="0" width="46" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="535" y="15.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Kiro</text>
 
-      <rect x="180" y="31" width="66" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="213" y="46.8" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#334155">Codex</text>
+      <rect x="0" y="31" width="76" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="38" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">OpenClaw</text>
 
-      <rect x="254" y="31" width="90" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-      <text x="299" y="46.8" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#334155">Gemini CLI</text>
+      <rect x="83" y="31" width="76" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="121" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">OpenCode</text>
+
+      <rect x="166" y="31" width="58" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="195" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Codex</text>
+
+      <rect x="231" y="31" width="84" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="273" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Gemini CLI</text>
+
+      <rect x="322" y="31" width="48" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="346" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Trae</text>
+
+      <rect x="377" y="31" width="56" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="405" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Qoder</text>
+
+      <rect x="440" y="31" width="66" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="473" y="46.8" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#334155">Copilot</text>
+
+      <rect x="513" y="31" width="45" height="24" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="535.5" y="46.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#64748b">+66</text>
     </g>
   </g>
 
