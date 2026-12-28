@@ -179,6 +179,21 @@ def test_update_html_badges_refreshes_update_date() -> None:
     assert f"🔄 更新于 {today}" in updated
     assert "2026-06-23" not in updated
 
+    clean_html = """<span class="badge green">339+ 精选技能</span>
+<span class="badge purple">19 个原创技能</span>
+<span class="badge orange">425 Stars</span>
+<span class="badge orange">更新于 2026-06-23</span>"""
+    clean_updated = sync_readme_to_site.update_html_badges(
+        clean_html,
+        total_skills=349,
+        total_original=19,
+        repo_stars=513,
+    )
+    assert '<span class="badge green">349+ 精选技能</span>' in clean_updated
+    assert '<span class="badge purple">19 个原创技能</span>' in clean_updated
+    assert '<span class="badge orange">513 Stars</span>' in clean_updated
+    assert f'<span class="badge orange">更新于 {today}</span>' in clean_updated
+
 
 def test_update_html_stats_refreshes_original_count() -> None:
     html = """<h3>339+</h3><p>精选技能</p>
@@ -667,7 +682,7 @@ def test_checked_in_site_renders_skill_data_with_safe_dom_apis() -> None:
     assert "ghLink.rel = 'noopener noreferrer'" in render_block
     assert "container.replaceChildren(fragment)" in render_block
     assert (
-        '<a class="original-detail-link" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">📖 详解页</a>'
+        '<a class="original-detail-link" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">'
         in html
     )
 
@@ -1087,7 +1102,7 @@ def test_original_skill_sets_and_promo_counts_are_consistent() -> None:
 
     html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     original_html = html.split('<section class="original-skills" id="original">', 1)[1]
-    original_html = original_html.split("<!-- Curated Skills -->", 1)[0]
+    original_html = original_html.split("</section>", 1)[0]
     html_names = set(re.findall(r"<h3>([a-z0-9-]+)</h3>", original_html))
 
     promo = (REPO_ROOT / "PROMO.md").read_text(encoding="utf-8")

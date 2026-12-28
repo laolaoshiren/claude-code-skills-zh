@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="1" x2="16" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1F24"/>
+      <stop offset="100%" stop-color="#0E0F12"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="8" y1="9" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#D4D4D8"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+    </linearGradient>
+    <linearGradient id="metal2" x1="14" y1="17" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#8A8A93"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#bg)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <path d="M8.5 9.8H12.2L16.5 16L12.2 22.2H8.5L12.8 16L8.5 9.8Z" fill="url(#metal)"/>
+  <path d="M13.8 9.8H20.8L24.5 15.1H17.5L13.8 9.8Z" fill="url(#metal)"/>
+  <path d="M17.5 16.9H24.5L20.8 22.2H13.8L17.5 16.9Z" fill="url(#metal2)"/>
+</svg>

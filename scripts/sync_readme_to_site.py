@@ -1227,7 +1227,7 @@ def validate_public_dates(readme: str, html: str, sitemap: str) -> str:
         ),
         "HTML Hero 更新 badge": _extract_unique_date(
             html,
-            r'<span class="badge orange">🔄 更新于 (\d{4}-\d{2}-\d{2})</span>',
+            r'<span class="badge orange">(?:🔄\s*)?更新于 (\d{4}-\d{2}-\d{2})</span>',
             "HTML Hero 更新 badge",
         ),
         "sitemap 首页 lastmod": _extract_unique_date(
@@ -1259,24 +1259,24 @@ def update_html_badges(
     today = _resolve_public_date(project_date).isoformat() if update_date else None
     replacements = [
         (
-            r'(<span class="badge green">)✅ \d+\+ 精选技能(</span>)',
-            lambda match: f"{match.group(1)}✅ {total_skills}+ 精选技能{match.group(2)}",
+            r'(<span class="badge green">(?:✅\s*)?)\d+\+ 精选技能(</span>)',
+            lambda match: f"{match.group(1)}{total_skills}+ 精选技能{match.group(2)}",
             "HTML Hero 精选技能 badge",
         ),
         (
-            r'(<span class="badge purple">)🎁 \d+ 个原创技能(</span>)',
-            lambda match: f"{match.group(1)}🎁 {total_original} 个原创技能{match.group(2)}",
+            r'(<span class="badge purple">(?:🎁\s*)?)\d+ 个原创技能(</span>)',
+            lambda match: f"{match.group(1)}{total_original} 个原创技能{match.group(2)}",
             "HTML Hero 原创技能 badge",
         ),
         (
-            r'(<span class="badge orange">)⭐ \d+ Stars(</span>)',
-            lambda match: f"{match.group(1)}⭐ {repo_stars} Stars{match.group(2)}",
+            r'(<span class="badge orange">(?:⭐\s*)?)\d+ Stars(</span>)',
+            lambda match: f"{match.group(1)}{repo_stars} Stars{match.group(2)}",
             "HTML Hero GitHub Stars badge",
         ),
         (
-            r'(<span class="badge orange">)🔄 更新于 \d{4}-\d{2}-\d{2}(</span>)',
+            r'(<span class="badge orange">(?:🔄\s*)?更新于 )\d{4}-\d{2}-\d{2}(</span>)',
             (
-                (lambda match: f"{match.group(1)}🔄 更新于 {today}{match.group(2)}")
+                (lambda match: f"{match.group(1)}{today}{match.group(2)}")
                 if update_date
                 else (lambda match: match.group(0))
             ),
