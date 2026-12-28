@@ -18,7 +18,7 @@
 - 安全审计、API 契约测试、重构顾问与目录地图（`security-audit` / `api-tester` / `refactor-advisor` / `ds-mapper`）
 ...
 
-还整理了 495+ 第三方精选资源，按场景分类，原生兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、GitHub Copilot、Codex 与 Gemini CLI 等热门 AI Harness，并提供 Windows/macOS/Linux 安装指引和跨工具路径速查，已同步到可搜索官网。
+还整理了 495+ 第三方精选资源，按场景分类，原生兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、GitHub Copilot、Codex 与 Gemini CLI 等热门 AI Harness，并提供 Windows/macOS/Linux 安装指引和跨工具路径速查，已同步到可搜索官网。
 
 链接：https://github.com/laolaoshiren/claude-code-skills-zh
 官网：https://claude-skills.bt199.com
@@ -75,7 +75,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 🔗 github.com/laolaoshiren/claude-code-skills-zh
 🌐 claude-skills.bt199.com
 
-#ClaudeCode #AIHarness #Antigravity #GrokBuild #OpenClaw #OpenCode #HermesAgent #Trae #Qoder #Kiro #开源
+#ClaudeCode #AIHarness #Antigravity #DeepSeekDSH #WorkBuddy #GrokBuild #OpenClaw #OpenCode #HermesAgent #Trae #Qoder #开源
 
 ---
 
@@ -91,7 +91,7 @@ github.com/laolaoshiren/claude-code-skills-zh
 - `skill-translator`：把海外高星英文 Skill 无损转为中文触发 + 安全/Windows 体检版
 - `zh-code-reviewer`、`ai-video-producer`、`api-tester`、`zh-readme`、`perf-profiler` 等高频研发与创作技能
 
-除了插件一键安装，也给了 Windows PowerShell 命令和 Antigravity（反重力）/ Grok Build（原 Cursor）/ OpenClaw / OpenCode / Hermes Agent / Trae / Qoder / Kiro / Copilot / Codex / Gemini CLI 路径速查表，上手门槛低。
+除了插件一键安装，也给了 Windows PowerShell 命令和 Antigravity（反重力）/ DeepSeek DSH / WorkBuddy / Grok Build（原 Cursor）/ OpenClaw / OpenCode / Hermes Agent / Trae / Qoder / Kiro / Copilot / Codex / Gemini CLI 路径速查表，上手门槛低。
 
 ---
 

@@ -49,9 +49,9 @@ def _public_sync_fixture() -> tuple[str, str, str, str, str, str]:
 A：本仓库按场景收录了 3+ 个 Skills / Agents / Plugins，并提供官网筛选。
 """
     skills_js = "const skillsData = {};"
-    html = f"""<meta name="description" content="面向中文开发者的 AI Agent / AI Harness Skills 中文精选集，收录 3+ 核验技能与 2 个原创中文技能，原生兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Codex、Gemini CLI、Trae、Qoder、Kiro 与 GitHub Copilot，复制即装。">
-<meta property="og:description" content="收录 3+ 精选技能与 2 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、Codex 与 Gemini CLI，复制即装。">
-<meta name="twitter:description" content="3+ 精选技能 + 2 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder 与 Kiro。">
+    html = f"""<meta name="description" content="面向中文开发者的 AI Agent / AI Harness Skills 中文精选集，收录 3+ 核验技能与 2 个原创中文技能，原生兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、Codex、Gemini CLI 与 GitHub Copilot，复制即装。">
+<meta property="og:description" content="收录 3+ 精选技能与 2 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder 与 Kiro，复制即装。">
+<meta name="twitter:description" content="3+ 精选技能 + 2 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode 与 Hermes Agent。">
 <script type="application/ld+json">{{"text": "按场景收录 3+ 个 Claude Code Skills / Agents / Plugins，并附带 2 个可直接安装的原创中文技能。"}}</script>
 <a class="nav-star">⭐ GitHub <span class="nav-star-count">9</span></a>
 <span class="badge green">✅ 3+ 精选技能</span>
@@ -149,6 +149,8 @@ def test_update_html_meta_refreshes_public_counts() -> None:
 
     assert "收录 345+ 核验技能与 19 个原创中文技能" in updated
     assert "Antigravity（反重力）" in updated
+    assert "DeepSeek Harness（DSH）" in updated
+    assert "WorkBuddy" in updated
     assert "Grok Build（原 Cursor）" in updated
     assert "Hermes Agent" in updated
     assert "Trae、Qoder、Kiro" in updated
