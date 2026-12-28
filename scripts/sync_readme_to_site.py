@@ -1298,11 +1298,11 @@ def update_html_meta(html: str, total_skills: int, total_original: int) -> str:
     """更新 HTML head 中面向搜索、社交分享和 JSON-LD FAQ 的描述文案"""
     replacements = {
         r'<meta name="description" content="[^"]*">':
-            f'<meta name="description" content="最实用的 Claude Code Skills / Agents / Plugins 中文精选集，收录 {total_skills}+ 高质量技能、Agent 和插件，{total_original} 个原创技能，适合 Claude Code、Codex、Gemini CLI、Cursor 用户复制即装。">',
+            f'<meta name="description" content="面向中文开发者的 AI Agent Skills 中文精选集，收录 {total_skills}+ 核验技能与 {total_original} 个原创中文技能，原生兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI，复制即装。">',
         r'<meta property="og:description" content="[^"]*">':
-            f'<meta property="og:description" content="收录 {total_skills}+ Claude Code Skills / Agents / Plugins，按场景分类，中文说明，复制即装，持续更新。">',
+            f'<meta property="og:description" content="收录 {total_skills}+ 精选技能与 {total_original} 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI，按场景检索、复制即装。">',
         r'<meta name="twitter:description" content="[^"]*">':
-            f'<meta name="twitter:description" content="{total_skills}+ 高质量 Claude Code 技能、Agent、插件中文精选，复制即装。">',
+            f'<meta name="twitter:description" content="{total_skills}+ 精选技能 + {total_original} 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI。">',
     }
 
     for pattern, replacement in replacements.items():

@@ -9,16 +9,16 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<title>Claude Code Skills 中文精选集 | 中文开发者最好的技能资源站</title>
-<meta name="description" content="最实用的 Claude Code Skills / Agents / Plugins 中文精选集，收录 495+ 高质量技能、Agent 和插件，24 个原创技能，适合 Claude Code、Codex、Gemini CLI、Cursor 用户复制即装。">
+<title>Claude Code Skills 中文精选集 | 兼容 Antigravity 反重力 / Grok Build(原Cursor) / OpenClaw / OpenCode / Codex</title>
+<meta name="description" content="面向中文开发者的 AI Agent Skills 中文精选集，收录 495+ 核验技能与 24 个原创中文技能，原生兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI，复制即装。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="msvalidate.01" content="75DE07337834CA7343C506ADBC0F109D" />
 <link rel="canonical" href="https://claude-skills.bt199.com/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claude Code Skills 中文精选集">
-<meta property="og:title" content="Claude Code Skills 中文精选集 | 中文开发者最好的技能资源站">
-<meta property="og:description" content="收录 495+ Claude Code Skills / Agents / Plugins，按场景分类，中文说明，复制即装，持续更新。">
+<meta property="og:title" content="Claude Code Skills 中文精选集 | 兼容 Antigravity 反重力 / Grok Build(原Cursor) / OpenClaw / OpenCode">
+<meta property="og:description" content="收录 495+ 精选技能与 24 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI，按场景检索、复制即装。">
 <meta property="og:url" content="https://claude-skills.bt199.com/">
 <meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -27,15 +27,17 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Code Skills 中文精选集">
-<meta name="twitter:description" content="495+ 高质量 Claude Code 技能、Agent、插件中文精选，复制即装。">
+<meta name="twitter:description" content="495+ 精选技能 + 24 个原创中文技能，兼容 Claude Code、Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI。">
 <meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Claude Code Skills 中文精选集",
+  "alternateName": ["Antigravity 反重力 Skills 中文精选", "Grok Build (原 Cursor) Skills", "OpenClaw Skills 中文站"],
   "url": "https://claude-skills.bt199.com/",
-  "description": "面向中文开发者的 Claude Code Skills / Agents / Plugins 精选资源站。",
+  "description": "面向中文开发者的 AI Agent Skills 精选资源站，原生兼容 Claude Code、Google Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw、OpenCode、Codex 与 Gemini CLI。",
+  "keywords": "Claude Code Skills, Antigravity Skills, 反重力 App Skills, Grok Build, Cursor Skills, OpenClaw Skills, OpenCode Skills, Codex Skills, Gemini CLI, SKILL.md",
   "inLanguage": "zh-CN",
   "publisher": {
     "@type": "Organization",
@@ -71,6 +73,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "推荐使用 Claude Code 2.1+ 内置插件命令一键安装原创技能包：先执行 /plugin marketplace add laolaoshiren/claude-code-skills-zh，再执行 /plugin install zh-skills@claude-code-skills-zh。也可将任意技能目录复制到 ~/.claude/skills/（全局，Windows PowerShell 为 $HOME\\.claude\\skills\\）或项目内 .claude/skills/（项目级），Claude Code 会在任务匹配时自动加载。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "不用 Claude Code，用 Antigravity（反重力）、Grok Build（原 Cursor）、OpenClaw 或 OpenCode 能用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。本仓库与收录技能均基于开放的 SKILL.md 标准，可直接用于 Google Antigravity（反重力 App，目录 .agents/skills/ 或 ~/.gemini/config/skills/）、Grok Build（原 Cursor，目录 ~/.cursor/skills/）、OpenClaw（~/.openclaw/skills/）、OpenCode（.opencode/skills/）、OpenAI Codex 与 Gemini CLI，也支持 npx skills add 跨端按需安装。"
       }
     },
     {
@@ -585,6 +595,78 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.hero-compat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+}
+
+.hero-compat-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  margin-right: 2px;
+}
+
+.hero-compat-item {
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.hero-compat-dot {
+  color: var(--border-hover);
+  user-select: none;
+}
+
+.compat-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.compat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.compat-table th,
+.compat-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compat-table th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  background: var(--bg-subtle);
+  white-space: nowrap;
+}
+
+.compat-table td {
+  color: var(--fg-muted);
+}
+
+.compat-table td:first-child {
+  font-weight: 550;
+  color: var(--fg);
+  white-space: nowrap;
 }
 
 .btn {
@@ -2530,7 +2612,7 @@ dialog.cmd-dialog::backdrop {
         </div>
 
         <h1>中文开发者的 Claude Code 技能库</h1>
-        <p class="hero-sub">逐条人工核验开源资产、中文场景价值与安全边界。覆盖研发、运营、科研与金融工作流，兼容 Claude Code、Codex、Gemini CLI 与 Cursor。</p>
+        <p class="hero-sub">逐条人工核验开源资产、中文场景价值与安全边界。覆盖研发、运营、科研与金融工作流，开放 <code>SKILL.md</code> 标准跨客户端即装即用。</p>
 
         <div class="hero-actions">
           <a href="#skills" class="btn btn-primary">浏览精选目录</a>
@@ -2566,6 +2648,23 @@ dialog.cmd-dialog::backdrop {
           <a href="#install">macOS / Windows / 国内镜像<svg class="ic ic-xs" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
         </div>
       </div>
+    </div>
+
+    <div class="hero-compat" aria-label="原生兼容的 AI 编程与 Agent 工具">
+      <span class="hero-compat-label">原生兼容 SKILL.md</span>
+      <span class="hero-compat-item">Claude Code</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">Google Antigravity（反重力）</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">Grok Build（原 Cursor）</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">OpenClaw</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">OpenCode</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">Codex</span>
+      <span class="hero-compat-dot" aria-hidden="true">·</span>
+      <span class="hero-compat-item">Gemini CLI</span>
     </div>
   </div>
 </section>
@@ -3449,6 +3548,7 @@ dialog.cmd-dialog::backdrop {
           <button type="button" class="install-tab" data-install-pane="pane-unix" role="tab" aria-selected="false">macOS / Linux</button>
           <button type="button" class="install-tab" data-install-pane="pane-win" role="tab" aria-selected="false">Windows PowerShell</button>
           <button type="button" class="install-tab" data-install-pane="pane-single" role="tab" aria-selected="false">按需单装 &amp; ZIP</button>
+          <button type="button" class="install-tab" data-install-pane="pane-clients" role="tab" aria-selected="false">反重力 / Grok Build / OpenClaw</button>
         </div>
         <button type="button" id="installCopyActiveBtn" class="copy-btn">
           <svg class="ic ic-xs" aria-hidden="true"><use href="#ic-copy"/></svg>
@@ -3517,6 +3617,59 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
             <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg>
             <span>下载 ZIP（国内镜像）</span>
           </a>
+        </div>
+      </div>
+
+      <div class="install-pane" id="pane-clients" role="tabpanel" hidden>
+        <div class="install-pane-head">
+          <p class="install-note">所有技能均遵循开放 <code>SKILL.md</code> 标准，可用 <code>npx skills</code> 跨端单装，或直接复制到对应客户端技能目录：</p>
+        </div>
+        <div class="install-code-wrap">
+          <pre class="install-code">npx skills add laolaoshiren/claude-code-skills-zh --skill zh-concise-mode</pre>
+        </div>
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th>AI 编程 / Agent 工具</th>
+                <th>全局技能目录</th>
+                <th>项目级目录</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google Antigravity（反重力）</td>
+                <td><code>~/.gemini/config/skills/</code></td>
+                <td><code>.agents/skills/</code></td>
+                <td>反重力 App 与 <code>agy</code> CLI 原生发现并按需渐进加载</td>
+              </tr>
+              <tr>
+                <td>Grok Build（原 Cursor）</td>
+                <td><code>~/.cursor/skills/</code></td>
+                <td><code>.cursor/skills/</code></td>
+                <td>原 Cursor 更名后延续 <code>SKILL.md</code> 兼容与多 Agent 调度</td>
+              </tr>
+              <tr>
+                <td>OpenClaw</td>
+                <td><code>~/.openclaw/skills/</code></td>
+                <td><code>~/.agents/skills/</code></td>
+                <td>支持原生目录与 ClawHub 社区注册表统一管理</td>
+              </tr>
+              <tr>
+                <td>OpenCode</td>
+                <td><code>~/.config/opencode/skills/</code></td>
+                <td><code>.opencode/skills/</code></td>
+                <td>终端原生多模型编码代理，按 frontmatter 自动触发</td>
+              </tr>
+              <tr>
+                <td>OpenAI Codex / Gemini CLI</td>
+                <td><code>~/.codex/skills/</code> · <code>~/.gemini/skills/</code></td>
+                <td><code>.agents/skills/</code> · <code>.gemini/skills/</code></td>
+                <td>支持共享 <code>.agents/skills/</code>，一次安装多端复用</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -3600,7 +3753,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\*" "$HOME\.claude\skills
           <span>支持哪些 AI 编码工具？免费吗？</span>
           <svg class="ic ic-sm faq-chevron" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
         </summary>
-        <div class="faq-body">开放标准的 <code>SKILL.md</code> 广泛兼容 Claude Code、Codex、Gemini CLI、Cursor、OpenCode 与 OpenClaw。本仓库以 MIT 协议完全免费开源；收录的第三方仓库遵循各自原许可协议，商用前请查阅对应 <code>LICENSE</code>。</div>
+        <div class="faq-body">开放标准的 <code>SKILL.md</code> 广泛兼容 Claude Code、Google Antigravity（反重力 App）、Grok Build（原 Cursor）、OpenClaw、OpenCode、OpenAI Codex、Gemini CLI 与 Hermes Agent。本仓库以 MIT 协议完全免费开源；收录的第三方仓库遵循各自原许可协议，商用前请查阅对应 <code>LICENSE</code>。</div>
       </details>
     </div>
 
