@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<script>(function(){try{var t=localStorage.getItem('ccsz-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}})();</script>
 <title>💰 金融与商业 Claude Code Skills 专题：A 股财报排雷、行业投研、商业诊断与量化研究（16 项精选） | Claude Code Skills 中文精选集</title>
 <meta name="description" content="聚合 16 个经人工核验的金融投研与商业分析 Claude Code / Codex / Cursor Skills：涵盖 A 股唐朝 28 条财报排雷、中文对抗验证行业研究（luopan）、商业诊断（dbskill 11.6K⭐）、B 端需求分析闸门、GTM 获客、GEO 变现与量化/加密数据研究框架。仅供学习研究，不构成投资建议。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -25,204 +27,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/detail-page.css">
+<script src="/assets/theme-sync.js" defer></script>
 <style>
-  /* 题材定制配色：翡翠深绿 + 暖琥珀金 */
+  /* 题材定制配色：翡翠深绿 + 暖琥珀金（深色 / 浅色双主题高对比度） */
   :root {
     --accent: #059669;
     --accent2: #34d399;
     --cyan: #fbbf24;
   }
+  html[data-theme="light"] {
+    --accent: #047857;
+    --accent2: #059669;
+    --cyan: #b45309;
+  }
   .btn-primary,
   .nav-star,
   .step-num {
-    background: linear-gradient(135deg, #059669, #34d399);
-  }
-  .btn-primary {
-    box-shadow: 0 4px 18px rgba(5, 150, 105, 0.34);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 8px 26px rgba(52, 211, 153, 0.45);
+    background: linear-gradient(135deg, #047857, #059669);
   }
   .page-bg-glow {
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(5, 150, 105, 0.18) 0%, transparent 62%),
-      radial-gradient(ellipse at 82% 28%, rgba(251, 191, 36, 0.12) 0%, transparent 50%);
-  }
-  .cat-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .cat-search {
-    flex: 1 1 260px;
-    background: rgba(10, 10, 15, 0.78);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    color: var(--text);
-    font-size: 0.9rem;
-    font-family: inherit;
-  }
-  .cat-search:focus {
-    outline: 2px solid var(--cyan);
-    border-color: var(--cyan);
-  }
-  .cat-toggle-btn {
-    border: 1px solid var(--border);
-    background: rgba(10, 10, 15, 0.74);
-    color: var(--text2);
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.16s ease;
-  }
-  .cat-toggle-btn:hover {
-    border-color: var(--cyan);
-    color: var(--text);
-  }
-  .cat-toggle-btn.is-active {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: var(--accent2);
-    color: #fff;
-  }
-  .group-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .group-pill {
-    border: 1px solid var(--border);
-    background: rgba(10, 10, 15, 0.68);
-    color: var(--text2);
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.16s ease;
-  }
-  .group-pill:hover {
-    border-color: var(--cyan);
-    color: var(--text);
-  }
-  .group-pill.is-active {
-    background: rgba(255, 255, 255, 0.11);
-    border-color: var(--accent2);
-    color: #fff;
-  }
-  .cat-status {
-    font-size: 0.84rem;
-    color: var(--text3);
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 760px) {
-    .cat-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .cat-card {
-    background: rgba(10, 10, 15, 0.72);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-  }
-  .cat-card:hover {
-    border-color: var(--accent2);
-    transform: translateY(-2px);
-  }
-  .cat-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .cat-title-wrap {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-width: 0;
-  }
-  .cat-title-link {
-    font-weight: 700;
-    font-size: 0.96rem;
-    color: var(--text);
-    word-break: break-word;
-  }
-  .cat-title-link:hover {
-    color: var(--cyan);
-  }
-  .cat-stars {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--amber);
-    white-space: nowrap;
-    background: rgba(253, 203, 110, 0.1);
-    border: 1px solid rgba(253, 203, 110, 0.25);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .cat-desc {
-    font-size: 0.87rem;
-    color: var(--text2);
-    line-height: 1.62;
-  }
-  .cat-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .cat-group-tag {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text3);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-  .cat-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cat-detail-btn {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cyan);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 3px 9px;
-    border-radius: 7px;
-  }
-  .cat-gh-link {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text2);
+      radial-gradient(ellipse 68% 58% at 50% -10%, rgba(5, 150, 105, 0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 42% 38% at 84% 18%, rgba(251, 191, 36, 0.08) 0%, transparent 65%);
   }
 </style>
 <script type="application/ld+json">
@@ -335,7 +161,13 @@
       <a href="/#original" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
       <a href="/#install" target="_blank" rel="noopener noreferrer">📦 安装指南</a>
     </div>
-    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="切换浅色主题" title="切换为浅色主题">
+        <span class="theme-toggle-icon" aria-hidden="true">☀️</span>
+        <span class="theme-toggle-label">浅色</span>
+      </button>
+      <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+    </div>
   </div>
 </nav>
 
@@ -356,6 +188,7 @@
         <span class="pill pill-green">💰 16 项金融/商业精选</span>
         <span class="pill pill-amber">投研排雷 / 商业诊断 / GTM / 量化数据</span>
         <span class="pill pill-cyan">仅供研究学习 · 严守合规边界</span>
+              <span class="pill pill-purple" id="hero-detail-pill">📖 <!-- HUB_DETAIL_COUNT -->4 篇中文深度详解<!-- /HUB_DETAIL_COUNT --></span>
       </div>
       <h1><span class="accent-text">💰 金融 / 商业</span> Claude Code Skills 专题合集</h1>
       <p class="hero-lead">收录 16 个面向投研分析、商业模式诊断、B 端需求澄清、GTM 获客与量化数据研究的 Agent Skills——从 A 股财报 28 条排雷、中文信源分级与对抗验证投研，到经典商业框架与 GEO 变现决策。所有投研与交易类工具仅用于研究学习，不构成任何投资或实盘建议。</p>
@@ -374,8 +207,21 @@
       </div>
     </header>
 
+    <nav class="hub-cross-nav" aria-label="八大专题快速切换">
+      <span class="hub-cross-label">切换专题</span>
+      <a href="/c/star/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/platform/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+      <a href="/c/dev/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/creative/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+      <a href="/c/academic/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+      <a href="/c/agent/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+      <span class="hub-cross-link is-current" aria-current="page">💰 金融商业</span>
+      <a href="/c/chinese/" class="hub-cross-link" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
+    </nav>
+
     <nav class="toc-bar" aria-label="页面目录">
       <span class="toc-label">本页导航</span>
+      <a href="#featured-guides" id="toc-featured-link" hidden>📖 精选深度详解</a>
       <a href="#explorer">交互式筛选 (16 项)</a>
       <a href="#highlights">四大场景选型</a>
       <a href="#install">跨平台安装</a>
@@ -383,21 +229,50 @@
       <a href="#faq">常见问题 FAQ</a>
     </nav>
 
+        <section class="section-card featured-guides-section" id="featured-guides" hidden>
+      <div class="featured-guides-head">
+        <div>
+          <h2>📖 本类精选深度详解 <span class="featured-count-badge" id="featured-guides-count"></span></h2>
+          <p class="section-intro">先读本分类已上线的中文实战深度攻略：覆盖安装命令、中文实测场景、安全边界与交互式选型工具，看完再按需单装。</p>
+        </div>
+        <button type="button" id="featured-filter-jump" class="cat-toggle-btn">🔍 仅看有详解的项目 →</button>
+      </div>
+      <div class="featured-guides-grid" id="featured-guides-grid"></div>
+    </section>
+
     <section class="section-card" id="explorer">
       <h2>🔍 金融与商业技能场景筛选台</h2>
       <p class="section-intro">按股票投研与财报排雷、商业诊断与 GTM 获客、加密数据与量化交易框架、GEO 增长与变现决策四个维度过滤，或输入「A股」「财报」「商业」「GTM」「量化」快速检索：</p>
 
       <div class="cat-toolbar">
-        <input type="search" id="cat-search" class="cat-search" placeholder="搜索金融与商业技能（如 财报、A股、投研、商业、需求、GTM、Binance、GEO）..." aria-label="搜索当前分类技能" autocomplete="off">
-        <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">🇨🇳 仅看中文/双语</button>
-        <button type="button" id="cat-sort-btn" class="cat-toggle-btn" aria-pressed="false">🔥 按 Star 从高到低</button>
+        <div class="cat-search-wrap">
+          <label for="cat-search" class="visually-hidden">搜索当前分类技能</label>
+          <span class="cat-search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="cat-search" class="cat-search" placeholder="搜索金融与商业技能（如 财报、A股、投研、商业、需求、GTM、Binance、GEO）..." autocomplete="off">
+          <button type="button" id="cat-search-clear" class="cat-search-clear" aria-label="清空搜索关键词" hidden>×</button>
+          <kbd class="cat-search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="cat-controls-row">
+          <button type="button" id="cat-zh-btn" class="cat-toggle-btn" aria-pressed="false">
+            <span>🇨🇳 仅看中文文档</span>
+            <span class="cat-toggle-count" id="cat-zh-count">0</span>
+          </button>
+          <button type="button" id="cat-detail-btn" class="cat-toggle-btn" aria-pressed="false">
+            <span>📖 仅看有中文详解</span>
+            <span class="cat-toggle-count" id="cat-detail-count">0</span>
+          </button>
+          <div class="cat-sort-group" role="group" aria-label="排序方式">
+            <button type="button" id="cat-sort-default" class="cat-sort-opt is-active" data-sort="default" aria-pressed="true">默认精选</button>
+            <button type="button" id="cat-sort-stars" class="cat-sort-opt" data-sort="stars" aria-pressed="false">⭐ Star 最高</button>
+          </div>
+        </div>
       </div>
 
-      <div class="group-pills" id="cat-group-pills" role="tablist" aria-label="子场景筛选"></div>
+      <div class="group-pills" id="cat-group-pills" role="group" aria-label="子场景筛选"></div>
 
       <div class="cat-status">
         <span id="cat-status-text" aria-live="polite"></span>
-        <button type="button" id="cat-reset-btn" class="cat-toggle-btn" hidden>重置筛选</button>
+        <button type="button" id="cat-reset-btn" class="cat-toggle-btn cat-status-reset" hidden>↺ 重置筛选</button>
       </div>
 
       <div class="cat-grid" id="cat-grid"></div>
@@ -517,29 +392,18 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
 
 <script>
 (function () {
-  var ITEMS = [{"name":"wondelai/skills","stars":"4.2K+","desc":"把商业、营销、UX 与工程经典书框架整理成 50 个 Skills + 12 条引导路径，支持 Claude Code / Codex / Cursor 等；适合产品、增长和团队决策参考，框架不能替代真实数据和专业判断","url":"https://github.com/wondelai/skills","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"dbskill","stars":"11.8K+","desc":"🏢 商业诊断技能包：市场分析、竞品调研、商业模式画布","url":"https://github.com/dontbesilent2025/dbskill","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"gtm-eng-skills","stars":"93","desc":"增长与线索拓展工程（GTM）技能集：覆盖目标市场规模（TAM）测算、联系人 / LinkedIn 查找、线索补全、投放受众和外呼触达工作流，内置成本门禁与 npx skills add 安装路径","url":"https://github.com/getaero-io/gtm-eng-skills","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"financial-report-minesweeper","stars":"461","desc":"A 股财报排雷工具，28 条唐朝方法论检查","url":"https://github.com/terancejiang/financial-report-minesweeper","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"MobiusQuant/OpenMobius-skill","stars":"760","desc":"ICT/SMC 交易知识 Skill","url":"https://github.com/MobiusQuant/OpenMobius-skill","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"ViryaZheng/recomby-geo","stars":"433","desc":"GEO 生成式引擎优化","url":"https://github.com/ViryaZheng/recomby-geo","zhDoc":false,"detailUrl":"","group":"geo-monetize"},{"name":"gauss314/skills","stars":"258","desc":"📊 金融市场数据消费 Skills：面向 Claude Code 与 AI Agent 的金融数据接入能力","url":"https://github.com/gauss314/skills","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"luopan","stars":"399","desc":"中文行业与公司研究路由 Skill：通过信源分级和对抗验证分析产业链权力、利润分布与公司质量，适合投资或求职研究，不替代投资建议","url":"https://github.com/zhangxiaoqiang1991/luopan","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"qlik-oss/agentic-skills","stars":"20","desc":"Qlik 官方数据与分析技能中心：提供 Qlik Cloud AI 就绪度评估 / MCP 优化 Skill、官方与社区插件分层、npx skills add 与 Claude Code 插件安装路径","url":"https://github.com/qlik-oss/agentic-skills","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"niubiskill","stars":"44","desc":"中文变现决策 Skill：打断无收入验证的瞎忙，找到离真实收钱最近的一步，二选一（引流 / 成交），停掉一件分散精力的事并给出 7 天证据测试，支持 npx skills add nathanskill/niubiskill 安装；不承诺收益，涉及受监管活动时需先核验权限","url":"https://github.com/nathanskill/niubiskill","zhDoc":false,"detailUrl":"","group":"geo-monetize"},{"name":"ai-trader-team","stars":"3","desc":"投资研究工作流框架：/screen、/trade-team 等 5 个 SKILL.md 驱动趋势 / 宏观 / 风险 / 资金面 4 个视角子 Agent 并行分析，分歧时明确标注 Gray Zone 而不强行折中，仓位与相关系数等计算交给 tools/trading_rigor.py 而非 LLM 心算；MIT 许可，行情取自 yfinance，仓库声明仅供教育研究、不构成投资建议，决策前请自行核实数据与风险","url":"https://github.com/TLSRUF/ai-trader-team","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"effective-requirements-analysis-skill","stars":"3","desc":"B 端需求分析 Skill：先向业务方提问澄清（需求 = 预期 − 现状），收到答复前只允许产出《需求澄清问题清单》与《访谈记录与假设登记册》，之后才生成价值 / 功能 / 数据 / 非功能四条主线的可追溯需求文档；阶段闸门由随附 check_artifacts.py 脚本强制执行，下游每条需求都带 A-xx（已确认事实）或 S-xx（分析方假设）编号；MIT 许可，脚本仅依赖 Python 标准库，可用 npx skills add yangdavip/effective-requirements-analysis-skill 安装","url":"https://github.com/yangdavip/effective-requirements-analysis-skill","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"muxuuu/serenity-skill","stars":"4.2K+","desc":"供应链瓶颈视角股票研究 Agent Skill：英文文档，辅助中文投研人员梳理上下游供需与公司研究脉络；仅供研究分析参考，不构成投资建议","url":"https://github.com/muxuuu/serenity-skill","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"claude-trading-skills","stars":"11.3K+","desc":"股票投研辅助技能集：覆盖技术分析、选股筛选与策略回测思路；英文文档，仅供量化学习与研究参考，不构成任何投资或实盘交易建议","url":"https://github.com/tradermonty/claude-trading-skills","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"binance/binance-skills-hub","stars":"1.3K+","desc":"Binance 官方开放 Skills Hub：覆盖加密资产行情查询、钱包追踪、信号监控与 DeFi 交互，支持 OpenClaw / Claude Code 与 npx skills add 安装；涉及真实资产接口与合规监管风险，请确认所在司法辖区合规要求，切勿在未确认边界前授权实盘资金操作","url":"https://github.com/binance/binance-skills-hub","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"coinpaprika/skills","stars":"36","desc":"CoinPaprika 官方加密货币只读行情 Skills（coinpaprika-api 覆盖 CEX 币种/交易所/历史 OHLCV + dexpaprika-api 覆盖多链 DEX 流动性池/代币/SSE 流，附完整 OpenAPI 参考与版本新鲜度检查，MIT 许可）：支持 npx skills add github.com/coinpaprika/skills/ 安装，英文文档，适合搭建行情看板或链上分析工具的中文开发者免翻文档直接调用；仅提供只读行情数据、不涉及钱包私钥或交易，免费档免注册免 Key 但有频控限制，仅供数据研究、不构成投资建议","url":"https://github.com/coinpaprika/skills","zhDoc":false,"detailUrl":"","group":"crypto-quant"}];
+  var ITEMS = [{"name":"wondelai/skills","stars":"4.5K+","desc":"把商业、营销、UX 与工程经典书框架整理成 50 个 Skills + 12 条引导路径，支持 Claude Code / Codex / Cursor 等；适合产品、增长和团队决策参考，框架不能替代真实数据和专业判断","url":"https://github.com/wondelai/skills","zhDoc":false,"detailUrl":"/p/wondelai-skills/","group":"business-gtm"},{"name":"dbskill","stars":"11.8K+","desc":"🏢 商业诊断技能包：市场分析、竞品调研、商业模式画布","url":"https://github.com/dontbesilent2025/dbskill","zhDoc":false,"detailUrl":"/p/dbskill/","group":"business-gtm"},{"name":"gtm-eng-skills","stars":"93","desc":"增长与线索拓展工程（GTM）技能集：覆盖目标市场规模（TAM）测算、联系人 / LinkedIn 查找、线索补全、投放受众和外呼触达工作流，内置成本门禁与 npx skills add 安装路径","url":"https://github.com/getaero-io/gtm-eng-skills","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"financial-report-minesweeper","stars":"461","desc":"A 股财报排雷工具，28 条唐朝方法论检查","url":"https://github.com/terancejiang/financial-report-minesweeper","zhDoc":false,"detailUrl":"/p/financial-report-minesweeper/","group":"equity-research"},{"name":"MobiusQuant/OpenMobius-skill","stars":"760","desc":"ICT/SMC 交易知识 Skill","url":"https://github.com/MobiusQuant/OpenMobius-skill","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"ViryaZheng/recomby-geo","stars":"433","desc":"GEO 生成式引擎优化","url":"https://github.com/ViryaZheng/recomby-geo","zhDoc":false,"detailUrl":"","group":"geo-monetize"},{"name":"gauss314/skills","stars":"258","desc":"📊 金融市场数据消费 Skills：面向 Claude Code 与 AI Agent 的金融数据接入能力","url":"https://github.com/gauss314/skills","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"luopan","stars":"399","desc":"中文行业与公司研究路由 Skill：通过信源分级和对抗验证分析产业链权力、利润分布与公司质量，适合投资或求职研究，不替代投资建议","url":"https://github.com/zhangxiaoqiang1991/luopan","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"qlik-oss/agentic-skills","stars":"20","desc":"Qlik 官方数据与分析技能中心：提供 Qlik Cloud AI 就绪度评估 / MCP 优化 Skill、官方与社区插件分层、npx skills add 与 Claude Code 插件安装路径","url":"https://github.com/qlik-oss/agentic-skills","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"niubiskill","stars":"44","desc":"中文变现决策 Skill：打断无收入验证的瞎忙，找到离真实收钱最近的一步，二选一（引流 / 成交），停掉一件分散精力的事并给出 7 天证据测试，支持 npx skills add nathanskill/niubiskill 安装；不承诺收益，涉及受监管活动时需先核验权限","url":"https://github.com/nathanskill/niubiskill","zhDoc":false,"detailUrl":"","group":"geo-monetize"},{"name":"ai-trader-team","stars":"3","desc":"投资研究工作流框架：/screen、/trade-team 等 5 个 SKILL.md 驱动趋势 / 宏观 / 风险 / 资金面 4 个视角子 Agent 并行分析，分歧时明确标注 Gray Zone 而不强行折中，仓位与相关系数等计算交给 tools/trading_rigor.py 而非 LLM 心算；MIT 许可，行情取自 yfinance，仓库声明仅供教育研究、不构成投资建议，决策前请自行核实数据与风险","url":"https://github.com/TLSRUF/ai-trader-team","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"effective-requirements-analysis-skill","stars":"3","desc":"B 端需求分析 Skill：先向业务方提问澄清（需求 = 预期 − 现状），收到答复前只允许产出《需求澄清问题清单》与《访谈记录与假设登记册》，之后才生成价值 / 功能 / 数据 / 非功能四条主线的可追溯需求文档；阶段闸门由随附 check_artifacts.py 脚本强制执行，下游每条需求都带 A-xx（已确认事实）或 S-xx（分析方假设）编号；MIT 许可，脚本仅依赖 Python 标准库，可用 npx skills add yangdavip/effective-requirements-analysis-skill 安装","url":"https://github.com/yangdavip/effective-requirements-analysis-skill","zhDoc":false,"detailUrl":"","group":"business-gtm"},{"name":"muxuuu/serenity-skill","stars":"4.2K+","desc":"供应链瓶颈视角股票研究 Agent Skill：英文文档，辅助中文投研人员梳理上下游供需与公司研究脉络；仅供研究分析参考，不构成投资建议","url":"https://github.com/muxuuu/serenity-skill","zhDoc":false,"detailUrl":"","group":"equity-research"},{"name":"claude-trading-skills","stars":"11.4K+","desc":"股票投研辅助技能集：覆盖技术分析、选股筛选与策略回测思路；英文文档，仅供量化学习与研究参考，不构成任何投资或实盘交易建议","url":"https://github.com/tradermonty/claude-trading-skills","zhDoc":false,"detailUrl":"/p/claude-trading-skills/","group":"crypto-quant"},{"name":"binance/binance-skills-hub","stars":"1.3K+","desc":"Binance 官方开放 Skills Hub：覆盖加密资产行情查询、钱包追踪、信号监控与 DeFi 交互，支持 OpenClaw / Claude Code 与 npx skills add 安装；涉及真实资产接口与合规监管风险，请确认所在司法辖区合规要求，切勿在未确认边界前授权实盘资金操作","url":"https://github.com/binance/binance-skills-hub","zhDoc":false,"detailUrl":"","group":"crypto-quant"},{"name":"coinpaprika/skills","stars":"36","desc":"CoinPaprika 官方加密货币只读行情 Skills（coinpaprika-api 覆盖 CEX 币种/交易所/历史 OHLCV + dexpaprika-api 覆盖多链 DEX 流动性池/代币/SSE 流，附完整 OpenAPI 参考与版本新鲜度检查，MIT 许可）：支持 npx skills add github.com/coinpaprika/skills/ 安装，英文文档，适合搭建行情看板或链上分析工具的中文开发者免翻文档直接调用；仅提供只读行情数据、不涉及钱包私钥或交易，免费档免注册免 Key 但有频控限制，仅供数据研究、不构成投资建议","url":"https://github.com/coinpaprika/skills","zhDoc":false,"detailUrl":"","group":"crypto-quant"}];
   var GROUPS = [{"key":"equity-research","label":"📈 股票投研与财报排雷"},{"key":"business-gtm","label":"🏢 商业诊断、需求分析与 GTM 获客"},{"key":"crypto-quant","label":"🪙 加密数据、量化与交易框架"},{"key":"geo-monetize","label":"🎯 GEO 增长与变现决策"}];
-  var ZH_KEYWORDS = ["中文","双语","🇨🇳","a 股","唐朝","工商","b 端"];
   var state = {
     group: 'all',
     query: '',
     zhOnly: false,
-    sortByStars: false
+    detailOnly: false,
+    sortMode: 'default'
   };
 
   var groupMap = {};
   GROUPS.forEach(function (g) { groupMap[g.key] = g.label; });
-
-  function parseStars(str) {
-    if (!str) return 0;
-    var s = String(str).replace(/[^0-9.kKmM]/g, '');
-    if (!s) return 0;
-    var mult = 1;
-    if (/[mM]$/.test(s)) { mult = 1000000; s = s.slice(0, -1); }
-    else if (/[kK]$/.test(s)) { mult = 1000; s = s.slice(0, -1); }
-    var n = parseFloat(s);
-    return isNaN(n) ? 0 : n * mult;
-  }
 
   function isSafeDetailUrl(url) {
     return (
@@ -550,18 +414,38 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
     );
   }
 
+  function isSafeExternalUrl(url) {
+    return (
+      typeof url === 'string' &&
+      (url.indexOf('https://') === 0 || url.indexOf('http://') === 0)
+    );
+  }
+
+  function parseStars(str) {
+    if (!str) return -1;
+    var s = String(str).replace(/[,+\s]/g, '').toUpperCase();
+    var mult = 1;
+    if (s.slice(-1) === 'K') {
+      mult = 1000;
+      s = s.slice(0, -1);
+    } else if (s.slice(-1) === 'M') {
+      mult = 1000000;
+      s = s.slice(0, -1);
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? -1 : n * mult;
+  }
+
   function isZhItem(item) {
     if (item.zhDoc) return true;
     var txt = (item.name + ' ' + item.desc).toLowerCase();
-    for (var i = 0; i < ZH_KEYWORDS.length; i++) {
-      if (txt.indexOf(ZH_KEYWORDS[i]) !== -1) return true;
-    }
-    return false;
+    return txt.indexOf('中文') !== -1 || txt.indexOf('🇨🇳') !== -1;
   }
 
   function matches(item, ignoreGroup) {
     if (!ignoreGroup && state.group !== 'all' && item.group !== state.group) return false;
     if (state.zhOnly && !isZhItem(item)) return false;
+    if (state.detailOnly && !isSafeDetailUrl(item.detailUrl)) return false;
     var q = state.query.trim().toLowerCase();
     if (!q) return true;
     var hay = (item.name + ' ' + item.desc + ' ' + item.url + ' ' + (groupMap[item.group] || '')).toLowerCase();
@@ -570,6 +454,103 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
     }
     return true;
+  }
+
+  function renderMetaCounts() {
+    var zhCount = 0;
+    var detailItems = [];
+    ITEMS.forEach(function (it) {
+      if (isZhItem(it)) zhCount++;
+      if (isSafeDetailUrl(it.detailUrl)) detailItems.push(it);
+    });
+
+    var zhCountEl = document.getElementById('cat-zh-count');
+    if (zhCountEl) zhCountEl.textContent = String(zhCount);
+
+    var detailCountEl = document.getElementById('cat-detail-count');
+    if (detailCountEl) detailCountEl.textContent = String(detailItems.length);
+
+    var featuredSection = document.getElementById('featured-guides');
+    var featuredGrid = document.getElementById('featured-guides-grid');
+    var featuredCountEl = document.getElementById('featured-guides-count');
+    var featuredJumpBtn = document.getElementById('featured-filter-jump');
+    var tocFeaturedLink = document.getElementById('toc-featured-link');
+
+    if (detailItems.length === 0) {
+      if (featuredSection) featuredSection.hidden = true;
+      if (tocFeaturedLink) tocFeaturedLink.hidden = true;
+      return;
+    }
+
+    if (featuredSection) featuredSection.hidden = false;
+    if (tocFeaturedLink) tocFeaturedLink.hidden = false;
+    if (featuredCountEl) featuredCountEl.textContent = detailItems.length + ' 篇已上线';
+    if (featuredJumpBtn) {
+      featuredJumpBtn.textContent = detailItems.length > 6
+        ? '🔍 查看全部 ' + detailItems.length + ' 篇详解 →'
+        : '🔍 在下方目录仅看详解 →';
+    }
+
+    if (!featuredGrid) return;
+    var sorted = detailItems.slice().sort(function (a, b) {
+      return parseStars(b.stars) - parseStars(a.stars);
+    });
+    var topList = sorted.slice(0, 6);
+    var frag = document.createDocumentFragment();
+
+    topList.forEach(function (item) {
+      var card = document.createElement('a');
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.className = 'featured-guide-card';
+      card.href = item.detailUrl;
+
+      var body = document.createElement('div');
+      var top = document.createElement('div');
+      top.className = 'featured-guide-top';
+
+      var badge = document.createElement('span');
+      badge.className = 'featured-guide-badge';
+      badge.textContent = item.zhDoc ? '📖 中文详解 · 🇨🇳 中文文档' : '📖 中文深度详解';
+      top.appendChild(badge);
+
+      if (item.stars) {
+        var st = document.createElement('span');
+        st.className = 'cat-stars';
+        st.textContent = '⭐ ' + item.stars;
+        top.appendChild(st);
+      }
+
+      var h3 = document.createElement('h3');
+      h3.textContent = item.name;
+
+      var desc = document.createElement('p');
+      desc.className = 'featured-guide-desc';
+      desc.textContent = item.desc;
+
+      body.appendChild(top);
+      body.appendChild(h3);
+      body.appendChild(desc);
+
+      var foot = document.createElement('div');
+      foot.className = 'featured-guide-foot';
+
+      var gTag = document.createElement('span');
+      gTag.className = 'cat-group-tag';
+      gTag.textContent = groupMap[item.group] || item.group;
+      foot.appendChild(gTag);
+
+      var cta = document.createElement('span');
+      cta.className = 'featured-guide-cta';
+      cta.textContent = '阅读中文详解 →';
+      foot.appendChild(cta);
+
+      card.appendChild(body);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    featuredGrid.replaceChildren(frag);
   }
 
   function renderPills() {
@@ -586,8 +567,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'group-pill' + (state.group === g.key ? ' is-active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', state.group === g.key ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', state.group === g.key ? 'true' : 'false');
       btn.textContent = g.label + ' (' + count + ')';
       btn.addEventListener('click', function () {
         state.group = g.key;
@@ -605,15 +585,26 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
     if (!grid) return;
 
     var filtered = ITEMS.filter(function (it) { return matches(it, false); });
-    if (state.sortByStars) {
+    if (state.sortMode === 'stars') {
       filtered = filtered.slice().sort(function (a, b) {
         return parseStars(b.stars) - parseStars(a.stars);
       });
     }
-    var hasFilter = state.group !== 'all' || state.query.trim() !== '' || state.zhOnly || state.sortByStars;
+
+    var hasFilter =
+      state.group !== 'all' ||
+      state.query.trim() !== '' ||
+      state.zhOnly ||
+      state.detailOnly ||
+      state.sortMode !== 'default';
     if (resetBtn) resetBtn.hidden = !hasFilter;
     if (statusEl) {
-      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目' + (state.sortByStars ? '（按 Star 从高到低）' : '');
+      var hints = [];
+      if (state.zhOnly) hints.push('仅中文文档');
+      if (state.detailOnly) hints.push('仅中文详解');
+      if (state.sortMode === 'stars') hints.push('Star 最高优先');
+      var suffix = hints.length ? '（' + hints.join(' · ') + '）' : '';
+      statusEl.textContent = '当前显示 ' + filtered.length + ' / ' + ITEMS.length + ' 个精选项目' + suffix;
     }
 
     var frag = document.createDocumentFragment();
@@ -621,7 +612,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       var empty = document.createElement('div');
       empty.className = 'info-box';
       var p = document.createElement('p');
-      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或更换关键词。';
+      p.textContent = '当前筛选条件下暂无匹配结果，可点击「重置筛选」或按 Esc 清空搜索关键词。';
       empty.appendChild(p);
       frag.appendChild(empty);
       grid.replaceChildren(frag);
@@ -629,8 +620,9 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
     }
 
     filtered.forEach(function (item) {
+      var hasDetail = isSafeDetailUrl(item.detailUrl);
       var card = document.createElement('article');
-      card.className = 'cat-card';
+      card.className = hasDetail ? 'cat-card has-detail' : 'cat-card';
 
       var head = document.createElement('div');
       head.className = 'cat-card-head';
@@ -638,18 +630,19 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       var titleWrap = document.createElement('div');
       titleWrap.className = 'cat-title-wrap';
 
+      var safeUrl = isSafeExternalUrl(item.url) ? item.url : 'https://github.com/laolaoshiren/claude-code-skills-zh';
       var titleLink = document.createElement('a');
-      titleLink.className = 'cat-title-link';
-      titleLink.href = item.url;
       titleLink.target = '_blank';
       titleLink.rel = 'noopener noreferrer';
+      titleLink.className = 'cat-title-link';
+      titleLink.href = hasDetail ? item.detailUrl : safeUrl;
       titleLink.textContent = item.name;
       titleWrap.appendChild(titleLink);
 
       if (item.zhDoc) {
         var zhSpan = document.createElement('span');
-        zhSpan.title = '提供中文文档或中文官网';
-        zhSpan.textContent = '🇨🇳';
+        zhSpan.className = 'cat-zh-badge';
+        zhSpan.textContent = '🇨🇳 中文文档';
         titleWrap.appendChild(zhSpan);
       }
       head.appendChild(titleWrap);
@@ -676,22 +669,22 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       var links = document.createElement('div');
       links.className = 'cat-links';
 
-      if (isSafeDetailUrl(item.detailUrl)) {
+      if (hasDetail) {
         var dLink = document.createElement('a');
-        dLink.className = 'cat-detail-btn';
-        dLink.href = item.detailUrl;
         dLink.target = '_blank';
         dLink.rel = 'noopener noreferrer';
-        dLink.textContent = '📖 中文详解';
+        dLink.className = 'cat-detail-btn';
+        dLink.href = item.detailUrl;
+        dLink.textContent = '📖 中文详解 →';
         links.appendChild(dLink);
       }
 
       var gh = document.createElement('a');
-      gh.className = 'cat-gh-link';
-      gh.href = item.url;
       gh.target = '_blank';
       gh.rel = 'noopener noreferrer';
-      gh.textContent = 'GitHub ↗';
+      gh.className = 'cat-gh-link';
+      gh.href = safeUrl;
+      gh.textContent = hasDetail ? 'GitHub ↗' : '查看 GitHub ↗';
       links.appendChild(gh);
 
       foot.appendChild(links);
@@ -704,36 +697,125 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
     grid.replaceChildren(frag);
   }
 
+  function syncToolbarUi() {
+    var zhBtn = document.getElementById('cat-zh-btn');
+    if (zhBtn) {
+      zhBtn.classList.toggle('is-active', state.zhOnly);
+      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
+    }
+    var detailBtn = document.getElementById('cat-detail-btn');
+    if (detailBtn) {
+      detailBtn.classList.toggle('is-active', state.detailOnly);
+      detailBtn.setAttribute('aria-pressed', state.detailOnly ? 'true' : 'false');
+    }
+    var sortDefault = document.getElementById('cat-sort-default');
+    var sortStars = document.getElementById('cat-sort-stars');
+    if (sortDefault) {
+      var isDef = state.sortMode === 'default';
+      sortDefault.classList.toggle('is-active', isDef);
+      sortDefault.setAttribute('aria-pressed', isDef ? 'true' : 'false');
+    }
+    if (sortStars) {
+      var isSt = state.sortMode === 'stars';
+      sortStars.classList.toggle('is-active', isSt);
+      sortStars.setAttribute('aria-pressed', isSt ? 'true' : 'false');
+    }
+    var clearBtn = document.getElementById('cat-search-clear');
+    if (clearBtn) {
+      clearBtn.hidden = state.query.length === 0;
+    }
+  }
+
   function render() {
+    syncToolbarUi();
     renderPills();
     renderCards();
   }
 
   var searchInput = document.getElementById('cat-search');
+  var searchClearBtn = document.getElementById('cat-search-clear');
   if (searchInput) {
     searchInput.addEventListener('input', function (e) {
       state.query = e.target.value;
       render();
     });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (state.query !== '') {
+          e.preventDefault();
+          state.query = '';
+          searchInput.value = '';
+          render();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
   }
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.addEventListener('click', function () {
+      state.query = '';
+      searchInput.value = '';
+      searchInput.focus();
+      render();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var active = document.activeElement;
+    if (active) {
+      var tag = active.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable) {
+        return;
+      }
+    }
+    if (searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
 
   var zhBtn = document.getElementById('cat-zh-btn');
   if (zhBtn) {
     zhBtn.addEventListener('click', function () {
       state.zhOnly = !state.zhOnly;
-      zhBtn.classList.toggle('is-active', state.zhOnly);
-      zhBtn.setAttribute('aria-pressed', state.zhOnly ? 'true' : 'false');
       render();
     });
   }
 
-  var sortBtn = document.getElementById('cat-sort-btn');
-  if (sortBtn) {
-    sortBtn.addEventListener('click', function () {
-      state.sortByStars = !state.sortByStars;
-      sortBtn.classList.toggle('is-active', state.sortByStars);
-      sortBtn.setAttribute('aria-pressed', state.sortByStars ? 'true' : 'false');
+  var detailBtn = document.getElementById('cat-detail-btn');
+  if (detailBtn) {
+    detailBtn.addEventListener('click', function () {
+      state.detailOnly = !state.detailOnly;
       render();
+    });
+  }
+
+  var sortDefaultBtn = document.getElementById('cat-sort-default');
+  var sortStarsBtn = document.getElementById('cat-sort-stars');
+  if (sortDefaultBtn) {
+    sortDefaultBtn.addEventListener('click', function () {
+      state.sortMode = 'default';
+      render();
+    });
+  }
+  if (sortStarsBtn) {
+    sortStarsBtn.addEventListener('click', function () {
+      state.sortMode = 'stars';
+      render();
+    });
+  }
+
+  var featuredJumpBtn = document.getElementById('featured-filter-jump');
+  if (featuredJumpBtn) {
+    featuredJumpBtn.addEventListener('click', function () {
+      state.detailOnly = true;
+      state.group = 'all';
+      render();
+      var exp = document.getElementById('explorer');
+      if (exp) exp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
@@ -743,16 +825,9 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       state.group = 'all';
       state.query = '';
       state.zhOnly = false;
-      state.sortByStars = false;
+      state.detailOnly = false;
+      state.sortMode = 'default';
       if (searchInput) searchInput.value = '';
-      if (zhBtn) {
-        zhBtn.classList.remove('is-active');
-        zhBtn.setAttribute('aria-pressed', 'false');
-      }
-      if (sortBtn) {
-        sortBtn.classList.remove('is-active');
-        sortBtn.setAttribute('aria-pressed', 'false');
-      }
       render();
     });
   }
@@ -777,12 +852,14 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
       }
     });
   }
+
   function copyText(text) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
     }
     return legacyCopy(text);
   }
+
   document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
     var defaultLabel = btn.textContent || '📋 复制';
     btn.addEventListener('click', function () {
@@ -801,6 +878,7 @@ Copy-Item -Recurse -Force "claude-code-skills-zh\skills\skill-translator" "$HOME
     });
   });
 
+  renderMetaCounts();
   render();
 })();
 </script>

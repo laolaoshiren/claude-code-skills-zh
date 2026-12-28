@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>axton-obsidian-visual-skills 中文深度指南：Obsidian Canvas / Excalidraw / Mermaid 可视化三件套 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="axtonliu/axton-obsidian-visual-skills（3.7K+ Stars，MIT，Experimental）中文深度指南：拆解 Excalidraw 三模式与 8 位 ID 防错、Mermaid 语法防错与 Obsidian Canvas 自动布局，含场景选型器与中文字体离线排坑。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/axtonliu/axton-obsidian-visual-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/axton-obsidian-visual-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="axton-obsidian-visual-skills 中文深度指南：Obsidian 可视化三件套">
+<meta property="og:description" content="3.7K+ Stars 原生中英双语 MIT 套装：让 Claude Code 一键把纯文本转为 Excalidraw 手绘/动画图、防错 Mermaid 与 Obsidian Canvas，附中文字体修复方案。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/axton-obsidian-visual-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="axtonliu/axton-obsidian-visual-skills Obsidian 可视化三件套中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="axton-obsidian-visual-skills 中文深度指南：Canvas / Excalidraw / Mermaid">
+<meta name="twitter:description" content="内置 Obsidian 可视化三件套场景选型与提示词生成器，含中文手写字体离线排坑与官方 obsidian-skills 对比。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：制图靛蓝 + 白板薄荷青 */
+  :root {
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --cyan: #2dd4bf;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(99, 102, 241, 0.36);
+  }
+  .btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(45, 212, 191, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #a5b4fc, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(45, 212, 191, 0.15) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ax-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .ax-scene-grid,
+  .ax-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .ax-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 20, 0.8);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ax-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .ax-btn[aria-pressed="true"] {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #818cf8;
+    color: #eef2ff;
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.34);
+  }
+  .ax-btn-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #5eead4;
+    margin-bottom: 2px;
+  }
+  .ax-btn-main {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ax-topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .ax-input {
+    flex: 1 1 260px;
+    background: #080a12;
+    border: 1px solid rgba(129, 140, 248, 0.36);
+    border-radius: 10px;
+    padding: 9px 13px;
+    color: var(--text);
+    font-size: 0.89rem;
+    font-family: inherit;
+  }
+  .ax-input:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .ax-panel {
+    margin-top: 16px;
+    background: rgba(8, 10, 18, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .ax-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ax-badge-fit {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ax-badge-fit.is-best {
+    color: #99f6e4;
+    background: rgba(45, 212, 191, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.42);
+  }
+  .ax-badge-fit.is-alt {
+    color: #fde68a;
+    background: rgba(253, 203, 110, 0.14);
+    border: 1px solid rgba(253, 203, 110, 0.4);
+  }
+  .ax-badge-file {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ax-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .ax-subblock {
+    background: #060810;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ax-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(99, 102, 241, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .ax-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #e0e7ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .ax-rules-list {
+    list-style: none;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ax-rules-list li {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+  }
+  .ax-rules-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2dd4bf;
+    font-weight: 700;
+  }
+  .ax-open-note {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .ax-open-note strong {
+    color: #5eead4;
+  }
+  @media (max-width: 780px) {
+    .ax-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Obsidian 可视化 Skills 套装 (axtonliu/axton-obsidian-visual-skills)",
+  "softwareVersion": "0.1.0",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/axton-obsidian-visual-skills/",
+  "codeRepository": "https://github.com/axtonliu/axton-obsidian-visual-skills",
+  "description": "面向 Obsidian 与 Claude Code 的可视化三件套（MIT，含插件市场配置）：把纯文本转换为 Excalidraw（Obsidian .md / 标准 .excalidraw / 动画模式）、语法防错 Mermaid 图表与自适应排版 Obsidian Canvas（.canvas）。",
+  "author": {
+    "@type": "Person",
+    "name": "Axton Liu",
+    "url": "https://github.com/axtonliu"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "内容创作",
+      "item": "https://claude-skills.bt199.com/c/creative/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "axton-obsidian-visual-skills",
+      "item": "https://claude-skills.bt199.com/p/axton-obsidian-visual-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "在 Obsidian 里打开生成的 Excalidraw 图，为什么中文没有变成手写体？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "该 Skill 已正确将 fontFamily 设为 5（Excalifont），但 Excalifont 只覆盖拉丁字母，中文手写体（小赖字体）默认由插件联网向 Excalidraw.com 动态拉取。遇到离线或网络受限时，可从 Excalidraw GitHub 仓库的 public/fonts 目录下载 CJK 字体，放进 Obsidian Vault 内的 Excalidraw/CJK Fonts 文件夹，在 Excalidraw 插件设置里勾选 Load Chinese fonts from file at startup 并重启 Obsidian 即可生效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它和 Obsidian 官方仓库 obsidianmd/obsidian-skills 有什么区别？可以一起装吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者定位互补、可以共存。官方 obsidian-skills 覆盖 Markdown 语法、Bases 数据库、基础 JSON Canvas、Obsidian CLI、Headless 与 Defuddle 网页提取，侧重完整知识库操控；axton-obsidian-visual-skills 聚焦“文本一键出图”，专精 Excalidraw 三模式手绘/动画、防语法报错 Mermaid 和自适应尺寸的 Obsidian Canvas，并内置中文触发词与中文引号替换规则。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生成 Excalidraw 的 .md 文件后，Obsidian 打开看到一堆 JSON 文本怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先确认 Obsidian 已安装并启用社区插件 obsidian-excalidraw-plugin；打开生成的 .md 笔记后，点击右上角 MORE OPTIONS（三点菜单），选择 Switch to EXCALIDRAW VIEW 即可切换为手绘画板视图。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么原仓标注为 Experimental（实验性）？实际使用有哪些注意事项？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "作者在 README_CN.md 中坦诚说明这是低维护的公开原型，遇到超长输入文本或不同模型版本时，生成的坐标布局和视觉美观度仍可能出现波动（如节点重叠或箭头文字过长）。建议把一次输入控制在聚焦的 1 份核心提纲或单篇文章内，生成后在 Obsidian 中打开预览并按需让 Claude Code 局部微调。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">axton-obsidian-visual-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 完整中文 README · MIT License</span>
+        <span class="pill pill-cyan">⭐ 3.7K+ Stars · 插件市场即装</span>
+        <span class="pill pill-amber">状态：Experimental（实验性原型）</span>
+      </div>
+      <h1><span class="accent-text">Obsidian 可视化三件套</span> 中文深度指南：Canvas、Excalidraw 与 Mermaid 一键出图</h1>
+      <p class="hero-lead"><strong>axtonliu/axton-obsidian-visual-skills</strong> 是专为 Obsidian + Claude Code 打造的纯 Markdown 可视化技能套装。无需配置 MCP 服务器，即可按场景把文章、笔记或技术架构直接生成 <strong>Excalidraw 手绘/动画图</strong>（<code>excalidraw-diagram</code>）、<strong>语法防错 Mermaid</strong>（<code>mermaid-visualizer</code>）与<strong>空间卡片画布</strong>（<code>obsidian-canvas-creator</code>），并在技能内部写死了中文引号转义、防节点重叠与 8 位元素 ID 等关键排坑规则。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 3.7K+（核验 3,710）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与状态</div>
+          <div class="metric-value">MIT · Experimental（低维护）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">包含技能（3 项）</div>
+          <div class="metric-value is-cyan">Excalidraw · Mermaid · Canvas</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">前置环境</div>
+          <div class="metric-value">Claude Code + Obsidian（+ Excalidraw 插件）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#obsidian-visual-gen" class="btn btn-primary">🗺️ 三件套场景选型与提示词生成器</a>
+        <a href="https://github.com/axtonliu/axton-obsidian-visual-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/axtonliu/axton-obsidian-visual-skills/blob/main/README_CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#obsidian-visual-gen">场景选型与提示词器</a>
+      <a href="#skills-deep">三大技能防错细节</a>
+      <a href="#install">插件市场与手动安装</a>
+      <a href="#cjk-fonts">中文手写体离线排坑</a>
+      <a href="#compare">与官方 obsidian-skills 对比</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="obsidian-visual-gen">
+      <h2>🗺️ Obsidian Canvas / Excalidraw / Mermaid 场景选型与提示词生成器</h2>
+      <p class="section-intro">同一段技术文字或笔记，用 Excalidraw、Mermaid 还是 Canvas 效果差别很大。先选你的表达目标，再切换三种工具与输出模式，即时生成命中原仓真实触发词的中文发令与防错核对清单：</p>
+
+      <div class="ax-label" id="ax-scene-label">1. 选择你的内容与表达目标</div>
+      <div class="ax-scene-grid" id="ax-scene-grid" role="group" aria-labelledby="ax-scene-label"></div>
+
+      <div class="ax-label" id="ax-mode-label">2. 选择可视化技能与输出格式（含 Excalidraw 3 模式）</div>
+      <div class="ax-mode-grid" id="ax-mode-grid" role="group" aria-labelledby="ax-mode-label"></div>
+
+      <div class="ax-label"><label for="ax-topic-input">3. 输入你的图表主题（实时写入生成指令）</label></div>
+      <div class="ax-topic-row">
+        <input type="text" id="ax-topic-input" class="ax-input" value="RAG 检索增强生成与重排流程" maxlength="60" placeholder="例如：微服务网关鉴权流程 / 年度读书框架 / 产品路线图">
+      </div>
+
+      <div class="ax-panel" aria-live="polite">
+        <div class="ax-badges" id="ax-badges"></div>
+
+        <div class="ax-code-grid">
+          <div class="ax-subblock">
+            <div class="ax-subhead">
+              <span>可直接发给 Claude Code 的中文触发提示词</span>
+              <button type="button" class="copy-btn" data-copy-target="ax-prompt-pre">📋 复制</button>
+            </div>
+            <pre class="ax-pre" id="ax-prompt-pre"><code></code></pre>
+          </div>
+          <div class="ax-subblock">
+            <div class="ax-subhead">
+              <span>该技能内置的硬性防错与排版规则（来自 SKILL.md）</span>
+            </div>
+            <ul class="ax-rules-list" id="ax-rules-list"></ul>
+          </div>
+        </div>
+
+        <div class="ax-open-note" id="ax-open-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="skills-deep">
+      <h2>🔬 三大核心技能拆解：为什么比直接让模型裸写 JSON 稳？</h2>
+      <p class="section-intro">让大模型直接裸写 Excalidraw、Mermaid 或 Canvas 文件，最常踩的坑是 Obsidian 报错打不开、中文引号炸 JSON、元素重叠或 <code>1. 步骤</code> 触发 Mermaid 列表语法错误。这套 Skill 的核心价值就是把这些坑提前写成明确规则：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">axton-obsidian-visual-skills 三个核心技能的输出格式、图表类型与内置防错规则</caption>
+          <thead>
+            <tr>
+              <th scope="col">技能目录</th>
+              <th scope="col">输出模式与支持图表</th>
+              <th scope="col">关键工程防错规则（源码核验）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>excalidraw-diagram</code><br><strong>Excalidraw 图表</strong><br>（v1.2.2）</td>
+              <td><strong>3 模式</strong>：Obsidian（<code>.md</code>）、标准（<code>.excalidraw</code>）、动画（<code>.animate.excalidraw</code>，拖入 excalidraw-animate 导出 SVG/WebM）。<br><strong>8 类图</strong>：流程图、思维导图、层级图、关系图、对比图、时间线、矩阵图、自由布局。</td>
+              <td>锁定 <strong>8 位唯一字母数字 ID</strong>（防 Obsidian 保存再打开露出 <code>^id</code> 重复文字）；<code>fontFamily: 5</code>；<code>"</code> 改 <code>『』</code>、<code>()</code> 改 <code>「」</code>；禁止额外字段（<code>frameId</code>/<code>rawText</code> 等），<code>boundElements: null</code>；正文最小 16px；禁用 Emoji；<code>## Text Elements</code> 留空由插件回填。</td>
+            </tr>
+            <tr>
+              <td><code>mermaid-visualizer</code><br><strong>Mermaid 可视化</strong></td>
+              <td><strong>格式</strong>：Markdown <code>```mermaid</code> 代码块（兼容 Obsidian 与 GitHub）。<br><strong>6 类图</strong>：流程图（TB/LR）、循环图、对比图、思维导图、时序图、状态图；支持简洁/标准/详细/演示 4 档细度。</td>
+              <td>拦截 <code>[1. 文字]</code> 导致的 Markdown 列表语法报错（改用 <code>[① 文字]</code> 或 <code>[1.文字]</code>）；强制 <code>subgraph id["显示名"]</code> 并在连线时只引用 ID；引号括号改 <code>『』</code>/<code>「」</code>；内置 9 色语义调色板；禁用 Emoji。</td>
+            </tr>
+            <tr>
+              <td><code>obsidian-canvas-creator</code><br><strong>Obsidian Canvas</strong></td>
+              <td><strong>格式</strong>：标准 JSON Canvas（<code>.canvas</code>）。<br><strong>2 布局</strong>：思维导图（根节点居 <code>(0,0)</code> 放射展开）与自由分区布局。</td>
+              <td>按文本字数分 4 档尺寸（<code>220×100</code> 至 <code>320×180</code> px）；节点中心最小间距 <strong>320px 水平 × 200px 垂直</strong>防重叠；严格 Z-Index 顺序（先 <code>group</code> 底层容器再文本卡片）；8–12 位 hex ID；6 种预设语义色 + 大写 Hex；禁用 Emoji。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装方法（插件市场全装 / 按需单装）</h2>
+      <p class="section-intro">使用 <code>excalidraw-diagram</code> 的 Obsidian <code>.md</code> 模式前，需在 Obsidian 社区插件市场安装 <a href="https://github.com/zsviczian/obsidian-excalidraw-plugin" target="_blank" rel="noopener noreferrer">obsidian-excalidraw-plugin ↗</a>；Mermaid 与 Canvas 均为 Obsidian 原生内置能力，无需额外插件。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 A：Claude Code 插件市场（推荐）</h3>
+            <span class="pill pill-cyan">两行装齐三件套</span>
+          </div>
+          <p class="os-note">原仓内置 <code>.claude-plugin/marketplace.json</code>，安装完成后重启 Claude Code 即可自动加载 3 项技能。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code 对话框命令</span>
+              <button type="button" class="copy-btn" data-copy-target="ax-plugin">📋 复制</button>
+            </div>
+            <pre id="ax-plugin"><code>/plugin marketplace add axtonliu/axton-obsidian-visual-skills
+/plugin install obsidian-visual-skills</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 B：手动按需单装（跨系统）</h3>
+            <span class="pill pill-amber">可只拷贝需要的 1–2 项</span>
+          </div>
+          <p class="os-note">每个技能文件夹内含 <code>SKILL.md</code> 与 <code>references/</code>，请拷贝整个目录；Codex/通用工具可放入 <code>~/.agents/skills/</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS/Linux &amp; Windows PowerShell</span>
+              <button type="button" class="copy-btn" data-copy-target="ax-manual">📋 复制</button>
+            </div>
+            <pre id="ax-manual"><code>git clone --depth 1 https://github.com/axtonliu/axton-obsidian-visual-skills.git
+
+# macOS / Linux：
+cp -r axton-obsidian-visual-skills/excalidraw-diagram ~/.claude/skills/
+cp -r axton-obsidian-visual-skills/mermaid-visualizer ~/.claude/skills/
+cp -r axton-obsidian-visual-skills/obsidian-canvas-creator ~/.claude/skills/
+
+# Windows PowerShell 5.1+：
+# New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+# Copy-Item -Recurse -Force ".\axton-obsidian-visual-skills\excalidraw-diagram" "$HOME\.claude\skills\"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="cjk-fonts">
+      <h2>✒️ 高频排坑：Excalidraw 中文不是手写体（小赖字体）怎么修？</h2>
+      <p class="section-intro">很多中文用户第一次打开生成的 Excalidraw 文件会发现英文是手写体、中文却退回系统默认黑体。这不是 Skill 出错，而是 <strong>Excalifont（<code>fontFamily: 5</code>）本身只含拉丁字形</strong>，CJK 手写字体（小赖字体）默认需联网从 Excalidraw.com 拉取。按下面两套方案即可根治：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>🌐 方案 A：联网环境</h3>
+          <p>确保当前网络能正常访问 <code>excalidraw.com</code>，首次打开图表时插件会自动缓存 CJK 手写字体，稍候几秒刷新画布即可看到手写体中文。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>💾 方案 B：离线 / 受限网络永久修复</h3>
+          <ul class="prose-list">
+            <li>从 <a href="https://github.com/excalidraw/excalidraw/tree/master/public/fonts" target="_blank" rel="noopener noreferrer">Excalidraw GitHub <code>public/fonts</code> ↗</a> 下载 CJK 字体文件。</li>
+            <li>放入当前 Obsidian Vault 下的 <code>Excalidraw/CJK Fonts</code> 目录。</li>
+            <li>在 Excalidraw 插件设置中开启 <strong>Load Chinese fonts from file at startup</strong>。</li>
+            <li><strong>完全重启 Obsidian</strong> 使本地字体加载生效。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 诚实边界提示：Experimental（实验性 / 低维护）状态</div>
+        <p>原仓在 <code>README_CN.md</code> 中明确标注为<strong>实验性公开原型（低维护）</strong>：不同大模型版本、超长文本或极端复杂嵌套关系下，生成的坐标布局仍可能出现轻微重叠或排版漂移。建议一次只可视化单篇笔记或一个子系统模块；切勿把未经核对的自动生成架构图直接当作正式设计评审定稿。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="compare">
+      <h2>⚖️ 与 Obsidian 官方技能库 <code>obsidian-skills</code> 怎么分工？</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>🟣 官方 <a href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer"><code>obsidianmd/obsidian-skills</code></a>（55.4K+ ⭐）</h3>
+          <p>由 Obsidian 官方团队维护，覆盖 <code>obsidian-markdown</code>、<code>obsidian-bases</code>、基础 <code>json-canvas</code>、<code>obsidian-cli</code>、<code>obsidian-headless</code>、<code>defuddle</code> 与 <code>knap</code> 7 大技能，强在<strong>整库笔记读写、数据库视图、命令行批处理与网页剪藏</strong>。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🩵 <code>axton-obsidian-visual-skills</code>（本页 · 3.7K+ ⭐）</h3>
+          <p>专攻<strong>「把纯文本一键可视化」</strong>：补齐了官方库没有的 <strong>Excalidraw 手绘/动画模式</strong>与<strong>防错 Mermaid</strong>，并在 Canvas 布局上给出按字数自适应尺寸和中文标点转义规则。两者装在一起几乎没有功能冲突，建议按需互补搭配。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：不装 Obsidian，只用网页版 Excalidraw 或 GitHub README 可以用这套技能吗？</h3>
+          <p>完全可以。<code>excalidraw-diagram</code> 只要用「标准Excalidraw」或「Excalidraw动画」触发，就会生成纯 JSON 的 <code>.excalidraw</code> 文件，直接拖到 <a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">excalidraw.com ↗</a> 或 <a href="https://dai-shi.github.io/excalidraw-animate/" target="_blank" rel="noopener noreferrer">excalidraw-animate ↗</a> 即可编辑或导出动画；<code>mermaid-visualizer</code> 输出的 Markdown 代码块可直接粘贴进 GitHub、飞书或 Notion。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么三个 <code>SKILL.md</code> 里都明确禁止在图表节点里写 Emoji？</h3>
+          <p>Emoji 在不同操作系统的 SVG/Canvas 渲染宽度不一致，极易导致 Excalidraw 手动居中计算偏移、Canvas 卡片文字溢出以及部分 Mermaid 渲染器换行异常。原仓要求统一改用语义色块、形状或文字标签做视觉区分。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：生成的 <code>.md</code> 或 <code>.canvas</code> 文件默认保存到哪里？</h3>
+          <p><code>excalidraw-diagram</code> 的规则是自动保存到 Claude Code 当前工作目录（例如 <code>[主题].[类型].md</code>）。因此建议直接在你的 Obsidian Vault 根目录或指定附件子目录里启动 Claude Code，免去手工搬运文件。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：可以把生成的图直接用在公众号文章或技术分享里吗？</h3>
+          <p>可以。本技能套装采用 MIT 许可，产出的 Excalidraw / Mermaid / Canvas 文件均归你所有；如果你在做公众号专栏，可以把 Excalidraw 导出的 PNG/SVG 搭配 <a href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><code>baoyu-skills</code></a> 与 <a href="/p/human-writing/" target="_blank" rel="noopener noreferrer"><code>human-writing</code></a> 组成「写稿 → 画图 → 排版发布」闭环。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 知识库与创作可视化相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🟣 Obsidian 官方 · 55.4K+ ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>Obsidian 官方 7 大技能：管好整库 Markdown、Bases 数据库、CLI 批处理与 Defuddle 网页提取，与本页三件套完美互补。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/human-writing/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">✍️ 中文去 AI 味写作 · 5.1K+ ⭐</span>
+            <h3>KKKKhazix/human-writing</h3>
+            <p>先用它把知识笔记写成克制扎实的长文，再用本页三件套提炼结构图与 Excalidraw 手绘配图。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🖼️ 自媒体排版与配图 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>需要高视觉完成度的文章封面、小红书卡片或一键推送微信公众号时，与 Obsidian 可视化图接力出稿。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>axtonliu/axton-obsidian-visual-skills</code> 公开仓库的 <code>README_CN.md</code>、<code>.claude-plugin/marketplace.json</code> 与三个 <code>SKILL.md</code> 文件核验整理（已剔除无关推广链接，仅保留开源技术能力与排坑说明）。项目版权归原作者 <strong>Axton Liu</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/axtonliu/axton-obsidian-visual-skills" target="_blank" rel="noopener noreferrer">github.com/axtonliu/axton-obsidian-visual-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🎨 浏览「内容创作」全部精选技能</h2>
+        <p>聚合可视化制图、中文写作、UI 设计与视频生成等高星开源 Skills，按真实场景对比选型。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/creative/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回内容创作专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var scenes = [
+    {
+      id: 'arch',
+      sub: '流程图 / 架构分层',
+      name: '系统架构 / CI-CD 流程',
+      bestModes: ['excal-obs', 'mermaid'],
+      diagHint: '流程图（含泳道/分层区域）',
+      fileType: 'flowchart'
+    },
+    {
+      id: 'mindmap',
+      sub: '思维导图 / 层级梳理',
+      name: '长文 / 读书笔记思维导图',
+      bestModes: ['canvas-mind', 'excal-obs'],
+      diagHint: '放射状思维导图',
+      fileType: 'mindmap'
+    },
+    {
+      id: 'compare',
+      sub: '对比图 / 矩阵评估',
+      name: '方案 A vs B 对比分析',
+      bestModes: ['excal-obs', 'excal-std', 'mermaid'],
+      diagHint: '左右两栏对比图或四象限矩阵图',
+      fileType: 'comparison'
+    },
+    {
+      id: 'sequence',
+      sub: '时序图 / 状态转换',
+      name: 'API 调用时序 / 状态机',
+      bestModes: ['mermaid'],
+      diagHint: '严格时序图或状态转换图',
+      fileType: 'sequence'
+    },
+    {
+      id: 'animate',
+      sub: '逐步绘制演讲动画',
+      name: '分享演讲手绘动画图',
+      bestModes: ['excal-anim'],
+      diagHint: '按标题→框架→连线→说明分步出现的动画图',
+      fileType: 'relationship'
+    },
+    {
+      id: 'freeform',
+      sub: '自由空间布局 / 卡片网络',
+      name: '零散灵感与复杂关系整理',
+      bestModes: ['canvas-free', 'excal-std'],
+      diagHint: '多分区分组 + 带标签关系连线的自由画布',
+      fileType: 'freeform'
+    }
+  ];
+
+  var modes = [
+    {
+      id: 'excal-obs',
+      sub: 'excalidraw-diagram',
+      name: 'Excalidraw · Obsidian (.md)',
+      trigger: 'Excalidraw',
+      ext: function (topic, type) { return topic + '.' + type + '.md'; },
+      rules: [
+        '自动写入 excalidraw-plugin: parsed 与 tags: [excalidraw] frontmatter，JSON 包裹在 %% 内。',
+        '所有元素 id 严格锁定为 8 位字母数字，避免 Obsidian 保存后再打开露出 ^id。',
+        '所有文字使用 fontFamily: 5（Excalifont），中文双引号自动换『』、圆括号换「」。',
+        '正文最小 16px、画布控制在 1200×800 内、元素间距 ≥20px 且禁用 Emoji。'
+      ],
+      openGuide: '在 Obsidian 打开生成的 .md 文件 → 点击右上角 MORE OPTIONS 菜单 → 选择 Switch to EXCALIDRAW VIEW 即可查看与编辑（需先装 obsidian-excalidraw-plugin）。',
+      buildPrompt: function (topic, sc) {
+        return '请用 Excalidraw（Obsidian 默认 .md 模式）为「' + topic + '」绘制一张' + sc.diagHint + '。\n' +
+          '要求：自动保存到当前工作目录，使用清晰的中文分层与色块区分，严格遵守 8 位元素 ID、fontFamily: 5、最小正文 16px 与无 Emoji 规范。';
+      }
+    },
+    {
+      id: 'excal-std',
+      sub: 'excalidraw-diagram',
+      name: 'Excalidraw · 标准 (.excalidraw)',
+      trigger: '标准Excalidraw',
+      ext: function (topic, type) { return topic + '.' + type + '.excalidraw'; },
+      rules: [
+        '输出纯 Excalidraw v2 JSON（无 Markdown 包装），source 字段自动设为 https://excalidraw.com。',
+        '不写入 frameId / index / versionNonce / rawText 等易引发网页端报错的冗余字段。',
+        'boundElements 强制为 null、updated 设为 1，保证 excalidraw.com 零报错打开。',
+        '文字居中坐标按 CJK 宽系数 1.0 手动估算，防止标题偏移。'
+      ],
+      openGuide: '打开浏览器访问 excalidraw.com → 直接把生成的 .excalidraw 文件拖入画布即可继续编辑或导出高清 PNG/SVG。',
+      buildPrompt: function (topic, sc) {
+        return '请用标准Excalidraw（纯 JSON 的 .excalidraw 格式）为「' + topic + '」创建一张' + sc.diagHint + '。\n' +
+          '要求：可直接拖拽到 excalidraw.com 打开，保证配色对比度（白底文字不浅于 #757575），不包含 Emoji。';
+      }
+    },
+    {
+      id: 'excal-anim',
+      sub: 'excalidraw-diagram',
+      name: 'Excalidraw · 动画 (.animate.excalidraw)',
+      trigger: 'Excalidraw动画',
+      ext: function (topic, type) { return topic + '.' + type + '.animate.excalidraw'; },
+      rules: [
+        '在标准 .excalidraw 基础上为每个元素注入 customData.animate（order 播放序号 + duration 毫秒时长）。',
+        '默认编排顺序：标题(1) → 主框架(2-4) → 连接箭头(5-7) → 细节说明文字(8-10)。',
+        '相同 order 的元素会同步绘制，适合做 PPT/视频里的逐步讲解动画。',
+        '仍严格执行 8 位 ID、中文『』/「」替换与禁用 Emoji 规范。'
+      ],
+      openGuide: '打开 dai-shi.github.io/excalidraw-animate/ → 点击 Load File 加载生成的 .animate.excalidraw → 预览分步绘制效果并导出 SVG 或 WebM。',
+      buildPrompt: function (topic, sc) {
+        return '请用 Excalidraw动画模式为「' + topic + '」生成一张' + sc.diagHint + '。\n' +
+          '要求：按“标题 → 核心模块 → 数据/箭头流向 → 关键标注”设置清晰的 customData.animate.order 播放节奏，保存为 .animate.excalidraw 文件。';
+      }
+    },
+    {
+      id: 'mermaid',
+      sub: 'mermaid-visualizer',
+      name: 'Mermaid · 防错代码块',
+      trigger: 'Mermaid',
+      ext: function (topic) { return topic + '.md（内含 ```mermaid 代码块）'; },
+      rules: [
+        '自动规避 [1. 文字] 触发的 Markdown 列表语法报错，改用 ① 或 1.文字。',
+        '所有子图强制采用 subgraph id["显示名"] 格式，箭头连线统一引用 ID。',
+        '默认输出纵向（graph TB）专业语义配色，兼容 Obsidian 与 GitHub 原生渲染器。',
+        '节点文本不用 Emoji，特殊符号用『』和「」安全转义。'
+      ],
+      openGuide: '直接粘贴进 Obsidian 任意 Markdown 笔记或 GitHub README 即可原生渲染，无需安装任何第三方插件。',
+      buildPrompt: function (topic, sc) {
+        return '请用 Mermaid 可视化「' + topic + '」，选择最合适的' + sc.diagHint + '（标准细度 + 语义配色）。\n' +
+          '要求：确保兼容 Obsidian 与 GitHub Mermaid 渲染器，避开编号空格列表冲突，子图使用 ID["名称"] 写法，不要使用 Emoji。';
+      }
+    },
+    {
+      id: 'canvas-mind',
+      sub: 'obsidian-canvas-creator',
+      name: 'Obsidian Canvas · 思维导图 (.canvas)',
+      trigger: 'Canvas 思维导图',
+      ext: function (topic) { return topic + '.canvas'; },
+      rules: [
+        '遵循开放 JSON Canvas 规范，顶层仅保留 nodes 与 edges 数组，无多余解释文本。',
+        '中心主题定位于 (0, 0)，主分支放射状分布，最小中心距 ≥320px 水平 × 200px 垂直。',
+        '按文字长度自动匹配 4 档卡片尺寸（220×100 至 320×180 px），避免文字截断。',
+        '使用 6 种 Obsidian 预设语义色（"1"红~"6"紫）与 8-12 位唯一 hex ID。'
+      ],
+      openGuide: '把生成的 .canvas 文件放入 Obsidian Vault 目录后直接点击打开，Obsidian 原生支持无限画布缩放、拖拽卡片与双向关联笔记。',
+      buildPrompt: function (topic) {
+        return '请把「' + topic + '」整理成一张 Obsidian Canvas 思维导图（.canvas 文件）。\n' +
+          '要求：中心节点置于 (0, 0) 向外放射展开，用 6 种语义色区分分支，节点最小间距 320×200 防重叠，中文引号使用『』/「」，不要使用 Emoji。';
+      }
+    },
+    {
+      id: 'canvas-free',
+      sub: 'obsidian-canvas-creator',
+      name: 'Obsidian Canvas · 自由布局 (.canvas)',
+      trigger: 'Canvas 自由布局',
+      ext: function (topic) { return topic + '.canvas'; },
+      rules: [
+        '采用分区 Group 容器 + 卡片节点 + 带标签跨区连线，适合非严格树状的知识网络。',
+        '严格遵守 Z-Index 输出顺序：先写 group 底层分组框，再写文本/文件节点，防止背景盖住文字。',
+        '所有 group 分组强制携带清晰 label，方便在 Obsidian 侧边栏快速定位。',
+        '所有节点和连线使用 8-12 位唯一 hex ID，并在输出前校验边引用完整性。'
+      ],
+      openGuide: '放入 Obsidian Vault 后原生打开；你可以继续拖入本地 Markdown 笔记作为 file 节点，把静态结构升级为可点击知识白板。',
+      buildPrompt: function (topic, sc) {
+        return '请把「' + topic + '」做成一张 Obsidian Canvas 自由布局画布（.canvas 文件），适合呈现' + sc.diagHint + '。\n' +
+          '要求：先用带标签的 group 划分空间区域，再放置自适应尺寸卡片并用带说明标签的连线表达关系，保证无重叠、无 Emoji。';
+      }
+    }
+  ];
+
+  var state = {
+    sceneId: 'arch',
+    modeId: 'excal-obs'
+  };
+
+  var sceneGrid = document.getElementById('ax-scene-grid');
+  var modeGrid = document.getElementById('ax-mode-grid');
+  var topicInput = document.getElementById('ax-topic-input');
+  var badgesEl = document.getElementById('ax-badges');
+  var promptPreEl = document.getElementById('ax-prompt-pre');
+  var rulesListEl = document.getElementById('ax-rules-list');
+  var openNoteEl = document.getElementById('ax-open-note');
+
+  function getScene() {
+    return scenes.find(function (s) { return s.id === state.sceneId; }) || scenes[0];
+  }
+  function getMode() {
+    return modes.find(function (m) { return m.id === state.modeId; }) || modes[0];
+  }
+
+  function renderButtons() {
+    var sNodes = scenes.map(function (sc) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ax-btn';
+      btn.setAttribute('aria-pressed', sc.id === state.sceneId ? 'true' : 'false');
+
+      var sub = document.createElement('span');
+      sub.className = 'ax-btn-sub';
+      sub.textContent = sc.sub;
+
+      var main = document.createElement('span');
+      main.className = 'ax-btn-main';
+      main.textContent = sc.name;
+
+      btn.appendChild(sub);
+      btn.appendChild(main);
+      btn.addEventListener('click', function () {
+        state.sceneId = sc.id;
+        state.modeId = sc.bestModes[0];
+        renderAll();
+      });
+      return btn;
+    });
+    sceneGrid.replaceChildren.apply(sceneGrid, sNodes);
+
+    var mNodes = modes.map(function (md) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ax-btn';
+      btn.setAttribute('aria-pressed', md.id === state.modeId ? 'true' : 'false');
+
+      var sub = document.createElement('span');
+      sub.className = 'ax-btn-sub';
+      sub.textContent = md.sub;
+
+      var main = document.createElement('span');
+      main.className = 'ax-btn-main';
+      main.textContent = md.name;
+
+      btn.appendChild(sub);
+      btn.appendChild(main);
+      btn.addEventListener('click', function () {
+        state.modeId = md.id;
+        renderAll();
+      });
+      return btn;
+    });
+    modeGrid.replaceChildren.apply(modeGrid, mNodes);
+  }
+
+  function renderOutput() {
+    var sc = getScene();
+    var md = getMode();
+    var topic = (topicInput.value || '').trim() || 'RAG 检索增强生成与重排流程';
+    var isBest = sc.bestModes.indexOf(md.id) !== -1;
+
+    var fitBadge = document.createElement('span');
+    fitBadge.className = 'ax-badge-fit ' + (isBest ? 'is-best' : 'is-alt');
+    if (isBest) {
+      fitBadge.textContent = '✓ 高匹配组合：' + md.name + ' 非常契合「' + sc.name + '」';
+    } else {
+      var recMode = modes.find(function (m) { return m.id === sc.bestModes[0]; });
+      fitBadge.textContent = '💡 可用但建议对比：此场景首选 ' + (recMode ? recMode.name : '');
+    }
+
+    var fileBadge = document.createElement('span');
+    fileBadge.className = 'ax-badge-file';
+    fileBadge.textContent = '输出文件：' + md.ext(topic, sc.fileType);
+
+    var trigBadge = document.createElement('span');
+    trigBadge.className = 'ax-badge-file';
+    trigBadge.textContent = '命中触发词：' + md.trigger;
+
+    badgesEl.replaceChildren(fitBadge, fileBadge, trigBadge);
+
+    var code = document.createElement('code');
+    code.textContent = md.buildPrompt(topic, sc);
+    promptPreEl.replaceChildren(code);
+
+    var rNodes = md.rules.map(function (r) {
+      var li = document.createElement('li');
+      li.textContent = r;
+      return li;
+    });
+    rulesListEl.replaceChildren.apply(rulesListEl, rNodes);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '查看与后续步骤：';
+    var txt = document.createTextNode(md.openGuide);
+    openNoteEl.replaceChildren(strong, txt);
+  }
+
+  function renderAll() {
+    renderButtons();
+    renderOutput();
+  }
+
+  topicInput.addEventListener('input', renderOutput);
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) {
+        area.remove();
+        reject(e);
+      }
+    });
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

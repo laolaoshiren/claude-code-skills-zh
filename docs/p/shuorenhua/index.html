@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MrGeDiao/shuorenhua（说人话）中文深度指南：3.2K+ Stars 分组修订、按材料起草与禁用边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="MrGeDiao/shuorenhua（说人话 v3.0.1，3.2K+ Stars，MIT 许可）中文深度指南：拆解改稿/只标问题/「猜的」前置分组修订/按纪要与 diff 起草四大模式、structural/bounded/in-place 三档边界、.shuorenhua.md 项目偏好、与 Humanizer-zh 选型对比及严禁套用于代码日志配置的红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/MrGeDiao/shuorenhua">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/shuorenhua/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="MrGeDiao/shuorenhua（说人话 v3.0.1）中文深度指南：留住你的口气，管住 AI 乱猜">
+<meta property="og:description" content="3.2K+ Stars 中英文去 AI 味与按材料起草 Skill（MIT）：把模型猜的改动排在清单最前支持按号撤销，附 .shuorenhua.md 术语偏好、离线演武场与禁用边界切换器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/shuorenhua/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="MrGeDiao/shuorenhua 说人话去 AI 味写作 Skill 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MrGeDiao/shuorenhua（说人话）中文深度指南：分档边界与禁用红线">
+<meta name="twitter:description" content="内置分场景去 AI 味档位与禁用边界切换器，附与 Humanizer-zh 的客观选型对比表。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：暖柿陶土 + 鹅黄手稿批注 */
+  :root {
+    --accent: #ea580c;
+    --accent2: #fb923c;
+    --cyan: #facc15;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 146, 60, 0.46);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(234, 88, 12, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(250, 204, 21, 0.12) 0%, transparent 50%);
+  }
+  .sr-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .sr-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sr-btn {
+    border: 1px solid var(--border);
+    background: rgba(12, 12, 19, 0.84);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .sr-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .sr-btn[aria-pressed="true"] {
+    background: rgba(234, 88, 12, 0.2);
+    border-color: var(--accent2);
+    color: #ffedd5;
+  }
+  .sr-btn.is-danger {
+    border-color: rgba(255, 118, 117, 0.45);
+    color: #fca5a5;
+  }
+  .sr-btn.is-danger[aria-pressed="true"] {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #f87171;
+    color: #fee2e2;
+  }
+  .sr-sub-btn[aria-pressed="true"] {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: var(--cyan);
+    color: #fef9c3;
+  }
+  .sr-panel {
+    margin-top: 14px;
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .sr-panel.is-blocked {
+    border-color: rgba(248, 113, 113, 0.65);
+    background: rgba(45, 12, 16, 0.45);
+  }
+  .sr-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sr-status-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .sr-status-pill.is-ok {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(74, 222, 128, 0.4);
+  }
+  .sr-status-pill.is-warn {
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.4);
+  }
+  .sr-status-pill.is-stop {
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(248, 113, 113, 0.55);
+  }
+  .sr-meta-pill {
+    font-family: var(--mono);
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #fed7aa;
+    background: rgba(234, 88, 12, 0.16);
+    border: 1px solid rgba(251, 146, 60, 0.38);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .sr-summary {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .sr-rule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sr-rule-card {
+    background: rgba(15, 16, 25, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .sr-rule-title {
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: var(--accent2);
+    margin-bottom: 5px;
+  }
+  .sr-rule-body {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.58;
+  }
+  .sr-cmd-box {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sr-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(234, 88, 12, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .sr-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #ffedd5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .sr-rule-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "说人话 (MrGeDiao/shuorenhua)",
+  "softwareVersion": "3.0.1",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/shuorenhua/",
+  "codeRepository": "https://github.com/MrGeDiao/shuorenhua",
+  "description": "MrGeDiao 开源的中英文去 AI 味与按材料起草写作 Skill（v3.0.1，MIT 许可）：支持改稿、只标问题、将猜的改动排在最前的分组修订清单、按纪要或 git diff 起草、.shuorenhua.md 项目术语偏好及离线 HTML 演武场，严格禁止套用于代码、日志与配置文件。",
+  "author": {
+    "@type": "Person",
+    "name": "MrGeDiao",
+    "url": "https://github.com/MrGeDiao"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MrGeDiao/shuorenhua",
+      "item": "https://claude-skills.bt199.com/p/shuorenhua/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么严禁把 shuorenhua（说人话）套用在代码、终端日志、配置文件或报错原文上？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "去 AI 味规则针对的是人类自然语言文稿。代码、日志、YAML/JSON 配置、接口名与报错原文讲究精确可复现，一旦被当成冗余表述删改虚词、标点或措辞，就会破坏语法、检索锚点或故障排障依据。原仓 SKILL.md 明确规定数字、版本、命令、路径、接口名与程序代码块默认原样不动，纯技术输出不应触发该 Skill。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "让它给本地 Markdown 文件出修订清单时，为什么一定要注意加「不改文件」？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓 README 特别提醒：当你在 Claude Code 或 Codex 中点名本地文件要求出修订稿或修订清单，且 Agent 拥有文件编辑权限时，默认会把全部改动（包括标为猜的条目）直接写入该文件并回读。如果你只想先看清单再拍板，务必在指令里加上「不改文件」或「只标问题，不改写」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "shuorenhua 和 Humanizer-zh 该怎么选？有必要两个都装吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一般按主力场景二选一即可：如果主要是把已有中文成稿快速润色出终稿，偏好单文件极简规则，op7418/Humanizer-zh 更轻量；如果需要对长文做分组修订、把模型猜的改动置顶按号撤销、从零散纪要或 git diff 起草初稿，或要在仓库里放 .shuorenhua.md 固定团队术语，MrGeDiao/shuorenhua 的工作流更完整。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "没有装 Claude Code 或 Codex，只在 ChatGPT / DeepSeek 网页端能用说人话吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。原仓提供了自包含压缩版 dist/shuorenhua-mini.md（v3.0.1），复制后连同原文发进 ChatGPT、Claude 或 DeepSeek 即可改稿和起草；还可以下载纯本地运行的单文件 HTML 演武场（不上传稿件），在浏览器里勾选修订条目并拼好回传口令。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/p/humanizer-zh/" target="_blank" rel="noopener noreferrer">✍️ Humanizer-zh</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">MrGeDiao/shuorenhua</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🗣️ v3.0.1 · 中英文双语写作</span>
+        <span class="pill pill-amber">MIT License · 3.2K+ Stars</span>
+        <span class="pill pill-cyan">分组修订 + 按材料起草 + 离线演武场</span>
+      </div>
+      <h1><span class="accent-text">MrGeDiao/shuorenhua</span>（说人话）中文深度指南：删掉套话，留下你的口气</h1>
+      <p class="hero-lead"><strong>MrGeDiao/shuorenhua</strong>（<code>v3.0.1</code>）是一款极其克制且工程化的中英文去 AI 味 Skill：它懂得区分“该删的空铺垫”与“作者偏要说两遍的真实情绪”，并把改稿做成可审计流程——长文修订时把模型<strong>「猜的」改动全部置顶</strong>支持按号撤销，支持按零散纪要或 <code>git diff</code> 起草且缺必填项自动留 <code>[待补]</code>，还能用 <code>.shuorenhua.md</code> 锁死团队术语。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 3.2K+（核验 3,194）· v3.0.1</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与形态</div>
+          <div class="metric-value">MIT · 4 份 MD + 网页 mini + 演武场</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">四大任务模式</div>
+          <div class="metric-value is-cyan">改稿 / 只标问题 / 分组修订 / 起草</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容工具</div>
+          <div class="metric-value">Claude Code / Codex / Cursor / OpenClaw / 网页</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#tier-switcher" class="btn btn-primary">🎚️ 分场景档位 &amp; 禁用边界切换器</a>
+        <a href="https://github.com/MrGeDiao/shuorenhua" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="/p/humanizer-zh/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">⚖️ 对比 Humanizer-zh 选型</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#tier-switcher">分场景档位与禁用边界切换器</a>
+      <a href="#four-modes">四大模式与「猜的」置顶机制</a>
+      <a href="#project-pref">.shuorenhua.md 术语偏好</a>
+      <a href="#compare">vs Humanizer-zh 客观对比</a>
+      <a href="#install">全平台安装与网页 mini</a>
+      <a href="#forbidden">严禁套用边界与实测坦诚录</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="tier-switcher">
+      <h2>🎚️ 分场景去 AI 味档位 &amp; 禁用边界切换器</h2>
+      <p class="section-intro">不是所有文本都该开同一档火力，更有几类技术输出<strong>绝对禁止套用</strong>。点击下方场景、交付模式与范围选项，实时查看适配状态、安全规则和可直接复制的指令：</p>
+
+      <div class="sr-label" id="sr-scene-label">1. 选择你的文本场景（点最后一个体验禁用红牌拦截）</div>
+      <div class="sr-row" id="sr-scene-row" role="group" aria-labelledby="sr-scene-label"></div>
+
+      <div id="sr-controls-wrap">
+        <div class="sr-label" id="sr-mode-label">2. 选择交付模式</div>
+        <div class="sr-row" id="sr-mode-row" role="group" aria-labelledby="sr-mode-label"></div>
+
+        <div class="sr-label" id="sr-scope-label">3. 选择编辑范围档位与文件写入护栏</div>
+        <div class="sr-row" id="sr-scope-row" role="group" aria-labelledby="sr-scope-label"></div>
+      </div>
+
+      <div class="sr-panel" id="sr-panel" aria-live="polite">
+        <div class="sr-head">
+          <span class="sr-status-pill" id="sr-status-pill"></span>
+          <span class="sr-meta-pill" id="sr-meta-pill"></span>
+        </div>
+        <p class="sr-summary" id="sr-summary"></p>
+
+        <div class="sr-rule-grid">
+          <div class="sr-rule-card">
+            <div class="sr-rule-title" id="sr-left-title">编辑动作与保护规则</div>
+            <div class="sr-rule-body" id="sr-left-body"></div>
+          </div>
+          <div class="sr-rule-card">
+            <div class="sr-rule-title" id="sr-right-title">后续可逆操作 / 风险提醒</div>
+            <div class="sr-rule-body" id="sr-right-body"></div>
+          </div>
+        </div>
+
+        <div class="sr-cmd-box">
+          <div class="sr-cmd-head">
+            <span id="sr-cmd-title">可直接复制的对话口令</span>
+            <button type="button" class="copy-btn" data-copy-target="sr-cmd-pre">📋 复制</button>
+          </div>
+          <pre class="sr-pre" id="sr-cmd-pre"><code></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="four-modes">
+      <h2>🧩 四大交付模式与三档编辑边界</h2>
+      <p class="section-intro">原仓 <code>skills/shuorenhua/SKILL.md</code> 把中文写作需求拆成四种清晰交付形态，并用三个正交范围档位控制句壳变动幅度：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>1. 默认改稿（保真留口气）</h3>
+          <p>删掉“接下来，我将为大家展开详细分享”式空铺垫，但留住“写到一半我就后悔了。真的，后悔了。”这种承托情绪的刻意重复。报道、访谈和技术文档没有套话的段落逐字照录；绝不为了“像人写”硬塞“说白了/老实说”。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>2. 分组修订清单（「猜的」全置顶）</h3>
+          <p>长文动辄几十处修改，最怕模型顺手把歧义词猜偏（比如把“对齐”猜成“确认理解一致”而非“对齐进度”）。修订模式把所有<strong>【猜的】</strong>排在最前，直接回 <code>撤销 3</code>、<code>只留稳妥的</code>、<code>只接受第 1、3 条</code> 或 <code>全部撤销</code> 即可精准回退。</p>
+        </div>
+        <div class="info-box">
+          <h3>3. 只标问题（<code>annotation mode</code>）</h3>
+          <p>只摘录有问题片段、说明问题类型（表达累赘与缺乏依据分开讲）和修改方向，不交替换稿、绝不写本地文件；全文没问题就直接告诉你没问题。</p>
+        </div>
+        <div class="info-box">
+          <h3>4. 按材料起草（v3.0 新增）</h3>
+          <p>贴入零散会议纪要、提纲、聊天记录或 <code>git diff</code> 直接成文。日期冲突或缺少必填项时绝不胡编，保留双方说法并填 <code>[待补：请确认最终交付日期]</code>；看到 <code>max_jobs = 2 → 4</code> 不会私自脑补“并发”二字。</p>
+        </div>
+      </div>
+
+      <h3>三档编辑范围与无源论断策略对照</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">范围档位</th>
+              <th scope="col">允许动作</th>
+              <th scope="col">适用场景与无源论断处理</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>structural</code><br>（自由调整）</td>
+              <td>可删空句、合并重复句、还原伪清单与重排，保持核心信息与论证顺序。</td>
+              <td>日常周报、公号草稿、产品更新说明；无源“研究表明”默认保留并文外提示，显式指定 <code>rewrite-safe</code> 才整条删。</td>
+            </tr>
+            <tr>
+              <td><code>bounded</code><br>（保留原句结构）</td>
+              <td><strong>不删整句、不并句、不重排</strong>；纯空句暂留正文，在文后逐条列“建议删除（待确认）”。</td>
+              <td>需要严格对照原文审校的正式稿件、长篇访谈或多人协作文档（对话说“不删句，不并句”即可触发）。</td>
+            </tr>
+            <tr>
+              <td><code>in-place</code><br>（只在原位改）</td>
+              <td>仅在句内微调用词，不删句、不并句、不重排；要求保句数时也不拆句。</td>
+              <td>带严格字幕时间轴、表格对应行、或逐句翻译对齐的文稿；遇无源论断原句保留并在文外提示缺口。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="project-pref">
+      <h2>📌 用 <code>.shuorenhua.md</code> 锁死项目术语与语感</h2>
+      <p class="section-intro">每次改稿都要反复交代“别改我们的产品专名”很累。在仓库根目录放一份 50 行以内的 <code>.shuorenhua.md</code>（也可让 Agent 读 README 与 CHANGELOG 帮你初始化），只需三栏：</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">.shuorenhua.md 模板（三栏即生效）</span>
+          <button type="button" class="copy-btn" data-copy-target="sr-dotfile">📋 复制</button>
+        </div>
+        <pre id="sr-dotfile"><code>## 不动
+真实动销、库存周转、SKILL.md、.shuorenhua.md
+
+## 必改
+看到「全面提升」，写清楚哪项变了，变了多少。没数据别编。
+看到「闭环」，能说清谁做了什么就写具体；遇到「闭环控制」类工程术语原样保留。
+
+## 语感样本
+上线第一天，仓库打来三个电话。
+第二天，销售也打来了。</code></pre>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text2);"><strong>硬性隔离规则：</strong><code>## 语感样本</code> 仅用于参考节奏、衔接与口语程度，绝不会把样本里的事实、数字、人物或观点混写进当前待改文章；用户当次对话要求始终高于项目偏好文件。</p>
+    </section>
+
+    <section class="section-card" id="compare">
+      <h2>⚖️ 客观选型对比：shuorenhua vs Humanizer-zh</h2>
+      <p class="section-intro">这两款中文去 AI 味代表项目都在原仓致谢列表和同类思路上有交集，同样拒绝“AI 含量打分”和编造事实，但工作流侧重明显不同：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">对比维度</th>
+              <th scope="col">MrGeDiao/shuorenhua（本页）</th>
+              <th scope="col"><a href="/p/humanizer-zh/" target="_blank" rel="noopener noreferrer">op7418/Humanizer-zh ↗</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心定位</strong></td>
+              <td>中英文双语：<strong>改稿 + 只标问题 + 分组修订清单 + 按材料/diff 起草</strong>完整工作流。</td>
+              <td>专注中文成稿：以 A–F 组 31 条检查点做轻量化一步润色，默认直接交付最终稿。</td>
+            </tr>
+            <tr>
+              <td><strong>长文防误改机制</strong></td>
+              <td>所有【猜的】改动排在清单最前，支持对话里按号撤销（<code>撤销 3</code> / <code>只留稳妥的</code>）或粘进离线 HTML 演武场勾选。</td>
+              <td>依靠四级保真优先级约束单轮直出，适合配合 Git Diff 审核或直接粘贴短中篇文章。</td>
+            </tr>
+            <tr>
+              <td><strong>项目定制与网页端</strong></td>
+              <td>支持仓库级 <code>.shuorenhua.md</code>，且官方发布单文件 <code>dist/shuorenhua-mini.md</code> 供网页端直接粘贴。</td>
+              <td>单文件 <code>SKILL.md</code> 零额外维护成本，通过临时附带作者样本模仿个人句长和语感。</td>
+            </tr>
+            <tr>
+              <td><strong>推荐怎么选</strong></td>
+              <td>需要审校长文里每处猜测、常从纪要/<code>git diff</code> 起草、或要在团队仓固化术语黑话 → <strong>首选 shuorenhua</strong>。</td>
+              <td>追求单文件轻巧省事、已有成稿只想快速清洗中文 AI 腔 → <strong>首选 Humanizer-zh</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 全平台安装与网页端零安装用法</h2>
+      <p class="section-intro">完整版只有 <code>skills/shuorenhua/</code> 里的 4 份 Markdown（手动升级请 4 份一起替换）；网页对话用户无需安装任何 CLI：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Agent CLI / 插件安装（完整版）</h3>
+            <span class="pill pill-cyan">含分组修订与 .shuorenhua.md</span>
+          </div>
+          <p class="os-note">支持 Codex、Claude Code、Cursor / Windsurf、OpenClaw、Antigravity。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">通用 skills CLI 或 Claude Code 插件</span>
+              <button type="button" class="copy-btn" data-copy-target="sr-install-1">📋 复制</button>
+            </div>
+            <pre id="sr-install-1"><code># Codex / Cursor / Antigravity / Claude Code 通用
+npx skills add MrGeDiao/shuorenhua
+
+# 或在 Claude Code 对话框通过官方插件市场安装
+/plugin marketplace add MrGeDiao/shuorenhua
+/plugin install shuorenhua@shuorenhua</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：ChatGPT / DeepSeek 网页端 + 离线演武场</h3>
+            <span class="pill pill-amber">零安装 · 数据不出本机</span>
+          </div>
+          <p class="os-note">把 <code>dist/shuorenhua-mini.md</code> 连同原文贴入对话框即可改稿和起草（mini 版不含修订清单与项目建档）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">本地演武场与直链入口</span>
+              <button type="button" class="copy-btn" data-copy-target="sr-install-2">📋 复制</button>
+            </div>
+            <pre id="sr-install-2"><code># 网页精简版提示词源码：
+https://github.com/MrGeDiao/shuorenhua/blob/main/dist/shuorenhua-mini.md
+
+# 离线单文件 HTML 演武场（浏览器本地拼口令与勾选修订，不上传稿件）：
+https://github.com/MrGeDiao/shuorenhua/releases/download/v3.0.1/index.html</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="forbidden">
+      <h2>🚫 严禁套用边界与作者公开的“改错警示”</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">⛔ 绝对禁止套用的 4 类技术文本</div>
+        <ul class="prose-list">
+          <li><strong>源代码与脚本正文</strong>：不要对任何编程语言源码调用去 AI 味改写；仅当明确指定改写注释或文档字符串时才允许编辑注释文字，严禁改动代码行为。</li>
+          <li><strong>终端日志与报错原文（Stack Trace）</strong>：错误原文和日志字段用于精准检索和复盘，润色会直接毁掉排障线索。</li>
+          <li><strong>配置文件与结构化数据（YAML / JSON / TOML / <code>.env</code>）</strong>：键名、占位符、路径、版本号、接口契约与命令参数必须原样保留。</li>
+          <li><strong>命令输出与法务/合规精确条款</strong>：涉及具有法律约束力或精确技术条件的原文，若必须辅助审查也仅限 <code>annotation mode</code>（只标问题不直接改写）。</li>
+        </ul>
+      </div>
+      <div class="callout callout-amber">
+        <div class="callout-title">🔍 来自原仓的真实警示：删错一个“的”，谁给谁钱全反了</div>
+        <ul class="prose-list">
+          <li><strong>再稳的规则也替代不了发前人眼复核</strong>：作者在 README 坦诚记录了一起回归教训——繁体新闻「她家只給祖父母的壓歲錢，幾乎不往來的親戚送的一律拒收」曾被模型顺手删掉一个“的”，导致谁给谁压岁钱的意思完全颠倒，还错标成「校对」。v3.0.1 虽已修复并在 53 道 Claude Code 题中通过 52 题、49 道 Codex 题中通过 48 题，但<strong>重要稿件发前务必扫一眼文件 Diff，重点核对谁说了什么、谁给谁、条件与承诺是否走样</strong>。</li>
+          <li><strong>本地文件默认写回提醒</strong>：点名本地文件出修订清单时，只要 Agent 有编辑权限就会连「猜的」一起直接落盘；只想先审阅请务必写明<strong>「不改文件」</strong>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：说一句“改狠一点”，它会帮我把稿子里的广告宣传语也全砍掉吗？</h3>
+          <p>不会。原仓 <code>SKILL.md</code> 明确区分了力度与去营销授权：<code>minimal / standard / aggressive</code> 只调删改力度，不越过范围，且只说“改狠一点”不算删宣传语授权；只有明确说出“别吹”“写平实点”或“去掉营销味”时，才会额外把“完美融合”降成“融合”、删掉无对象空口号（且只降不升）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么我只发了一句吐槽，它也会当成原稿直接改？</h3>
+          <p>这是有意为之的设计：“改稿请求后哪怕只有一句吐槽、反问或外文，也是原稿”，无需先要求用户交样本、选档或填问卷；如果全文完全没问题，它会直接逐字返回原文而不是强行改几个同义词凑工作量。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：v3.0 的千字以上长文为什么不再锁死句壳？想恢复老习惯怎么办？</h3>
+          <p>旧版对千字以上中文稿默认不删整句，碰上首尾各铺垫三段的 AI 长文改完仍然啰嗦。v3.0 放开了段内删空句与合并重复句（保留章节层级和顺序，不压成摘要）；如果你确实不想删句或并句，在指令里加一句「不删句，不并句」或指定 <code>bounded</code> 即可切回。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：我想让 Agent 平时终端回复也简短省字，但只在写正式文稿时开说人话，怎么搭配？</h3>
+          <p>日常排障与代码问答推荐装本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 压省寒暄和复述；等到要写周报、更新日志、公众号或把 <code>git diff</code> 转成对外发布说明时，再显式调用 <code>shuorenhua</code>，职责互不冲突。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 中文写作与效率生态相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/humanizer-zh/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">✍️ 31 条检查点 · 25.8K+ ⭐</span>
+            <h3>op7418/Humanizer-zh</h3>
+            <p>极简单文件中文润色 Skill，A–F 组 31 条规则一步交付最终稿，适合已有中短篇成稿快速去套话。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简回复</span>
+            <h3>zh-concise-mode</h3>
+            <p>终端排障与编码协作时开启 <code>/concise</code> 省 Token，避免把写作类去 AI 味 Skill 误用到代码问答中。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎨 自媒体排版配图 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>用说人话打磨完零注水文稿后，直接接公众号排版、封面图、配图与小红书卡片全链路发布。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>MrGeDiao/shuorenhua</code>（<code>v3.0.1</code>）公开 README、<code>skills/shuorenhua/SKILL.md</code>、<code>dist/shuorenhua-mini.md</code> 与 <code>.shuorenhua.md</code> 整理。项目版权归原作者 <strong>MrGeDiao</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码与评测记录请访问 <a href="https://github.com/MrGeDiao/shuorenhua" target="_blank" rel="noopener noreferrer">github.com/MrGeDiao/shuorenhua ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 回到中文专属专题，对比更多中文原生 Skills</h2>
+        <p>覆盖去 AI 味、电商 SOP、联网增强、学习路线与原创技能汉化，全部附真实仓库核验与避坑清单。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/chinese/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览中文专属专题</a>
+        <a href="/p/humanizer-zh/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">✍️ 对比 Humanizer-zh 指南</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/p/humanizer-zh/" target="_blank" rel="noopener noreferrer">Humanizer-zh</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var scenes = [
+    {
+      key: 'weekly',
+      label: '📋 工作周报 / 群通知',
+      statusType: 'ok',
+      statusText: '🟢 推荐启用 · 高收益场景',
+      defaultMode: 'rewrite',
+      defaultScope: 'structural',
+      summary: '清理“大家好，下面汇报一下”“以上就是全部进展”等首尾客套与重复句，但死守前提条件（如“如果周五前无新报错才合并”），绝不把条件承诺改成已答应上线。',
+      left: '删除纯招呼、无信息预告和同义车轱辘话；群通知优先把时间、影响范围和需要配合的动作提到最前。',
+      right: '发前只需复核时间节点、负责人与前提条件有没有被误压；若团队有固定黑话禁词，推荐根目录配 .shuorenhua.md。',
+      sampleTarget: '本周进展稿件'
+    },
+    {
+      key: 'article',
+      label: '✍️ 公众号 / 技术专栏长文',
+      statusType: 'ok',
+      statusText: '🟢 推荐启用 · 优先用分组修订清单',
+      defaultMode: 'revision',
+      defaultScope: 'structural',
+      summary: '千字以上长文 v3.0 支持段内删空句与合并重复句，同时留住作者的停顿、吐槽与刻意重复。强烈建议走分组修订清单，先把排在最前的【猜的】条目过一遍。',
+      left: '默认保留章节层级、论证顺序与程序代码块；如需顺便压掉夸大口号，需显式附一句“写平实点 / 去掉营销味”。',
+      right: '收到修订清单后可用：撤销 3、只留稳妥的、只接受第 1、3 条、全部撤销；也能贴进本地演武场勾选后回传口令。',
+      sampleTarget: 'docs/article.md'
+    },
+    {
+      key: 'draft',
+      label: '📝 零散纪要 / git diff 起草',
+      statusType: 'ok',
+      statusText: '🟢 推荐启用 · v3.0 零脑补起草',
+      defaultMode: 'draft',
+      defaultScope: 'structural',
+      summary: '把碎片化会议记录、聊天要点或 git diff 直接整理成更新说明、群公告或初稿。只写材料里有依据的事实，遇到日期冲突或缺少必填项自动标 [待补：具体项]。',
+      left: '配置项含义不明时照写变量名与新旧值（如 max_jobs 从 2 改为 4），绝不猜测内部机制或影响范围。',
+      right: '交稿前检查文中的 [待补] 占位符，由负责人确认后再补齐发出。',
+      sampleTarget: '这段 git diff 与会议要点'
+    },
+    {
+      key: 'formal',
+      label: '📰 重要新闻 / 正式公文 / 访谈',
+      statusType: 'warn',
+      statusText: '🟡 谨慎启用 · 锁定句壳 + 人眼审 Diff',
+      defaultMode: 'annotate',
+      defaultScope: 'bounded',
+      summary: '正式新闻、访谈实录和对外声明对归属、收付方向与引语极其敏感。推荐先用「只标问题」或 bounded 档位（不删句、不并句），并人工逐字复核文件差异。',
+      left: '多家媒体报道不算重复，引语与港台用词照留；绝不擅自增删可能改变“谁给谁”归属关系的虚词（如“的”）。',
+      right: '点名本地文件时务必加「不改文件」；即使只改了一个字，发布前也必须人工通读关键承诺与数字。',
+      sampleTarget: 'press-release.md'
+    },
+    {
+      key: 'forbidden',
+      label: '⛔ 代码 / 终端日志 / 配置 / 报错原文',
+      danger: true,
+      statusType: 'stop',
+      statusText: '🔴 严禁套用 · 立即拦截',
+      defaultMode: 'annotate',
+      defaultScope: 'in-place',
+      summary: '代码正文、Stack Trace 报错日志、YAML/JSON/ENV 配置文件与终端命令输出绝对不应套用任何去 AI 味写作 Skill！它们需要逐字节精确可复现，而非口语化改写。',
+      left: '原仓硬规：程序代码块（含注释）、命令、路径、接口名、版本号与结构化数据原样保留，不得按自然语言润色。',
+      right: '安全替代：终端日常问答想省字请用本仓原创 zh-concise-mode；仅当你把 git diff 转成面向人类的更新日志时，再切回「起草模式」。',
+      sampleTarget: ''
+    }
+  ];
+
+  var modes = [
+    { key: 'rewrite', label: '默认改稿（直接交成稿）' },
+    { key: 'revision', label: '分组修订清单（「猜的」置顶）' },
+    { key: 'annotate', label: '只标问题（annotation mode）' },
+    { key: 'draft', label: '按材料 / diff 起草' }
+  ];
+
+  var scopes = [
+    { key: 'structural', label: 'structural（可删并重排）' },
+    { key: 'bounded', label: 'bounded（不删句、不并句）' },
+    { key: 'in-place', label: 'in-place（只在原位微调）' },
+    { key: 'readonly', label: '🔒 附加「不改文件」护栏', isToggle: true },
+    { key: 'safe-only', label: '🛡️ 附加「只改有把握的」', isToggle: true }
+  ];
+
+  var state = {
+    scene: 'weekly',
+    mode: 'rewrite',
+    scope: 'structural',
+    readonly: true,
+    safeOnly: false
+  };
+
+  var sceneRow = document.getElementById('sr-scene-row');
+  var modeRow = document.getElementById('sr-mode-row');
+  var scopeRow = document.getElementById('sr-scope-row');
+  var controlsWrap = document.getElementById('sr-controls-wrap');
+  var panel = document.getElementById('sr-panel');
+  var statusPill = document.getElementById('sr-status-pill');
+  var metaPill = document.getElementById('sr-meta-pill');
+  var summaryEl = document.getElementById('sr-summary');
+  var leftTitle = document.getElementById('sr-left-title');
+  var leftBody = document.getElementById('sr-left-body');
+  var rightTitle = document.getElementById('sr-right-title');
+  var rightBody = document.getElementById('sr-right-body');
+  var cmdTitle = document.getElementById('sr-cmd-title');
+  var cmdPre = document.getElementById('sr-cmd-pre');
+
+  function buildPrompt(sc) {
+    if (sc.key === 'forbidden') {
+      return '# 请勿对代码、日志、配置或报错原文执行说人话改写。\n' +
+        '# 若确实只需要把 git diff 转写为人类可读的更新说明，请仅将 diff 作为起草素材：\n' +
+        '用说人话根据下面这段 git diff 起草面向用户的更新说明，只写能核实的改动，不要推断内部机制或性能提升：\n[粘贴 git diff]';
+    }
+    var lines = [];
+    if (state.mode === 'draft') {
+      lines.push('用说人话根据下面的材料起草一份给[填写目标读者]看的文稿。');
+      lines.push('只用材料里出现的事实，缺必填项或口径冲突时标 [待补：具体项]，不要脑补额外细节：');
+      lines.push('[' + sc.sampleTarget + ']');
+      return lines.join('\n');
+    }
+    if (state.mode === 'annotate') {
+      lines.push('用说人话审阅 ' + sc.sampleTarget + '：只标问题，不改写，不改文件。');
+      lines.push('请把表达累赘和缺乏依据分开列出来，没有问题的地方直接说明。');
+      return lines.join('\n');
+    }
+    var head = state.mode === 'revision'
+      ? '用说人话清理 ' + sc.sampleTarget + ' 里的套话与黑话，给我一份分组修订清单（把【猜的】排在最前面）。'
+      : '用说人话帮我改一下 ' + sc.sampleTarget + '，删掉空铺垫和套话，留住原本的口气和条件限定。';
+    lines.push(head);
+    if (state.scope === 'bounded') {
+      lines.push('范围要求：bounded（不删句，不并句，不重排；纯空句请列在文后待确认）。');
+    } else if (state.scope === 'in-place') {
+      lines.push('范围要求：in-place（只在原位句内微调，保持原句数，不删并重排）。');
+    } else {
+      lines.push('范围要求：structural（可在段内删空句、合并重复句，保留章节结构和事实）。');
+    }
+    if (state.readonly) lines.push('安全护栏：不改文件，只在对话里输出结果。');
+    if (state.safeOnly) lines.push('稳妥模式：只改有把握的，跳过所有需要猜测含义的改动。');
+    if (state.mode === 'revision') {
+      lines.push('# 审完清单后可在原对话继续回复：撤销 3 ｜ 只留稳妥的 ｜ 只接受第 1、3 条 ｜ 全部撤销');
+    }
+    return lines.join('\n');
+  }
+
+  function render() {
+    var activeScene = scenes[0];
+    var sFrag = document.createDocumentFragment();
+    scenes.forEach(function (sc) {
+      if (sc.key === state.scene) activeScene = sc;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sr-btn' + (sc.danger ? ' is-danger' : '');
+      btn.setAttribute('aria-pressed', sc.key === state.scene ? 'true' : 'false');
+      btn.textContent = sc.label;
+      btn.addEventListener('click', function () {
+        state.scene = sc.key;
+        state.mode = sc.defaultMode;
+        state.scope = sc.defaultScope;
+        render();
+      });
+      sFrag.appendChild(btn);
+    });
+    sceneRow.replaceChildren(sFrag);
+
+    var isForbidden = activeScene.key === 'forbidden';
+    controlsWrap.hidden = isForbidden;
+    panel.classList.toggle('is-blocked', isForbidden);
+
+    if (!isForbidden) {
+      var mFrag = document.createDocumentFragment();
+      modes.forEach(function (m) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sr-btn sr-sub-btn';
+        btn.setAttribute('aria-pressed', m.key === state.mode ? 'true' : 'false');
+        btn.textContent = m.label;
+        btn.addEventListener('click', function () {
+          state.mode = m.key;
+          render();
+        });
+        mFrag.appendChild(btn);
+      });
+      modeRow.replaceChildren(mFrag);
+
+      var scFrag = document.createDocumentFragment();
+      scopes.forEach(function (sp) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sr-btn';
+        var pressed = sp.isToggle
+          ? (sp.key === 'readonly' ? state.readonly : state.safeOnly)
+          : (sp.key === state.scope);
+        btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        btn.textContent = sp.label;
+        btn.addEventListener('click', function () {
+          if (sp.key === 'readonly') state.readonly = !state.readonly;
+          else if (sp.key === 'safe-only') state.safeOnly = !state.safeOnly;
+          else state.scope = sp.key;
+          render();
+        });
+        scFrag.appendChild(btn);
+      });
+      scopeRow.replaceChildren(scFrag);
+    }
+
+    statusPill.className = 'sr-status-pill is-' + activeScene.statusType;
+    statusPill.textContent = activeScene.statusText;
+    metaPill.textContent = isForbidden
+      ? '拦截策略：禁止润色技术原始输出'
+      : ('模式：' + state.mode + ' · 范围：' + state.scope + (state.readonly ? ' · 不写文件' : ' · 允许写回'));
+    summaryEl.textContent = activeScene.summary;
+    leftTitle.textContent = isForbidden ? '为什么必须拦截' : '编辑动作与保护规则';
+    leftBody.textContent = activeScene.left;
+    rightTitle.textContent = isForbidden ? '正确替代路径' : '后续可逆操作 / 风险提醒';
+    rightBody.textContent = activeScene.right;
+    cmdTitle.textContent = isForbidden ? '正确用法示例（仅作素材起草，不改代码日志）' : '可直接复制的对话口令';
+
+    var codeEl = document.createElement('code');
+    codeEl.textContent = buildPrompt(activeScene);
+    cmdPre.replaceChildren(codeEl);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 请手动复制';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 1800);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

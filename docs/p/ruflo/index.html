@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruflo（原 Claude Flow）中文深度指南：85.5K+ Stars 多智能体元基座与 48 插件按需拼装 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="85.5K+ Stars 开源智能体元基座 ruvnet/ruflo（v3.88.1，MIT，自带原生中文 README）深度指南：拆解轻量插件路径 vs CLI 完整初始化差异、48 个原生插件按需拼装器、Mission Control 分级授权、HNSW 向量记忆实测边界、零信任联邦与高危权限/成本红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/ruvnet/ruflo">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/ruflo/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Ruflo 中文深度指南：多智能体元基座、48 插件拼装器与安全边界">
+<meta property="og:description" content="原 Claude Flow，85.5K+ Stars（MIT，v3.88.1）：对比零侵入插件与 npx ruflo init 完整循环，覆盖 Mission Control 分级授权、AgentDB 向量记忆实测数据与零信任联邦。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/ruflo/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="ruvnet/ruflo 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ruflo 中文深度指南：48 插件按需拼装与多智能体成本控制">
+<meta name="twitter:description" content="面向 Claude Code、Codex 与 Antigravity 的开源元基座（MIT）：内置插件按需拼装器与权限/成本防踩坑清单。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：深海电光蓝 + 潮汐青 + 警戒珊瑚橙 */
+  :root {
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --cyan: #06b6d4;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    box-shadow: 0 4px 18px rgba(59, 130, 246, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(6, 182, 212, 0.45);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(59, 130, 246, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(249, 115, 22, 0.12) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .rf-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .rf-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rf-route-btn,
+  .rf-preset-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 24, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .rf-route-btn:hover,
+  .rf-preset-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .rf-route-btn[aria-pressed="true"] {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #60a5fa;
+    color: #dbeafe;
+  }
+  .rf-preset-btn {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+  .rf-preset-btn.is-active {
+    background: rgba(6, 182, 212, 0.18);
+    border-color: #22d3ee;
+    color: #cffafe;
+  }
+  .rf-plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .rf-plugin-chip {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(9, 13, 22, 0.78);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .rf-plugin-chip:hover {
+    border-color: var(--cyan);
+  }
+  .rf-plugin-chip[aria-pressed="true"] {
+    background: rgba(59, 130, 246, 0.17);
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.3);
+  }
+  .rf-plugin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .rf-plugin-id {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .rf-plugin-cat {
+    font-size: 0.69rem;
+    color: var(--cyan);
+  }
+  .rf-plugin-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text2);
+    line-height: 1.45;
+  }
+  .rf-panel {
+    margin-top: 16px;
+    background: rgba(7, 10, 18, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .rf-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rf-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rf-badge {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #bfdbfe;
+    background: rgba(59, 130, 246, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .rf-cost-badge {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #fed7aa;
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(249, 115, 22, 0.44);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .rf-sub {
+    background: #050810;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .rf-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(59, 130, 246, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .rf-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #dbeafe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .rf-alerts {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rf-alert-item {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    color: var(--text2);
+    background: rgba(249, 115, 22, 0.09);
+    border: 1px solid rgba(249, 115, 22, 0.36);
+  }
+  .rf-alert-item.is-info {
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(6, 182, 212, 0.36);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rf-route-btn,
+    .rf-preset-btn,
+    .rf-plugin-chip,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ruflo (ruvnet/ruflo, 原 Claude Flow)",
+  "softwareVersion": "v3.88.1",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/ruflo/",
+  "codeRepository": "https://github.com/ruvnet/ruflo",
+  "description": "面向 Claude Code、Codex 与 MCP 客户端的开源智能体元基座（MIT，v3.88.1，自带原生简体中文 README）：涵盖 48 个原生插件、100+ 专用智能体、Mission Control 分级控制台、HNSW 向量记忆与 mTLS + ed25519 零信任联邦。",
+  "author": {
+    "@type": "Organization",
+    "name": "RuvNet",
+    "url": "https://github.com/ruvnet"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent",
+      "item": "https://claude-skills.bt199.com/c/agent/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ruvnet/ruflo",
+      "item": "https://claude-skills.bt199.com/p/ruflo/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ruflo 的 Claude Code 插件安装和 npx ruflo@latest init 有什么本质区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者覆盖面完全不同：Claude Code 插件路径（需 Claude Code 2.1.287+）向项目目录写入零个文件、不装钩子，仅按需加载对应插件的斜杠命令与代理定义，且只有 ruflo-core 自带 .mcp.json（工具名前缀 mcp__plugin_ruflo-core_ruflo__*）；而 npx ruflo@latest init 会在项目中生成 .claude/、.claude-flow/、CLAUDE.md 与 Hooks，启用完整 98+ 智能体、60+ 命令、30 技能、MCP 与后台工作者闭环。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 用户用 PowerShell 安装 Ruflo 时为什么不能跑 curl | bash？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "README 里的 curl ... | bash 脚本仅面向 macOS / Linux / WSL / Git-Bash 等 POSIX Shell。原生 Windows PowerShell 或 cmd 请直接运行 npx ruflo@latest init wizard（交互向导）或 npx ruflo@latest init（非交互），需 Node.js >= 20.0.0，两条路径执行的是同一套初始化流程。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ruflo 的 HNSW 向量记忆（AgentDB）一定比普通检索快很多吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不一定，要看数据规模。根据原仓公开的智能系统审计报告实测数据，HNSW 在 N=20,000 时比暴力检索快约 1.9 倍、N=5,000 时快约 3.2–4.7 倍（recall@10 约 0.99）；但在小规模 N 下与暴力检索持平甚至略慢。小项目无需为了用向量库而引入重依赖。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "安装 ruflo-mods 或外部插件（agentdb / agentic-qe-fleet）时有哪些坑？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "第一，ruflo-mods 等运行时 Mod 以当前系统用户权限在进程内执行，原仓明确要求安装前审查源码；第二，agentic-qe-fleet、agentdb、agentic-flow 三个外部插件只能从单一市场安装（原项目市场或 ruflo 市场二选一），同时启用会导致命令与 Mod 重复加载两次。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mission Control（/ruflo）和手机连接器（ruflo phone）如何避免越权操作？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mission Control 默认为 read + ask，支持在 read / write / manage / full 与 ask / auto 间切换，可随时点击 Take back control 回收权限，且网络、消费与破坏性操作即便在 auto 下也要求确认。手机连接器默认只读，仅在附加 --full 时才会以当前用户权限打开终端和 Agent 会话，配对码等同密码，不再使用时务必执行 ruflo phone revoke <id>。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">🎁 反过度工程</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">ruvnet/ruflo</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🇨🇳 原生简体中文 README.zh-CN.md</span>
+        <span class="pill pill-purple">85.5K+ Stars · MIT License · v3.88.1</span>
+        <span class="pill pill-green">48 原生插件 + 100+ 智能体</span>
+      </div>
+      <h1><span class="accent-text">Ruflo</span>（原 Claude Flow）中文深度指南：多智能体元基座与 48 插件按需拼装</h1>
+      <p class="hero-lead"><strong>ruvnet/ruflo</strong>（原名 <code>claude-flow</code>）是围绕 Claude Code、Codex 与通用 MCP 客户端构建的开源<strong>智能体元基座（Agent Meta-Harness）</strong>。它把多智能体蜂群协作、HNSW 向量记忆、Mission Control 分级控制台、安全扫描与跨机器零信任联邦拆分为 <strong>48 个可按需选装的原生插件</strong>（加 3 个外部生态插件），并同时提供零侵入插件路径与完整项目初始化路径。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 85.5K+（核验 85,537）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">版本与许可</div>
+          <div class="metric-value">v3.88.1 · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">插件与运行底座</div>
+          <div class="metric-value is-cyan">48 插件 · TypeScript + Rust</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">前置要求</div>
+          <div class="metric-value">Node.js 20+（插件需 CC 2.1.287+）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#plugin-assembler" class="btn btn-primary">🧩 打开 48 插件按需拼装器</a>
+        <a href="https://github.com/ruvnet/ruflo" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/ruvnet/ruflo/blob/main/README.zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🇨🇳 阅读原仓中文文档 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#two-paths">两条安装路径怎么选</a>
+      <a href="#plugin-assembler">插件与路径拼装器</a>
+      <a href="#domains">9 大插件域与实测边界</a>
+      <a href="#mission-control">Mission Control 分级授权</a>
+      <a href="#safety">权限、供应链与成本红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="two-paths">
+      <h2>🧭 选型第一步：零侵入插件 vs CLI 全量初始化</h2>
+      <p class="section-intro">Ruflo 功能非常庞大，新手最容易一上来跑全量初始化导致项目根目录瞬间多出一堆配置。原仓在 <code>#1744</code> 中明确区分了<strong>两条截然不同的接入路径</strong>：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Ruflo Claude Code 插件路径与 CLI 初始化路径对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">维度</th>
+              <th scope="col">路径 A：Claude Code 插件按需装（推荐先试）</th>
+              <th scope="col">路径 B：CLI 项目初始化（<code>npx ruflo@latest init</code>）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>提供能力</strong></td>
+              <td>仅加载所选插件自带的斜杠命令、少量技能与代理定义</td>
+              <td>完整 Ruflo 循环：98/100+ 专用智能体、60+ 命令、30 技能、27 Hooks、12 后台工作者与 Daemon</td>
+            </tr>
+            <tr>
+              <td><strong>工作区文件侵入</strong></td>
+              <td><strong>零文件</strong>（不改动项目目录）</td>
+              <td>写入 <code>.claude/</code>、<code>.claude-flow/</code>、<code>CLAUDE.md</code>、辅助脚本与配置</td>
+            </tr>
+            <tr>
+              <td><strong>MCP 注册差异</strong></td>
+              <td>仅安装 <code>ruflo-core</code> 时注册其自带 <code>.mcp.json</code>（工具名前缀 <code>mcp__plugin_ruflo-core_ruflo__*</code>）</td>
+              <td>完整注册 CLI 路线 MCP 工具名（如 <code>memory_store</code> / <code>swarm_init</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>版本与平台前置</strong></td>
+              <td>需要 Claude Code <strong>2.1.287+</strong>（终端直装需 <strong>2.1.292+</strong>）</td>
+              <td>Node.js 20+；Windows PowerShell 原生跑 <code>npx ruflo@latest init wizard</code></td>
+            </tr>
+            <tr>
+              <td><strong>典型扩展能力</strong></td>
+              <td>零侵入叠加 <code>ruflo-console</code> 驾驶舱与单个垂直插件</td>
+              <td>支持 <code>--antigravity</code> / <code>--grok</code> 宿主脚手架、<code>ruflo eject</code> 抽离为独立工具包与 <code>ruflo verify</code> 字节签名验证</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📌 去广告与开源边界说明</div>
+        <p>原仓库 README 顶部包含维护团队商业桌面/云产品的宣传横幅。本文仅围绕 <strong>MIT 开源仓库本体</strong> 的本地 CLI、Claude Code 插件市场、MCP 服务、独立终端 TUI（<code>npx ruflo tui</code>）与开源插件做客观技术拆解，无需注册任何外部商业账号即可完整运行。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="plugin-assembler">
+      <h2>🧩 Ruflo 插件按需拼装器与安装路径决策器</h2>
+      <p class="section-intro">不必一次装完 48 个插件。先选择你的宿主与安装路径，再点击场景预设或按需勾选核心插件，自动生成精确命令、预算护栏与权限提醒：</p>
+
+      <div class="rf-label" id="rf-route-label">1. 选择宿主与安装路径</div>
+      <div class="rf-row" id="rf-route-row" role="group" aria-labelledby="rf-route-label">
+        <button type="button" class="rf-route-btn" data-route="cc-plugin" aria-pressed="true">Claude Code 零侵入插件（推荐起步）</button>
+        <button type="button" class="rf-route-btn" data-route="cli-init" aria-pressed="false">CLI 全量项目初始化（含 Win PowerShell）</button>
+        <button type="button" class="rf-route-btn" data-route="codex-mcp" aria-pressed="false">Codex / 通用 MCP 客户端</button>
+        <button type="button" class="rf-route-btn" data-route="antigravity" aria-pressed="false">Google Antigravity (--antigravity)</button>
+      </div>
+
+      <div class="rf-label" id="rf-preset-label">2. 快捷场景预设（可选，或下方自由增删）</div>
+      <div class="rf-row" id="rf-preset-row" role="group" aria-labelledby="rf-preset-label">
+        <button type="button" class="rf-preset-btn is-active" data-preset="review">🔍 轻量代码审查 + 成本控管</button>
+        <button type="button" class="rf-preset-btn" data-preset="memory">🧠 向量记忆 + 本地 Ollama/DeepSeek</button>
+        <button type="button" class="rf-preset-btn" data-preset="security">🛡️ 安全审计 + 无人值守看门狗</button>
+        <button type="button" class="rf-preset-btn" data-preset="federation">🌐 跨机器零信任联邦 + 驾驶舱</button>
+      </div>
+
+      <div class="rf-label" id="rf-plugin-label">3. 按需勾选核心原生插件（点击增删，仅 Claude Code 插件模式按项展开）</div>
+      <div class="rf-plugin-grid" id="rf-plugin-grid" role="group" aria-labelledby="rf-plugin-label"></div>
+
+      <div class="rf-panel" aria-live="polite">
+        <div class="rf-panel-head">
+          <div class="rf-badges">
+            <span class="rf-badge" id="rf-summary-badge">Claude Code 插件 · 已选 4 项</span>
+            <span class="rf-cost-badge" id="rf-cost-badge">Token 风险：低–中（已含预算监控）</span>
+          </div>
+        </div>
+
+        <div class="rf-sub">
+          <div class="rf-subhead">
+            <span id="rf-cmd-title">Claude Code 会话内依次执行的安装命令</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="rf-cmd-pre">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre class="rf-pre" id="rf-cmd-pre"><code></code></pre>
+        </div>
+
+        <div class="rf-alerts" id="rf-alerts"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="domains">
+      <h2>🗂️ 48 原生插件（9 大领域）与 HNSW 实测真相</h2>
+      <p class="section-intro">Ruflo 把能力拆进了 9 个垂直域（外加 3 个社区外部插件）。下面按中文研发最容易用上的高价值模块整理，并附原仓审计报告的客观数据边界：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Ruflo 九大插件域代表插件与工程定位</caption>
+          <thead>
+            <tr>
+              <th scope="col">插件领域（数量）</th>
+              <th scope="col">代表原生插件</th>
+              <th scope="col">中文开发者常见使用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心与编排（14）</strong></td>
+              <td><code>ruflo-core</code>、<code>ruflo-swarm</code>、<code>ruflo-console</code>、<code>ruflo-mods</code>、<code>ruflo-federation</code>、<code>ruflo-workflows</code></td>
+              <td>蜂群编排、驾驶舱 <code>/ruflo</code>、跨机器零信任联邦协作、可复用多步骤工作流模板。</td>
+            </tr>
+            <tr>
+              <td><strong>记忆与知识（5）</strong></td>
+              <td><code>ruflo-agentdb</code>、<code>ruflo-rag-memory</code>、<code>ruflo-rvf</code>、<code>ruflo-ruvector</code>、<code>ruflo-knowledge-graph</code></td>
+              <td>跨会话保存恢复记忆（RVF）、混合向量与图谱检索。<strong>客观数据</strong>：原仓审计显示 HNSW 在 N=20k 快约 1.9×、N=5k 快约 3.2–4.7×（recall@10 ≈ 0.99），但小规模 N 下不比暴力检索快。</td>
+            </tr>
+            <tr>
+              <td><strong>智能与学习（6）</strong></td>
+              <td><code>ruflo-deepseek-harness</code>、<code>ruflo-ruvllm</code>、<code>ruflo-intelligence</code>、<code>ruflo-goals</code></td>
+              <td>接入 DeepSeek 工作流与本地 Ollama 模型路由（<code>ruflo-ruvllm</code>），按过往轨迹做反馈学习。</td>
+            </tr>
+            <tr>
+              <td><strong>质量测试与安全（8）</strong></td>
+              <td><code>ruflo-testgen</code>、<code>ruflo-jujutsu</code>、<code>ruflo-browser</code>、<code>ruflo-security-audit</code>、<code>ruflo-aidefence</code>、<code>ruflo-protector</code></td>
+              <td>自动补单测、Git Diff 风险打分与审稿人推荐、Playwright 浏览器测试、提示词注入拦截与 PII 扫描。</td>
+            </tr>
+            <tr>
+              <td><strong>架构与可观测（9）</strong></td>
+              <td><code>ruflo-adr</code>、<code>ruflo-sparc</code>、<code>ruflo-metaharness</code>、<code>ruflo-cost-tracker</code>、<code>ruflo-observability</code></td>
+              <td>记录架构决策（ADR）、MetaHarness 就绪度打分（1–100）与配置安全扫描、<strong>Token 预算告警</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>外部生态插件（3）</strong></td>
+              <td><code>agentic-qe-fleet</code>、<code>agentdb</code>、<code>agentic-flow</code></td>
+              <td>独立维护的外部插件。<strong>避坑</strong>：同一外部插件只能从单一市场安装，切勿在原市场与 <code>ruflo</code> 市场重复启用。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>跨机器零信任联邦（<code>ruflo-federation</code>）的关键设计</h3>
+      <p>当两个团队或两台机器上的 Agent 需要交换任务但不能泄露内部数据时，联邦层默认把远端节点设为不可信：通过 <strong>mTLS + ed25519</strong> 质询应答校验身份（无需共享 API Key），每条出站消息经过 <strong>14 类 PII 检测流水线</strong>（按信任等级执行 <code>BLOCK / REDACT / HASH / PASS</code>），并按公式持续做行为信任评分，一旦行为异常即时降级且保留结构化审计追踪。</p>
+    </section>
+
+    <section class="section-card" id="mission-control">
+      <h2>🎛️ Mission Control（<code>/ruflo</code>）权限分级与终端 TUI</h2>
+      <p class="section-intro">不装桌面客户端也能通过 <code>/ruflo</code> 在 Claude Code 旁打开实时驾驶舱，或在无 Claude Code 环境下运行 <code>npx ruflo tui</code>（脚本输出加 <code>--plain</code>）。最值得借鉴的是它的<strong>显式权限分层</strong>：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>四档权限 × 两档审批（默认 <code>read + ask</code>）</h3>
+          <ul class="prose-list">
+            <li>权限级别由低到高为 <code>read</code> → <code>write</code> → <code>manage</code> → <code>full</code>，超出当前等级的操作一律拒绝。</li>
+            <li>审批模式区分 <code>ask</code>（逐项确认）与 <code>auto</code>（自动放行），但<strong>网络通信、产生费用与破坏性操作即便在 <code>auto</code> 下也强制确认</strong>。</li>
+            <li>随时可点击 <strong>Take back control</strong> 立即回收 Claude 对控制台的操作权，并在 Overview 实时日志核对每一步动作。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>首任务验证建议（不盲信 AI 汇报）</h3>
+          <p>原仓文档给出了非常务实的验收习惯：初始化后先跑一个受控任务（如找出风险最高模块并补单测），然后要求 Agent 明确报出<strong>选中的模块名、新增测试文件、实际执行的测试命令与退出结果</strong>，并亲自审查 <code>git diff</code>，再决定是否放开更高权限。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="safety">
+      <h2>🛡️ 高危权限、供应链与多 Agent Token 成本红线</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 高危权限与供应链安全确认红线</div>
+        <ul class="prose-list">
+          <li><strong>Mod 以当前账户权限运行</strong>：安装 <code>ruflo-mods</code> 或 <code>/ruflo market</code> 里的扩展前必须先审查源码；不要在未经审计的仓库里盲目开启进程内 Mod。</li>
+          <li><strong>手机连接器（<code>ruflo phone</code>）切忌裸开 <code>--full</code></strong>：该附加模块通过局域网或 Tailscale 端到端加密配对，默认只读；一旦加 <code>--full</code> 启动，手机端可直接以你的系统身份打开终端与 Claude/Codex 会话。<strong>配对二维码等同账户密码</strong>，用完或换设备务必执行 <code>ruflo phone devices</code> 与 <code>ruflo phone revoke &lt;id&gt;</code>。</li>
+          <li><strong>升级到 v3.88.1+ 并验证字节签名</strong>：v3.88.1 专门加固了「打开陌生代码库时，项目配置无法擅自指定 ruflo 执行的代码」；生产环境建议定期运行 <code>ruflo verify</code> 做密码学字节核验，并用 <code>ruflo-metaharness</code> 扫描工具配置风险。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">💸 多 Agent 蜂群 Token 膨胀与反过度工程提醒</div>
+        <ul class="prose-list">
+          <li><strong>小任务别上蜂群</strong>：对于改一两个文件或写常规 CRUD，单代理直接干通常比“蜂后拆解 + 多专家并行 + 共识投票”更便宜且更快。可参考本仓原创 <a href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer"><code>zh-anti-overengineering</code></a> 控制复杂度。</li>
+          <li><strong>先装 <code>ruflo-cost-tracker</code> 再跑多 Agent</strong>：并发蜂群会把上下文和推理轮次成倍放大，上线前务必先设单任务预算阈值与告警，并利用 <code>ruflo-ruvllm</code> 把低风险检索/草稿任务分流到本地 Ollama 或低成本模型。</li>
+          <li><strong>慎用 <code>ruflo-neural-trader</code> 等垂直金融插件</strong>：相关插件仅用于策略研究与回测实验，严禁直接连接真实资金账户执行无人值守实盘交易。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：Ruflo 和 <code>oh-my-claudecode</code>、<code>wshobson/agents</code> 定位上怎么区分？</h3>
+          <p>三者都是高星多 Agent 体系但侧重点很清晰：<strong>Ruflo</strong> 是重底座元基座（带 Rust 向量记忆引擎、跨机 mTLS 联邦、48 插件生态与独立 TUI/驾驶舱）；<a href="/p/oh-my-claudecode/" target="_blank" rel="noopener noreferrer"><strong>oh-my-claudecode</strong></a> 聚焦 Claude Code 零配置 <code>/team</code> 流水线与 tmux 多模型分屏协作；<a href="/p/wshobson-agents/" target="_blank" rel="noopener noreferrer"><strong>wshobson/agents</strong></a> 则是“一份 Markdown 适配 7 大编码工具”的模块化技能与代理目录市场。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么仓库里同时看到 <code>ruflo</code> 和 <code>claude-flow</code> 两个命令名？</h3>
+          <p>项目早期叫 <strong>Claude Flow</strong>，后更名为 <strong>Ruflo</strong>。当前 <code>package.json</code> 与联邦示例里仍保留了 <code>claude-flow</code> 兼容入口与包名，日常新项目直接按 README 使用 <code>npx ruflo@latest ...</code> 即可，MCP 添加命令 <code>claude mcp add claude-flow -- npx ruflo@latest mcp start</code> 也完全兼容。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：跑了 <code>npx ruflo init</code> 后想把产物变成自己团队独立的 Agent 工具包怎么办？</h3>
+          <p>v3.88.1 修复并完善了 <code>ruflo eject</code>（配合 MetaHarness 指南），可以把已初始化的 Ruflo 项目抽离为拥有独立命名、不再强绑上游框架的独立智能体工具包；如果只是想先试用不想污染 Git 仓库，请优先走上面的路径 A（Claude Code 插件市场）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：Google Antigravity（<code>agy</code>）或 Grok Build 怎么接入 Ruflo？</h3>
+          <p>执行 <code>npx ruflo init --antigravity</code> 会在项目中写入 <code>.agents/hooks.json</code>（保留已有 hook 集）、<code>.agents/rules/ruflo.md</code> 与 12 个核心技能，加 <code>--antigravity-mcp</code> 会注册用户级 MCP 服务；Grok Build 则用 <code>npx ruflo init --grok --dry-run</code> 先预览再写入 <code>.grok/</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 AI Agent 生态相关深度指南</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/oh-my-claudecode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">⚡ Teams-first 编排 · 41.4K+ ⭐</span>
+            <h3>Yeachan-Heo/oh-my-claudecode</h3>
+            <p>如果不想维护重型向量库和后台守护进程，OMC 的 <code>/team</code> 与 tmux 多模型 Worker 路径更轻快直接。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/wshobson-agents/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🗂️ 93 插件 7 端市场 · 44.2K+ ⭐</span>
+            <h3>wshobson/agents</h3>
+            <p>跨 Claude Code、Codex、Cursor、OpenCode、Antigravity 与 Copilot 的模块化插件目录，含 Cedar 签名治理插件。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 反过度工程</span>
+            <h3>zh-anti-overengineering</h3>
+            <p>用大型多 Agent 框架前先给 AI 套上“最小改动与按需设计”约束，避免简单需求被蜂群拆成过度架构。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>ruvnet/ruflo</code>（v3.88.1）官方英文与简体中文 README、<code>package.json</code> 核验整理。开源项目版权归 <strong>RuvNet 及社区贡献者</strong> 所有，采用 <strong>MIT License</strong> 开源；完整源码与中文文档请访问 <a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener noreferrer">github.com/ruvnet/ruflo ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🤖 继续探索 AI Agent 精选专题</h2>
+        <p>横向对比浏览器控制、多智能体蜂群、跨工具技能市场与持久记忆方案，选出最适合你项目的组合。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/agent/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回 AI Agent 专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 浏览热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent 专题</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-anti-overengineering/" target="_blank" rel="noopener noreferrer">反过度工程</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var PLUGINS = [
+    { id: 'ruflo-core', cat: '核心底座', desc: '基础 MCP 服务、健康检查与插件发现', core: true, cost: 1 },
+    { id: 'ruflo-console', cat: '驾驶舱', desc: 'Claude Code 旁 /ruflo 监控与分级授权台', cost: 0 },
+    { id: 'ruflo-mods', cat: '运行时 Mod', desc: '进程内路由与策略检查（装前须审源码）', modRisk: true, cost: 1 },
+    { id: 'ruflo-swarm', cat: '多代理蜂群', desc: '多智能体团队拓扑与任务分工协调', swarm: true, cost: 3 },
+    { id: 'ruflo-cost-tracker', cat: '成本控制', desc: 'Token 用量追踪、预算上限与超支告警', budgetGuard: true, cost: 0 },
+    { id: 'ruflo-jujutsu', cat: '代码审查', desc: '分析 Git Diff、风险评分与审稿人推荐', cost: 1 },
+    { id: 'ruflo-testgen', cat: '测试补齐', desc: '识别测试缺口并自动生成单元测试', cost: 2 },
+    { id: 'ruflo-rag-memory', cat: '混合记忆', desc: '混合检索、图谱跳转与多样性排序', cost: 1 },
+    { id: 'ruflo-agentdb', cat: '向量存储', desc: '基于 HNSW 索引的智能体记忆数据库', cost: 1 },
+    { id: 'ruflo-rvf', cat: '跨会话记忆', desc: '跨会话保存与恢复智能体记忆状态', cost: 1 },
+    { id: 'ruflo-ruvllm', cat: '本地模型', desc: '将部分任务智能路由至 Ollama 等本地模型', cost: -1 },
+    { id: 'ruflo-deepseek-harness', cat: 'DeepSeek', desc: 'DeepSeek 工作流专属代理、命令与评测技能', cost: 0 },
+    { id: 'ruflo-security-audit', cat: '漏洞审计', desc: '依赖漏洞与常见 CVE 安全扫描', cost: 1 },
+    { id: 'ruflo-aidefence', cat: '注入防护', desc: '拦截提示词注入、PII 检测与安全扫描', cost: 0 },
+    { id: 'ruflo-protector', cat: '看门狗', desc: '无人值守智能体监控（学习/告警/强拦）', cost: 0 },
+    { id: 'ruflo-metaharness', cat: '配置评测', desc: '给 Agent 配置打分（1–100）与风险扫描', cost: 0 },
+    { id: 'ruflo-sparc', cat: '工程方法论', desc: '带质量门的 5 阶段引导式研发流程', cost: 1 },
+    { id: 'ruflo-federation', cat: '零信任联邦', desc: '跨机器 mTLS + ed25519 + 14 类 PII 脱敏协作', fed: true, cost: 2 }
+  ];
+
+  var PRESETS = {
+    review: ['ruflo-core', 'ruflo-jujutsu', 'ruflo-testgen', 'ruflo-cost-tracker'],
+    memory: ['ruflo-core', 'ruflo-rag-memory', 'ruflo-rvf', 'ruflo-ruvllm', 'ruflo-deepseek-harness'],
+    security: ['ruflo-core', 'ruflo-security-audit', 'ruflo-aidefence', 'ruflo-protector', 'ruflo-metaharness'],
+    federation: ['ruflo-core', 'ruflo-console', 'ruflo-swarm', 'ruflo-federation', 'ruflo-cost-tracker']
+  };
+
+  var state = {
+    route: 'cc-plugin',
+    preset: 'review',
+    selected: PRESETS.review.slice()
+  };
+
+  var gridEl = document.getElementById('rf-plugin-grid');
+  var summaryBadgeEl = document.getElementById('rf-summary-badge');
+  var costBadgeEl = document.getElementById('rf-cost-badge');
+  var cmdTitleEl = document.getElementById('rf-cmd-title');
+  var cmdPreEl = document.getElementById('rf-cmd-pre');
+  var alertsEl = document.getElementById('rf-alerts');
+
+  function getSelectedObjs() {
+    return PLUGINS.filter(function (p) {
+      return state.selected.indexOf(p.id) !== -1;
+    });
+  }
+
+  function renderGrid() {
+    var frag = document.createDocumentFragment();
+    PLUGINS.forEach(function (p) {
+      var active = state.selected.indexOf(p.id) !== -1;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rf-plugin-chip';
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+      var top = document.createElement('div');
+      top.className = 'rf-plugin-top';
+
+      var idSpan = document.createElement('span');
+      idSpan.className = 'rf-plugin-id';
+      idSpan.textContent = p.id;
+
+      var catSpan = document.createElement('span');
+      catSpan.className = 'rf-plugin-cat';
+      catSpan.textContent = p.cat;
+
+      top.appendChild(idSpan);
+      top.appendChild(catSpan);
+
+      var descSpan = document.createElement('span');
+      descSpan.className = 'rf-plugin-desc';
+      descSpan.textContent = p.desc;
+
+      btn.appendChild(top);
+      btn.appendChild(descSpan);
+
+      btn.addEventListener('click', function () {
+        var idx = state.selected.indexOf(p.id);
+        if (idx === -1) {
+          state.selected.push(p.id);
+        } else if (state.selected.length > 1) {
+          state.selected.splice(idx, 1);
+        }
+        state.preset = '';
+        render();
+      });
+
+      frag.appendChild(btn);
+    });
+    gridEl.replaceChildren(frag);
+  }
+
+  function buildCommand(objs) {
+    if (state.route === 'cc-plugin') {
+      cmdTitleEl.textContent = 'Claude Code 插件市场按需安装（零工作区文件，需 CC 2.1.287+）';
+      var lines = [
+        '# 在 Claude Code 对话框中执行：',
+        '/plugin marketplace add ruvnet/ruflo'
+      ];
+      objs.forEach(function (p) {
+        lines.push('/plugin install ' + p.id + '@ruflo');
+      });
+      lines.push('/reload-plugins');
+      if (state.selected.indexOf('ruflo-console') !== -1) {
+        lines.push('/ruflo   # 打开驾驶舱（默认权限 read + ask）');
+      }
+      lines.push('');
+      lines.push('# 终端单行装法（需 Claude Code 2.1.292+）：');
+      lines.push('# claude plugin install ' + objs[0].id + '@ruflo --marketplace ruvnet/ruflo');
+      return lines.join('\n');
+    }
+
+    if (state.route === 'cli-init') {
+      cmdTitleEl.textContent = '全平台 CLI 完整初始化（原生兼容 Windows PowerShell 与 macOS/Linux）';
+      var cliLines = [
+        '# 跨平台交互向导（Windows PowerShell / cmd 勿用 curl | bash）：',
+        'npx ruflo@latest init wizard',
+        '',
+        '# 或非交互快速初始化（写入 .claude/、.claude-flow/、CLAUDE.md 与 Hooks）：',
+        'npx ruflo@latest init',
+        '',
+        '# 安装字节签名校验 & 独立终端 UI 预览：',
+        'npx ruflo@latest verify',
+        'npx ruflo@latest tui --plain'
+      ];
+      if (state.selected.indexOf('ruflo-federation') !== -1) {
+        cliLines.push('');
+        cliLines.push('# 初始化跨机零信任联邦：');
+        cliLines.push('npx claude-flow@latest federation init');
+      }
+      return cliLines.join('\n');
+    }
+
+    if (state.route === 'codex-mcp') {
+      cmdTitleEl.textContent = 'Codex CLI 或通用 MCP 客户端接入（零项目文件污染）';
+      return [
+        '# Claude Code 命令行注册 MCP：',
+        'claude mcp add claude-flow -- npx ruflo@latest mcp start',
+        '',
+        '# Codex / 其他 MCP 客户端配置 JSON：',
+        JSON.stringify({
+          mcpServers: {
+            ruflo: {
+              command: 'npx',
+              args: ['-y', 'ruflo@latest', 'mcp', 'start']
+            }
+          }
+        }, null, 2)
+      ].join('\n');
+    }
+
+    cmdTitleEl.textContent = 'Google Antigravity CLI（agy）项目脚手架接入';
+    return [
+      '# 写入 .agents/hooks.json（保留已有 hook）、.agents/rules/ruflo.md 与 12 个核心技能：',
+      'npx ruflo@latest init --antigravity',
+      '',
+      '# 如需同时注册用户级 MCP 服务（注意 agy 将 MCP 存在用户级而非单项目）：',
+      'npx ruflo@latest init --antigravity --antigravity-mcp'
+    ].join('\n');
+  }
+
+  function render() {
+    var objs = getSelectedObjs();
+    renderGrid();
+
+    document.querySelectorAll('#rf-route-row .rf-route-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-route') === state.route ? 'true' : 'false');
+    });
+    document.querySelectorAll('#rf-preset-row .rf-preset-btn').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-preset') === state.preset);
+    });
+
+    var routeNames = {
+      'cc-plugin': 'Claude Code 零侵入插件',
+      'cli-init': 'CLI 完整项目初始化',
+      'codex-mcp': 'Codex / 通用 MCP',
+      'antigravity': 'Google Antigravity'
+    };
+    summaryBadgeEl.textContent = routeNames[state.route] + (state.route === 'cc-plugin' ? (' · 已选 ' + objs.length + ' 项插件') : '');
+
+    var costScore = 0;
+    var hasSwarm = false;
+    var hasBudget = false;
+    var hasMod = false;
+    var hasFed = false;
+    objs.forEach(function (p) {
+      costScore += p.cost;
+      if (p.swarm) hasSwarm = true;
+      if (p.budgetGuard) hasBudget = true;
+      if (p.modRisk) hasMod = true;
+      if (p.fed) hasFed = true;
+    });
+
+    if (state.route === 'cli-init') {
+      costBadgeEl.textContent = '工作区侵入：完整写入（含 27 Hooks + 后台工作者）';
+    } else if (hasSwarm && !hasBudget) {
+      costBadgeEl.textContent = 'Token 预警：偏高（已选蜂群，建议加装 ruflo-cost-tracker）';
+    } else if (costScore >= 5) {
+      costBadgeEl.textContent = 'Token 预期：中高（建议控制单次并行规模）';
+    } else {
+      costBadgeEl.textContent = 'Token 预期：可控（精简按需组合）';
+    }
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = buildCommand(objs);
+    cmdPreEl.replaceChildren(codeNode);
+
+    var alerts = [];
+    if (state.route === 'cc-plugin' && state.selected.indexOf('ruflo-core') === -1) {
+      alerts.push({
+        type: 'warn',
+        text: '提示：未勾选 ruflo-core。除 ruflo-core 自带 .mcp.json 外，多数独立插件不自动注册 MCP 服务器；如需完整工具调用建议加选 ruflo-core。'
+      });
+    }
+    if (hasMod) {
+      alerts.push({
+        type: 'warn',
+        text: '权限红线：已选 ruflo-mods。进程内 Mod 以你本机账户权限执行，安装前请先审阅其源码。'
+      });
+    }
+    if (hasSwarm && !hasBudget && state.route === 'cc-plugin') {
+      alerts.push({
+        type: 'warn',
+        text: '成本提醒：已选 ruflo-swarm 多代理编排，但未选 ruflo-cost-tracker。建议加装成本追踪设置预算阈值，防止复杂循环消耗过多 Token。'
+      });
+    }
+    if (hasFed) {
+      alerts.push({
+        type: 'info',
+        text: '零信任联邦：出站自动经过 14 类 PII 脱敏门控（mTLS + ed25519），首次跨机联通建议先在测试命名空间演练。'
+      });
+    }
+    if (state.route === 'cli-init') {
+      alerts.push({
+        type: 'info',
+        text: 'Windows 用户切记使用 npx ruflo@latest init wizard，不要执行 POSIX 专用的 curl | bash；不想再绑框架时可用 ruflo eject 抽离。'
+      });
+    }
+    if (alerts.length === 0) {
+      alerts.push({
+        type: 'info',
+        text: '当前组合较轻量且已兼顾边界控制。打开 /ruflo 控制台时建议保持默认 read + ask，核对日志与 git diff 后再逐步放权。'
+      });
+    }
+
+    var frag = document.createDocumentFragment();
+    alerts.forEach(function (a) {
+      var div = document.createElement('div');
+      div.className = 'rf-alert-item' + (a.type === 'info' ? ' is-info' : '');
+      div.textContent = a.text;
+      frag.appendChild(div);
+    });
+    alertsEl.replaceChildren(frag);
+  }
+
+  document.querySelectorAll('#rf-route-row .rf-route-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.route = btn.getAttribute('data-route');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#rf-preset-row .rf-preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-preset');
+      state.preset = key;
+      state.selected = PRESETS[key].slice();
+      state.route = 'cc-plugin';
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  var lastAnn = '';
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动复制';
+      if (msg === lastAnn) msg += '\u00A0';
+      lastAnn = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

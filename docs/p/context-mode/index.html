@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context Mode 中文深度指南：45.0K+ Stars 本地 SQLite FTS5 沙箱压缩 99.4% 上下文与 11 客户端适配 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="mksglu/context-mode（v2.2.25，45.0K+ Stars，Elastic-2.0 源码可用）中文深度指南：本地 Code Mode 沙箱执行、SQLite FTS5 BM25+RRF 混合检索、442KB 长会话压缩恢复 2KB、9 个 MCP 工具与 11 大客户端安装（含 Qwen Code / ZCode），详述安全边界、零遥测与 Windows Git Bash 要求。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/mksglu/context-mode">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/context-mode/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Context Mode 中文深度指南：用本地沙箱与 SQLite FTS5 省下 99.4% 工具输出上下文">
+<meta property="og:description" content="45.0K+ Stars 零遥测本地插件（v2.2.25）：覆盖 Claude Code / Codex / Gemini / Qwen Code / ZCode 等 11 个客户端，内置 20 项实测压缩对比面板与安全边界解析。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/context-mode/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="mksglu/context-mode 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Context Mode 中文深度指南：SQLite FTS5 压缩 99.4% 工具输出上下文">
+<meta name="twitter:description" content="免费本地运行、零遥测，支持 11 个编码 Agent 与长会话断点恢复；详述 Elastic-2.0 许可与沙箱安全边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：终端翡翠青绿 + 激光青柠（Sandbox Telemetry Emerald & Lime） */
+  :root {
+    --accent: #14b8a6;
+    --accent2: #2dd4bf;
+    --cyan: #a3e635;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #2dd4bf, #a3e635);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2dd4bf, #a3e635);
+    color: #041512;
+    box-shadow: 0 4px 18px rgba(45, 212, 191, 0.32);
+  }
+  .btn-primary:hover {
+    color: #041512;
+    box-shadow: 0 8px 26px rgba(163, 230, 53, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2dd4bf, #a3e635);
+    color: #041512;
+  }
+  .nav-star:hover {
+    color: #041512;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(20, 184, 166, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(163, 230, 53, 0.12) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .cm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cm-tab {
+    border: 1px solid var(--border);
+    background: rgba(8, 14, 14, 0.84);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cm-tab:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .cm-tab[aria-pressed="true"] {
+    background: rgba(20, 184, 166, 0.22);
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+  }
+  .cm-case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cm-case-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(8, 13, 14, 0.82);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .cm-case-btn:hover {
+    border-color: var(--cyan);
+  }
+  .cm-case-btn[aria-pressed="true"] {
+    background: rgba(163, 230, 53, 0.13);
+    border-color: #a3e635;
+    color: #ecfccb;
+  }
+  .cm-case-name {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .cm-case-stat {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #a3e635;
+  }
+  .cm-meter-box {
+    background: rgba(6, 11, 12, 0.9);
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .cm-meter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cm-meter-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #ccfbf1;
+  }
+  .cm-saved-badge {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #041512;
+    background: linear-gradient(135deg, #2dd4bf, #a3e635);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .cm-bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cm-bar-row {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr) 118px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .cm-bar-label {
+    color: var(--text2);
+    font-weight: 600;
+  }
+  .cm-bar-track {
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .cm-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .cm-bar-fill.is-raw {
+    background: linear-gradient(90deg, #f87171, #fb923c);
+    width: 100%;
+  }
+  .cm-bar-fill.is-ctx {
+    background: linear-gradient(90deg, #2dd4bf, #a3e635);
+  }
+  .cm-bar-val {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-align: right;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .cm-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cm-kpi {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .cm-kpi-k {
+    font-size: 0.72rem;
+    color: var(--text3);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .cm-kpi-v {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .cm-note {
+    font-size: 0.86rem;
+    color: var(--text2);
+  }
+  .cm-agent-panel {
+    margin-top: 12px;
+    background: rgba(6, 11, 12, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .cm-agent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cm-agent-title {
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: #ccfbf1;
+  }
+  .cm-agent-hook {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #d9f99d;
+    background: rgba(163, 230, 53, 0.14);
+    border: 1px solid rgba(163, 230, 53, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .cm-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cm-codebox {
+    background: #05090a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cm-codehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(20, 184, 166, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .cm-pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #ccfbf1;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .cm-bar-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .cm-bar-val {
+      text-align: left;
+    }
+    .cm-kpi-row,
+    .cm-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cm-tab,
+    .cm-case-btn,
+    .cm-bar-fill,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Context Mode (mksglu/context-mode)",
+  "softwareVersion": "v2.2.25",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://www.elastic.co/licensing/elastic-license",
+  "url": "https://claude-skills.bt199.com/p/context-mode/",
+  "codeRepository": "https://github.com/mksglu/context-mode",
+  "description": "面向 11 个 AI 编码 Agent 的免费本地上下文压缩与 SQLite FTS5 索引插件（Elastic License 2.0 源码可用，零遥测）：通过 PreToolUse/PostToolUse Hook、Code Mode 沙箱执行与双 FTS5（Porter + Trigram）检索，实测中位节省 99.4% 工具输出字节，并支持长会话压缩后 ctx_resume 状态恢复。",
+  "author": {
+    "@type": "Person",
+    "name": "Mert Koseoglu",
+    "url": "https://github.com/mksglu"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "开发效率",
+      "item": "https://claude-skills.bt199.com/c/dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Context Mode",
+      "item": "https://claude-skills.bt199.com/p/context-mode/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Context Mode 的「沙箱（sandbox）」是容器或操作系统级安全隔离吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。作者在 README 安全章节非常坦诚地说明：这里的 sandbox 指「把海量工具输出隔离在模型上下文窗口之外」。ctx_execute 运行的脚本仍然以你的宿主机当前用户权限执行，能读写你的本地文件并访问网络（仅剔除了 NODE_OPTIONS 等 preload 环境变量）。因此务必保持编码 Agent 自身的权限确认提示处于开启状态。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Elastic License 2.0 (ELv2) 许可证在公司项目里能免费使用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。ELv2 属于源码可用（source-available）许可，并非传统 OSI 意义上的 MIT/Apache，但明确允许个人与企业在日常研发中免费使用、复制、修改与分享。其三条限制仅针对：不得将本软件作为托管/SaaS 服务向第三方提供核心功能、不得绕过或删除许可证密钥功能、不得修改或隐藏原作者版权与许可声明。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "安装 Context Mode 需要什么环境？Windows 用户有什么前置条件？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "package.json 明确要求 Node.js >= 24.15.0（依赖 Node 内置 node:sqlite 模块）。Windows 用户还必须安装 Git for Windows，因为壳层命令工具在 Git Bash 中执行，/ctx-doctor 也会检查 Git Bash 是否就绪。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Context Mode 插件与 Context Mode Gateway 是什么关系？需要付费订阅吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者完全分离。Context Mode 本地插件永久免费、零遥测，安装后全离线运行在你的电脑上，每项目在 ~/.context-mode 维护独立 context.db，足以覆盖单机开发需求。Context Mode Gateway 是作者独立运营的付费云端代理服务，需要另行登录订阅并会经由其服务器转发请求；若只关注本地隐私与零成本，只需安装本页介绍的本地插件即可。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">Context Mode</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 45.0K+ Stars · v2.2.25</span>
+        <span class="pill pill-cyan">⚡ 中位节省 99.4% 工具输出字节</span>
+        <span class="pill pill-green">零遥测 · Node >= 24.15 · ELv2</span>
+      </div>
+      <h1><span class="accent-text">Context Mode</span> 中文深度指南：本地沙箱与 SQLite FTS5 拯救爆满上下文</h1>
+      <p class="hero-lead">由 <strong>Mert Koseoglu（@mksglu）</strong> 维护的本地免费插件（核验 <strong>45,003 Stars</strong>、1.4M+ npm 下载）。AI 编码最烧钱、也最容易导致“失忆降智”的根源，是一次 <code>vitest</code>、<code>biome lint</code>、<code>git log</code> 或网页抓取就把几百 KB 原文灌进上下文窗口。Context Mode 用 <strong>Hook 拦截 + Code Mode 本地执行 + SQLite 双 FTS5 检索</strong>，把大输出留在本地 <code>context.db</code>，只让真正需要的几百字节进入模型上下文。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 45.0K+ · v2.2.25</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">许可协议（注意区分）</div>
+          <div class="metric-value">Elastic-2.0（源码可用）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">基准压缩 / 延迟</div>
+          <div class="metric-value is-cyan">99.4% 省流 · 1.62 ms 检索</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">前置依赖 / 支持工具</div>
+          <div class="metric-value">Node 24.15+ · 11 客户端</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#bench-panel" class="btn btn-primary">📊 实测压缩对比面板</a>
+        <a href="https://github.com/mksglu/context-mode" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="#install-11" class="btn btn-cyan">🛠️ 11 客户端安装选择器</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#bench-panel">实测压缩对比面板</a>
+      <a href="#how-it-works">11 步拦截与 FTS5 原理</a>
+      <a href="#tools">9 个 MCP 工具清单</a>
+      <a href="#install-11">11 客户端安装选择器</a>
+      <a href="#security">沙箱边界、ELv2 与零遥测</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="bench-panel">
+      <h2>📊 上下文压缩实测对比面板（原仓 2026-11-01 基准数据）</h2>
+      <p class="section-intro">原仓在 36 个 ≥ 10 KB 的真实工具输出样本（5 次运行取中位数）上测得总中位数节省 <strong>99.4%</strong> 字节。点击下方分类和具体场景，查看原始体积、进入上下文的实际体积以及按原仓口径（4 B/Token）估算的 Token 节省：</p>
+
+      <div class="cm-tabs" id="cm-cat-tabs" role="group" aria-label="压缩场景分类">
+        <button type="button" class="cm-tab" data-cat="sandbox" aria-pressed="true">🧪 Code Mode 沙箱执行（99.5%）</button>
+        <button type="button" class="cm-tab" data-cat="hook" aria-pressed="false">🪝 Hook 自动重定向（99.8%）</button>
+        <button type="button" class="cm-tab" data-cat="session" aria-pressed="false">🧵 长会话与压缩恢复（98.8%+）</button>
+      </div>
+
+      <div class="cm-case-grid" id="cm-case-grid"></div>
+
+      <div class="cm-meter-box" aria-live="polite">
+        <div class="cm-meter-head">
+          <span class="cm-meter-title" id="cm-title">Biome 源码检查（biome lint --reporter=json）</span>
+          <span class="cm-saved-badge" id="cm-saved">节省 99.8%</span>
+        </div>
+
+        <div class="cm-bar-group">
+          <div class="cm-bar-row">
+            <span class="cm-bar-label">原始工具输出</span>
+            <div class="cm-bar-track"><div class="cm-bar-fill is-raw"></div></div>
+            <span class="cm-bar-val" id="cm-raw-val">288,523 B</span>
+          </div>
+          <div class="cm-bar-row">
+            <span class="cm-bar-label">进入上下文实际体积</span>
+            <div class="cm-bar-track"><div class="cm-bar-fill is-ctx" id="cm-ctx-bar" style="width: 1%;"></div></div>
+            <span class="cm-bar-val" id="cm-ctx-val">577 B</span>
+          </div>
+        </div>
+
+        <div class="cm-kpi-row">
+          <div class="cm-kpi">
+            <div class="cm-kpi-k">估算省下 Token（4 B/Token）</div>
+            <div class="cm-kpi-v" id="cm-tok-saved">~71,987 tokens</div>
+          </div>
+          <div class="cm-kpi">
+            <div class="cm-kpi-k">实际消耗估算</div>
+            <div class="cm-kpi-v" id="cm-tok-used">~144 tokens</div>
+          </div>
+          <div class="cm-kpi">
+            <div class="cm-kpi-k">执行路径 / MCP 工具</div>
+            <div class="cm-kpi-v" id="cm-mechanism">ctx_execute (Code Mode)</div>
+          </div>
+        </div>
+
+        <p class="cm-note" id="cm-note"></p>
+      </div>
+    </section>
+
+    <section class="section-card" id="how-it-works">
+      <h2>⚙️ 内部机制：Hook 拦截、双 FTS5 索引与长会话防失忆</h2>
+      <p class="section-intro">相比只靠提示词提醒模型“少读文件”，Context Mode 从宿主 Hook 生命周期到 SQLite 引擎做了全链路硬约束（所有阈值均核验自源码说明）：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3><code>PreToolUse</code> 事前拦截与精准改写</h3>
+            <p>工具执行前按固定顺序检查：用户拒绝名单 → <code>WebFetch</code> → <code>curl/wget</code> 与内联 HTTP/构建命令 → 超过 <code>OUTPUT_CAP</code>（<strong>16,384 B</strong>）的整文件 <code>Read</code> 与单文件 <code>cat/tail</code> 倾倒。命中后阻断原调用并精确提示改用 <code>ctx_execute</code> 或 <code>ctx_index</code> + <code>ctx_search</code>；而带明确行号区间的局部 <code>Read</code> 正常放行。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Code Mode 执行 + <code>PostToolUse</code> 事后兜底</h3>
+            <p>Agent 写一段极短脚本交给 <code>ctx_execute</code>，在本地临时目录跑完数据统计/过滤（超时上限 <code>EXEC_TIMEOUT_MS = 600,000 ms</code>，Windows 超时用 <code>taskkill /F /T</code> 终止整个进程树），只把脚本 <code>console.log</code> 打印的精炼结果回传模型。对于先执行再回调的宿主，超过 <code>REPLACE_TRIGGER_BYTES</code>（<strong>4,096 B</strong>）的结果会被 <code>PostToolUse</code> 全量入库，仅返回高相关片段。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>SQLite WAL + 双 FTS5 索引（Porter + Trigram）</h3>
+            <p>利用 Node 24 内置 <code>node:sqlite</code> 在 <code>~/.context-mode</code> 按项目创建独立 <code>context.db</code>（WAL 模式），按 ≤ 4,096 B 切片并保持 Markdown 标题段和代码块完整。每个片段同时写入 <strong>Porter 词干表</strong>（适合英文自然词）和 <strong>Trigram 三元组表</strong>（适合代码路径、变量名以及中文局部子串），用 BM25 + RRF（<code>RRF_K = 60</code>）融合排序，单条片段限 800 B；中位检索耗时仅 <strong>1.62 ms</strong>，索引速度 <strong>150 ms/MB</strong>。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>会话压缩（Compaction）不断片：Journal + <code>ctx_resume</code></h3>
+            <p>Hook 持续记录提示、改码、命令与报错日志。上下文触发压缩后，向模型注入不超过 <code>STATE_BUDGET</code>（<strong>2,048 B</strong>）的状态摘要块，长条目折叠为 <code>ctx_resume(seq)</code> 指针，按需精确取回原文；Hook 本身任何异常均保证以退出码 0 放行宿主并将日志记入 <code>~/.context-mode/hook-errors.log</code>，不卡死主流程。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="tools">
+      <h2>🧰 9 个 MCP 工具与 3 个内置诊断技能</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Context Mode 9 个 MCP 工具职责一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">MCP 工具名</th>
+              <th scope="col">职责与适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ctx_execute</code></td>
+              <td>Code Mode 核心：在本地子进程执行脚本或 Shell 命令，仅将精炼打印结果返回上下文。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_batch</code></td>
+              <td>单次调用并发运行多条命令、把全部原始输出索引入库，并直接按 <code>queries</code> 返回命中片段。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_index</code></td>
+              <td>将本地文件、文本块或网页 URL 切片并写入项目级 SQLite FTS5 数据库（拉取 URL 时自动校验并拦截私网/内网链路本地地址防 SSRF）。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_search</code></td>
+              <td>在当前会话 / 当前 worktree（默认） / 整个项目的本地索引及 Agent 记忆文件（如 <code>AGENTS.md</code>）中执行 BM25 + RRF 检索，无结果前自动尝试拼写纠偏。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_resume</code></td>
+              <td>无参返回 ≤ 2,048 B 的会话状态快照块；传 <code>seq</code> 序号时按需取回单条完整日志（≤ 2,048 B）。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_stats</code></td>
+              <td>输出本会话与历史累计拦截字节数、压缩比与估算 Token 节省进度条（配套 <code>/ctx-stats</code>）。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_doctor</code></td>
+              <td>环境全检：校验版本、Node 24.15+、Windows Git Bash、MCP 握手与 Hook 路径，并自动脱敏密钥（配套 <code>/ctx-doctor</code>）。</td>
+            </tr>
+            <tr>
+              <td><code>ctx_upgrade</code> / <code>ctx_purge</code></td>
+              <td>升级或清理旧版配置；按 <code>session</code> / <code>source</code> / <code>project</code> 永久删除本地索引数据（不可撤销）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install-11">
+      <h2>🛠️ 11 客户端安装与 <code>ctx_stats</code> 查省流选择器</h2>
+      <p class="section-intro">原生支持 11 个主流与国产客户端（含阿里云 <strong>Qwen Code</strong>、智谱 <strong>ZCode</strong>）。前置要求：<strong>Node.js &gt;= 24.15.0</strong>；Windows 需提前安装 <strong>Git for Windows</strong>。点选你的客户端即可切换安装、自检、卸载与查省流命令：</p>
+
+      <div class="cm-tabs" id="cm-agent-tabs" role="group" aria-label="选择 11 个编码客户端">
+        <button type="button" class="cm-tab" data-agent="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="cm-tab" data-agent="codex" aria-pressed="false">Codex</button>
+        <button type="button" class="cm-tab" data-agent="gemini" aria-pressed="false">Gemini CLI</button>
+        <button type="button" class="cm-tab" data-agent="qwen" aria-pressed="false">Qwen Code</button>
+        <button type="button" class="cm-tab" data-agent="zcode" aria-pressed="false">ZCode</button>
+        <button type="button" class="cm-tab" data-agent="opencode" aria-pressed="false">OpenCode</button>
+        <button type="button" class="cm-tab" data-agent="copilot" aria-pressed="false">Copilot CLI</button>
+        <button type="button" class="cm-tab" data-agent="vscode" aria-pressed="false">VS Code</button>
+        <button type="button" class="cm-tab" data-agent="kiro" aria-pressed="false">Kiro</button>
+        <button type="button" class="cm-tab" data-agent="pi" aria-pressed="false">Pi</button>
+        <button type="button" class="cm-tab" data-agent="omp" aria-pressed="false">OMP</button>
+      </div>
+
+      <div class="cm-agent-panel" aria-live="polite">
+        <div class="cm-agent-meta">
+          <span class="cm-agent-title" id="cm-agent-title">Claude Code 原生插件安装</span>
+          <span class="cm-agent-hook" id="cm-agent-hook">Hooks 方式：插件包内置 · MCP + Skills 全支持</span>
+        </div>
+
+        <div class="cm-code-grid">
+          <div class="cm-codebox">
+            <div class="cm-codehead">
+              <span>安装 / 升级 / 检查 / 卸载命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cm-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cm-pre" id="cm-install-pre"><code></code></pre>
+          </div>
+          <div class="cm-codebox">
+            <div class="cm-codehead">
+              <span>安装后自检 &amp; 查看本会话省流统计</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cm-stats-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cm-pre" id="cm-stats-pre"><code></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🔧 通用 npm 安装与一键修复（所有 11 个客户端兜底）</div>
+        <p>任何时候遇到 Hook 或配置异常，都可以用全局 CLI <code>npm i -g context-mode</code> 后运行 <code>context-mode setup</code>（会自动备份旧配置，失败回滚）；卸载前若还想保留历史索引或网关数据，不要随意删除 <code>~/.context-mode</code> 目录。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="security">
+      <h2>⚠️ 安全边界、Elastic-2.0 许可与隐私真相</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 切勿误解「Sandbox」：它隔离的是上下文，不是操作系统！</div>
+        <ul class="prose-list">
+          <li><strong>宿主机用户权限运行</strong>：<code>ctx_execute</code> 内的脚本直接以你的当前系统账号执行，能访问本地文件与网络（只过滤了 <code>NODE_OPTIONS</code> 等预加载变量）。<strong>务必保留 Agent 原有的命令审批提示</strong>，不要在无人值守下放任陌生仓库代码执行。</li>
+          <li><strong>静态权限规则局限</strong>：在 Claude Code 中，你的 Bash / Read 拒绝与询问规则（如 <code>Read(.env)</code>）会自动映射到 <code>ctx_execute</code> / <code>ctx_batch</code> / <code>ctx_index</code>，但它是对脚本源码做文本匹配；如果脚本在运行时动态拼接字符串构造命令，仍依赖操作系统自身权限防线。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">📜 许可边界、零遥测与本地插件 vs 云端 Gateway 区分</div>
+        <ul class="prose-list">
+          <li><strong>Elastic License 2.0 (ELv2)</strong>：不是 MIT/Apache 宽松开源，而是源码可用许可。个人与企业内部研发完全免费，可自由阅读和修改代码，但<strong>禁止</strong>将其包装成托管/云服务向第三方提供主要功能、禁止绕过许可检查或抹去原作者版权声明。</li>
+          <li><strong>可验证的零遥测</strong>：本地插件所有索引与事件都留在 <code>~/.context-mode</code>，测试套件中的守卫测试 <code>D-PRIVACY-NET-1</code> 会扫描全部源码的网络调用点，确保仅存在 4 处用户或 Agent 主动发起的联网行为（<code>ctx_index</code> 拉网页、<code>doctor</code> 查 npm 版本、<code>upgrade</code>/报障、以及客户端自身安装）。</li>
+          <li><strong>Windows 门槛提醒</strong>：一是 <strong>Node.js 必须 ≥ 24.15.0</strong>（比常见的 Node 20/22 LTS 更新），二是必须安装 <strong>Git for Windows</strong> 供壳层工具使用。</li>
+          <li><strong>区分独立托管服务</strong>：原仓 README 另介绍了一款需单独注册付费的云端代理「Context Mode Gateway」（支持跨设备记忆与团队账单，会经由其服务器转发请求）。若追求纯本地、零隐私外泄与零订阅成本，仅安装本页的本地插件即已功能完备，不要误装 <code>npx @context-mode/cli</code>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：它和本仓原创的 <code>zh-concise-mode</code> 省 Token 技能冲突吗？</h3>
+          <p>完全不冲突，而且正好互补：<strong>Context Mode 管「输入侧」</strong>（把动辄上百 KB 的命令日志、源码与网页挡在上下文门外，降输入 Token 与防上下文腐化）；<a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><strong>zh-concise-mode 管「输出侧」</strong></a>（压缩模型回复里的中文寒暄和复述，降输出 Token 且锁死代码与报错原样保留）。两者叠加是最省账单的组合。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么要求 Node.js 24.15.0 这么新的版本？</h3>
+          <p>Context Mode 使用 Node.js 原生内置的 <code>node:sqlite</code> 存储 FTS5 索引，避免在 Windows / macOS / Linux 上编译原生 C++ SQLite 插件踩坑。建议用 <code>fnm</code> 或 <code>nvm</code> 为本机安装 Node 24.15+，装完跑一次 <code>/ctx-doctor</code> 确认 <code>D2 node</code> 显示 <code>PASS</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：中文文档或中文日志放进 SQLite FTS5 里能搜到吗？</h3>
+          <p>可以。Context Mode 同时建了两张 FTS5 表：Porter 词干表针对英文单词，<strong>Trigram 三元组表</strong>对连续字符切片，不仅适合代码路径/标识符，也能覆盖 3 字以上的中文词组检索；不过极短的 1–2 字中文关键词建议搭配英文标识符或更完整短语查询。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：本地 <code>context.db</code> 越积越大怎么清理某个敏感项目的数据？</h3>
+          <p>直接让 Agent 调用 <code>ctx_purge</code>，可按 <code>session</code>（当前会话）、<code>source</code>（单个已索引文件或网址）或 <code>project</code>（整个项目库）彻底删除，删除不可撤销。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 省 Token 与大仓库协作相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 输出侧省 Token</span>
+            <h3>zh-concise-mode</h3>
+            <p>与 Context Mode 形成「输入侧压缩 + 输出侧去废话」双闭环，严锁代码与报错原文不被删改。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/p/archify/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📐 可交互架构图 · 99.7K+ ⭐</span>
+            <h3>tt-a1i/archify</h3>
+            <p>接手庞大陌生仓库前，先生成离线交互 HTML 架构图摸清模块边界，减少盲目读文件开销。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/anydoc/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📄 毫秒级文档转 MD · 24.1K+ ⭐</span>
+            <h3>firecrawl/anydoc</h3>
+            <p>先用 <code>anydoc -o out.md</code> 将大型 Word/PDF/Excel 落盘，再交由 Context Mode 按需检索。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于 <code>mksglu/context-mode</code>（<code>v2.2.25</code>）公开文档与基准数据整理的中文指南。原项目版权归原作者 <strong>Mert Koseoglu（@mksglu）</strong> 所有，采用 <strong>Elastic License 2.0 (ELv2)</strong> 源码可用许可（非 OSI 开源协议，禁止向第三方提供托管服务），完整源码与测试数据请访问 <a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener noreferrer">github.com/mksglu/context-mode ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 探索更多开发效率与省流技能</h2>
+        <p>站内「开发效率」专题汇聚 150+ 人工核验研发技能，涵盖代码审查、上下文优化、文档转换与前端工程。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/dev/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览开发效率专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var benchmarks = {
+    sandbox: [
+      {
+        id: 'biome',
+        short: 'Biome Lint 检查',
+        title: 'Biome 源码目录检查（biome lint --reporter=json）',
+        raw: 288523,
+        ctx: 577,
+        saved: '99.8%',
+        mech: 'ctx_execute (Code Mode)',
+        note: '大仓 JSON lint 报告动辄近 300 KB；脚本在本地按规则聚合报错文件和行号，仅向模型输出 577 B 摘要。'
+      },
+      {
+        id: 'json5k',
+        short: '5,000 条 API JSON',
+        title: '5,000 条 JSON 记录筛选聚合（Try-it 实测）',
+        raw: 1039898,
+        ctx: 393,
+        saved: '99.96%',
+        mech: 'ctx_execute (JS 沙箱)',
+        note: '原仓实测案例：超过 1 MB 的接口 JSON 在本地 JS 进程中完成遍历统计，仅返回 2 个关键答案（393 B）。'
+      },
+      {
+        id: 'gh-pr',
+        short: 'GitHub 25 条 PR',
+        title: '拉取 25 个 Pull Request 及检查状态（gh pr list --json）',
+        raw: 195471,
+        ctx: 776,
+        saved: '99.6%',
+        mech: 'ctx_execute (Code Mode)',
+        note: '避免把 25 条 PR 冗长的 JSON 字段和 CI Check 明细整段塞进对话，只打印编号、标题与失败项。'
+      },
+      {
+        id: 'git-log',
+        short: 'Git 300 条提交',
+        title: '读取 300 条提交文件变更统计（git log --stat）',
+        raw: 164385,
+        ctx: 268,
+        saved: '99.8%',
+        mech: 'ctx_execute (Code Mode)',
+        note: '164 KB 的历史提交记录全部留在沙箱过滤，只提炼热点模块与关键提交返回模型。'
+      },
+      {
+        id: 'devtools',
+        short: 'DevTools 页面快照',
+        title: 'Chrome DevTools MCP 页面快照（take_snapshot）',
+        raw: 136514,
+        ctx: 463,
+        saved: '99.7%',
+        mech: 'ctx_execute (Code Mode)',
+        note: 'DOM/无障碍树快照极易一击刷爆上下文；提取目标节点属性后进入窗口不到 0.5 KB。'
+      },
+      {
+        id: 'vitest',
+        short: 'Vitest 1,106 个测试',
+        title: '运行 1,106 个单元测试（vitest run --reporter=verbose）',
+        raw: 62909,
+        ctx: 429,
+        saved: '99.3%',
+        mech: 'ctx_execute (Code Mode)',
+        note: '千条通过用例的冗长日志留在本地，仅把统计计数与失败断言堆栈送回模型。'
+      }
+    ],
+    hook: [
+      {
+        id: 'webfetch',
+        short: 'WebFetch 265 KB 文档',
+        title: '抓取 265 KB Vite 官方文档页（WebFetch 重定向）',
+        raw: 271731,
+        ctx: 439,
+        saved: '99.8%',
+        mech: 'PreToolUse → ctx_index + ctx_search',
+        note: 'PreToolUse 拦截大网页抓取，全文切片存入 SQLite FTS5，模型按需搜索所需章节仅读回 439 B。'
+      },
+      {
+        id: 'curl',
+        short: 'Bash curl 214 KB 接口',
+        title: 'Bash 中 curl 拉取 214 KB GitHub API 响应',
+        raw: 219175,
+        ctx: 291,
+        saved: '99.9%',
+        mech: 'PostToolUse 截断入库',
+        note: '命令执行后输出超过 4,096 B 触发 PostToolUse 全量入库替换，返回精炼索引指针。'
+      },
+      {
+        id: 'read-cfg',
+        short: 'Read 89 KB 源码文件',
+        title: '整文件读取 89 KB 源码（超 OUTPUT_CAP 16 KB）',
+        raw: 91362,
+        ctx: 375,
+        saved: '99.6%',
+        mech: 'PreToolUse → ctx_execute',
+        note: '未指定行号区间的超大文件 Read 被拦截改写；如果带明确行号范围读取则正常放行。'
+      },
+      {
+        id: 'bash-dump',
+        short: 'Bash 187 KB git log',
+        title: '终端直接输出 187 KB git log 文本',
+        raw: 191120,
+        ctx: 204,
+        saved: '99.9%',
+        mech: 'PostToolUse 替换 + ctx_search',
+        note: '完整日志安全保留在本地 context.db，后续随时可用 ctx_search 按关键字无损查回。'
+      }
+    ],
+    session: [
+      {
+        id: 'debug-session',
+        short: '完整调试会话（8 输出）',
+        title: '完整脚本化调试会话：8 次工具输出 + 3 次检索（g-session-total）',
+        raw: 281261,
+        ctx: 3266,
+        saved: '98.8%',
+        mech: '全链路 Hook + MCP 工具协同',
+        note: '整场多步排障原本需向模型塞入约 70K Token 工具输出，经插件压缩后总计仅占约 817 Token。'
+      },
+      {
+        id: 'long-compaction',
+        short: '40 轮会话压缩恢复',
+        title: '40 次工具输出 + 1 次上下文压缩恢复（e-long-session）',
+        raw: 442893,
+        ctx: 2019,
+        saved: '99.5%',
+        mech: 'Journal + ctx_resume (≤ 2,048 B)',
+        note: '442 KB 的长会话转录在压缩后浓缩为 2,019 B 结构化状态快照块，关键历史可用 ctx_resume(seq) 精确复原。'
+      },
+      {
+        id: 'synth-log',
+        short: '651 KB 超大日志文件',
+        title: '超限宿主工具日志全量外部化索引（d-synth-1m）',
+        raw: 666796,
+        ctx: 3380,
+        saved: '99.5%',
+        mech: 'Externalize 入库 + FTS5 检索',
+        note: '666 KB 报错日志无需人工切分，完整落盘进 SQLite FTS5，仅消耗 3.3 KB 上下文返回高相关片段。'
+      }
+    ]
+  };
+
+  var agents = {
+    claude: {
+      title: 'Claude Code 原生插件市场安装',
+      hook: 'Hooks：插件包内置 · MCP + Skills 全支持',
+      install: '# 安装（官方插件市场）\nclaude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode\n\n# 升级 / 检查 / 卸载\nclaude plugin update context-mode@context-mode\nclaude plugin list\nclaude plugin marketplace remove context-mode',
+      stats: '# 重启 Claude Code 后在会话内运行：\n/ctx-doctor   # 环境与 Hook 体检\n/ctx-stats    # 查看本会话上下文节省报告\n/ctx-upgrade  # 一键升级并复检'
+    },
+    codex: {
+      title: 'OpenAI Codex CLI 插件 + Hook 安装',
+      hook: 'Hooks：Hook 文件 · 升级后需再次信任 Hook',
+      install: '# 1. 安装 Codex 插件\ncodex plugin marketplace add mksglu/context-mode\ncodex plugin add context-mode@context-mode\n\n# 2. 写入并信任插件 Hook（每次升级插件后需重新确认）\nnpm i -g context-mode\ncontext-mode setup --agents codex\n\n# 升级 / 检查 / 卸载\ncodex plugin marketplace upgrade context-mode\ncodex mcp list\ncodex plugin remove context-mode@context-mode',
+      stats: '# 在 Codex 会话内使用 $ 前缀触发：\n$ctx-stats\n\n# 或终端自检\ncontext-mode doctor --agents codex'
+    },
+    gemini: {
+      title: 'Gemini CLI 扩展安装',
+      hook: 'Hooks：插件包内置（gemini-extension.json）',
+      install: '# 安装\ngemini extensions install https://github.com/mksglu/context-mode\n\n# 升级 / 检查 / 卸载\ngemini extensions update context-mode\nGEMINI_CLI_TRUST_WORKSPACE=true gemini mcp list\ngemini extensions uninstall context-mode',
+      stats: '# 在 Gemini CLI 会话内直接输入：\nCall ctx_stats and show me the report.\n\n# 或运行诊断\nCall ctx_doctor and show me the report.'
+    },
+    qwen: {
+      title: 'Qwen Code（通义千问 CLI）扩展安装',
+      hook: 'Hooks：插件包内置（qwen-extension.json）',
+      install: '# 安装\nqwen extensions install https://github.com/mksglu/context-mode:context-mode\n\n# 升级 / 检查 / 卸载\nqwen extensions update context-mode\nqwen extensions list\nqwen extensions uninstall context-mode',
+      stats: '# 在 Qwen Code 会话内直接输入：\nCall ctx_stats and show me the report.\n\n# 排查环境：\ncontext-mode doctor --agents qwen-code'
+    },
+    zcode: {
+      title: 'ZCode（智谱 CLI）插件安装',
+      hook: 'Hooks：Hook 文件 · MCP + Skills 全支持',
+      install: '# 安装\nzcode plugins marketplace add mksglu/context-mode\nzcode plugins install context-mode@context-mode\n\n# 升级 / 检查 / 卸载\nzcode plugins update context-mode@context-mode\nzcode plugins list\nzcode plugins uninstall context-mode@context-mode',
+      stats: '# 在 ZCode 会话内直接输入：\nCall ctx_stats and show me the report.'
+    },
+    opencode: {
+      title: 'OpenCode 插件安装（支持 v1.19 与 v2）',
+      hook: 'Hooks：内置事件处理器 · 走 OpenCode 权限规则',
+      install: '# OpenCode 2 安装：\nopencode plugin add context-mode\n# OpenCode 1.19 安装：\nopencode plugin context-mode --global\n\n# 检查 MCP：\nopencode mcp list --standalone  # OpenCode 2\nopencode mcp list --pure        # OpenCode 1.19',
+      stats: '# 在 OpenCode 会话内直接输入：\nCall ctx_stats and show me the report.'
+    },
+    copilot: {
+      title: 'GitHub Copilot CLI 安装',
+      hook: 'Hooks：Hook 文件 · 需全局 npm 包',
+      install: '# 安装\nnpm i -g context-mode\ncontext-mode setup --agents copilot-cli\n\n# 升级 / 检查 / 卸载\ncontext-mode upgrade\ncontext-mode doctor --agents copilot-cli\ncopilot mcp list\ncontext-mode setup --remove --agents copilot-cli',
+      stats: '# 在 Copilot CLI 会话内输入：\n/ctx-doctor\n/ctx-stats'
+    },
+    vscode: {
+      title: 'VS Code (Copilot) 安装',
+      hook: 'Hooks：Hook 文件 · 通过 setup 写入配置',
+      install: '# 安装\nnpm i -g context-mode\ncontext-mode setup --agents vscode\n\n# 升级 / 检查 / 卸载\ncontext-mode upgrade\ncontext-mode doctor --agents vscode\ncontext-mode setup --remove --agents vscode',
+      stats: '# 在 VS Code Copilot Chat 中输入：\n/ctx-doctor\n/ctx-stats'
+    },
+    kiro: {
+      title: 'Kiro CLI 安装',
+      hook: 'Hooks：Hook 文件（加载 6 个 Hook 入口）',
+      install: '# 安装\nnpm i -g context-mode\ncontext-mode setup --agents kiro\n\n# 升级 / 检查 / 卸载\ncontext-mode upgrade\ncontext-mode doctor --agents kiro\ncontext-mode setup --remove --agents kiro',
+      stats: '# 在 Kiro 会话内直接输入：\nCall ctx_stats and show me the report.'
+    },
+    pi: {
+      title: 'Pi 客户端安装',
+      hook: 'Hooks：内置事件处理器 + 内置 ctx 工具',
+      install: '# 安装\npi install npm:context-mode\n\n# 升级 / 检查 / 卸载\npi update --extensions\npi list\npi remove npm:context-mode',
+      stats: '# 在 Pi 会话内输入：\n/skill:ctx-stats\n/skill:ctx-doctor'
+    },
+    omp: {
+      title: 'OMP 客户端安装',
+      hook: 'Hooks：内置事件处理器 + 内置 ctx 工具',
+      install: '# 安装\nomp plugin install context-mode\n\n# 升级 / 检查 / 卸载\nomp plugin upgrade context-mode\nomp plugin list\nomp plugin uninstall context-mode',
+      stats: '# 在 OMP 会话内输入：\n/skill:ctx-stats\n/skill:ctx-doctor'
+    }
+  };
+
+  var curCat = 'sandbox';
+  var curCaseId = 'biome';
+  var curAgent = 'claude';
+
+  var caseGrid = document.getElementById('cm-case-grid');
+  var titleEl = document.getElementById('cm-title');
+  var savedEl = document.getElementById('cm-saved');
+  var rawValEl = document.getElementById('cm-raw-val');
+  var ctxValEl = document.getElementById('cm-ctx-val');
+  var ctxBarEl = document.getElementById('cm-ctx-bar');
+  var tokSavedEl = document.getElementById('cm-tok-saved');
+  var tokUsedEl = document.getElementById('cm-tok-used');
+  var mechEl = document.getElementById('cm-mechanism');
+  var noteEl = document.getElementById('cm-note');
+
+  function fmtNum(n) {
+    return n.toLocaleString('en-US');
+  }
+
+  function selectCase(item) {
+    curCaseId = item.id;
+    caseGrid.querySelectorAll('.cm-case-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-case') === item.id ? 'true' : 'false');
+    });
+    titleEl.textContent = item.title;
+    savedEl.textContent = '节省 ' + item.saved;
+    rawValEl.textContent = fmtNum(item.raw) + ' B';
+    ctxValEl.textContent = fmtNum(item.ctx) + ' B';
+    var pct = Math.max(0.8, Math.min(100, (item.ctx / item.raw) * 100));
+    ctxBarEl.style.width = pct.toFixed(2) + '%';
+    var savedTokens = Math.round((item.raw - item.ctx) / 4);
+    var usedTokens = Math.round(item.ctx / 4);
+    tokSavedEl.textContent = '~' + fmtNum(savedTokens) + ' tokens';
+    tokUsedEl.textContent = '~' + fmtNum(usedTokens) + ' tokens';
+    mechEl.textContent = item.mech;
+    noteEl.textContent = item.note;
+  }
+
+  function renderCat(catKey) {
+    curCat = catKey;
+    document.querySelectorAll('#cm-cat-tabs .cm-tab').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-cat') === catKey ? 'true' : 'false');
+    });
+    var list = benchmarks[catKey];
+    var nodes = list.map(function (item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cm-case-btn';
+      btn.setAttribute('data-case', item.id);
+      btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+      var sp1 = document.createElement('span');
+      sp1.className = 'cm-case-name';
+      sp1.textContent = item.short;
+      var sp2 = document.createElement('span');
+      sp2.className = 'cm-case-stat';
+      sp2.textContent = fmtNum(item.raw) + ' B → ' + fmtNum(item.ctx) + ' B (' + item.saved + ')';
+      btn.appendChild(sp1);
+      btn.appendChild(sp2);
+      btn.addEventListener('click', function () {
+        selectCase(item);
+      });
+      return btn;
+    });
+    caseGrid.replaceChildren.apply(caseGrid, nodes);
+    selectCase(list[0]);
+  }
+
+  document.querySelectorAll('#cm-cat-tabs .cm-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      renderCat(btn.getAttribute('data-cat'));
+    });
+  });
+
+  var agentTitleEl = document.getElementById('cm-agent-title');
+  var agentHookEl = document.getElementById('cm-agent-hook');
+  var installPreEl = document.getElementById('cm-install-pre');
+  var statsPreEl = document.getElementById('cm-stats-pre');
+
+  function renderAgent(agKey) {
+    curAgent = agKey;
+    document.querySelectorAll('#cm-agent-tabs .cm-tab').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-agent') === agKey ? 'true' : 'false');
+    });
+    var info = agents[agKey];
+    agentTitleEl.textContent = info.title;
+    agentHookEl.textContent = info.hook;
+
+    var c1 = document.createElement('code');
+    c1.textContent = info.install;
+    installPreEl.replaceChildren(c1);
+
+    var c2 = document.createElement('code');
+    c2.textContent = info.stats;
+    statsPreEl.replaceChildren(c2);
+  }
+
+  document.querySelectorAll('#cm-agent-tabs .cm-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      renderAgent(btn.getAttribute('data-agent'));
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copy-status') ? btn.nextElementSibling : null;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(btn, true);
+        }).catch(function () {
+          showFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  renderCat(curCat);
+  renderAgent(curAgent);
+})();
+</script>
+</body>
+</html>

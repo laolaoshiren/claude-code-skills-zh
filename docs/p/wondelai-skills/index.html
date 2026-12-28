@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wondelai/skills 中文深度指南：67 项经典商业/UX/工程书框架与 14 条分步引导路径 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="wondelai/skills（v1.11.0，4.4K+ Stars，MIT 许可）中文深度指南：系统拆解 52 本经典商业、营销、产品、UX 与软件工程书方法论 Skills、14 条跨会话引导路径（持久化 docs/ 决策文档）、hillclimb 0-10 分独立评审循环，以及 10+ AI 客户端安装命令。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/wondelai/skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/wondelai-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="wondelai/skills 中文深度指南：经典商业书框架与 14 条跨会话引导路径">
+<meta property="og:description" content="4.4K+ Stars MIT 开源商业与工程方法论合集：67 个 Skills（52 框架 + 14 引导路径 + hillclimb 质量循环），适配 Claude Code / Codex / Cursor / Gemini / Copilot。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/wondelai-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="wondelai/skills 经典商业书框架与引导路径中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="wondelai/skills 中文深度指南：67 项经典书方法论与引导路径筛选器">
+<meta name="twitter:description" content="从 Jobs to Be Done、$100M Offers 到 DDIA 与 Clean Architecture，交互式按业务阶段筛选引导路径与单装命令。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：商学院皇家靛蓝 + 鎏金琥珀 */
+  :root {
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --cyan: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(99, 102, 241, 0.36);
+  }
+  .btn-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 26px rgba(129, 140, 248, 0.48);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.14) 0%, transparent 50%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #c7d2fe, #818cf8 52%, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .wl-view-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wl-view-btn {
+    border: 1px solid var(--border);
+    background: rgba(11, 12, 22, 0.85);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .wl-view-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .wl-view-btn[aria-selected="true"] {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: #818cf8;
+    color: #eef2ff;
+  }
+  .wl-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .wl-pill {
+    border: 1px solid var(--border);
+    background: rgba(10, 11, 20, 0.78);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .wl-pill:hover {
+    border-color: #f59e0b;
+    color: var(--text);
+  }
+  .wl-pill[aria-pressed="true"] {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .wl-search {
+    flex: 1 1 240px;
+    background: rgba(8, 9, 16, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    color: var(--text);
+    font-size: 0.86rem;
+    font-family: inherit;
+  }
+  .wl-search:focus {
+    outline: 2px solid #818cf8;
+    border-color: #818cf8;
+  }
+  .wl-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 9px;
+    margin-bottom: 14px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .wl-item-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(9, 10, 18, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .wl-item-btn:hover {
+    border-color: #818cf8;
+    color: var(--text);
+  }
+  .wl-item-btn[aria-pressed="true"] {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #a5b4fc;
+    color: #eef2ff;
+  }
+  .wl-item-slug {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #fbbf24;
+    margin-bottom: 2px;
+  }
+  .wl-item-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .wl-item-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text3);
+  }
+  .wl-detail {
+    background: rgba(7, 8, 15, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .wl-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .wl-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .wl-badge {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .wl-meta-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .wl-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+  .wl-chain-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .wl-chain-chip {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #e0e7ff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .wl-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .wl-subblock {
+    background: #05060c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .wl-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(99, 102, 241, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .wl-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: #e0e7ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .wl-count {
+    font-size: 0.8rem;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .wl-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wondel.ai Agent Skills (wondelai/skills)",
+  "softwareVersion": "1.11.0",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/wondelai-skills/",
+  "codeRepository": "https://github.com/wondelai/skills",
+  "description": "将 52 本经典商业、营销、产品、UX 与软件工程畅销书及风格指南提炼为 Agent Skills，并配套 14 条跨会话引导路径（持久化项目 docs/ 决策文档）与 hillclimb 0-10 分独立评审优化循环，共 67 项 MIT 开源技能。",
+  "author": {
+    "@type": "Organization",
+    "name": "Wondel.ai",
+    "url": "https://github.com/wondelai"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "金融 / 商业",
+      "item": "https://claude-skills.bt199.com/c/finance/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "wondelai/skills",
+      "item": "https://claude-skills.bt199.com/p/wondelai-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "wondelai/skills 为什么从早期的 50 个框架 + 12 条路径变成了 67 个 Skills？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库持续迭代至 v1.11.0，目前已扩展至 67 个 Agent Skills：包含 52 个来自经典商业、营销、产品、UX、团队管理与软件工程书籍及权威指南的专家框架，外加 15 个 Metaskills（14 条按阶段编排多本经典书的引导路径 + 1 个 hillclimb 0-10 分质量评审循环），打包为 10 个按领域切分的插件集合与 1 个全量插件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "14 条引导路径（如 create-business、improve-business）如何在多轮对话中保持不丢上下文？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每条引导路径都会按既定先后顺序向你提出决策问题，并把各阶段共识落盘为项目 docs/ 目录下的持久化文档（例如 CUSTOMER.md、STRATEGY.md、POSITIONING.md、OFFER.md、METRICS.md、ARCHITECTURE.md）。下次开启新会话只需告诉 Agent 继续上次路径，它会自动读取文档进度接着推进。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "hillclimb 质量打分循环适合每次写作或改页面都开最高档吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不建议一刀切开最高档。hillclimb 会依据影响范围、后果、持久度与生命周期四个信号划分努力档位：随手笔记只做一次通读，重要发布页才会引入独立评审与多轮改写。官方盲测显示，critical 最高档一次约耗时 25 分钟并调度 7 个评审 Agent，因此必须按产出重要性控制轮次与 Token 预算。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "把畅销书方法做成 Skill 有没有版权风险？能直接替代原书和真实客户调研吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓明确声明未直接抄录原书正文，而是基于公开方法论、通用行业术语与模型既有知识整理（代码仓库采用 MIT 许可，其中 technical-documentation 基于 Google 开发者文档风格指南按 CC BY 4.0 适配），并鼓励购买阅读原书。所有框架仅辅助结构化思考，绝不能替代真实客户访谈、一手转化数据或法律/财务专业意见。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融 / 商业</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">wondelai/skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-purple">💰 金融商业 · 4.4K+ Stars</span>
+        <span class="pill pill-cyan">MIT License · v1.11.0</span>
+        <span class="pill pill-amber">67 Skills = 52 经典书框架 + 14 引导路径 + hillclimb</span>
+      </div>
+      <h1><span class="accent-text">wondelai/skills</span> 中文深度指南：把 52 本商业/UX/工程经典书装进 Agent 工作流</h1>
+      <p class="hero-lead"><strong>wondelai/skills</strong> 已从早期 50+12 规模演进至 <code>v1.11.0</code> 的 <strong>67 个开源 Skills</strong>：包含 <strong>52 个经典商业、营销、定价、UX 与软件架构书籍框架</strong>，外加 <strong>14 条跨会话引导路径（Guided Journeys）</strong> 与 <strong>1 个 <code>hillclimb</code> 0–10 分质量评审循环</strong>。它不只给单点建议，更把商业验证、定位、定价与架构决策按正确顺序落盘进项目的 <code>docs/</code> 文档。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 4.4K+（核验 4,446）· v1.11.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">MIT License（文档指南 CC BY 4.0）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">结构规模</div>
+          <div class="metric-value is-cyan">52 书单框架 + 14 路径 + hillclimb</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档与生态覆盖</div>
+          <div class="metric-value">英文原版 · 适配 10+ AI 客户端</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#journey-finder" class="btn btn-primary">🧭 经典书与引导路径筛选器</a>
+        <a href="https://github.com/wondelai/skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/wondelai/skills/blob/main/EXAMPLES.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📋 查看 98 条官方示例 Prompt ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#journey-finder">引导路径与书单筛选器</a>
+      <a href="#plugins">10 大插件集合全景</a>
+      <a href="#hillclimb">hillclimb 质量打分循环</a>
+      <a href="#install">10+ 客户端安装速查</a>
+      <a href="#boundaries">版权与商业决策边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="journey-finder">
+      <h2>🧭 经典商业书框架与 14 条引导路径筛选器</h2>
+      <p class="section-intro">先决定你是想「按完整项目走分步引导路径（自动落盘 <code>docs/*.md</code>）」，还是「单点调用某本经典商业/UX/工程书框架」；点击任意条目即生成精确安装命令与可复制起步指令：</p>
+
+      <div class="wl-view-tabs" role="tablist" aria-label="视图切换">
+        <button type="button" class="wl-view-btn" data-view="journeys" role="tab" aria-selected="true">🗺️ 14 条引导路径 + hillclimb（15 项）</button>
+        <button type="button" class="wl-view-btn" data-view="books" role="tab" aria-selected="false">📚 52 本经典书与规范框架（按插件集检索）</button>
+      </div>
+
+      <div class="wl-filter-bar" id="wl-filter-bar"></div>
+      <div class="wl-count" id="wl-count" aria-live="polite"></div>
+      <div class="wl-item-grid" id="wl-item-grid"></div>
+
+      <div class="wl-detail" aria-live="polite">
+        <div class="wl-detail-head">
+          <div class="wl-badges">
+            <span class="wl-badge" id="wl-d-slug">create-business</span>
+            <span class="wl-meta-badge" id="wl-d-meta">编排 10 项技能 · 落盘 docs/*.md</span>
+          </div>
+        </div>
+        <p class="wl-desc" id="wl-d-desc"></p>
+        <div class="wl-chain-row" id="wl-d-chain"></div>
+
+        <div class="wl-code-grid">
+          <div class="wl-subblock">
+            <div class="wl-subhead">
+              <span>按需单装 / 插件集安装命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="wl-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="wl-pre" id="wl-install-pre"><code></code></pre>
+          </div>
+          <div class="wl-subblock">
+            <div class="wl-subhead">
+              <span>中文实战启动指令示例</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="wl-prompt-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="wl-pre" id="wl-prompt-pre"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="plugins">
+      <h2>📚 10 大领域插件集合全景（按原仓 <code>marketplace.json</code> 核验）</h2>
+      <p class="section-intro">仓库按职能把 67 个技能拆成 10 个独立插件集合（另提供全量包 <code>plugins/wondelai-skills/</code>），避免一次性塞入过多不相关提示词：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">wondelai/skills 10 大领域插件包与代表经典书一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">插件集名称</th>
+              <th scope="col">商业/工程场景</th>
+              <th scope="col">核心经典书 / 方法来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>product-strategy</code></td>
+              <td>定需求、做访谈、谈定价与北极星指标</td>
+              <td>《Competing Against Luck》(JTBD)、《The Mom Test》、《Never Split the Difference》、《Monetizing Innovation》、《Lean Analytics》</td>
+            </tr>
+            <tr>
+              <td><code>strategy-growth</code></td>
+              <td>选战场、找差异化、网络效应与组织节奏</td>
+              <td>《Good Strategy Bad Strategy》、《Crossing the Chasm》、《Blue Ocean Strategy》、《Traction / EOS》、《Obviously Awesome》、《The Cold Start Problem》</td>
+            </tr>
+            <tr>
+              <td><code>marketing-cro</code></td>
+              <td>官网转化、品牌信息澄清与病毒传播</td>
+              <td>《Making Websites Win》(CRO)、《Building a StoryBrand》、《Scorecard Marketing》、《Contagious》(STEPPS)、《The 1-Page Marketing Plan》</td>
+            </tr>
+            <tr>
+              <td><code>sales-influence</code></td>
+              <td>高价值报价设计、B2B 外呼管线与说服心理学</td>
+              <td>《$100M Offers》(价值公式)、《Predictable Revenue》、《Influence》、《Made to Stick》(SUCCESs)</td>
+            </tr>
+            <tr>
+              <td><code>product-innovation</code></td>
+              <td>低成本试错、五日冲刺与持续探索</td>
+              <td>《The Lean Startup》、《Sprint》、《Inspired》、《Continuous Discovery Habits》、《Getting Real / Rework / Shape Up》(37signals)</td>
+            </tr>
+            <tr>
+              <td><code>ux-design</code></td>
+              <td>界面可用性、视觉层级、留存习惯与微交互</td>
+              <td>《Refactoring UI》、Apple iOS HIG、《Don't Make Me Think》+ Nielsen 10 条、《Hooked》、《Tiny Habits》(B=MAP)、《On Web Typography》、《Design of Everyday Things》、《Lean UX》、《Microinteractions》</td>
+            </tr>
+            <tr>
+              <td><code>team-motivation</code></td>
+              <td>管理杠杆、一对一沟通与内驱力</td>
+              <td>《High Output Management》(格鲁夫)、《Drive》(自主/专精/目的)</td>
+            </tr>
+            <tr>
+              <td><code>code-craftsmanship</code></td>
+              <td>遗留代码安全网、重构、DDD 与 Agent 规范审计</td>
+              <td>《Clean Code》、《Refactoring》、《A Philosophy of Software Design》、《The Pragmatic Programmer》、《Domain-Driven Design》、《Working Effectively with Legacy Code》、Google 文档风格指南、<code>harness-audit</code></td>
+            </tr>
+            <tr>
+              <td><code>systems-architecture</code></td>
+              <td>数据密集型系统、分布式扩容与生产韧性</td>
+              <td>《DDIA》、《System Design Interview》、《Clean Architecture》、《Release It!》、《High Performance Browser Networking》、《Team Topologies》</td>
+            </tr>
+            <tr>
+              <td><code>metaskills</code></td>
+              <td>全链路跨会话编排与质量把关（15 项）</td>
+              <td>14 条 Guided Journeys（create/improve/grow × business/website/app + 5 条工程与转化专项）+ <code>hillclimb</code> 质量打分循环</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="hillclimb">
+      <h2>🏔️ 特色机制：<code>hillclimb</code> 独立评审打分循环</h2>
+      <p class="section-intro">除了 14 条分步路径，第 15 个元技能 <code>hillclimb</code> 把“生成—评分—改最痛点—只保留更高分”封装成独立质检流程：</p>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>四档重要度自适应</h3>
+          <p>依据触达范围、出错后果、持久性与生命周期四个信号自动定档：内部草稿只做单次通读，重要发布页才启动多轮改写。</p>
+        </div>
+        <div class="info-box">
+          <h3>防自卖自夸双打分</h3>
+          <p>评分前先冻结打分卡并逐条举证；高重要度任务引入独立评审 Agent，最终得分取“整体印象”与“分项打分”两者较低值。</p>
+        </div>
+        <div class="info-box is-bad">
+          <h3>⚠️ 时间与 Token 成本边界</h3>
+          <p>官方实测最高 critical 档单次约耗时 <strong>25 分钟</strong>并调用 <strong>7 个评审 Agent</strong>。日常草稿务必在提示词中限定最高轮次（如“最多 2 轮”）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 10+ AI 客户端安装速查（实测命令）</h2>
+      <p class="section-intro">原仓同步构建了 Agent Plugins、<code>.claude-plugin</code>、<code>.cursor-plugin</code>、<code>.grok-plugin</code> 与 <code>gemini-extension.json</code>，支持按需单装或按领域集合安装：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code / Codex 插件集</h3>
+            <span class="pill pill-purple">推荐按领域装 1–2 个集</span>
+          </div>
+          <p class="os-note">把 <code>metaskills</code> 替换为任意插件名（如 <code>product-strategy</code>、<code>marketing-cro</code>、<code>strategy-growth</code>）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code &amp; Codex CLI</span>
+              <button type="button" class="copy-btn" data-copy-target="wl-cmd-cc">📋 复制</button>
+            </div>
+            <pre id="wl-cmd-cc"><code># Claude Code 对话内：
+/plugin marketplace add wondelai/skills
+/plugin install product-strategy@wondelai-skills
+/plugin install metaskills@wondelai-skills
+
+# Codex CLI 终端：
+codex plugin marketplace add wondelai/skills
+codex plugin add metaskills@wondelai-skills</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：skills.sh / Gemini / Copilot / Antigravity</h3>
+            <span class="pill pill-amber">跨 Windows / macOS / Linux</span>
+          </div>
+          <p class="os-note">注意 <code>conversion-optimization</code> 与 <code>architecture-optimization</code> 内联了完整方法说明，单独装一个也能离线跑通。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">通用 skills.sh 及其他客户端</span>
+              <button type="button" class="copy-btn" data-copy-target="wl-cmd-other">📋 复制</button>
+            </div>
+            <pre id="wl-cmd-other"><code># skills.sh 单装某个框架或路径（支持 Cursor / OpenCode / OpenClaw）：
+npx skills add wondelai/skills/create-business --global
+npx skills add wondelai/skills/monetizing-innovation --global
+
+# Gemini CLI（整套 67 项，可按需 disable）：
+gemini extensions install https://github.com/wondelai/skills
+
+# GitHub Copilot CLI / Antigravity：
+copilot plugin marketplace add wondelai/skills
+agy plugin install https://github.com/wondelai/skills/tree/main/plugins/metaskills</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 版权说明、英文原版适配与决策边界</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 经典框架不能替代真实数据与专业判断</div>
+        <ul class="prose-list">
+          <li><strong>框架只是思维脚手架，不承诺商业收益</strong>：无论是《$100M Offers》报价结构还是《Blue Ocean Strategy》价值曲线，输出质量完全取决于你输入的真实客户反馈、留存漏斗与成本数据；绝不能拿 AI 推演替代真实市场付费验证，也不构成法律、财务或投资建议。</li>
+          <li><strong>尊重原著知识产权</strong>：各方法论版权归原作者与出版社所有，本仓库以 MIT 开源（Google 文档风格指南适配部分遵循 CC BY 4.0）且未复制原书原文，系统学习仍建议购阅正版原书。</li>
+          <li><strong>中文落地建议</strong>：全仓库提示词为英文撰写，且示例偏欧美 SaaS 语境。国内团队使用时，建议在启动引导路径时显式要求“决策提问与 <code>docs/*.md</code> 产物均用简体中文输出，并结合国内私域/微信/小红书渠道特点调整”，或先用 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 汉化高频单技能。</li>
+          <li><strong>勿盲目全量安装 67 项</strong>：把 67 个技能同时载入上下文容易稀释触发精度；日常推荐先装 <code>metaskills</code> 搭配 1 个当下最急需的领域集。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我和 <a href="/p/dbskill/" target="_blank" rel="noopener noreferrer"><code>dontbesilent2025/dbskill</code></a> 相比，创业团队该先装哪一个？</h3>
+          <p>如果你主做国内自媒体变现、知识付费、中小线下/线上服务，想用接地气的中文直接拆续费、客单价与短视频转化，优先 <a href="/p/dbskill/" target="_blank" rel="noopener noreferrer"><code>dbskill</code></a>；如果你在做 SaaS、工具产品、出海站点或软件工程团队管理，希望按经典商学院/工程名著顺序沉淀 <code>STRATEGY.md</code>、<code>OFFER.md</code>、<code>ARCHITECTURE.md</code> 并需要宽松 MIT 许可，优先 <code>wondelai/skills</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：引导路径在项目里写入 <code>docs/</code> 文档，会覆盖我自己已有的项目文档吗？</h3>
+          <p>引导路径默认将 <code>CUSTOMER.md</code>、<code>STRATEGY.md</code>、<code>POSITIONING.md</code>、<code>ARCHITECTURE.md</code> 等活文档落在 <code>docs/</code> 下；如果仓库已有同名文档，启动前建议先指定独立子目录（如 <code>docs/wondelai-strategy/</code>）或在独立 Git 分支上执行，避免与现有工程文档混淆。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：<code>improve-app</code> 和 <code>improve-code-quality</code> 有什么分工？</h3>
+          <p>原仓明确划界：<code>improve-app</code> 专注用户体验层（JTBD、可用性启发式、微交互、应用内文案与付费墙说服力，不改底层代码架构）；想把“周末 Vibe-coded 原型”加固成可上线代码、补特征测试与熔断重试，应调用 <code>improve-code-quality</code> 或 <code>remove-technical-debt</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：没有终端权限，能在 ChatGPT 或 claude.ai 网页版里用吗？</h3>
+          <p>可以。按官方说明，从 GitHub 下载仓库后，只把你需要的单个技能目录（如 <code>negotiation/</code> 或 <code>monetizing-innovation/</code>）单独压缩成 ZIP，再上传到网页端技能设置中即可使用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关商业与工程实践技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/dbskill/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🏢 中文商业诊断 · 11.8K+ ⭐</span>
+            <h3>dontbesilent2025/dbskill</h3>
+            <p>原生中文 41 项商业诊断、内容风控与短视频实操技能，与欧美经典书框架形成本土实战互补。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/gstack/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🚀 工程与 CEO 评审工作流</span>
+            <h3>gstack</h3>
+            <p>搭配 <code>wondelai/skills</code> 的产品战略与架构文档，进一步落实 CEO / 架构 / 发布评审角色协同。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 技能汉化预检</span>
+            <h3>skill-translator</h3>
+            <p>将你最常用的几本英文商业书 Skill 转为自然简体中文触发与输出格式，降低中文团队使用门槛。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>wondelai/skills</code> 官方 README、<code>.claude-plugin/marketplace.json</code>（<code>v1.11.0</code>）与版权声明核验整理。仓库代码与编排工作流归 <strong>Wondel.ai</strong> 所有，采用 <strong>MIT License</strong> 开源（其中 <code>technical-documentation</code> 基于 Google Developer Documentation Style Guide 按 CC BY 4.0 适配）；各商业与工程方法论知识产权归各位原著作者与出版社所有，完整列表请访问 <a href="https://github.com/wondelai/skills" target="_blank" rel="noopener noreferrer">github.com/wondelai/skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>💰 返回金融与商业 Skills 专题</h2>
+        <p>继续对比商业诊断、A 股财报排雷、量化策略研究与中文变现决策工具。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/finance/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回金融商业专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融商业</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var JOURNEYS = [
+    {
+      slug: 'create-business',
+      cat: 'create',
+      title: '从 0 到 1 创立业务',
+      sub: '想法 → 验证 → 定位 → 定价 → 滩头市场',
+      meta: '编排 10 项框架 · 写入 CUSTOMER/STRATEGY/OFFER.md 等 6 份文档',
+      desc: '在写代码之前先把商业证据跑通：按严格顺序推进客户任务访谈、不问客套话的验证、五日原型、精益实验、好战略核、蓝海差异化、品类定位、高价值报价与支付意愿定价。',
+      chain: ['jobs-to-be-done', 'mom-test', 'design-sprint', 'lean-startup', 'good-strategy-bad-strategy', 'blue-ocean-strategy', 'obviously-awesome', 'hundred-million-offers', 'monetizing-innovation', 'crossing-the-chasm'],
+      plugin: 'metaskills',
+      prompt: '我有一个针对中小电商团队的 SaaS 想法，请用 create-business 引导我从客户验证走到定价与滩头市场选择，全程使用简体中文并将文档存放在 docs/strategy/。'
+    },
+    {
+      slug: 'create-website',
+      cat: 'create',
+      title: '从空白页打造高转化官网',
+      sub: '先锁信息 → 再定视觉 → 再做转化与冷评审',
+      meta: '编排 10 项框架 · 写入 MARKETING/POSITIONING/WEBSITE/DESIGN.md',
+      desc: '先敲定品牌故事与一句话卖点，再搭建排版和设计系统，随后加入异议化解与测试题获客漏斗，上线前过一遍冷酷端到端设计审查。',
+      chain: ['one-page-marketing', 'storybrand-messaging', 'made-to-stick', 'top-design', 'web-typography', 'refactoring-ui', 'ux-heuristics', 'cro-methodology', 'scorecard-marketing', 'steve-jobs-design-review'],
+      plugin: 'metaskills',
+      prompt: '我们要为新产品做中文官网落地页，请按 create-website 顺序先锁定信息架构与核心卖点，再进入设计与转化检查。'
+    },
+    {
+      slug: 'create-app',
+      cat: 'create',
+      title: '从想法到合理架构的 App',
+      sub: '快速验证高危假设 + 慎重做高成本架构决策',
+      meta: '编排 10 项框架 · 写入 PRODUCT/EXPERIMENTS/ARCHITECTURE/TESTING.md',
+      desc: '避免在未经验证的创意上赌几个月：兼顾精益验证、领域边界、整洁架构与 37signals 六周节奏，明确现在“不需要”哪些过度扩容组件。',
+      chain: ['lean-startup', 'design-sprint', 'clean-architecture', 'domain-driven-design', 'clean-code', 'pragmatic-programmer', 'system-design', 'ios-hig-design', '37signals-way', 'software-design-philosophy'],
+      plugin: 'metaskills',
+      prompt: '我准备做一个效率类应用，请用 create-app 帮我先设计最小验证实验，再敲定不可逆的核心架构决策，全程中文输出。'
+    },
+    {
+      slug: 'improve-business',
+      cat: 'improve',
+      title: '拯救增长停滞的业务',
+      sub: '诊断真问题 → 执行节奏 → 团队结构 → 利润定价',
+      meta: '编排 8 项框架 · 写入 STRATEGY/OPERATIONS/METRICS.md',
+      desc: '针对连续多季度营收停滞或利润流失的业务：先剔除“把目标当战略”的假方案，再建立 EOS 执行节奏、管理杠杆、团队拓扑、关键指标与价值重定价。',
+      chain: ['good-strategy-bad-strategy', 'traction-eos', 'high-output-management', 'team-topologies', 'drive-motivation', 'lean-analytics', 'negotiation', 'monetizing-innovation'],
+      plugin: 'metaskills',
+      prompt: '我们 B2B 服务营收连续三个季度横盘且续约频繁被压价，请用 improve-business 从战略诊断开始一步步排查。'
+    },
+    {
+      slug: 'improve-website',
+      cat: 'improve',
+      title: '循证诊断并修复官网转化',
+      sub: '先拿访客证据 → 严重度分级 → 可回滚实验',
+      meta: '编排 8 项框架 · 扩展 WEBSITE/DESIGN/EXPERIMENTS/METRICS.md',
+      desc: '不要一上来就盲目大改版：先查真实流失数据与可用性障碍，再校准视觉层级、字体、首屏速度与五秒表达，每项改动绑定前置指标。',
+      chain: ['cro-methodology', 'ux-heuristics', 'refactoring-ui', 'web-typography', 'storybrand-messaging', 'high-perf-browser', 'made-to-stick', 'design-everyday-things'],
+      plugin: 'metaskills',
+      prompt: '我们的产品官网访问量不错但注册率很低，请用 improve-website 按证据优先顺序帮我排查流失原因并设计实验。'
+    },
+    {
+      slug: 'improve-app',
+      cat: 'improve',
+      title: '打磨现有 App 用户体验',
+      sub: '产品契合 + UX 摩擦 + 微交互 + 诚实付费墙',
+      meta: '编排 9 项框架 · 聚焦产品与体验层（非底层代码重构）',
+      desc: '重新锚定用户雇用产品的核心任务，依次清扫可用性卡点、界面层次、空状态与报错文案、合乎道德的升级引导，最后过一次严苛评审。',
+      chain: ['jobs-to-be-done', 'ux-heuristics', 'design-everyday-things', 'refactoring-ui', 'microinteractions', 'made-to-stick', 'influence-psychology', 'high-perf-browser', 'steve-jobs-design-review'],
+      plugin: 'metaskills',
+      prompt: '我们的 App 功能都通了但用户反馈上手混乱、付费转化低，请用 improve-app 按体验链路逐阶段诊断。'
+    },
+    {
+      slug: 'grow-business',
+      cat: 'grow',
+      title: '搭建可复制的业务增长引擎',
+      sub: '强报价 → 外呼管线 → 口碑传播 → 指标校验',
+      meta: '编排 9 项框架 · 写入 MARKETING.md 并扩展 OFFER/METRICS.md',
+      desc: '把靠运气的零散获客变成有负责人的增长系统：先加固报价，再建可预测获客管线、口碑机制与冷启动网络效应，摆脱一味打折。',
+      chain: ['one-page-marketing', 'hundred-million-offers', 'predictable-revenue', 'contagious', 'influence-psychology', 'crossing-the-chasm', 'cold-start-problem', 'lean-analytics', 'negotiation'],
+      plugin: 'metaskills',
+      prompt: '我们已有稳定老客户但新客全靠熟人介绍，请用 grow-business 帮我设计可复制的获客与转介绍引擎。'
+    },
+    {
+      slug: 'grow-website',
+      cat: 'grow',
+      title: '网站流量承接与复利增长',
+      sub: '先修漏斗接住 97% 流失访客，再扩大投放',
+      meta: '编排 8 项框架 · 扩展 MARKETING/OFFER/WEBSITE/METRICS.md',
+      desc: '多数流量焦虑本质是承接效率低：通过测评题引流、清晰信息与强报价承接现有访客，再设计可分享结果带来自然裂变。',
+      chain: ['cro-methodology', 'scorecard-marketing', 'storybrand-messaging', 'made-to-stick', 'influence-psychology', 'hundred-million-offers', 'contagious', 'one-page-marketing'],
+      plugin: 'metaskills',
+      prompt: '网站已有稳定自然搜索流量但线索转化偏低，请用 grow-website 帮我设计承接漏斗与自传播机制。'
+    },
+    {
+      slug: 'grow-app',
+      cat: 'grow',
+      title: '留存优先的 App 增长路径',
+      sub: '先堵漏水桶（习惯闭环 + 激活）再买量',
+      meta: '编排 8 项框架 · 写入 METRICS.md 并扩展 PRODUCT/EXPERIMENTS.md',
+      desc: '针对注册后迅速流失的产品：先做习惯闭环审计、降激活阻力、建立每周客户发现节奏与阶段核心指标（OMTM），再谈投放增长。',
+      chain: ['hooked-ux', 'improve-retention', 'continuous-discovery', 'lean-ux', 'inspired-product', 'lean-analytics', 'microinteractions', 'drive-motivation'],
+      plugin: 'metaskills',
+      prompt: '新用户注册完前三天流失严重，请用 grow-app 先做留存与激活诊断，不要急着给拉新方案。'
+    },
+    {
+      slug: 'conversion-optimization',
+      cat: 'grow',
+      title: '单条漏水转化链路专项修复',
+      sub: '落地页 / 注册 / 结账 / 新手引导（可独立运行）',
+      meta: '编排 6 项框架 · 内联完整方法（无需额外安装子技能）',
+      desc: '聚焦单一高流失环节：先用漏斗数字定位漏点，听懂客户真实顾虑，再按“信息 → 报价 → 证明 → 摩擦”顺序逐个验证修复。',
+      chain: ['lean-analytics', 'cro-methodology', 'storybrand-messaging', 'hundred-million-offers', 'influence-psychology', 'design-everyday-things'],
+      plugin: 'metaskills',
+      prompt: '我们的支付结账页流失率高达 60%，请用 conversion-optimization 从漏斗数据和异议排查入手定位原因。'
+    },
+    {
+      slug: 'improve-code-quality',
+      cat: 'eng',
+      title: '原型代码生产级加固路径',
+      sub: 'Vibe-coded 原型 → 特征测试网 → 可读性 → 生产韧性',
+      meta: '编排 9 项框架 · 写入 TESTING/TECH-DEBT/RELIABILITY.md',
+      desc: '一周前写的无测试原型本质已是遗留代码：先建立特征测试安全网，再分步重构、理清架构并补齐超时、熔断与健康检查。',
+      chain: ['working-with-legacy-code', 'clean-code', 'refactoring-patterns', 'software-design-philosophy', 'clean-architecture', 'pragmatic-programmer', 'release-it', 'system-design', 'ddia-systems'],
+      plugin: 'metaskills',
+      prompt: '这个项目是周末快速原型搭出来的，准备上线给真实客户用，请用 improve-code-quality 先建测试安全网再逐步加固。'
+    },
+    {
+      slug: 'remove-technical-debt',
+      cat: 'eng',
+      title: '不停服渐进式偿还技术债',
+      sub: '覆盖后修改、在高频改动路径上边交付边还债',
+      meta: '编排 8 项框架 · 写入 TESTING/TECH-DEBT.md',
+      desc: '专治“谁都不敢动的老仓库”：用特征测试护航，以具名保行为重构逐步拆解耦合与划清限界上下文，拒绝推倒重写停摆业务。',
+      chain: ['working-with-legacy-code', 'refactoring-patterns', 'clean-code', 'software-design-philosophy', 'clean-architecture', 'pragmatic-programmer', 'release-it', 'domain-driven-design'],
+      plugin: 'metaskills',
+      prompt: '老项目模块耦合严重大家不敢改，请用 remove-technical-debt 帮我们选定首个切入模块并建债务台账。'
+    },
+    {
+      slug: 'design-code-architecture',
+      cat: 'eng',
+      title: '新系统审慎架构设计',
+      sub: '聚焦高改造成本决策，默认模块化单体，砍掉过度抽象',
+      meta: '编排 8 项框架 · 写入 ARCHITECTURE/RELIABILITY.md',
+      desc: '在首个迭代锁死结构前，显式敲定领域边界、数据一致性与故障隔离决策并记录原因，把低成本细节延后，避免盲目上微服务。',
+      chain: ['clean-architecture', 'domain-driven-design', 'system-design', 'ddia-systems', 'software-design-philosophy', 'release-it', 'pragmatic-programmer', '37signals-way'],
+      plugin: 'metaskills',
+      prompt: '我们要启动一个新业务服务，请用 design-code-architecture 陪我逐项敲定架构决策，默认优先模块化单体。'
+    },
+    {
+      slug: 'architecture-optimization',
+      cat: 'eng',
+      title: '循证性能与架构调优（独立可跑）',
+      sub: '先采样建基线，再修 N+1、边界漂移与尾延迟',
+      meta: '编排 8 项框架 · 写入 PERFORMANCE.md · 内联完整方法',
+      desc: '拒绝凭感觉优化：先用 Profiler 钉住热点和基线指标，再逐项修复慢查询、缺索引与边界失控，并以 CI 性能预算锁住成果。',
+      chain: ['working-with-legacy-code', 'clean-architecture', 'software-design-philosophy', 'refactoring-patterns', 'system-design', 'ddia-systems', 'release-it', 'pragmatic-programmer'],
+      plugin: 'metaskills',
+      prompt: '业务增长后核心接口越来越慢，请用 architecture-optimization 先制定性能基线采样方案，再按证据排查瓶颈。'
+    },
+    {
+      slug: 'hillclimb',
+      cat: 'quality',
+      title: 'hillclimb 质量打分与迭代循环',
+      sub: '0–10 证据打分 → 修复最大短板 → 独立评审把关',
+      meta: '第 15 个元技能 · 自动调用已安装框架作为评审透镜',
+      desc: '按重要度四档自适应投入算力：冻结打分卡、逐条引证、高重要度启用独立评审防自卖自夸。注意 critical 最高档耗时较长，日常建议显式限定最多轮次。',
+      chain: ['stakes-tier', 'frozen-scorecard', 'evidence-verdict', 'purpose-lens', 'independent-judge'],
+      plugin: 'metaskills',
+      prompt: '请用 hillclimb 对这份发给客户的合作方案打分并修复最关键短板，目标 8/10 分，最多执行 2 轮，中文输出评审依据：[粘贴方案]'
+    }
+  ];
+
+  var BOOKS = [
+    { slug: 'jobs-to-be-done', pack: 'product-strategy', title: 'Jobs to Be Done', book: '《Competing Against Luck》· Clayton Christensen', desc: '识别顾客雇用产品的具体情境与核心进展，定位产品创新突破口。' },
+    { slug: 'mom-test', pack: 'product-strategy', title: '客户访谈防套话', book: '《The Mom Test》· Rob Fitzpatrick', desc: '聊客户过去真实的痛点与花钱行为，而非推销你的想法换取礼貌赞美。' },
+    { slug: 'negotiation', pack: 'product-strategy', title: '高风险谈判战术', book: '《Never Split the Difference》· Chris Voss', desc: '应用于大客户报价、续约、采购与薪资谈判的镜像、标注与校准提问。' },
+    { slug: 'monetizing-innovation', pack: 'product-strategy', title: '先定价后做产品', book: '《Monetizing Innovation》· Ramanujam & Tacke', desc: '围绕客户支付意愿（WTP）设计产品分层、打包与商业化收费模式。' },
+    { slug: 'lean-analytics', pack: 'product-strategy', title: '精益数据分析', book: '《Lean Analytics》· Croll & Yoskovitz', desc: '按商业模式和阶段锁定当下唯一关键指标（OMTM），拒绝虚荣指标。' },
+
+    { slug: 'good-strategy-bad-strategy', pack: 'strategy-growth', title: '好战略与坏战略', book: '《Good Strategy Bad Strategy》· Richard Rumelt', desc: '提炼战略核心（诊断 + 指导方针 + 连贯行动），揪出空洞口号式假战略。' },
+    { slug: 'blue-ocean-strategy', pack: 'strategy-growth', title: '蓝海战略与价值创新', book: '《Blue Ocean Strategy》· Kim & Mauborgne', desc: '通过四步动作框架（剔除/减少/增加/创造）重构竞争曲线。' },
+    { slug: 'crossing-the-chasm', pack: 'strategy-growth', title: '跨越鸿沟', book: '《Crossing the Chasm》· Geoffrey Moore', desc: '科技产品从早期极客迈向主流实用主义买家的滩头市场与 GTM 路径。' },
+    { slug: 'obviously-awesome', pack: 'strategy-growth', title: '产品精准定位', book: '《Obviously Awesome》· April Dunford', desc: '梳理竞争替代品、独特属性、核心价值、目标客群与最有利的市场品类。' },
+    { slug: 'traction-eos', pack: 'strategy-growth', title: 'EOS 创业操作系统', book: '《Traction》· Gino Wickman', desc: '建立季度岩石目标（Rocks）、记分卡、周会节奏与岗位权责闭环。' },
+    { slug: 'cold-start-problem', pack: 'strategy-growth', title: '网络效应与冷启动', book: '《The Cold Start Problem》· Andrew Chen', desc: '拆解原子网络、难拉拢的一侧、引爆点与逃逸速度，解决双边市场冷启动。' },
+
+    { slug: 'cro-methodology', pack: 'marketing-cro', title: '系统化转化率优化', book: '《Making Websites Win》· Blanks & Jesson', desc: '基于真实访客异议调研与 A/B 实验体系提升落地页转化率。' },
+    { slug: 'storybrand-messaging', pack: 'marketing-cro', title: '故事品牌表达框架', book: '《Building a StoryBrand》· Donald Miller', desc: '把顾客而非品牌放进主角位，消除官网和营销文案中的理解阻力。' },
+    { slug: 'one-page-marketing', pack: 'marketing-cro', title: '一页纸营销九宫格', book: '《The 1-Page Marketing Plan》· Allan Dib', desc: '覆盖获客前、成交中、成交后 9 个环节的端到端中小企业营销系统。' },
+    { slug: 'scorecard-marketing', pack: 'marketing-cro', title: '测评漏斗获客', book: '《Scorecard Marketing》· Daniel Priestley', desc: '用互动自测问卷替代乏味白皮书，分层筛出高意向线索。' },
+    { slug: 'contagious', pack: 'marketing-cro', title: '疯传 STEPPS 口碑', book: '《Contagious》· Jonah Berger', desc: '用社交货币、诱因、情绪、公开性、实用价值与故事提升自然转发率。' },
+
+    { slug: 'hundred-million-offers', pack: 'sales-influence', title: '高价值报价设计', book: '《$100M Offers》· Alex Hormozi', desc: '运用价值公式重构定价、赠品、风险反转担保与稀缺性，摆脱低价内卷。' },
+    { slug: 'predictable-revenue', pack: 'sales-influence', title: '可预测 B2B 营收', book: '《Predictable Revenue》· Aaron Ross', desc: '搭建 Cold Calling 2.0 角色分工（SDR/AE）与可复制外呼线索管线。' },
+    { slug: 'influence-psychology', pack: 'sales-influence', title: '影响力说服心理学', book: '《Influence》· Robert Cialdini', desc: '在合规伦理边界内应用互惠、社会认同、稀缺与权威等说服原则。' },
+    { slug: 'made-to-stick', pack: 'sales-influence', title: '粘住 SUCCESs 表达', book: '《Made to Stick》· Chip & Dan Heath', desc: '用简单、意外、具体、可信、情感与故事六要素打造过目不忘的卖点。' },
+
+    { slug: 'lean-startup', pack: 'product-innovation', title: '精益创业闭环', book: '《The Lean Startup》· Eric Ries', desc: '围绕“开发—测量—认知”最小验证循环与转型/坚持决策降低试错成本。' },
+    { slug: 'design-sprint', pack: 'product-innovation', title: '五日设计冲刺', book: '《Sprint》· Jake Knapp', desc: '用 5 天结构化流程完成问题聚焦、草图方案、高保真原型与真用户测试。' },
+    { slug: 'inspired-product', pack: 'product-innovation', title: '启示录：赋能产品团队', book: '《Inspired》· Marty Cagan', desc: '落地探索与交付双轨制，把需求工厂升级为对业务结果负责的产品团队。' },
+    { slug: 'continuous-discovery', pack: 'product-innovation', title: '持续探索习惯', book: '《Continuous Discovery Habits》· Teresa Torres', desc: '用机会解决方案树（OST）串联每周客户访谈与假设检验。' },
+    { slug: '37signals-way', pack: 'product-innovation', title: '37signals 少做精做', book: '《Getting Real》《Rework》《Shape Up》', desc: '以胃口时间盒（六周周期）约束范围，靠小而自治的团队持续交付。' },
+
+    { slug: 'refactoring-ui', pack: 'ux-design', title: 'Refactoring UI 实战', book: '《Refactoring UI》· Wathan & Schoger', desc: '面向开发者的视觉层次、间距、配色与卡片减法系统。' },
+    { slug: 'ux-heuristics', pack: 'ux-design', title: '可用性启发式审计', book: '《Don\'t Make Me Think》+ Nielsen 10 条', desc: '按严重度逐项排查导航困惑、表单负担与反馈缺失。' },
+    { slug: 'hooked-ux', pack: 'ux-design', title: '上瘾：习惯养成产品', book: '《Hooked》· Nir Eyal', desc: '审视触发—行动—多变酬赏—投入四步闭环及合规伦理底线。' },
+    { slug: 'improve-retention', pack: 'ux-design', title: 'B=MAP 留存行为设计', book: '《Tiny Habits》· BJ Fogg', desc: '通过降低操作门槛与精准触发提示提升新用户激活与次周留存。' },
+    { slug: 'design-everyday-things', pack: 'ux-design', title: '设计心理学基础', book: '《The Design of Everyday Things》· Don Norman', desc: '检查示能、意符、心智模型与操作反馈，消除界面反直觉设计。' },
+    { slug: 'ios-hig-design', pack: 'ux-design', title: 'iOS 人机界面规范', book: 'Apple Human Interface Guidelines', desc: '原生 iOS 导航模式、安全区、触控热区与系统控件一致性审查。' },
+    { slug: 'web-typography', pack: 'ux-design', title: '网页排印体系', book: '《On Web Typography》· Jason Santa Maria', desc: '建立字阶、行高、段宽与标题对比度，提升长文与产品页可读性。' },
+    { slug: 'top-design', pack: 'ux-design', title: '顶尖品牌站设计参考', book: 'Awwwards / 顶级工作室设计技法', desc: '面向高表现力品牌官网的叙事节奏、版式张力与记忆点塑造。' },
+    { slug: 'lean-ux', pack: 'ux-design', title: '精益 UX 假设实验', book: '《Lean UX》· Jeff Gothelf', desc: '把设计文档转化为轻量化可测假设，与研发、产品跨职能快速验证。' },
+    { slug: 'microinteractions', pack: 'ux-design', title: '微交互打磨', book: '《Microinteractions》· Dan Saffer', desc: '细化触发器、规则、反馈、循环与状态切换，提升产品精致度。' },
+    { slug: 'steve-jobs-design-review', pack: 'ux-design', title: '乔布斯式冷酷评审', book: '《Steve Jobs》《Insanely Simple》《Creative Selection》', desc: '以极简聚焦、演示驱动和二元过关标准砍掉平庸妥协。' },
+
+    { slug: 'high-output-management', pack: 'team-motivation', title: '格鲁夫高产出管理', book: '《High Output Management》· Andrew Grove', desc: '提升管理杠杆、设计高效 1:1 沟通、OKR 与任务相关成熟度辅导。' },
+    { slug: 'drive-motivation', pack: 'team-motivation', title: '驱动力：内驱管理', book: '《Drive》· Daniel Pink', desc: '围绕自主、专精与目的激发创意与知识型团队的长期自驱。' },
+
+    { slug: 'clean-code', pack: 'code-craftsmanship', title: '代码整洁之道', book: '《Clean Code》· Robert C. Martin', desc: '通过清晰命名、短小函数与干净错误处理提升代码长期可维护性。' },
+    { slug: 'refactoring-patterns', pack: 'code-craftsmanship', title: '重构具名手法', book: '《Refactoring》· Martin Fowler', desc: '运用可验证的保行为重构步骤消除坏味道，不混入功能变更。' },
+    { slug: 'software-design-philosophy', pack: 'code-craftsmanship', title: '软件设计哲学', book: '《A Philosophy of Software Design》· John Ousterhout', desc: '用“深模块”与信息隐藏控制软件复杂度，反对过度碎片化拆分。' },
+    { slug: 'pragmatic-programmer', pack: 'code-craftsmanship', title: '程序员修炼之道', book: '《The Pragmatic Programmer》· Hunt & Thomas', desc: '应用正交性、曳光弹、契约式设计与 DRY 原则保持工程务实。' },
+    { slug: 'domain-driven-design', pack: 'code-craftsmanship', title: '领域驱动设计 DDD', book: '《Domain-Driven Design》· Eric Evans', desc: '用通用语言、限界上下文与聚合根让代码结构真实映射复杂业务。' },
+    { slug: 'working-with-legacy-code', pack: 'code-craftsmanship', title: '修改遗留代码的艺术', book: '《Working Effectively with Legacy Code》· Michael Feathers', desc: '寻找接缝、补特征测试、芽方法与包装类，安全改动无测试老代码。' },
+    { slug: 'technical-documentation', pack: 'code-craftsmanship', title: '开发者技术文档规范', book: 'Google Developer Documentation Style Guide (CC BY 4.0)', desc: '审计并撰写清晰的 API 参考、操作步骤、代码示例与更新日志。' },
+    { slug: 'harness-audit', pack: 'code-craftsmanship', title: 'AI 编码 Harness 审计', book: 'AI Developer Toolkit / @wondelai/harness-audit', desc: '按 6 站工厂与 L0–L5 自治阶梯审计仓库的 AGENTS.md、权限、Hook 与测试断言。' },
+
+    { slug: 'ddia-systems', pack: 'systems-architecture', title: '数据密集型应用系统', book: '《DDIA》· Martin Kleppmann', desc: '评估存储引擎、主从复制、分片分区、事务隔离与一致性权衡。' },
+    { slug: 'system-design', pack: 'systems-architecture', title: '大规模分布式系统设计', book: '《System Design Interview》· Alex Xu', desc: '估算容量与吞吐，设计负载均衡、缓存策略、队列与数据库扩展。' },
+    { slug: 'clean-architecture', pack: 'systems-architecture', title: '整洁架构依赖规则', book: '《Clean Architecture》· Robert C. Martin', desc: '强制依赖向核心业务实体收敛，将框架、数据库与外部接口隔离在外层。' },
+    { slug: 'release-it', pack: 'systems-architecture', title: '生产就绪与稳定性设计', book: '《Release It!》· Michael Nygard', desc: '在上线前补齐超时、重试退避、熔断器、舱壁隔离与背压保护。' },
+    { slug: 'high-perf-browser', pack: 'systems-architecture', title: 'Web 浏览器网络性能', book: '《High Performance Browser Networking》· Ilya Grigorik', desc: '优化传输协议、关键渲染路径、资源加载优先级与首屏感知速度。' },
+    { slug: 'team-topologies', pack: 'systems-architecture', title: '团队拓扑与康威定律', book: '《Team Topologies》· Skelton & Pais', desc: '通过 4 类团队与 3 种协作模式控制认知负荷，让组织结构契合架构演进。' }
+  ];
+
+  var JOURNEY_CATS = [
+    { key: 'all', label: '✨ 全部 (15)' },
+    { key: 'create', label: '🚀 从 0 创建 (3)' },
+    { key: 'improve', label: '🔧 诊断修复 (3)' },
+    { key: 'grow', label: '📈 增长与转化 (4)' },
+    { key: 'eng', label: '💻 工程与架构 (4)' },
+    { key: 'quality', label: '🏔️ 质量循环 (1)' }
+  ];
+
+  var BOOK_PACKS = [
+    { key: 'all', label: '全部 52 项' },
+    { key: 'product-strategy', label: '产品与定价' },
+    { key: 'strategy-growth', label: '战略与增长' },
+    { key: 'marketing-cro', label: '营销与 CRO' },
+    { key: 'sales-influence', label: '销售与报价' },
+    { key: 'product-innovation', label: '产品创新' },
+    { key: 'ux-design', label: 'UX 与设计' },
+    { key: 'team-motivation', label: '团队管理' },
+    { key: 'code-craftsmanship', label: '代码工艺' },
+    { key: 'systems-architecture', label: '系统架构' }
+  ];
+
+  var state = {
+    view: 'journeys',
+    cat: 'all',
+    pack: 'all',
+    query: '',
+    selectedSlug: 'create-business'
+  };
+
+  var filterBar = document.getElementById('wl-filter-bar');
+  var countEl = document.getElementById('wl-count');
+  var itemGrid = document.getElementById('wl-item-grid');
+  var dSlug = document.getElementById('wl-d-slug');
+  var dMeta = document.getElementById('wl-d-meta');
+  var dDesc = document.getElementById('wl-d-desc');
+  var dChain = document.getElementById('wl-d-chain');
+  var installPre = document.getElementById('wl-install-pre');
+  var promptPre = document.getElementById('wl-prompt-pre');
+
+  function getFilteredList() {
+    if (state.view === 'journeys') {
+      return JOURNEYS.filter(function (j) {
+        return state.cat === 'all' || j.cat === state.cat;
+      });
+    }
+    var q = state.query.trim().toLowerCase();
+    return BOOKS.filter(function (b) {
+      if (state.pack !== 'all' && b.pack !== state.pack) return false;
+      if (!q) return true;
+      var hay = (b.slug + ' ' + b.title + ' ' + b.book + ' ' + b.desc + ' ' + b.pack).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderFilterBar() {
+    var frag = document.createDocumentFragment();
+    if (state.view === 'journeys') {
+      JOURNEY_CATS.forEach(function (c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wl-pill';
+        btn.textContent = c.label;
+        btn.setAttribute('aria-pressed', state.cat === c.key ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          state.cat = c.key;
+          render();
+        });
+        frag.appendChild(btn);
+      });
+    } else {
+      var input = document.createElement('input');
+      input.type = 'search';
+      input.className = 'wl-search';
+      input.placeholder = '按书名、作者或关键词搜索（如 JTBD、定价、Offers、DDIA、重构）...';
+      input.setAttribute('aria-label', '搜索经典书框架');
+      input.value = state.query;
+      input.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        renderListAndDetail();
+      });
+      frag.appendChild(input);
+
+      BOOK_PACKS.forEach(function (pk) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wl-pill';
+        btn.textContent = pk.label;
+        btn.setAttribute('aria-pressed', state.pack === pk.key ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          state.pack = pk.key;
+          renderFilterBar();
+          renderListAndDetail();
+        });
+        frag.appendChild(btn);
+      });
+    }
+    filterBar.replaceChildren(frag);
+  }
+
+  function renderDetail(item) {
+    if (!item) {
+      dSlug.textContent = '无匹配结果';
+      dMeta.textContent = '请清空关键词或切换分类';
+      dDesc.textContent = '当前检索条件下没有匹配的经典书框架，试试搜索 "pricing"、"JTBD"、"CRO" 或切回「全部 52 项」。';
+      dChain.replaceChildren();
+      var emptyC1 = document.createElement('code');
+      emptyC1.textContent = '# 重置筛选条件后生成安装命令';
+      installPre.replaceChildren(emptyC1);
+      var emptyC2 = document.createElement('code');
+      emptyC2.textContent = '# 重置筛选条件后生成示例指令';
+      promptPre.replaceChildren(emptyC2);
+      return;
+    }
+
+    if (state.view === 'journeys') {
+      dSlug.textContent = item.slug;
+      dMeta.textContent = item.meta;
+      dDesc.textContent = item.desc;
+
+      var chainFrag = document.createDocumentFragment();
+      item.chain.forEach(function (step, idx) {
+        var chip = document.createElement('span');
+        chip.className = 'wl-chain-chip';
+        chip.textContent = (idx + 1) + '. ' + step;
+        chainFrag.appendChild(chip);
+      });
+      dChain.replaceChildren(chainFrag);
+
+      var c1 = document.createElement('code');
+      c1.textContent = '# skills.sh 单装此引导路径：\nnpx skills add wondelai/skills/' + item.slug + ' --global\n\n# 或 Claude Code 安装整套 metaskills 插件：\n/plugin marketplace add wondelai/skills\n/plugin install metaskills@wondelai-skills';
+      installPre.replaceChildren(c1);
+
+      var c2 = document.createElement('code');
+      c2.textContent = item.prompt;
+      promptPre.replaceChildren(c2);
+    } else {
+      dSlug.textContent = item.slug;
+      dMeta.textContent = '插件集：' + item.pack + '@wondelai-skills · 来源：' + item.book;
+      dDesc.textContent = item.desc;
+
+      var tagChip = document.createElement('span');
+      tagChip.className = 'wl-chain-chip';
+      tagChip.textContent = '原著来源：' + item.book;
+      var packChip = document.createElement('span');
+      packChip.className = 'wl-chain-chip';
+      packChip.textContent = '所属插件集：' + item.pack;
+      dChain.replaceChildren(tagChip, packChip);
+
+      var bc1 = document.createElement('code');
+      bc1.textContent = '# skills.sh 单装此经典书框架：\nnpx skills add wondelai/skills/' + item.slug + ' --global\n\n# 或 Claude Code 安装所属领域插件集：\n/plugin marketplace add wondelai/skills\n/plugin install ' + item.pack + '@wondelai-skills';
+      installPre.replaceChildren(bc1);
+
+      var bc2 = document.createElement('code');
+      bc2.textContent = '请使用 ' + item.slug + ' 技能（基于 ' + item.book + ' 方法论），结合我下面提供的真实业务背景与数据，用简体中文输出诊断结论、关键取舍和下一步验证动作：[在此补充项目事实]';
+      promptPre.replaceChildren(bc2);
+    }
+  }
+
+  function renderListAndDetail() {
+    var list = getFilteredList();
+    var total = state.view === 'journeys' ? JOURNEYS.length : BOOKS.length;
+    countEl.textContent = '当前显示 ' + list.length + ' / ' + total + (state.view === 'journeys' ? ' 条元技能引导路径' : ' 个经典书与工程规范框架');
+
+    var active = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].slug === state.selectedSlug) {
+        active = list[i];
+        break;
+      }
+    }
+    if (!active && list.length > 0) {
+      active = list[0];
+      state.selectedSlug = active.slug;
+    }
+
+    var frag = document.createDocumentFragment();
+    list.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wl-item-btn';
+      btn.setAttribute('aria-pressed', active && item.slug === active.slug ? 'true' : 'false');
+
+      var slugSpan = document.createElement('span');
+      slugSpan.className = 'wl-item-slug';
+      slugSpan.textContent = item.slug;
+
+      var titleSpan = document.createElement('span');
+      titleSpan.className = 'wl-item-title';
+      titleSpan.textContent = item.title;
+
+      var subSpan = document.createElement('span');
+      subSpan.className = 'wl-item-sub';
+      subSpan.textContent = state.view === 'journeys' ? item.sub : item.book;
+
+      btn.appendChild(slugSpan);
+      btn.appendChild(titleSpan);
+      btn.appendChild(subSpan);
+      btn.addEventListener('click', function () {
+        state.selectedSlug = item.slug;
+        renderListAndDetail();
+      });
+      frag.appendChild(btn);
+    });
+    itemGrid.replaceChildren(frag);
+    renderDetail(active);
+  }
+
+  function render() {
+    document.querySelectorAll('.wl-view-btn[data-view]').forEach(function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-view') === state.view ? 'true' : 'false');
+    });
+    renderFilterBar();
+    renderListAndDetail();
+  }
+
+  document.querySelectorAll('.wl-view-btn[data-view]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-view');
+      if (v === state.view) return;
+      state.view = v;
+      state.selectedSlug = v === 'journeys' ? 'create-business' : 'jobs-to-be-done';
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl && statusEl.classList.contains('copy-status')) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl && statusEl.classList.contains('copy-status')) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

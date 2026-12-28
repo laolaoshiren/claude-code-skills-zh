@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eze-is/web-access 中文深度指南：9.6K+ Stars 三层联网通道、日常浏览器 CDP 与排障台 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="一泽 Eze 开源的 eze-is/web-access（v2.6.0，9.6K+ Stars，MIT 声明）深度指南：拆解搜索/静态与 Jina/日常 Chromium 浏览器 CDP 三层通道、跨站 iframe、并行分治、v2.6 升级迁移防丢步骤、CDP 权限与社媒账号风控边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/eze-is/web-access">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/web-access/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="eze-is/web-access 中文深度指南：三层联网通道调度与日常浏览器 CDP">
+<meta property="og:description" content="v2.6.0 跨平台 Node 22+ 联网增强 Skill：自动调度 WebSearch/Jina/CDP、直连 Chrome/Edge/Brave/Arc/Dia 登录态、支持跨站 iframe 与 ~/.web-access/ 站点经验沉淀。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/web-access/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="eze-is/web-access 三层联网通道与 CDP 浏览器自动化中文指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="eze-is/web-access 中文深度指南：三层联网通道与 CDP 排障命令器">
+<meta name="twitter:description" content="内置三层联网通道路由器与 CDP 排障命令台（支持 Windows PowerShell 5.1 与 macOS/Linux），详述浏览器远程调试权限与账号风控红线。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：翡翠信号绿 + 深海电光青 */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #38bdf8;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #0284c7);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.44);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 52%);
+  }
+  .wa-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wa-mode-tab {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .wa-mode-tab:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .wa-mode-tab[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.19);
+    border-color: var(--accent2);
+    color: #d1fae5;
+  }
+  .wa-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 10px 0 8px;
+  }
+  .wa-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .wa-chip {
+    border: 1px solid var(--border);
+    background: rgba(16, 19, 30, 0.88);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .wa-chip:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .wa-chip[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--cyan);
+    color: #e0f2fe;
+  }
+  .wa-os-chip[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent2);
+    color: #d1fae5;
+  }
+  .wa-output {
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .wa-output-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .wa-layer-badge {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .wa-risk-badge {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .wa-explain {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .wa-cmd-block {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .wa-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .wa-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .wa-note {
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(253, 203, 110, 0.08);
+    border: 1px solid rgba(253, 203, 110, 0.36);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .wa-note strong {
+    color: var(--amber);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "web-access (eze-is/web-access)",
+  "softwareVersion": "2.6.0",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/web-access/",
+  "codeRepository": "https://github.com/eze-is/web-access",
+  "description": "一泽 Eze 开源的 Agent 联网与浏览器自动化 Skill（v2.6.0，9.6K+ Stars）：通过三层联网通道调度（WebSearch/书签、WebFetch/curl/Jina、日常 Chromium 浏览器 CDP Proxy）、跨站 iframe 操作、多子 Agent 并行分治与 ~/.web-access/ 站点经验沉淀，补全本机 Agent 的完整联网能力。",
+  "author": {
+    "@type": "Person",
+    "name": "一泽 Eze (eze-is)",
+    "url": "https://github.com/eze-is"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "eze-is/web-access",
+      "item": "https://claude-skills.bt199.com/p/web-access/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "使用 web-access 的 CDP 浏览器模式需要单独用 --remote-debugging-port 启动测试浏览器吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要，反而明确不支持。web-access v2.6.0 专为连接你日常使用的 Chromium 内核浏览器（Chrome、Edge、Brave、Arc、Dia、Vivaldi 等）设计：在地址栏打开 chrome://inspect/#remote-debugging（Edge 为 edge://inspect/#remote-debugging）并勾选 Allow remote debugging for this browser instance，脚本会读取配置用户数据目录下的 DevToolsActivePort，不再扫描 9222 等固定端口。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "旧版本通过 npx skills update 升级到 v2.6.0 时为什么必须先备份？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v2.6.0 将浏览器偏好 config.env 和站点经验 site-patterns/ 迁出了 Skill 目录，改存到用户主目录的 ~/.web-access/（Windows 为 %USERPROFILE%\\.web-access\\）。由于 npx skills update 会先删除整个旧 Skill 目录再重装，升级前必须先把旧目录内的 config.env 与 references/site-patterns/ 复制到 ~/.web-access/；git clone 或 Claude Code 插件用户升级后则会自动迁移。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "开启日常浏览器远程调试和 CDP Proxy 有哪些安全与账号风控边界？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CDP Proxy（默认监听 localhost:3456）直连日常浏览器，意味着可访问已登录态与页面 DOM。切勿将 3456 端口暴露到公网或局域网，只在可信 Agent 与可信任务下开启；对小红书等反爬严格的社交平台，原仓明确提示存在限流或封禁风险，强烈建议使用小号并控制访问频次，不得用于违法采集或绕过付费限制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "eze-is/web-access 和 Panniantong/Agent-Reach 有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者方向互补：Agent-Reach 侧重为各主流平台（X/YouTube/小红书/B站等）一键装配对应 CLI 与抓取工具链；web-access 侧重用极轻量的纯 Node.js 22+ Proxy + 浏览策略 SKILL.md，让 Agent 按目标在搜索、静态/Jina 与日常浏览器 CDP（含跨站 iframe、真实鼠标点击、视频截帧和站点经验文件）之间自主调度。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/p/agent-reach/" target="_blank" rel="noopener noreferrer">🌐 Agent-Reach</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">eze-is/web-access</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🌐 v2.6.0 · 原生中文 SKILL.md</span>
+        <span class="pill pill-cyan">⭐ 9.6K+ Stars · Node.js 22+ 零外部框架</span>
+        <span class="pill pill-amber">三层通道 + 日常浏览器 CDP + 跨站 iframe</span>
+      </div>
+      <h1><span class="accent-text">eze-is/web-access</span> 中文深度指南：三层联网通道与 CDP 排障台</h1>
+      <p class="hero-lead"><strong>eze-is/web-access</strong>（作者一泽 Eze，<code>v2.6.0</code>）直击本机 Agent 仅靠 <code>WebSearch</code> / <code>WebFetch</code> 既打不开登录态站点、又碰壁反爬动态页的痛点。它不堆重型框架，而是用 <strong>Node.js 22+ 原生 WebSocket CDP Proxy</strong> 与目标驱动浏览策略，把「搜索与本地书签检索 → 静态直取与 Jina 省 Token → 日常 Chromium 浏览器 CDP + 站点经验沉淀」连成一条自适应链路。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 9.6K+（核验 9,579）· v2.6.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行前置条件</div>
+          <div class="metric-value is-cyan">Node.js 22+ · 任意 Chromium 浏览器</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">用户数据持久化</div>
+          <div class="metric-value"><code>~/.web-access/</code>（升级不丢失）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与插件</div>
+          <div class="metric-value">文档声明 MIT · 含 <code>.claude-plugin/</code></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#cdp-workbench" class="btn btn-primary">🛰️ 三层通道路由 &amp; CDP 排障命令器</a>
+        <a href="https://github.com/eze-is/web-access" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://web-access.eze.is" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🌐 访问项目官网 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#cdp-workbench">通道决策 &amp; CDP 排障器</a>
+      <a href="#three-layers">三层联网调度与并行分治</a>
+      <a href="#v26-highlights">v2.6.0 架构与 API 关键升级</a>
+      <a href="#install">安装与旧版无损迁移</a>
+      <a href="#compliance">CDP 权限与账号合规红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="cdp-workbench">
+      <h2>🛰️ 三层联网通道决策 &amp; CDP 排障命令生成器</h2>
+      <p class="section-intro">先确定该走哪一层联网通道避免大炮打蚊子，遇到浏览器连不上、切换 Edge/Arc/Dia 或升级 v2.6 时直接切到右侧「CDP 排障与维护台」复制对应命令：</p>
+
+      <div class="wa-mode-tabs" role="group" aria-label="切换工具模式">
+        <button type="button" class="wa-mode-tab" id="wa-tab-route" aria-pressed="true">🔀 模式 A：三层联网通道路由器</button>
+        <button type="button" class="wa-mode-tab" id="wa-tab-diag" aria-pressed="false">🔧 模式 B：CDP 排障与维护命令台</button>
+      </div>
+
+      <div id="wa-os-wrap" hidden>
+        <div class="wa-label" id="wa-os-label">选择你的终端环境</div>
+        <div class="wa-chip-row" id="wa-os-row" role="group" aria-labelledby="wa-os-label"></div>
+      </div>
+
+      <div class="wa-label" id="wa-item-label">选择你要执行的联网场景</div>
+      <div class="wa-chip-row" id="wa-item-row" role="group" aria-labelledby="wa-item-label"></div>
+
+      <div class="wa-output" aria-live="polite">
+        <div class="wa-output-head">
+          <span class="wa-layer-badge" id="wa-layer-badge"></span>
+          <span class="wa-risk-badge" id="wa-risk-badge"></span>
+        </div>
+        <p class="wa-explain" id="wa-explain"></p>
+        <div class="wa-cmd-block">
+          <div class="wa-cmd-head">
+            <span id="wa-cmd-title">对应执行命令 / 接口调用</span>
+            <button type="button" class="copy-btn" data-copy-target="wa-cmd-pre">📋 复制</button>
+          </div>
+          <pre class="wa-pre" id="wa-cmd-pre"><code></code></pre>
+        </div>
+        <div class="wa-note" id="wa-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="three-layers">
+      <h2>🧱 三层联网架构与多子 Agent 并行分治</h2>
+      <p class="section-intro">原仓的核心思想是<strong>「目标驱动而非死板步骤」</strong>：从成本最低、速度最快的通道出发，遇到反爬、登录态或异步 DOM 时果断升维到 CDP Proxy，并在完成后把站点经验沉淀下来：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">层级与工具</th>
+              <th scope="col">适用场景与核心能力</th>
+              <th scope="col">限制与关键契约</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>L1 信息发现层</strong><br><code>WebSearch</code> + <code>find-url.mjs</code></td>
+              <td>公网关键词检索定位一手来源；遇到「公司内网平台」或「我上次看过的页面」时，用 <code>scripts/find-url.mjs</code> 检索本机 Chrome / Edge 书签与历史（支持关键词 AND、<code>--since</code> 时间窗与 <code>--sort visits</code> 高频排序）。</td>
+              <td>搜索引擎只做定位不做真伪证明，核实必须追到一手官网；<code>find-url.mjs</code> 的 <code>--browser</code> 仅限 <code>chrome | edge</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>L2 静态直取与预处理层</strong><br><code>WebFetch</code> · <code>curl</code> · <code>r.jina.ai</code></td>
+              <td>已知 URL 时按需取正文（<code>WebFetch</code>）、拿原始 HTML / meta / JSON-LD（<code>curl</code>），或用 <code>r.jina.ai/&lt;domain/path&gt;</code> 转 Markdown 显著省 Token（适合长文、技术文档与 PDF）。</td>
+              <td>不携带登录态；Jina 限 20 RPM 且对商品页/数据看板可能提错区块；对小红书、微信公众号等强反爬站点直接跳过此层。</td>
+            </tr>
+            <tr>
+              <td><strong>L3 动态浏览器 CDP 层</strong><br><code>http://localhost:3456</code></td>
+              <td>直连日常 Chromium 浏览器（Chrome / Edge / Brave / Arc / Dia / Vivaldi 等）复用真实登录态：支持后台 tab <code>/new</code>、<code>/eval</code> 穿透 Shadow DOM、<code>/frames</code> + <code>/eval?frame=</code> 跨站 iframe、<code>/clickAt</code> &amp; <code>/clickXY</code> 真实鼠标事件、<code>/setFiles</code> 上传与 <code>&lt;video&gt;</code> 截帧。</td>
+              <td><strong>目标内容就绪契约</strong>：<code>readyState === "complete"</code> 不算完成，默认观察 15 秒窗口判断内容是否真正渲染；严禁擅自改动或关闭用户原有 tab，自建 tab 闲置 15 分钟自动清理（<code>CDP_TAB_IDLE_TIMEOUT</code> 可调）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>⚡ 多子 Agent 并行分治</h3>
+          <p>同时调研 5 个以上独立网站时，主 Agent 可分派多个子 Agent 并行跑：所有子 Agent 共享同一个 Proxy 进程与同一条 CDP 连接，通过各自后台 <code>targetId</code> 隔离操作、只把摘要回传主会话。写子 Agent Prompt 时必须注明 <code>必须加载 web-access skill 并遵循指引</code>，并用「获取/调研」而非「搜索」避免把子 Agent 锚死在 WebSearch。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🧠 跨会话站点经验（site-patterns）</h3>
+          <p>摸清某站点的 URL 参数规律（如带 token 的完整链接）、反爬陷阱或 DOM 选择器后，按域名沉淀到 <code>~/.web-access/site-patterns/{domain}.md</code> 并标注发现日期。后续会话先读经验再行动，若平台改版导致旧经验失效则退回通用探索并顺手更新记录。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="v26-highlights">
+      <h2>⚙️ v2.6.0 架构与 API 关键变动速览</h2>
+      <p class="section-intro">如果你之前用过 v2.4 / v2.5 老版本，下面 4 项工程升级直接关系到升级不丢配置与脚本不报错：</p>
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>用户数据彻底迁出 Skill 目录（<code>~/.web-access/</code>）</h3>
+            <p>浏览器偏好 <code>config.env</code> 与站点经验 <code>site-patterns/</code> 统一存放到用户主目录（Windows 为 <code>%USERPROFILE%\.web-access\</code>），彻底隔离 Skill 目录升级覆写风险。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3><code>WEB_ACCESS_BROWSER</code> 升级为用户数据目录路径</h3>
+            <p>只要是含 <code>Local State</code> 与 <code>DevToolsActivePort</code> 的 Chromium 内核浏览器（Brave / Arc / Dia / Vivaldi / Opera 等）均可接入，同时兼容旧值 <code>chrome</code> / <code>edge</code>。连不上时直接硬错并给排障步骤，绝不悄悄漂移到别的浏览器或扫描 9222 固定端口。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>跨站 iframe 读取与视口坐标点击（<code>/frames</code> + <code>/clickXY</code>）</h3>
+            <p>支付、登录或嵌入式第三方组件往往跑在独立进程的跨站 iframe 中，父页面读不到 <code>contentDocument</code>。v2.6.0 新增 <code>GET /frames</code> 列出 <code>frameId</code>、<code>POST /eval?target=ID&amp;frame=FRAME_ID</code> 隔离执行以及 <code>GET /clickXY</code> 逐层换算坐标真实点击（最多 5 层嵌套）。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>POST body 传完整 URL + 跨平台集中维护 CLI</h3>
+            <p>v2.5.3 起 <code>/new</code> 与 <code>/navigate</code> 必须用 <code>POST --data-raw '&lt;url&gt;'</code>，防止含 <code>&amp;</code> 参数的链接被截断；服务启停统一走 <code>scripts/proxy-maintenance.mjs status|restart|stop</code>，按 <code>instanceId</code> 校验并在存在活跃任务时返回 409 拒绝强停。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装步骤与 v2.6.0 升级前防丢备份</h2>
+      <p class="section-intro">确保本机已安装 <strong>Node.js 22+</strong>，并在常用 Chromium 浏览器地址栏打开 <code>chrome://inspect/#remote-debugging</code>（Edge 为 <code>edge://inspect/#remote-debugging</code>）勾选远程调试允许项：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：npx skills / Claude Code 插件安装</h3>
+            <span class="pill pill-cyan">推荐 · 跨多 Agent</span>
+          </div>
+          <p class="os-note">兼容 Claude Code、Cursor、Gemini CLI、Codex CLI 等全部支持 <code>SKILL.md</code> 的工具。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">新装命令（二选一）</span>
+              <button type="button" class="copy-btn" data-copy-target="wa-install-1">📋 复制</button>
+            </div>
+            <pre id="wa-install-1"><code># 通用 skills CLI 一键安装
+npx skills add eze-is/web-access
+
+# 或 Claude Code 官方插件通道
+claude plugin marketplace add https://github.com/eze-is/web-access
+claude plugin install web-access@web-access --scope user</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>旧版升级 v2.6 前必做备份（仅 npx skills 用户）</h3>
+            <span class="pill pill-amber">防覆盖站点经验</span>
+          </div>
+          <p class="os-note"><code>npx skills update</code> 会先删旧目录再重装；git 与插件安装会自动迁移，但先备份同样安全。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1 升级前备份</span>
+              <button type="button" class="copy-btn" data-copy-target="wa-install-2">📋 复制</button>
+            </div>
+            <pre id="wa-install-2"><code>$SkillDir = "$env:USERPROFILE\.claude\skills\web-access"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.web-access\site-patterns" | Out-Null
+if (Test-Path "$SkillDir\config.env") { Copy-Item "$SkillDir\config.env" "$env:USERPROFILE\.web-access\" }
+if (Test-Path "$SkillDir\references\site-patterns") { Copy-Item "$SkillDir\references\site-patterns\*" "$env:USERPROFILE\.web-access\site-patterns\" -Recurse }</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="compliance">
+      <h2>🛡️ 浏览器 CDP 权限与登录态合规红线</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 高权限边界：日常浏览器登录态 = 完整会话操作权</div>
+        <ul class="prose-list">
+          <li><strong>仅限本机可信环境监听</strong>：开启远程调试后，通过本机 <code>localhost:3456</code> 连入的 CDP Proxy 可以读取已登录网页 DOM、执行 JS 与触发点击提交。严禁将 3456 端口转发到公网或不可信局域网，也不要在浏览敏感网银/生产后台主配置时无监督放权执行外部不可信提示词。</li>
+          <li><strong>敏感场景建议独立 Profile 或小号</strong>：如果同时需要操作企业核心后台与外部网页采集，建议为自动化任务单独配置浏览器用户数据目录（配合 <code>--browser</code> 临时覆盖或独立小号浏览器），实现权限物理隔离。</li>
+        </ul>
+      </div>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 社交平台风控、合法边界与许可现状提醒</div>
+        <ul class="prose-list">
+          <li><strong>小红书等社媒平台强风控警告</strong>：原仓明确提醒——浏览器自动化操作社交平台存在账号限流或封禁风险，<strong>强烈建议使用小号</strong>，避免短时间密集 <code>/new</code> 并发刷页，严禁用于绕过付费墙、违法数据倒卖或违背站点服务条款的批量刷量。</li>
+          <li><strong>许可文件透明度</strong>：原仓 <code>README.md</code>、<code>SKILL.md</code> 与 <code>.claude-plugin/plugin.json</code> 均声明 <strong>MIT</strong> 许可，但仓库根目录尚未放置独立 <code>LICENSE</code> 文件（GitHub API 许可字段为空）；企业合规部门引入前请知悉。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：前置检查报 <code>EPERM/EACCES</code> 读不到 <code>DevToolsActivePort</code>，是我没开远程调试吗？</h3>
+          <p>不一定。原仓特别强调 <code>EPERM/EACCES</code> 是操作系统文件权限事实，不能直接当成没开远程调试。此时可在 <code>~/.web-access/config.env</code> 里配置可选的 <code>WEB_ACCESS_CDP_PORT</code>，填入你人工核对过、确属 <code>WEB_ACCESS_BROWSER</code> 所指日常浏览器的监听端口（留空则走自动发现）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么普通任务结束后不应该顺手把 Proxy 关掉？</h3>
+          <p>因为 Proxy 设计为全体 Agent 共用的常驻后台服务：关掉后再重启不仅慢，浏览器还可能重新弹出一次远程调试授权确认。普通任务结束只需 <code>/close</code> 关掉自己建的 tab 即可；只有切换浏览器或升级版本时才用 <code>proxy-maintenance.mjs stop / restart</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：<code>find-url.mjs</code> 检索本地书签和历史会把浏览记录上传到外部服务器吗？</h3>
+          <p>脚本直接在本地读取 Chrome / Edge 的本地书签和历史索引文件并返回匹配 URL 给你的 Agent；但要注意，这些返回结果会进入当前大模型对话上下文，查询涉及内部敏感地址前请确认你所使用的模型隐私策略。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：抓完资料准备整理成万字深度调研或中文公众号文章，推荐配哪些技能？</h3>
+          <p>用 <code>web-access</code> 拿回一手信源和网页素材后，可以衔接 <a href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer"><code>khazix-skills</code></a> 的 <code>hv-analysis</code> 做横纵研报，再配合 <a href="/p/humanizer-zh/" target="_blank" rel="noopener noreferrer"><code>Humanizer-zh</code></a> 或 <a href="/p/shuorenhua/" target="_blank" rel="noopener noreferrer"><code>shuorenhua</code></a> 清理成稿中的 AI 套话。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 联网采集与中文生态相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/agent-reach/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🌐 多平台 CLI 装配 · 高星</span>
+            <h3>Panniantong/Agent-Reach</h3>
+            <p>一站式为 Agent 装配多平台只读采集与搜索 CLI 工具箱，与 <code>web-access</code> 的浏览器 CDP 路线互补。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🇨🇳 7 大中文实战技能 · 24.6K+ ⭐</span>
+            <h3>KKKKhazix/khazix-skills</h3>
+            <p>搭配 <code>hv-analysis</code> 横纵研报与 <code>aihot</code> 资讯查询，把联网查证直接变成结构化中文研究交付。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/ecommerce-visual-copywriting/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🛍️ 中文电商 SOP · 2K+ ⭐</span>
+            <h3>ecommerce-visual-copywriting</h3>
+            <p>用 <code>web-access</code> 采回竞品详情页结构与素材参考后，套用四级证据账本生成可执行视觉脚本。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>eze-is/web-access</code>（<code>v2.6.0</code>）公开 README、<code>SKILL.md</code>、<code>references/cdp-api.md</code> 与模板文件整理。项目版权归原作者 <strong>一泽 Eze（@eze-is）</strong> 所有，文档与元数据声明 <strong>MIT</strong> 许可（根目录暂未附独立 LICENSE 文件），完整源码请访问 <a href="https://github.com/eze-is/web-access" target="_blank" rel="noopener noreferrer">github.com/eze-is/web-access ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 回到中文专属专题，配齐你的中文 Agent 工具栈</h2>
+        <p>联网只是第一步，搭配中文去 AI 味、电商策划与原创技能汉化工具，把日常效率真正跑顺。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/chinese/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览中文专属专题</a>
+        <a href="/p/agent-reach/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🌐 对比 Agent-Reach 深度指南</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/p/agent-reach/" target="_blank" rel="noopener noreferrer">Agent-Reach</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var routeItems = [
+    {
+      key: 'local-bookmark',
+      label: '找公司内网 / 曾看过的页面',
+      layer: 'L1 · 本地浏览器书签/历史检索 (find-url.mjs)',
+      risk: '免公网搜索 · 仅读本地索引',
+      explain: '当目标在公司内网或你只记得“上周看过某个面板”时，WebSearch 搜不到；直接调用 find-url.mjs 按关键词、时间窗或访问频次定位精确 URL。',
+      cmdTitle: '跨 Chrome / Edge 检索书签与访问历史',
+      cmd: 'node "$HOME/.claude/skills/web-access/scripts/find-url.mjs" 监控 面板 --since 7d --sort visits --limit 10\n# 仅查 Chrome 书签：\nnode "$HOME/.claude/skills/web-access/scripts/find-url.mjs" 飞书 --only bookmarks --browser chrome',
+      note: '注意：find-url.mjs 的 --browser 参数只支持 chrome 或 edge（浏览器名），与 check-deps.mjs 传入用户数据目录路径的规则不同。'
+    },
+    {
+      key: 'jina-static',
+      label: '已知文章/文档 URL 省 Token 读取',
+      layer: 'L2 · 静态直取 + Jina Markdown 预处理',
+      risk: '免启动浏览器 · 限 20 RPM',
+      explain: '公开博客、技术文档、PDF 正文无需动用 CDP 浏览器：直接用 WebFetch 或 r.jina.ai 前缀把网页转为干净 Markdown，大幅降低上下文消耗。',
+      cmdTitle: '通过 curl + Jina 提取文章正文（不保留原 http:// 前缀）',
+      cmd: 'curl -s "https://r.jina.ai/example.com/docs/guide"\n# 若需读取原始 HTML 的 meta / JSON-LD 结构化字段，直接用原生 curl：\ncurl -sL "https://example.com/docs/guide"',
+      note: 'Jina 对正文型文章表现极佳，但对数据看板、复杂商品页可能抽错区块；一旦缺失关键数据应立即切到 L3 CDP。'
+    },
+    {
+      key: 'cdp-login',
+      label: '登录态页面 / 小红书・公众号反爬页',
+      layer: 'L3 · 日常浏览器 CDP Proxy (localhost:3456)',
+      risk: '携带真实登录态 · 社媒建议小号',
+      explain: '小红书、微信公众号等强反爬或需登录态站点直接跳过静态层：先跑前置检查复用 Proxy，再用 POST --data-raw 传入完整 URL（保护 query token 不被 & 截断），随后用 /eval 确认真实内容就绪。',
+      cmdTitle: 'v2.5.3+ 规范：POST body 传完整 URL + 检查目标内容就绪',
+      cmd: 'node "$HOME/.claude/skills/web-access/scripts/check-deps.mjs"\ncurl -s -X POST --data-raw "https://example.com/item?id=100&token=abc" http://localhost:3456/new\n# 用返回的 targetId 读取真实 DOM，任务完成后关闭自建 tab：\ncurl -s -X POST "http://localhost:3456/eval?target=TARGET_ID" -d "document.body.innerText.slice(0, 1000)"\ncurl -s "http://localhost:3456/close?target=TARGET_ID"',
+      note: '严禁把 readyState === "complete" 当任务完成：面对验证页或 SPA 异步渲染，需在 15 秒观察窗口内反复核对 DOM；操作社媒务必使用小号并控制频次。'
+    },
+    {
+      key: 'cross-iframe',
+      label: '跨站 iframe 读取 / 坐标点击 / 文件上传',
+      layer: 'L3 · v2.6.0 跨进程 iframe & 真实输入 API',
+      risk: '不激活标签页 · 穿透跨站边界',
+      explain: '第三方登录框、支付组件或嵌入表单往往运行在独立进程 iframe 中，父文档选择器无法访问。先 /frames 取 frameId，再 /eval?frame= 或 /clickXY 逐层命中；上传文件用 /setFiles 直接绕过系统文件弹窗。',
+      cmdTitle: '跨站 iframe 检查、坐标点击与无弹窗文件上传',
+      cmd: 'curl -s "http://localhost:3456/frames?target=TARGET_ID"\ncurl -s -X POST "http://localhost:3456/eval?target=TARGET_ID&frame=FRAME_ID" -d "document.body.innerText"\ncurl -s "http://localhost:3456/clickXY?target=TARGET_ID&x=120&y=90"\ncurl -s -X POST "http://localhost:3456/setFiles?target=TARGET_ID" -d "{\\"selector\\":\\"input[type=file]\\",\\"files\\":[\\"/path/to/demo.png\\"]}"',
+      note: '/clickXY 返回 clicked 仅表示鼠标事件已派发，是否真正生效务必再跑一次 /eval 核对页面状态。'
+    },
+    {
+      key: 'parallel',
+      label: '同时调研 5+ 竞品官网（并行分治）',
+      layer: 'L3 · 多子 Agent 并行分治（共享单 Proxy）',
+      risk: 'tab 级隔离 · 保护主上下文',
+      explain: '目标相互独立且抓取量大时，把每个站点拆给独立子 Agent 并行跑。全体子 Agent 复用同一条 CDP 连接，各自开关自己的后台 tab，只把精炼摘要返回主会话。',
+      cmdTitle: '给子 Agent 的标准目标导向 Prompt 模板',
+      cmd: '必须加载 web-access skill 并遵循指引。\n目标：了解 [目标产品官网] 的核心定价、开源协议与文档入口，核对一手官方页面原文后返回 200 字以内事实摘要，并标注来源 URL。\n要求：任务结束前关闭自己创建的浏览器 tab，不要关闭已有标签页。',
+      note: '避免在子 Agent Prompt 里写死“搜索”或“爬取”，用“获取/了解/调研”让它按平台特性自主挑选静态层或 CDP。'
+    }
+  ];
+
+  var diagItems = [
+    {
+      key: 'first-setup',
+      label: 'exit 2（首次未配置浏览器）',
+      layer: '配置阶段 · 首次引导探测',
+      risk: '写入 ~/.web-access/config.env',
+      explain: '当没有可复用的共享 Proxy 且 WEB_ACCESS_BROWSER 为空时，check-deps.mjs 会返回 exit 2。按脚本输出列出应用数据目录，用 browser-probe.mjs 确认数据目录与远程调试开关后写入 config.env。',
+      cmdTitle: '运行前置检查与健康状态确认',
+      cmdWin: 'node "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\check-deps.mjs"\ncurl.exe -s http://localhost:3456/health',
+      cmdUnix: 'node "$HOME/.claude/skills/web-access/scripts/check-deps.mjs"\ncurl -s http://localhost:3456/health',
+      note: '先在目标 Chromium 浏览器地址栏打开 chrome://inspect/#remote-debugging（Edge 为 edge://inspect/#remote-debugging）勾选允许远程调试。'
+    },
+    {
+      key: 'switch-browser',
+      label: '切换浏览器（Chrome / Edge / Brave / Arc / Dia）',
+      layer: '维护阶段 · 先停旧服务再切换',
+      risk: '不自动降级 · 需显式维护',
+      explain: 'Proxy 连接成功后会锁定原浏览器实例，避免中途漂移。要切换到另一款 Chromium 浏览器，先用 proxy-maintenance.mjs stop 正常停服，再改写 config.env 或用 --browser 临时指定数据目录。',
+      cmdTitle: '安全停止共享 Proxy 并切换目标浏览器',
+      cmdWin: 'node "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\proxy-maintenance.mjs" stop\nnode "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\check-deps.mjs" --browser "$env:LOCALAPPDATA\\Microsoft\\Edge\\User Data"',
+      cmdUnix: 'node "$HOME/.claude/skills/web-access/scripts/proxy-maintenance.mjs" stop\nnode "$HOME/.claude/skills/web-access/scripts/check-deps.mjs" --browser "$HOME/Library/Application Support/Dia/User Data"',
+      note: '如果当前仍有活跃任务或未关闭 Agent tab，stop 会返回 409（exit 2）拒绝中断；待任务清理完再重试。'
+    },
+    {
+      key: 'eperm',
+      label: '端口文件报 EPERM / EACCES 权限拒绝',
+      layer: '权限排障 · 显式绑定 WEB_ACCESS_CDP_PORT',
+      risk: '勿误判为未开调试 · 不扫 9222',
+      explain: '系统策略拒绝读取 DevToolsActivePort 时，脚本会如实报告 EPERM/EACCES。此时可在 ~/.web-access/config.env 中配对设置 WEB_ACCESS_BROWSER 与已核对归属的 WEB_ACCESS_CDP_PORT。',
+      cmdTitle: '查看 config.env 配置位置与维护状态',
+      cmdWin: 'Get-Content "$env:USERPROFILE\\.web-access\\config.env"\n# 确认端口属于当前日常浏览器后，填入 WEB_ACCESS_CDP_PORT=<1..65535>\nnode "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\proxy-maintenance.mjs" status',
+      cmdUnix: 'cat "$HOME/.web-access/config.env"\n# 确认端口属于当前日常浏览器后，填入 WEB_ACCESS_CDP_PORT=<1..65535>\nnode "$HOME/.claude/skills/web-access/scripts/proxy-maintenance.mjs" status',
+      note: 'WEB_ACCESS_CDP_PORT 只绑定 config.env 里的日常浏览器；用 --remote-debugging-port 单独拉起的调试实例不在支持范围内。'
+    },
+    {
+      key: 'waiting-auth',
+      label: '维护返回 exit 3（waitingAuthorization）',
+      layer: '授权阶段 · 等待浏览器弹窗确认',
+      risk: '服务已起但未就绪',
+      explain: '浏览器重启或撤销权限后，Proxy 重连需要你在浏览器窗口里点一次远程调试授权确认；在未确认前，维护 CLI 会返回退出码 3 与 waitingAuthorization，此时不能当作连接成功。',
+      cmdTitle: '确认浏览器弹窗授权后复查状态',
+      cmdWin: 'node "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\proxy-maintenance.mjs" status\ncurl.exe -s http://localhost:3456/health',
+      cmdUnix: 'node "$HOME/.claude/skills/web-access/scripts/proxy-maintenance.mjs" status\ncurl -s http://localhost:3456/health',
+      note: '只有 /health 返回 status: "ok" 且 connected: true，才代表浏览器连接真正可用。'
+    },
+    {
+      key: 'upgrade-26',
+      label: '从旧版升级到 v2.6.0 后重启共享服务',
+      layer: '升级迁移 · 保留配置重启',
+      risk: 'npx skills update 务必先备份',
+      explain: '备份旧目录中的 config.env 与 references/site-patterns/ 到 ~/.web-access/，升级完代码后执行一次集中重启，Proxy 会保留你原有的浏览器选择并加载新版代码。',
+      cmdTitle: '升级后重启共享 Proxy 并校验用户数据',
+      cmdWin: 'node "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\proxy-maintenance.mjs" restart\nnode "$env:USERPROFILE\\.claude\\skills\\web-access\\scripts\\check-deps.mjs"',
+      cmdUnix: 'node "$HOME/.claude/skills/web-access/scripts/proxy-maintenance.mjs" restart\nnode "$HOME/.claude/skills/web-access/scripts/check-deps.mjs"',
+      note: '若站点经验文件中仍残留 v2.5.3 之前的 GET /new?url= 写法，接口会返回 400 与迁移指引，请就地改成 POST --data-raw 并更新该站点经验文件。'
+    }
+  ];
+
+  var osOptions = [
+    { key: 'win', label: '🪟 Windows PowerShell 5.1' },
+    { key: 'unix', label: '🍎 macOS / Linux Shell' }
+  ];
+
+  var state = { mode: 'route', routeKey: 'local-bookmark', diagKey: 'first-setup', os: 'win' };
+  var tabRoute = document.getElementById('wa-tab-route');
+  var tabDiag = document.getElementById('wa-tab-diag');
+  var osWrap = document.getElementById('wa-os-wrap');
+  var osRow = document.getElementById('wa-os-row');
+  var itemLabel = document.getElementById('wa-item-label');
+  var itemRow = document.getElementById('wa-item-row');
+  var layerBadge = document.getElementById('wa-layer-badge');
+  var riskBadge = document.getElementById('wa-risk-badge');
+  var explainEl = document.getElementById('wa-explain');
+  var cmdTitleEl = document.getElementById('wa-cmd-title');
+  var cmdPreEl = document.getElementById('wa-cmd-pre');
+  var noteEl = document.getElementById('wa-note');
+
+  function render() {
+    tabRoute.setAttribute('aria-pressed', state.mode === 'route' ? 'true' : 'false');
+    tabDiag.setAttribute('aria-pressed', state.mode === 'diag' ? 'true' : 'false');
+    osWrap.hidden = state.mode !== 'diag';
+    itemLabel.textContent = state.mode === 'route' ? '选择你要执行的联网场景' : '选择遇到的 CDP 报错或维护动作';
+
+    if (state.mode === 'diag') {
+      var oFrag = document.createDocumentFragment();
+      osOptions.forEach(function (o) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wa-chip wa-os-chip';
+        btn.setAttribute('aria-pressed', o.key === state.os ? 'true' : 'false');
+        btn.textContent = o.label;
+        btn.addEventListener('click', function () {
+          state.os = o.key;
+          render();
+        });
+        oFrag.appendChild(btn);
+      });
+      osRow.replaceChildren(oFrag);
+    }
+
+    var list = state.mode === 'route' ? routeItems : diagItems;
+    var activeKey = state.mode === 'route' ? state.routeKey : state.diagKey;
+    var activeItem = list[0];
+
+    var iFrag = document.createDocumentFragment();
+    list.forEach(function (item) {
+      if (item.key === activeKey) activeItem = item;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wa-chip';
+      btn.setAttribute('aria-pressed', item.key === activeKey ? 'true' : 'false');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        if (state.mode === 'route') state.routeKey = item.key;
+        else state.diagKey = item.key;
+        render();
+      });
+      iFrag.appendChild(btn);
+    });
+    itemRow.replaceChildren(iFrag);
+
+    layerBadge.textContent = activeItem.layer;
+    riskBadge.textContent = activeItem.risk;
+    explainEl.textContent = activeItem.explain;
+    cmdTitleEl.textContent = activeItem.cmdTitle;
+
+    var codeText = state.mode === 'route'
+      ? activeItem.cmd
+      : (state.os === 'win' ? activeItem.cmdWin : activeItem.cmdUnix);
+    var codeEl = document.createElement('code');
+    codeEl.textContent = codeText;
+    cmdPreEl.replaceChildren(codeEl);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '边界与核查要点：';
+    noteEl.replaceChildren(strong, document.createTextNode(activeItem.note));
+  }
+
+  tabRoute.addEventListener('click', function () { state.mode = 'route'; render(); });
+  tabDiag.addEventListener('click', function () { state.mode = 'diag'; render(); });
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 请手动复制';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 1800);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

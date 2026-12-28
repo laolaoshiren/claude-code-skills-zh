@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenMontage 中文深度指南：12 条 AI 视频流水线、零 API Key 路径与 AGPL-3.0 边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="OpenMontageInc/OpenMontage（91.6K+ Stars，AGPL-3.0）中文深度指南：拆解 12 条视频制作流水线、Remotion 与 HyperFrames 双渲染引擎、Backlot 实时分镜审批墙、零 API Key 方案、火山方舟 Seedance/Kling 国内直连与预算门禁。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/OpenMontageInc/OpenMontage">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/openmontage/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="OpenMontage 中文深度指南：12 条 AI 视频制作流水线与双引擎架构">
+<meta property="og:description" content="91.6K+ Stars 开源智能体视频制作系统：把 Claude Code / Codex / Cursor 变成端到端视频工作室，内置 12 条流水线选型器、零 Key 路径与 AGPL-3.0 商业合规提醒。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/openmontage/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="OpenMontageInc/OpenMontage 12 条 AI 视频流水线中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenMontage 中文深度指南：12 条视频流水线选型与零 Key 实践">
+<meta name="twitter:description" content="Python + Node 22 + FFmpeg 本地编排：Remotion / HyperFrames 双渲染引擎、Backlot 分镜墙、7 维供应商评分与预算硬上限。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：影棚场记炽橙 + 监视器青碧 */
+  :root {
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --cyan: #14b8a6;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(249, 115, 22, 0.34);
+  }
+  .btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(249, 115, 22, 0.48);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fdba74, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.19) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(20, 184, 166, 0.14) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .om-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .om-filter-row,
+  .om-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .om-filter-btn,
+  .om-opt-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.8);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .om-filter-btn:hover,
+  .om-opt-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .om-filter-btn[aria-pressed="true"] {
+    background: rgba(20, 184, 166, 0.18);
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+  }
+  .om-opt-btn[aria-pressed="true"] {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+  .om-pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .om-pipe-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.76);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .om-pipe-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .om-pipe-btn[aria-pressed="true"] {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: #f97316;
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.28);
+  }
+  .om-pipe-code {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    color: #2dd4bf;
+    margin-bottom: 2px;
+  }
+  .om-pipe-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .om-panel {
+    margin-top: 16px;
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .om-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .om-badge-main {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffedd5;
+    background: rgba(249, 115, 22, 0.18);
+    border: 1px solid rgba(251, 146, 60, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .om-badge-sub {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #99f6e4;
+    background: rgba(20, 184, 166, 0.15);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .om-stage-track {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .om-stage-node {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .om-stage-node.is-gate {
+    border-color: rgba(249, 115, 22, 0.55);
+    color: #fed7aa;
+    background: rgba(249, 115, 22, 0.12);
+  }
+  .om-stage-arrow {
+    font-size: 0.74rem;
+    color: var(--text3);
+  }
+  .om-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .om-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .om-subblock {
+    background: #06080e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .om-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(249, 115, 22, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .om-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #ffedd5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .om-note-box {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(20, 184, 166, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .om-note-box strong {
+    color: #5eead4;
+  }
+  @media (max-width: 780px) {
+    .om-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenMontage (OpenMontageInc/OpenMontage)",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "url": "https://claude-skills.bt199.com/p/openmontage/",
+  "codeRepository": "https://github.com/OpenMontageInc/OpenMontage",
+  "description": "开源智能体视频制作系统（AGPL-3.0）：内置 12 条视频流水线清单、52 个制作工具、Remotion 与 HyperFrames 双渲染引擎、Backlot 实时分镜审批墙及 7 维供应商评分与预算硬上限，兼容 Claude Code、Codex、Cursor、Copilot 与 Windsurf。",
+  "author": {
+    "@type": "Organization",
+    "name": "OpenMontageInc",
+    "url": "https://github.com/OpenMontageInc"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "内容创作",
+      "item": "https://claude-skills.bt199.com/c/creative/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "OpenMontage",
+      "item": "https://claude-skills.bt199.com/p/openmontage/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "不配置任何付费 API Key，OpenMontage 能做出完整视频吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。执行 make setup 后默认自带三条零付费路径：用 Piper TTS 离线配音配图加 Remotion 动画渲染解说视频；用 SVG 角色绑定加 GSAP/HyperFrames 渲染角色动画；或用 Documentary Montage 流水线从 Archive.org、NASA、Wikimedia Commons 及免费 Pexels/Unsplash 构建 CLIP 索引语料库并剪辑真实影像成片，全程由 FFmpeg 完成混音、字幕烧录与编码。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenMontage 采用 AGPL-3.0 协议，个人使用和商业 SaaS 二次开发有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "个人或团队在本地运行 OpenMontage 制作、剪辑并发布成片视频，不会触发 AGPL 源码公开义务；但如果你修改 OpenMontage 源码并将其封装为在线视频生成 SaaS 或对外提供网络交互服务，AGPL-3.0 要求向网络用户提供修改后的完整对应源代码。商业闭源集成前应先评估许可条款。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenMontage、HyperFrames 与本仓原创 ai-video-producer 应该怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HyperFrames 专注 HTML/CSS/GSAP 确定性代码渲染 MP4，本身已经被 OpenMontage 内置为双渲染引擎之一；OpenMontage 是一整套重型端到端制作工程（含研究、选型打分、素材生成、预算锁、Backlot 审批墙与 12 条流水线）；如果你只需要轻量中文短视频脚本、分镜与剪映/通用提示词编排而不折腾 Python/FFmpeg/Node 全家桶，用本仓原创 ai-video-producer 上手更快。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么官方特别强调 Node 22.23.4+ 与 pip 26.2.2+？Windows 安装报错怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenMontage 根目录通过 .node-version 锁定了已修补的 Node 22.23.4，并要求 pip>=26.2.2 与 certifi>=2026.10.19 以避开已知证书信任风险；在 Windows PowerShell 中如没有 make，可按官方 PowerShell 命令创建 .venv、安装依赖并在 remotion-composer 目录执行 npm install，遇到 ERR_INVALID_ARG_TYPE 时改用 npx --yes npm install。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">OpenMontage</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🎬 91.6K+ Stars · AGPL-3.0</span>
+        <span class="pill pill-cyan">含简体中文 README · 核心技能为英文</span>
+        <span class="pill pill-green">12 条流水线 · 零 API Key 可成片</span>
+      </div>
+      <h1><span class="accent-text">OpenMontage</span> 中文深度指南：把编码 Agent 变成全流程视频制作工作室</h1>
+      <p class="hero-lead"><strong>OpenMontageInc/OpenMontage</strong>（原 <code>calesthio/OpenMontage</code>）是一个由 AI 编程助手亲自编排的开源视频制作系统。它不写死传统代码编排器，而是通过 <strong>12 条 YAML 流水线清单</strong>、<strong>52 个制作工具</strong>与<strong>三层 Markdown 技能架构</strong>，驱动 Claude Code、Codex、Cursor、Copilot 或 Windsurf 完成联网研究、提案审批、分镜脚本、资产生成、双引擎合成（Remotion / HyperFrames）与渲染后自检。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 91.6K+（核验 91,632）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">AGPL-3.0（注意网络强传染）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">必备运行环境</div>
+          <div class="metric-value is-cyan">Python 3.10+ · Node 22.23.4+ · FFmpeg</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">中英文文档实情</div>
+          <div class="metric-value">有 <code>README_zh-CN.md</code> · 技能正文英文</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#pipeline-selector" class="btn btn-primary">🎛️ 12 条流水线选型器</a>
+        <a href="https://github.com/OpenMontageInc/OpenMontage" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/OpenMontageInc/OpenMontage/blob/main/README_zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#pipeline-selector">12 条流水线选型器</a>
+      <a href="#architecture">三层技能与双引擎</a>
+      <a href="#providers">零 Key 与国内直连生态</a>
+      <a href="#install">安装与 Windows 避坑</a>
+      <a href="#governance">质量门禁与 AGPL 边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="pipeline-selector">
+      <h2>🎬 12 条视频流水线选型器与启动指令生成器</h2>
+      <p class="section-intro">OpenMontage 的核心是“把每个视频需求当成流水线选择问题”。先按素材和预算筛选对应的真实流水线（对应 <code>pipeline_defs/*.yaml</code> 与 <code>skills/pipelines/</code>），再直接复制提示词与自检命令：</p>
+
+      <div class="om-label" id="om-filter-label">1. 按制作路径快速筛选</div>
+      <div class="om-filter-row" id="om-filter-row" role="group" aria-labelledby="om-filter-label">
+        <button type="button" class="om-filter-btn" data-filter="all" aria-pressed="true">全部 12 条流水线</button>
+        <button type="button" class="om-filter-btn" data-filter="zero-key" aria-pressed="false">🆓 零 API Key 友好</button>
+        <button type="button" class="om-filter-btn" data-filter="source" aria-pressed="false">🎞️ 已有素材剪辑/二创</button>
+        <button type="button" class="om-filter-btn" data-filter="ai-gen" aria-pressed="false">✨ AI 生成与视觉短片</button>
+      </div>
+
+      <div class="om-label" id="om-pipe-label">2. 选择目标流水线</div>
+      <div class="om-pipe-grid" id="om-pipe-grid" role="group" aria-labelledby="om-pipe-label"></div>
+
+      <div class="om-label" id="om-tier-label">3. 选择算力 / API 配置档位</div>
+      <div class="om-pill-row" id="om-tier-row" role="group" aria-labelledby="om-tier-label">
+        <button type="button" class="om-opt-btn" data-tier="free" aria-pressed="true">零 API Key（Piper + 免费档案/Remotion/HyperFrames）</button>
+        <button type="button" class="om-opt-btn" data-tier="cloud" aria-pressed="false">云端 API（FAL / 火山方舟 Seedance / Kling / Suno）</button>
+        <button type="button" class="om-opt-btn" data-tier="gpu" aria-pressed="false">本地 GPU（WAN 2.2 / 混元 1.5 / LTX-Video）</button>
+      </div>
+
+      <div class="om-label" id="om-format-label">4. 选择目标平台画幅（内置渲染配置）</div>
+      <div class="om-pill-row" id="om-format-row" role="group" aria-labelledby="om-format-label">
+        <button type="button" class="om-opt-btn" data-format="16:9" aria-pressed="true">横屏 16:9（1920×1080 · B站/YouTube）</button>
+        <button type="button" class="om-opt-btn" data-format="9:16" aria-pressed="false">竖屏 9:16（1080×1920 · 抖音/Shorts/Reels）</button>
+        <button type="button" class="om-opt-btn" data-format="1:1" aria-pressed="false">方形 1:1（1080×1080 · 信息流卡片）</button>
+        <button type="button" class="om-opt-btn" data-format="21:9" aria-pressed="false">宽银幕 21:9（2560×1080 · 电影预告）</button>
+      </div>
+
+      <div class="om-panel" aria-live="polite">
+        <div class="om-badges" id="om-badges"></div>
+        <div class="om-stage-track" id="om-stage-track" aria-label="阶段与人类审批节点"></div>
+        <p class="om-desc" id="om-desc"></p>
+
+        <div class="om-code-grid">
+          <div class="om-subblock">
+            <div class="om-subhead">
+              <span>发给编码 Agent 的开拍提示词</span>
+              <button type="button" class="copy-btn" data-copy-target="om-prompt-pre">📋 复制</button>
+            </div>
+            <pre class="om-pre" id="om-prompt-pre"><code></code></pre>
+          </div>
+          <div class="om-subblock">
+            <div class="om-subhead">
+              <span>对应能力探查与 Backlot 看板命令</span>
+              <button type="button" class="copy-btn" data-copy-target="om-cmd-pre">📋 复制</button>
+            </div>
+            <pre class="om-pre" id="om-cmd-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="om-note-box" id="om-note-box"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="architecture">
+      <h2>🏗️ 核心架构：三层技能体系、Backlot 分镜墙与双渲染引擎</h2>
+      <p class="section-intro">不同于只调一次文生视频 API 的脚本，OpenMontage 用工程契约约束了每一步视频产出：</p>
+
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>🧱 三层知识解耦</h3>
+          <p><strong>Layer 1</strong>（<code>tools/</code> + <code>pipeline_defs/</code>）定义可执行工具和流水线清单；<strong>Layer 2</strong>（<code>skills/</code>）规定每阶段导演规范与质检红线；<strong>Layer 3</strong>（<code>.agents/skills/</code>，含 92 个已装外部技术包）按需注入 FFmpeg、Remotion、HyperFrames、Manim、Seedance 2.0/2.5 等底层参数。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🎞️ Backlot 实时审批墙</h3>
+          <p>英文最新 README 引入的 <code>backlot</code> 模块会在本地打开实时看板（<code>python -m backlot open</code>）：自动从项目文件同步脚本页、镜头分镜表、多条候选 Take、单资产成本与质检分数，并在进入最终渲染前暂停等你拍板，完工后支持按时间轴回放全过程。</p>
+        </div>
+        <div class="info-box">
+          <h3>⚡ Remotion + HyperFrames 双引擎</h3>
+          <p>在提案阶段即锁定 <code>render_runtime</code>：<strong>Remotion</strong>（React）默认负责数据解说、图表卡片与词级字幕；<strong><a href="/p/hyperframes/" target="_blank" rel="noopener noreferrer">HyperFrames</a></strong>（HTML/CSS/GSAP，仓库内置 v0.7.17 技能路由）默认负责动态排版、产品宣传与 SVG 绑定角色动画。禁止渲染前静默切换引擎。</p>
+        </div>
+      </div>
+
+      <h3>与站内同类视频技能的分工选型</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">OpenMontage、HyperFrames 与 ai-video-producer 分工对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">定位与渲染重心</th>
+              <th scope="col">环境复杂度</th>
+              <th scope="col">适用人群</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenMontage</strong>（本页）</td>
+              <td>端到端 12 条视频流水线：含联网研究、参考视频拆解、多供应商打分、素材生成、剪辑与自检</td>
+              <td>高（Python + Node 22 + FFmpeg + 选装 GPU/API）</td>
+              <td>需要长期复用完整自动化出片流程的视频创作者与团队</td>
+            </tr>
+            <tr>
+              <td><a href="/p/hyperframes/" target="_blank" rel="noopener noreferrer"><strong>heygen-com/hyperframes</strong></a></td>
+              <td>专注用纯 HTML/CSS/GSAP 确定性渲染 MP4（已被 OpenMontage 纳为渲染层之一）</td>
+              <td>中（Node 22+ 与 FFmpeg，无需 React 打包）</td>
+              <td>熟悉前端技术、想精细控制每一帧动效的产品演示作者</td>
+            </tr>
+            <tr>
+              <td><a href="/skills/ai-video-producer/" target="_blank" rel="noopener noreferrer"><strong>ai-video-producer</strong></a>（本仓原创）</td>
+              <td>轻量中文短视频全流程策划、分镜脚本、多模型提示词与配音字幕衔接</td>
+              <td>极低（纯 Markdown Skill，零重型本地环境）</td>
+              <td>想直接出中文分镜与提示词、配合即梦/可灵/剪映快速成片的个人作者</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="providers">
+      <h2>🔌 零 API Key 起步与国内直连 / 本地 GPU 生态</h2>
+      <p class="section-intro">OpenMontage 不绑定单一云厂商，每次选型都按 7 个维度打分（任务契合度 30%、输出质量 20%、控制功能 15%、可靠性 15%、成本效益 10%、延迟 5%、连续性 5%）并写入可审计决策日志：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>🆓 零付费 API Key 即可跑通的三条路径</h3>
+          <ul class="prose-list">
+            <li><strong>离线旁白 + 动效解说</strong>：内置 <strong>Piper TTS</strong> 免费离线配音，配合 Remotion 生成弹簧动效、数据揭示与词级字幕，FFmpeg 完成后期混音。</li>
+            <li><strong>真实纪录片蒙太奇</strong>：<code>documentary-montage</code> 直接从 Archive.org、NASA、Wikimedia Commons 及免费开发者 Key（Pexels / Unsplash / Pixabay）拉取真实动态影像，用 CLIP 语义索引并剪辑成片。</li>
+            <li><strong>SVG 角色动画与数学可视化</strong>：<code>character-animation</code> 本地渲染 SVG 绑定角色表演；<code>ManimCE</code> 本地渲染数学/物理公式动画。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>🇨🇳 国内开发者友好提供商与本地显卡方案</h3>
+          <ul class="prose-list">
+            <li><strong>国内官方直连接口</strong>：原仓 <code>.env.example</code> 与技能索引已收录火山方舟 <code>ARK_API_KEY</code>（直连 Seedance 2.0 Standard/Fast/Mini）、<code>kling-official</code>（可灵官方视频/图像/TTS/数字人）、<code>MiniMax</code>、<code>DashScope</code> 与 <code>doubao-tts</code>。</li>
+            <li><strong>多模型聚合网关</strong>：支持 <code>FAL_KEY</code>（FLUX / Veo / Kling / MiniMax）、<code>HEYGEN_API_KEY</code>、<code>RUNWAY_API_KEY</code>、<code>XAI_API_KEY</code>（Grok 视频/图像）及 <code>SUNO_API_KEY</code>。</li>
+            <li><strong>本地显卡免费生成</strong>：运行 <code>make install-gpu</code> 并在 <code>.env</code> 启用 <code>VIDEO_GEN_LOCAL_ENABLED=true</code>，可切换 <code>wan2.2-ti2v-5b</code>、<code>wan2.1-1.3b/14b</code>、<code>hunyuan-1.5</code>、<code>ltx2-local</code> 或 <code>cogvideo-5b</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 跨平台安装命令与 Windows 避坑清单</h2>
+      <p class="section-intro">先确认本机已安装 <strong>Python 3.10+</strong>（<code>.python-version</code> 为 3.11）、<strong>FFmpeg</strong> 以及已修补版本的 <strong>Node.js</strong>（22.23.4+ / 24.22.1+ / 26.12.1+）。项目内置 <code>CLAUDE.md</code>、<code>CODEX.md</code>、<code>CURSOR.md</code>、<code>COPILOT.md</code> 与 <code>.windsurfrules</code>，克隆进目录后打开对应编码工具即可被识别。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>macOS / Linux（有 make 最省事）</h3>
+            <span class="pill pill-cyan">一键初始化</span>
+          </div>
+          <p class="os-note">包含 Python 依赖、Remotion 合成器、Piper 离线语音与环境变量模板；运行 <code>make demo</code> 可零 Key 验证整条链路。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS / Linux Shell</span>
+              <button type="button" class="copy-btn" data-copy-target="om-unix">📋 复制</button>
+            </div>
+            <pre id="om-unix"><code>git clone https://github.com/OpenMontageInc/OpenMontage.git
+cd OpenMontage
+make setup
+
+# 零 API Key 运行契约测试与演示渲染
+make test-contracts
+make demo</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>Windows PowerShell 5.1+（无 make）</h3>
+            <span class="pill pill-amber">按官方分步执行</span>
+          </div>
+          <p class="os-note">若 <code>npm install</code> 抛出 <code>ERR_INVALID_ARG_TYPE</code>，按原仓说明改用 <code>npx --yes npm install</code>；原仓同时要求升级 <code>pip&gt;=26.2.2</code> 与 <code>certifi&gt;=2026.10.19</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1</span>
+              <button type="button" class="copy-btn" data-copy-target="om-win">📋 复制</button>
+            </div>
+            <pre id="om-win"><code>git clone https://github.com/OpenMontageInc/OpenMontage.git
+Set-Location OpenMontage
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install 'pip&gt;=26.2.2' 'certifi&gt;=2026.10.19'
+python -m pip install -r requirements.txt
+Set-Location remotion-composer
+npm install
+Set-Location ..
+python -m pip install piper-tts
+Copy-Item .env.example .env</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📖 中英文文档同步实情说明</div>
+        <p>原仓提供官方 <a href="https://github.com/OpenMontageInc/OpenMontage/blob/main/README_zh-CN.md" target="_blank" rel="noopener noreferrer"><code>README_zh-CN.md</code> ↗</a> 帮助中文用户快速入门，但英文 <code>README.md</code> 更新更快（例如新增的 <strong>Backlot 实时分镜墙</strong> 目前先在英文 README 披露），且 <code>AGENT_GUIDE.md</code>、<code>docs/PROVIDERS.md</code> 与全部 <code>skills/</code> 导演指令均为英文。对 AI 编码助手发中文创作需求没有问题，但排查报错或自建流水线时建议以英文文档和 <code>skills/INDEX.md</code> 为准；也可用本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 辅助阅读或汉化常用导演技能。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="governance">
+      <h2>🛡️ 质量检验门、预算锁与 AGPL-3.0 合规边界</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 上手前必须核对的 4 条红线</div>
+        <ul class="prose-list">
+          <li><strong>AGPL-3.0 网络强传染许可</strong>：个人/企业本地拿 OpenMontage 制作并商用发布最终视频文件不受源码开源约束；但若基于其源码魔改并部署为对外在线视频制作平台（SaaS/API 服务），必须遵守 AGPL-3.0 向网络用户公开修改后的完整源码。</li>
+          <li><strong>三档预算防爆账单</strong>：内置预估 → 锁定 → 结算机制，支持 <code>observe</code>（仅记录）、<code>warn</code>（告警）与 <code>cap</code>（硬性截断）三种模式；默认单次动作超过 <strong>$0.50</strong> 暂停等人工确认，单项目默认总上限 <strong>$10</strong>，配置付费云 Key 前先在 <code>config.yaml</code> 核对上限。</li>
+          <li><strong>拒绝“PPT 幻灯片式假视频”</strong>：合成前检验门计算 6 维 PPT 风险分（重复性、装饰性视觉、弱运动幅度等），渲染后自动跑 <code>ffprobe</code> + 4 点抽帧检查黑屏/遮挡 + 音频削峰检测，未过检不放行。</li>
+          <li><strong>参考视频与素材版权边界</strong>：粘贴 YouTube / Reels / TikTok 链接时，OpenMontage 旨在借鉴节奏、钩子与结构生成新主题原创方案；商业分发前仍需核对第三方配乐、字体及公开档案素材（Archive.org / Wikimedia / Pexels）各自的具体授权范围。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：原仓里看到的 <code>calesthio/OpenMontage</code> 和 <code>OpenMontageInc/OpenMontage</code> 是同一个仓库吗？</h3>
+          <p>是的。仓库已迁移至组织账号 <code>OpenMontageInc/OpenMontage</code>，旧地址会被 GitHub 自动重定向，但新克隆或引用建议统一使用 <code>https://github.com/OpenMontageInc/OpenMontage</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：怎么确认我的机器和 <code>.env</code> 当前到底解锁了哪些工具？</h3>
+          <p>不需要人工翻配置。在虚拟环境里执行 <code>python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))"</code>，注册表会自动汇报所有可用能力与已就绪提供商。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：想先看 Backlot 实时分镜审批墙长什么样，必须花钱跑一条真实视频吗？</h3>
+          <p>不需要。原仓提供了本地模拟演示脚本 <code>python scripts/backlot_simulate_run.py</code>，零 API Key、零费用即可在浏览器里完整体验阶段点亮、分镜审批墙与时间轴回放。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：OpenMontage Studio 桌面端和开源命令行版有什么区别？</h3>
+          <p>原仓顶部同时提供了打包好的桌面应用 OpenMontage Studio 下载入口，适合不想配 Python / Node / FFmpeg 环境的轻度用户；如果你要自定义 <code>pipeline_defs/</code>、接入 Claude Code / Codex 或对接国内模型/本地 GPU，克隆开源仓库自由度更高。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 内容创作相关精选推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/hyperframes/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎬 HTML 渲染引擎 · 90.5K+ ⭐</span>
+            <h3>heygen-com/hyperframes</h3>
+            <p>OpenMontage 内置的双渲染引擎之一：用纯 HTML/CSS/GSAP 确定性渲染 MP4，适合精细手控动效。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/mengto-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">✨ 视觉动效与游戏 · 14.4K+ ⭐</span>
+            <h3>MengTo/Skills</h3>
+            <p>310 项 DesignCode 实战视觉与程序化短片技能，可为你的视频片头、3D 镜头和教程录屏提供精细视觉技法。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/ai-video-producer/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 轻量中文视频制片</span>
+            <h3>ai-video-producer</h3>
+            <p>不想部署重型本地渲染栈？先用轻量原创 Skill 生成中文分镜脚本与多模型视频提示词。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>OpenMontageInc/OpenMontage</code> 公开仓库的 <code>README.md</code>、<code>README_zh-CN.md</code>、<code>skills/INDEX.md</code> 与目录结构核验整理。项目版权归 <strong>OpenMontageInc</strong> 及贡献者所有，采用 <strong>GNU AGPL-3.0</strong> 许可开源，完整源码与更新说明请访问 <a href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener noreferrer">github.com/OpenMontageInc/OpenMontage ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🎨 浏览「内容创作」全部精选技能</h2>
+        <p>聚合视频动效、UI 设计、中文写作与可视化知识整理高星开源 Skills，按场景对比选型。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/creative/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回内容创作专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var pipelines = [
+    {
+      id: 'animated-explainer',
+      dir: 'explainer',
+      yaml: 'animated-explainer.yaml',
+      name: '动画解说',
+      tags: ['zero-key', 'ai-gen'],
+      runtime: 'Remotion（默认）/ HyperFrames',
+      stages: [
+        { name: '联网研究', gate: false },
+        { name: '提案审批', gate: true },
+        { name: '脚本', gate: true },
+        { name: '场景规划', gate: false },
+        { name: '资产生成', gate: true },
+        { name: '剪辑', gate: false },
+        { name: '合成自检', gate: false }
+      ],
+      desc: '先跑 5 组联网检索（YouTube/Reddit/学术与新闻）建立事实简报，再出 2-3 个差异化概念、离线或云端配音、数据图表/配图与词级字幕，最适合科普、教程与深度解析。',
+      promptBase: '制作一个 60 秒的动画解说视频，讲解「Transformer 注意力机制是如何工作的」，要求先做事实检索、给我 2 个方案选型并标明预计成本，带中文字幕与节奏清晰的旁白。',
+      note: '零 API Key 可用 Piper TTS + Remotion 弹簧动效卡片直接出片；加入图像 Key（FAL/Google/OpenAI）后画面会升级为定制插画或动态镜头。'
+    },
+    {
+      id: 'documentary-montage',
+      dir: 'documentary-montage',
+      yaml: 'documentary-montage.yaml',
+      name: '纪录片蒙太奇',
+      tags: ['zero-key'],
+      runtime: 'FFmpeg + CLIP 语料检索',
+      stages: [
+        { name: '主题设定', gate: false },
+        { name: '镜头槽位', gate: false },
+        { name: 'CLIP 检索', gate: false },
+        { name: '剪辑审批', gate: true },
+        { name: '统一调色合成', gate: false }
+      ],
+      desc: '检索优先的真实影像剪辑（Beta）：自动从 Archive.org、NASA、Wikimedia Commons 及可选 Pexels/Unsplash 拉取开源实拍素材并记录来源与许可，绝不用静态图假装视频。',
+      promptBase: '制作一部 75 秒的纪录片蒙太奇（documentary montage），表现「凌晨 4 点雨中的城市」，只使用真实素材（use real footage only），无旁白，克制抒情基调配背景音乐。',
+      note: '与其他流水线不同，documentary-montage 把人工确认卡在 edit（剪辑）阶段，确认节奏和每个片段出处后再自动应用统一 LUT 调色渲染。'
+    },
+    {
+      id: 'animation',
+      dir: 'animation',
+      yaml: 'animation.yaml',
+      name: '动态图形 / 动画',
+      tags: ['zero-key', 'ai-gen'],
+      runtime: 'HyperFrames / ManimCE / Remotion',
+      stages: [
+        { name: '主题与技法研究', gate: false },
+        { name: '模式提案', gate: true },
+        { name: '动效脚本', gate: false },
+        { name: '动态分镜', gate: false },
+        { name: '资产', gate: true },
+        { name: '节奏编排', gate: false },
+        { name: '清晰度合成', gate: false }
+      ],
+      desc: '面向抽象概念、动态排版、产品发布短片与数学公式演绎；在提案阶段会在 ManimCE、Remotion、HyperFrames（HTML/GSAP）与 AI 动画之间择优锁定。',
+      promptBase: '制作一个 35 秒的动态图形短片，演示「Git rebase 与 merge 的核心差异」，采用极简图解风格（minimalist-diagram），强调清晰排版与流畅转场。',
+      note: '纯图形与数学公式路线零外部 API 成本；若要做商业级手绘或吉卜力风视觉短片，可在提案阶段启用云端图像/视频提供商。'
+    },
+    {
+      id: 'character-animation',
+      dir: 'character-animation',
+      yaml: 'character-animation.yaml',
+      name: 'SVG 角色动画',
+      tags: ['zero-key'],
+      runtime: 'HyperFrames（SVG 绑定 + GSAP）',
+      stages: [
+        { name: '角色设定', gate: true },
+        { name: 'SVG 绑定与姿势库', gate: false },
+        { name: '动作时间线', gate: false },
+        { name: 'QA 预览', gate: true },
+        { name: 'HyperFrames 渲染', gate: false }
+      ],
+      desc: '完全本地可控的卡通角色表演流水线：先建立角色规格、SVG 骨骼绑定、姿势库与动作时间线，再由 HyperFrames 渲染输出至 projects/<name>/renders/final.mp4。',
+      promptBase: '用 character-animation 流水线制作一段 25 秒的本地卡通角色短片：一只戴眼镜的程序员小猫在深夜修完线上 Bug 后伸懒腰庆祝，走 SVG 绑定 + GSAP 路线。',
+      note: '属于零 API Key 本地可视化路径，角色一致性远高于纯文生视频抽卡，适合系列科普 IP 或固定品牌吉祥物。'
+    },
+    {
+      id: 'screen-demo',
+      dir: 'screen-demo',
+      yaml: 'screen-demo.yaml',
+      name: '软件屏幕演示',
+      tags: ['zero-key', 'source'],
+      runtime: 'Remotion / FFmpeg',
+      stages: [
+        { name: '流程界定', gate: false },
+        { name: '操作脚本', gate: true },
+        { name: '裁切与标注规划', gate: false },
+        { name: '字幕与降噪', gate: false },
+        { name: '紧凑变速剪辑', gate: false },
+        { name: '清晰度渲染', gate: false }
+      ],
+      desc: '专为 SaaS 产品发布、开发者教程与 CLI 工具演示设计：重点把控文字清晰度、局部放大裁切安全区、操作加速节奏与字幕遮挡回避。',
+      promptBase: '使用 screen-demo 流水线，基于本地录屏 demo.mp4 制作 60 秒中文产品功能演示：精简停顿、局部高亮关键按钮、清理底噪并烧录不遮挡底栏的字幕。',
+      note: '提供本地原始录屏文件后，系统会先用 ffprobe 核验真实分辨率、帧率与音轨，再制定裁剪与标注方案。'
+    },
+    {
+      id: 'cinematic',
+      dir: 'cinematic',
+      yaml: 'cinematic.yaml',
+      name: '电影级预告片',
+      tags: ['ai-gen'],
+      runtime: '云端/本地视频模型 + FFmpeg 调色',
+      stages: [
+        { name: '情绪弧线', gate: true },
+        { name: '节拍表', gate: false },
+        { name: '关键帧规划', gate: false },
+        { name: '镜头生成与音效', gate: true },
+        { name: '情绪剪辑', gate: false },
+        { name: 'LUT 调色混音', gate: false }
+      ],
+      desc: '面向品牌宣传片、概念预告与高情绪张力短片：强调电影宽幅构图、声画节拍、分层环境音效与统一 LUT 调色。',
+      promptBase: '制作一条 30 秒的科幻概念电影预告片：人类收到来自 1000 年后的简短无线电警告。强调节奏留白、低频环境音效与统一冷暖对比调色，先出预算估算再生成镜头。',
+      note: '建议配置高质量视频生成提供商（如火山方舟 Seedance 2.0、Kling、Veo 3 或 Runway Gen-4），并在 Backlot 分镜审批墙逐镜头核验后再合成。'
+    },
+    {
+      id: 'clip-factory',
+      dir: 'clip-factory',
+      yaml: 'clip-factory.yaml',
+      name: '长视频切片工厂',
+      tags: ['zero-key', 'source'],
+      runtime: 'WhisperX + FFmpeg 批渲染',
+      stages: [
+        { name: '批次策略', gate: false },
+        { name: '转录与高光打分', gate: true },
+        { name: '竖屏构图安全区', gate: false },
+        { name: '统一品牌字幕', gate: false },
+        { name: '批量多任务渲染', gate: false }
+      ],
+      desc: '从单场长访谈、直播或大会录像中自动挖掘高留存切片，按独立完整性排序并批量重构为适合短视频平台的竖屏片段。',
+      promptBase: '使用 clip-factory 流水线分析本地长视频 keynote.mp4，筛出前 5 个最有传播力的 45 秒独立高光片段，统一转为竖屏构图并配上高亮词级字幕。',
+      note: '离线 WhisperX 转录 + FFmpeg 批剪辑即可零 API 成本跑通，适合 MCN、技术大会主办方与知识博主复用存量视频。'
+    },
+    {
+      id: 'podcast-repurpose',
+      dir: 'podcast-repurpose',
+      yaml: 'podcast-repurpose.yaml',
+      name: '播客视频化二创',
+      tags: ['zero-key', 'source'],
+      runtime: 'WhisperX 说话人分离 + Remotion/FFmpeg',
+      stages: [
+        { name: '源形态识别', gate: false },
+        { name: '说话人转录与高光', gate: true },
+        { name: '声波/金句版式', gate: false },
+        { name: '字幕与嘉宾资产', gate: false },
+        { name: '音频优先渲染', gate: false }
+      ],
+      desc: '把音频或视频播客拆解为金句短视频、章节伴随视频与多机位切换片段，坚持保留原声清晰度并自动标明嘉宾出处。',
+      promptBase: '把这期 40 分钟播客音频 episode12.mp3 走 podcast-repurpose 流水线：先分离说话人挑出 3 段高密度观点，生成带波形动效、说话人标签和精准字幕的宣传短视频。',
+      note: '音频源与视频源会自动走不同的视觉版式（声波图/金句卡 vs 多机位裁切），发布前会检查音量响度标准化。'
+    },
+    {
+      id: 'talking-head',
+      dir: 'talking-head',
+      yaml: 'talking-head.yaml',
+      name: '真人口播精剪',
+      tags: ['zero-key', 'source'],
+      runtime: 'WhisperX + FFmpeg 增强链',
+      stages: [
+        { name: '素材体检', gate: false },
+        { name: '转录分段', gate: true },
+        { name: 'B-Roll 与叠层规划', gate: false },
+        { name: '字幕音频清洗', gate: false },
+        { name: '精剪与增强合成', gate: false }
+      ],
+      desc: '针对真人出镜录制的口播、Vlog 与知识讲解：自动去气口废话、清洗底噪、按段落插入重点标题卡与 B-Roll 辅助画面。',
+      promptBase: '用 talking-head 流水线精剪我的原始口播素材 raw_talk.mp4：删除口误与长停顿，在关键数据处叠加简洁信息卡片，并输出带精准中文字幕的成片。',
+      note: '会先运行 ffprobe 校验原始素材的编码与声道，避免盲改参数导致音画不同步。'
+    },
+    {
+      id: 'avatar-spokesperson',
+      dir: 'avatar-spokesperson',
+      yaml: 'avatar-spokesperson.yaml',
+      name: '数字人代言演讲',
+      tags: ['ai-gen'],
+      runtime: 'SadTalker/MuseTalk/Wav2Lip 或 HeyGen/Kling',
+      stages: [
+        { name: '数字人路径锁定', gate: true },
+        { name: '口播化脚本', gate: false },
+        { name: '主播景别与背景', gate: false },
+        { name: '配音与口型同步', gate: true },
+        { name: '口型质检合成', gate: false }
+      ],
+      desc: '适合企业公告、产品更新播报与培训课程：支持本地 GPU（SadTalker / MuseTalk / Wav2Lip）或云端数字人接口（HeyGen / Kling Avatar），内置口型同步质量门禁。',
+      promptBase: '走 avatar-spokesperson 流水线制作一条 45 秒版本更新播报：口吻克制清晰，明确标注当前可用本地或云端数字人路径，并确保字幕不遮挡下巴与胸牌区。',
+      note: '肖像与声音克隆务必仅使用本人授权或合规商用形象，切勿未经许可使用他人肖像。'
+    },
+    {
+      id: 'hybrid',
+      dir: 'hybrid',
+      yaml: 'hybrid.yaml',
+      name: '实拍 + AI 混合增强',
+      tags: ['source', 'ai-gen'],
+      runtime: 'FFmpeg + Remotion/AI 辅助层',
+      stages: [
+        { name: '主锚点定调', gate: false },
+        { name: '实拍与辅助节拍', gate: true },
+        { name: '叠层密度控制', gate: false },
+        { name: '辅助资产生成', gate: true },
+        { name: '主次平衡合成', gate: false }
+      ],
+      desc: '以你的真实素材为主线，仅在关键转折或抽象解释处叠加 AI 生成画面、图表或动态图形，避免喧宾夺主。',
+      promptBase: '用 hybrid 流水线处理我的实拍素材 factory_tour.mp4：保持实拍为主线，仅在讲解工艺原理的 3 处节点插入简洁图解与动态标注，控制画面叠层密度。',
+      note: '质量门禁会检查实拍与辅助层占比，确保 AI 辅助素材服务于叙事而不是堆砌特效。'
+    },
+    {
+      id: 'localization-dub',
+      dir: 'localization-dub',
+      yaml: 'localization-dub.yaml',
+      name: '多语言本地化与配音',
+      tags: ['source'],
+      runtime: 'WhisperX + TTS（Piper/Google/ElevenLabs）+ 可选唇形同步',
+      stages: [
+        { name: '目标语种与术语表', gate: true },
+        { name: '转录与等时长翻译', gate: false },
+        { name: '配音模式选择', gate: false },
+        { name: '多语字幕与配音', gate: true },
+        { name: '分语种 QA 渲染', gate: false }
+      ],
+      desc: '将中文视频译配为英文/日文/西语等出海版本，或把海外教程高质量译配成中文：重点把控术语一致、语速对齐原镜头时长与双语字幕可读性。',
+      promptBase: '使用 localization-dub 流水线把 launch_zh.mp4 本地化为英文与日文两个版本：先确认产品专有名词术语表，控制译文口播时长贴合原片段，分别导出配音与字幕文件。',
+      note: 'Google TTS 支持 700+ 声音与 50+ 语言，预算有限时也可先用本地 Piper TTS 验证时间轴和字幕贴合度。'
+    }
+  ];
+
+  var tierText = {
+    free: {
+      label: '零 API Key 档位',
+      suffix: '请优先使用零 API Key 本地/开源路径（Piper TTS / Archive.org / Remotion / HyperFrames / FFmpeg），不要调用收费云接口。',
+      cmdExtra: '# 检查当前已就绪的免费/本地能力\npython -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))"'
+    },
+    cloud: {
+      label: '云端 API 档位',
+      suffix: '优先按 7 维评分调用已配置的云端 Key（如 FAL_KEY / ARK_API_KEY / SUNO_API_KEY），生成前先锁定预算上限（cap 模式）并逐项确认费用。',
+      cmdExtra: '# 查看已配置 Key 对应的可用云端提供商菜单\npython -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))"'
+    },
+    gpu: {
+      label: '本地 GPU 档位',
+      suffix: '使用本地 GPU 模型（VIDEO_GEN_LOCAL_ENABLED=true，如 wan2.2-ti2v-5b / hunyuan-1.5 / ltx2-local）生成镜头，避免产生云端按秒计费。',
+      cmdExtra: '# 首次启用本地 GPU 依赖\nmake install-gpu\n# 在 .env 中设置 VIDEO_GEN_LOCAL_ENABLED=true 与 VIDEO_GEN_LOCAL_MODEL=wan2.2-ti2v-5b'
+    }
+  };
+
+  var formatMap = {
+    '16:9': '横屏 16:9（1920×1080）',
+    '9:16': '竖屏 9:16（1080×1920）',
+    '1:1': '方形 1:1（1080×1080）',
+    '21:9': '电影宽银幕 21:9（2560×1080）'
+  };
+
+  var state = {
+    filter: 'all',
+    pipeId: 'animated-explainer',
+    tier: 'free',
+    format: '16:9'
+  };
+
+  var pipeGrid = document.getElementById('om-pipe-grid');
+  var badgesEl = document.getElementById('om-badges');
+  var stageTrackEl = document.getElementById('om-stage-track');
+  var descEl = document.getElementById('om-desc');
+  var promptPreEl = document.getElementById('om-prompt-pre');
+  var cmdPreEl = document.getElementById('om-cmd-pre');
+  var noteBoxEl = document.getElementById('om-note-box');
+
+  function getFiltered() {
+    if (state.filter === 'all') return pipelines;
+    return pipelines.filter(function (p) {
+      return p.tags.indexOf(state.filter) !== -1;
+    });
+  }
+
+  function renderPipeButtons() {
+    var list = getFiltered();
+    var exists = list.some(function (p) { return p.id === state.pipeId; });
+    if (!exists && list.length > 0) {
+      state.pipeId = list[0].id;
+    }
+    var nodes = list.map(function (p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'om-pipe-btn';
+      btn.setAttribute('data-pipe', p.id);
+      btn.setAttribute('aria-pressed', p.id === state.pipeId ? 'true' : 'false');
+
+      var code = document.createElement('span');
+      code.className = 'om-pipe-code';
+      code.textContent = p.id;
+
+      var name = document.createElement('span');
+      name.className = 'om-pipe-name';
+      name.textContent = p.name;
+
+      btn.appendChild(code);
+      btn.appendChild(name);
+      btn.addEventListener('click', function () {
+        state.pipeId = p.id;
+        renderAll();
+      });
+      return btn;
+    });
+    pipeGrid.replaceChildren.apply(pipeGrid, nodes);
+  }
+
+  function renderDetails() {
+    var pipe = pipelines.find(function (p) { return p.id === state.pipeId; }) || pipelines[0];
+    var tier = tierText[state.tier];
+    var fmt = formatMap[state.format];
+
+    var b1 = document.createElement('span');
+    b1.className = 'om-badge-main';
+    b1.textContent = 'pipeline_defs/' + pipe.yaml;
+
+    var b2 = document.createElement('span');
+    b2.className = 'om-badge-sub';
+    b2.textContent = '渲染栈：' + pipe.runtime;
+
+    var b3 = document.createElement('span');
+    b3.className = 'om-badge-sub';
+    b3.textContent = '导演目录：skills/pipelines/' + pipe.dir + '/';
+
+    badgesEl.replaceChildren(b1, b2, b3);
+
+    var stageNodes = [];
+    pipe.stages.forEach(function (st, idx) {
+      if (idx > 0) {
+        var arrow = document.createElement('span');
+        arrow.className = 'om-stage-arrow';
+        arrow.textContent = '→';
+        stageNodes.push(arrow);
+      }
+      var chip = document.createElement('span');
+      chip.className = 'om-stage-node' + (st.gate ? ' is-gate' : '');
+      chip.textContent = st.gate ? ('🔒 ' + st.name) : st.name;
+      stageNodes.push(chip);
+    });
+    stageTrackEl.replaceChildren.apply(stageTrackEl, stageNodes);
+
+    descEl.textContent = pipe.desc + '（橙色 🔒 节点为人工创意审批关卡）';
+
+    var promptCode = document.createElement('code');
+    promptCode.textContent =
+      pipe.promptBase + '\n\n' +
+      '输出画幅：' + fmt + '。\n' +
+      '执行约束：严格按 pipeline_defs/' + pipe.yaml + ' 与 skills/pipelines/' + pipe.dir + '/ 推进；' + tier.suffix;
+    promptPreEl.replaceChildren(promptCode);
+
+    var cmdCode = document.createElement('code');
+    cmdCode.textContent =
+      tier.cmdExtra + '\n\n' +
+      '# 打开本地 Backlot 实时分镜与审批看板\n' +
+      'python -m backlot open\n' +
+      '# 零成本体验模拟运行看板\n' +
+      'python scripts/backlot_simulate_run.py';
+    cmdPreEl.replaceChildren(cmdCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '选型提示（' + tier.label + '）：';
+    var txt = document.createTextNode(pipe.note);
+    noteBoxEl.replaceChildren(strong, txt);
+  }
+
+  function renderAll() {
+    document.querySelectorAll('#om-filter-row .om-filter-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+    });
+    document.querySelectorAll('#om-tier-row .om-opt-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-tier') === state.tier ? 'true' : 'false');
+    });
+    document.querySelectorAll('#om-format-row .om-opt-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-format') === state.format ? 'true' : 'false');
+    });
+    renderPipeButtons();
+    renderDetails();
+  }
+
+  document.querySelectorAll('#om-filter-row .om-filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.filter = btn.getAttribute('data-filter');
+      renderAll();
+    });
+  });
+  document.querySelectorAll('#om-tier-row .om-opt-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.tier = btn.getAttribute('data-tier');
+      renderAll();
+    });
+  });
+  document.querySelectorAll('#om-format-row .om-opt-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.format = btn.getAttribute('data-format');
+      renderAll();
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) {
+        area.remove();
+        reject(e);
+      }
+    });
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

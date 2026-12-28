@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wshobson/agents 中文深度指南：44.2K+ Stars 93 插件与 199 子代理跨 7 端市场目录 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="44.2K+ Stars 开源跨平台插件市场 wshobson/agents（v1.7.1，MIT）中文深度指南：93 个插件、199 个专职子代理、186 个技能与 103 条命令一次编写自动适配 Claude Code / Codex / Cursor / OpenCode / Antigravity / Copilot / Pi 7 大工具，内置目录检索器、Cedar 签名治理与按需选装指南。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/wshobson/agents">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/wshobson-agents/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="wshobson/agents 中文深度指南：93 插件 199 子代理跨 7 大编码工具市场">
+<meta property="og:description" content="44.2K+ Stars（MIT）：一份 Markdown 源码通过适配器自动编译校验 7 大 AI 编码工具，内置高频插件目录检索与多工具安装命令器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/wshobson-agents/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="wshobson/agents 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="wshobson/agents 中文深度指南：93 插件跨 7 端适配器与安全治理">
+<meta name="twitter:description" content="支持 Claude Code / Codex / Cursor / OpenCode / Antigravity / Copilot / Pi 及单技能安装，含 block-no-verify 与 protect-mcp 安全插件解析。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：建筑蓝图翡翠绿 + 精密蓝绿 + 蓝图靛蓝 */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #6366f1;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #4f46e5);
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(99, 102, 241, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #4f46e5);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(99, 102, 241, 0.16) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ws-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ws-search {
+    flex: 1 1 260px;
+    background: rgba(8, 12, 18, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+  .ws-search:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+  }
+  .ws-count {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+  .ws-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .ws-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .ws-cat-btn,
+  .ws-harness-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 20, 0.8);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .ws-cat-btn:hover,
+  .ws-harness-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .ws-cat-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.19);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .ws-harness-btn {
+    border-radius: 9px;
+  }
+  .ws-harness-btn[aria-pressed="true"] {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: #818cf8;
+    color: #e0e7ff;
+  }
+  .ws-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 9px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 4px 2px;
+    margin-top: 10px;
+  }
+  .ws-card {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(9, 13, 20, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .ws-card:hover {
+    border-color: var(--accent2);
+  }
+  .ws-card[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.36);
+  }
+  .ws-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ws-card-name {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #a7f3d0;
+  }
+  .ws-card-ver {
+    font-size: 0.69rem;
+    color: #a5b4fc;
+    font-family: var(--mono);
+  }
+  .ws-card-zh {
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.48;
+  }
+  .ws-card-meta {
+    font-size: 0.71rem;
+    color: var(--text3);
+  }
+  .ws-detail {
+    margin-top: 14px;
+    background: rgba(7, 11, 18, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .ws-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ws-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ws-badge-main {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #d1fae5;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ws-badge-sub {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ws-detail-desc {
+    font-size: 0.88rem;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+  .ws-code-box {
+    background: #05080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ws-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(16, 185, 129, 0.11);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .ws-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .ws-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    color: var(--text2);
+    background: rgba(253, 203, 110, 0.08);
+    border: 1px solid rgba(253, 203, 110, 0.35);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ws-cat-btn,
+    .ws-harness-btn,
+    .ws-card,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "wshobson/agents (claude-code-workflows)",
+  "softwareVersion": "1.7.1",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/wshobson-agents/",
+  "codeRepository": "https://github.com/wshobson/agents",
+  "description": "面向 7 大 AI 编码工具（Claude Code、Codex CLI、Cursor、OpenCode、Antigravity CLI、GitHub Copilot、Pi）的开源插件、子代理、技能与命令市场（MIT）：涵盖 93 个插件（91 本地 + 2 外部）、199 个专职代理、186 个技能与 103 条命令，由统一 Markdown 源码自动适配编译与 CI 校验。",
+  "author": {
+    "@type": "Person",
+    "name": "Seth Hobson",
+    "url": "https://github.com/wshobson"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent",
+      "item": "https://claude-skills.bt199.com/c/agent/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "wshobson/agents",
+      "item": "https://claude-skills.bt199.com/p/wshobson-agents/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "可以一次性把 wshobson/agents 里的 93 个插件全部装进 Claude Code 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "强烈不建议。全量加载 93 个插件（对应 199 个子代理与 186 个技能）会大幅占用上下文窗口、增加触发描述冲突并推高 Token 消耗。建议按当前项目技术栈仅安装 2–4 个核心插件（如 python-development + developer-essentials + security-scanning），或用 gh skill / npx skills 只安装单个技能。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一份 Markdown 源码如何同时兼容 Claude Code、Codex、Cursor、OpenCode 与 Antigravity？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库在 plugins/ 下统一使用 Claude Code 插件格式维护 Markdown 源码；tools/adapters/ 下的适配器会将组件转换成各工具原生格式、映射模型别名（opus/sonnet/haiku/fable/inherit）并翻译工具权限（例如为 Codex 超过 8KB 预算的大技能拆分参考文件）。CI 会自动执行 make generate-all 与 make validate STRICT=1 并通过真实 CLI 验证产物。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用 gh skill install 或 npx skills add 单装技能，和完整插件安装差在哪？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "单技能安装器（需 GitHub CLI 2.90+ 或 Node.js/npm）无需克隆仓库，直接拉取单个 SKILL.md 与参考资料，但不会安装该插件附带的专职子代理、斜杠命令或生命周期 Hook（例如 block-no-verify 依赖 PreToolUse Hook，必须按插件方式安装才生效）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "plugin-eval 质量评分会消耗 Anthropic API 费用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "基础静态检查（--depth quick）完全本地运行、零大模型调用、零费用。只有主动启用实验性的 LLM Judge 或 Monte Carlo 评分层时，才会安装可选 llm 依赖并调用 ANTHROPIC_API_KEY（未设置时走 Claude Code 登录额度）产生费用，且原仓声明实验性模型打分尚未经过人工标注验证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "外部记忆插件 pensyve 和 deja-vu 现在还能正常使用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "deja-vu 是纯本地运行的 BM25 会话记录索引器（MIT，支持 43 款编码工具）；而 pensyve（Apache-2.0）的托管云服务 Pensyve Cloud 已于 2026 年 10 月 1 日关停，目前只能按其开源自托管指南部署在本地或自有服务器上。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🎁 技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">wshobson/agents</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🏗️ 44.2K+ Stars · MIT 主许可</span>
+        <span class="pill pill-purple">93 插件 · 199 子代理 · 186 技能 · 103 命令</span>
+        <span class="pill pill-cyan">一份源码适配 7 大 AI 编码工具</span>
+      </div>
+      <h1><span class="accent-text">wshobson/agents</span> 中文深度指南：93 插件 199 子代理跨 7 端市场目录</h1>
+      <p class="hero-lead"><strong>wshobson/agents</strong>（插件市场注册名 <code>claude-code-workflows</code>，v1.7.1）由 Seth Hobson 维护，采用极具工程美感的<strong>「单一 Markdown 源码 + 多工具适配器编译校验」</strong>架构：仓库内 91 个本地插件与 2 个外部插件统一写一次，由 <code>tools/adapters/</code> 自动生成并验证 <strong>Claude Code、Codex CLI、Cursor、OpenCode、Antigravity CLI、GitHub Copilot 与 Pi</strong> 7 种格式。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 44.2K+（核验 44,213）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">市场版本与许可</div>
+          <div class="metric-value">v1.7.1 · MIT（3 项 Apache-2.0）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核验组件规模</div>
+          <div class="metric-value is-cyan">93 插件 / 199 代理 / 186 技能</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">工具覆盖</div>
+          <div class="metric-value">7 大 Harness + 单技能 CLI</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#plugin-catalog" class="btn btn-primary">🗂️ 检索插件目录并生成安装命令</a>
+        <a href="https://github.com/wshobson/agents" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/wshobson/agents/blob/main/docs/plugins.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📋 查看原仓完整 93 项清单 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#harnesses">7 大编码工具适配矩阵</a>
+      <a href="#plugin-catalog">插件目录检索与命令器</a>
+      <a href="#governance">安全治理三件套与静态质检</a>
+      <a href="#boundaries">上下文成本、许可与风险红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="harnesses">
+      <h2>🔄 「一份源码，7 端适配」多 Harness 能力矩阵</h2>
+      <p class="section-intro">团队成员经常混用 Claude Code、Codex、Cursor 或 Antigravity。该仓库最大价值在于把各工具的格式差异、模型别名（<code>opus / sonnet / haiku / fable / inherit</code>）与权限声明收口在 CI 生成器里：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">wshobson/agents 七大编码工具安装方式与能力支持对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">编码工具（Harness）</th>
+              <th scope="col">推荐安装路径</th>
+              <th scope="col">支持组件与实测限制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td>原生插件市场 <code>/plugin marketplace add wshobson/agents</code></td>
+              <td>完整支持源子代理、技能、斜杠命令，以及插件专属 Hooks 与 MCP 配置。</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI Codex CLI</strong></td>
+              <td><code>codex plugin marketplace add wshobson/agents</code></td>
+              <td>原生读取源技能；生成版 TOML 代理与命令转技能走独立路径，适配器会自动把超过 <strong>8 KB 预算</strong> 的大技能拆分到引用文件。</td>
+            </tr>
+            <tr>
+              <td><strong>Cursor</strong></td>
+              <td>内置 <code>.cursor-plugin/marketplace.json</code></td>
+              <td>原生市场支持源代理、技能、命令与精选项目规则。</td>
+            </tr>
+            <tr>
+              <td><strong>OpenCode</strong></td>
+              <td>克隆仓库后 <code>make install-opencode</code></td>
+              <td>生成版代理、技能与命令，并自动翻译工具权限（CI 经真实 CLI 验证）。</td>
+            </tr>
+            <tr>
+              <td><strong>Antigravity CLI</strong></td>
+              <td>克隆仓库后 <code>make install-antigravity</code></td>
+              <td>生成含代理、技能与命令的完整插件包（CI 经真实 CLI 验证）。</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Copilot</strong></td>
+              <td>克隆仓库后 <code>make install-copilot</code></td>
+              <td>生成代理配置与技能；原有斜杠命令会被转为可调用技能。</td>
+            </tr>
+            <tr>
+              <td><strong>Pi</strong></td>
+              <td>克隆仓库后 <code>make install-pi</code></td>
+              <td>生成技能与提示词模板；调用子代理需安装官方 <code>subagent</code> 或兼容扩展。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="plugin-catalog">
+      <h2>🗂️ 高频插件目录检索器 + 7 端安装命令生成器</h2>
+      <p class="section-intro">以下精选自原仓 <code>.claude-plugin/marketplace.json</code>（全量 93 项）中中文研发最常用的 <strong>36 个核心插件</strong>（全部核验真实名称、版本与许可）。支持中英文搜索、分类过滤，并随目标工具实时切换精确命令：</p>
+
+      <div class="ws-toolbar">
+        <label class="visually-hidden" for="ws-search">搜索插件名、技术栈或中文场景</label>
+        <input id="ws-search" class="ws-search" type="search" placeholder="搜索关键词：如 python / k8s / security / cedar / tdd / memory / rust / review...">
+        <span class="ws-count" id="ws-count">已匹配 36 / 36 个高频核验插件（原仓共 93 项）</span>
+      </div>
+
+      <div class="ws-label" id="ws-cat-label">1. 按能力领域筛选</div>
+      <div class="ws-pill-row" id="ws-cat-row" role="group" aria-labelledby="ws-cat-label"></div>
+
+      <div class="ws-label" id="ws-harness-label">2. 切换你的目标编码工具（影响下方命令）</div>
+      <div class="ws-pill-row" id="ws-harness-row" role="group" aria-labelledby="ws-harness-label">
+        <button type="button" class="ws-harness-btn" data-harness="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="ws-harness-btn" data-harness="codex" aria-pressed="false">Codex CLI</button>
+        <button type="button" class="ws-harness-btn" data-harness="cursor" aria-pressed="false">Cursor</button>
+        <button type="button" class="ws-harness-btn" data-harness="opencode" aria-pressed="false">OpenCode</button>
+        <button type="button" class="ws-harness-btn" data-harness="antigravity" aria-pressed="false">Antigravity CLI</button>
+        <button type="button" class="ws-harness-btn" data-harness="copilot" aria-pressed="false">GitHub Copilot</button>
+        <button type="button" class="ws-harness-btn" data-harness="skill-only" aria-pressed="false">单技能模式（gh / npx）</button>
+      </div>
+
+      <div class="ws-grid" id="ws-grid" role="group" aria-label="插件候选列表"></div>
+
+      <div class="ws-detail" aria-live="polite">
+        <div class="ws-detail-head">
+          <div class="ws-badges">
+            <span class="ws-badge-main" id="ws-detail-name">python-development@claude-code-workflows</span>
+            <span class="ws-badge-sub" id="ws-detail-meta">v1.2.6 · MIT · 语言与开发</span>
+          </div>
+        </div>
+        <p class="ws-detail-desc" id="ws-detail-desc"></p>
+        <div class="ws-code-box">
+          <div class="ws-code-head">
+            <span id="ws-cmd-title">Claude Code 插件安装命令</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="ws-cmd-pre">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre class="ws-pre" id="ws-cmd-pre"><code></code></pre>
+        </div>
+        <div class="ws-note" id="ws-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="governance">
+      <h2>🔐 特色工程模块：加密治理三件套与 <code>plugin-eval</code> 静态质检</h2>
+      <p class="section-intro">除了常规语言包（Python / TS / Rust / Go / JVM / .NET / ARM Cortex-M），仓库里有一组面向企业安全治理与技能自检的插件非常值得中文团队单装：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>🛡️ Agent 越权拦截与防篡改审计</h3>
+          <ul class="prose-list">
+            <li><strong><code>block-no-verify</code></strong>：通过 <code>PreToolUse</code> Hook 硬拦截 AI 试图加 <code>--no-verify</code> 或 <code>--no-gpg-sign</code> 偷跳 Git Hook 的行为。</li>
+            <li><strong><code>protect-mcp</code> + <code>signed-audit-trails</code></strong>：基于 Cedar 策略在执行前校验工具调用，并为每次决策生成可离线验证的 Ed25519 签名收据。</li>
+            <li><strong><code>review-agent-governance</code></strong>：强制要求人类审批信号，才允许 Agent 发 PR 评论、执行合并或修改 CI 配置。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>🧪 本地零费用静态质检（<code>plugin-eval</code>）</h3>
+          <p>如果你也在写自己的团队 Skill，可以直接用仓库内置的静态检查工具评估技能质量（不调 LLM、零费用）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">克隆后静态打分与全仓校验（需 uv + Python 3.12+）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="ws-eval-code">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="ws-eval-code"><code># 免费静态检查单个技能（不触发 API 计费）
+uv run --project plugins/plugin-eval plugin-eval score \
+  plugins/python-development/skills/python-testing-patterns --depth quick
+
+# 校验全仓适配器生成产物与文档一致性
+make generate-all
+make validate STRICT=1</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>⚠️ 上下文成本、许可差异与风险红线</h2>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">💸 防上下文膨胀与隐性计费提醒</div>
+        <ul class="prose-list">
+          <li><strong>绝不要一次全装 93 个插件</strong>：199 个子代理和 186 个技能的元数据同时进上下文会严重稀释注意力、增加误触发与 Token 成本。日常项目只装 <strong>2–4 个直接相关的插件</strong>，或只拉单个 Skill；如果英文规则在中文项目里触发率低，可用本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 无损汉化。</li>
+          <li><strong>区分免费静态检查 vs 实验性 LLM 评分</strong>：<code>plugin-eval --depth quick</code> 完全免费；但启用实验性 LLM Judge / Monte Carlo 评分会安装额外依赖并通过 <code>ANTHROPIC_API_KEY</code>（或 Claude Code 登录态）计费，且原仓注明其未与人工标注对齐。</li>
+          <li><strong>免费目录与独立付费层划分</strong>：原仓 README 中提及的 <code>agents Verified</code> 是维护者公司 Major7 Apps 的独立付费服务，与本页推荐的 <strong>MIT 开源免费目录</strong> 彼此独立，常规开发使用开源目录即可。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 高危垂直插件与外部依赖核查清单</div>
+        <ul class="prose-list">
+          <li><strong>授权边界</strong>：<code>reverse-engineering</code> 明确限定用于获得授权的安全研究、CTF 与防御性分析，严禁用于未授权逆向破解；<code>quantitative-trading</code>、<code>payment-processing</code>、<code>hr-legal-compliance</code> 仅作工程参考，不能替代合规审计与实盘资金风控。</li>
+          <li><strong>社媒外发插件审批</strong>：社区插件 <code>social-publishing</code>、<code>hermes-tweet</code> 涉及第三方账号写操作与发帖，接入前务必先审阅权限并保持人工审批门禁。</li>
+          <li><strong>外部插件许可与停服事实</strong>：全仓 90 个插件为 MIT，<code>conductor</code>、<code>superself</code>、<code>pensyve</code> 三项为 Apache-2.0；外部记忆插件 <strong><code>pensyve</code> 的托管云服务已于 2026-10-01 关闭</strong>，仅可按自托管指南本地部署。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我和 <code>everything-claude-code</code>、<code>superpowers</code> 怎么选？</h3>
+          <p><a href="/p/superpowers/" target="_blank" rel="noopener noreferrer"><code>superpowers</code></a> 偏向“头脑风暴 → 规格计划 → TDD → 代码评审”这套强约束研发方法论；<a href="/p/everything-claude-code/" target="_blank" rel="noopener noreferrer"><code>everything-claude-code</code></a> 偏 Claude Code 深度配置、Hook 与安全加固实战合集；而 <code>wshobson/agents</code> 的强项是<strong>按技术栈和业务领域拆细的 93 个模块化插件</strong>，且天然一套源码覆盖 7 大编码工具。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：克隆仓库在 Windows 上跑 <code>make install-opencode</code> 等命令要注意什么？</h3>
+          <p><code>make install-*</code> 目标依赖 <code>uv</code>、Python 3.12+ 与 <code>make</code>（Windows 原生 PowerShell 默认无 <code>make</code>，需通过 WSL2、Git-Bash 或直接运行 <code>Makefile</code> 对应的 <code>uv run</code> 生成脚本）。使用 Claude Code、Codex CLI、Cursor 或 <code>gh skill</code> / <code>npx skills</code> 单技能安装则无需 <code>make</code> 与克隆仓库。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：插件装完后，为什么在命令行里看不到斜杠命令？</h3>
+          <p>不同工具的命令映射不同：在 Claude Code 里斜杠命令带插件命名空间（例如 <code>/python-development:python-scaffold</code>）；而在 GitHub Copilot 和 Codex 的生成路径中，命令会被转换为可调用技能，Pi 则转为提示词模板。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：<code>agent-teams</code> 插件和 <code>oh-my-claudecode</code> 的 <code>/team</code> 有什么区别？</h3>
+          <p><code>wshobson/agents</code> 里的 <code>agent-teams</code> 是一个轻量插件，聚焦利用 Claude Code 原生 Agent Teams 做并行评审、假设驱动排障与协同功能开发；而 <a href="/p/oh-my-claudecode/" target="_blank" rel="noopener noreferrer"><code>oh-my-claudecode</code></a> 额外提供 tmux 多模型分屏 Worker（拉起 Codex / Antigravity / Cursor CLI）、HUD 状态栏与限流自动续跑。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 AI Agent 生态相关深度指南</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/oh-my-claudecode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">⚡ Teams-first 编排 · 41.4K+ ⭐</span>
+            <h3>Yeachan-Heo/oh-my-claudecode</h3>
+            <p>需要 tmux 多模型分屏并发（Codex + Antigravity + Claude）与持久闭环编排时的首选伙伴。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/ruflo/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🐝 多 Agent 元基座 · 85.5K+ ⭐</span>
+            <h3>ruvnet/ruflo</h3>
+            <p>提供 48 原生插件、HNSW 向量记忆、Mission Control 分级授权与零信任跨机联邦。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 技能汉化</span>
+            <h3>skill-translator</h3>
+            <p>把选中的英文插件技能转换为贴合中文团队语境的本地版本，同时做命令与权限安全预检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>wshobson/agents</code> 官方 README 与 <code>.claude-plugin/marketplace.json</code>（v1.7.1）核验整理。仓库主代码版权归 <strong>Seth Hobson 及社区贡献者</strong> 所有，主许可为 <strong>MIT License</strong>（其中 <code>conductor</code>、<code>superself</code>、<code>pensyve</code> 采用 Apache-2.0，具体以各插件元数据为准）；完整目录请访问 <a href="https://github.com/wshobson/agents" target="_blank" rel="noopener noreferrer">github.com/wshobson/agents ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🤖 继续探索 AI Agent 精选专题</h2>
+        <p>站内按多 Agent 编排、持久记忆、浏览器控制与技能安全治理整理全貌，帮你搭建高信噪比工作流。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/agent/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回 AI Agent 专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 浏览热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent 专题</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">技能汉化</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var CATS = [
+    { key: 'all', label: '✨ 全部精选 (36)' },
+    { key: 'workflow', label: '⚡ 多代理与工作流' },
+    { key: 'security', label: '🛡️ 安全与加密治理' },
+    { key: 'lang', label: '💻 语言与全栈开发' },
+    { key: 'aiml', label: '🧠 AI/ML 与记忆' },
+    { key: 'infra', label: '☁️ 基础设施与运维' },
+    { key: 'quality', label: '📐 质量、架构与文档' }
+  ];
+
+  var PLUGINS = [
+    { name: 'agent-teams', ver: '1.0.5', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '基于 Claude Code 原生 Agent Teams 编排并行代码评审、假设驱动排障与协同功能开发', sampleSkill: 'agent-teams', sampleCmd: '/agent-teams:team-review', note: '多代理并行会放大 Token 消耗，建议限定 2–3 名专职角色并收紧任务边界。' },
+    { name: 'agent-orchestration', ver: '1.2.4', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '多智能体系统优化、代理改进工作流与上下文管理设计模式', sampleSkill: 'multi-agent-patterns', sampleCmd: '', note: '适合搭建或诊断复杂多代理系统的编排结构。' },
+    { name: 'full-stack-orchestration', ver: '1.3.2', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '端到端特性编排，串联实现、测试、安全检查、性能调优与部署', sampleSkill: 'full-stack-feature', sampleCmd: '', note: '重型端到端流程，小改动请直接用单代理避免过度拆解。' },
+    { name: 'conductor', ver: '1.2.3', lic: 'Apache-2.0', group: 'workflow', cat: '多代理与工作流', zh: '上下文驱动研发流程：Context → Spec & Plan → Implement 结构化项目管理', sampleSkill: 'conductor', sampleCmd: '', note: '采用 Apache-2.0 许可，适合中大型需求的规格先导开发。' },
+    { name: 'tdd-workflows', ver: '1.3.2', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '红-绿-重构（Red-Green-Refactor）测试驱动开发与代码评审循环', sampleSkill: 'tdd-workflow', sampleCmd: '', note: '先跑通本地测试命令再交由 Agent 循环，防止 AI 改弱断言。' },
+    { name: 'git-pr-workflows', ver: '1.3.2', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: 'Git 工作流自动化、PR 质量增强与团队新人上手流程', sampleSkill: 'git-advanced-workflows', sampleCmd: '', note: '推送与合并类动作建议配合 review-agent-governance 保持人工把关。' },
+    { name: 'ship-mate', ver: '1.0.5', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '将需求 Story 文件串联为编排→架构→开发→PR 审查→QA→Playwright 交付链路', sampleSkill: 'ship-mate', sampleCmd: '', note: '含 Playwright 自动化验收环节，请确保仅在本地或测试环境运行。' },
+    { name: 'operating-kit', ver: '1.0.0', lic: 'MIT', group: 'workflow', cat: '多代理与工作流', zh: '可移植工程运行法：会话生命周期代理、上线前评审、实时验证部署与生产日志体检', sampleSkill: 'operating-kit', sampleCmd: '', note: '涉及线上日志排查与部署验证时请先明确只读与写权限边界。' },
+
+    { name: 'block-no-verify', ver: '1.0.3', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: 'PreToolUse Hook 硬拦截 AI 偷加 --no-verify / --no-gpg-sign 绕过 Git 钩子', sampleSkill: '', sampleCmd: '', note: '依赖 Claude Code PreToolUse Hook，必须按插件方式安装，单技能模式不生效。' },
+    { name: 'protect-mcp', ver: '0.2.6', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: 'Cedar 策略门禁 + Ed25519 签名收据：每次工具调用执行前校验并产出可离线验证审计凭据', sampleSkill: '', sampleCmd: '', note: '面向高合规研发场景，可与 signed-audit-trails 和 review-agent-governance 组合。' },
+    { name: 'review-agent-governance', ver: '0.4.1', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: '强制人工批准后，才允许 AI 发布 PR 评论、合并分支或修改 CI 配置', sampleSkill: '', sampleCmd: '', note: '团队引入自动评审 Bot 前强烈推荐加装这道人工闸门。' },
+    { name: 'signed-audit-trails', ver: '0.2.2', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: '面向 Claude Code 工具调用签名审计的实战手册（Cedar / Ed25519 / CI / SLSA）', sampleSkill: 'signed-audit-trails', sampleCmd: '', note: '教学与实战配方技能，搭配 protect-mcp 运行时插件使用。' },
+    { name: 'security-scanning', ver: '1.3.4', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: 'SAST 静态代码扫描、依赖漏洞排查、OWASP Top 10 与容器安全加固', sampleSkill: 'sast-configuration', sampleCmd: '', note: '日常研发高频首选安全插件，适合放在 PR 合并前自检。' },
+    { name: 'backend-api-security', ver: '1.2.2', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: '后端 API 认证授权加固、限流与输入校验最佳实践', sampleSkill: 'api-security-best-practices', sampleCmd: '', note: '专注后端接口防越权与注入防护。' },
+    { name: 'security-compliance', ver: '1.2.3', lic: 'MIT', group: 'security', cat: '安全与加密治理', zh: 'SOC2 / HIPAA / GDPR 合规核查、密钥泄漏扫描与监管清单文档', sampleSkill: 'secrets-management', sampleCmd: '', note: '仅提供工程核查辅助，不能替代法务或正式第三方审计。' },
+
+    { name: 'python-development', ver: '1.2.6', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: '现代 Python 3.12+、FastAPI / Django、异步并发、测试与打包（含 3 代理 + 16 技能）', sampleSkill: 'python-testing-patterns', sampleCmd: '/python-development:python-scaffold Create a FastAPI service with tests', note: '官方 README 示范插件，单技能测试推荐搭配 python-testing-patterns。' },
+    { name: 'javascript-typescript', ver: '1.2.7', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: 'ES6+ / TypeScript / Node.js / React 与现代 Web 框架工程实践', sampleSkill: 'typescript-advanced-types', sampleCmd: '', note: '前后端 TypeScript 仓库高频核心插件。' },
+    { name: 'developer-essentials', ver: '1.0.5', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: 'Git 工作流、SQL 优化、错误处理、代码评审、E2E 测试、鉴权与 Monorepo 管理', sampleSkill: 'sql-optimization-patterns', sampleCmd: '', note: '万金油基础包，适合与一门主力语言插件搭配装。' },
+    { name: 'backend-development', ver: '1.3.8', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: '后端 API 设计、GraphQL 架构、Temporal 工作流编排与测试驱动后端开发', sampleSkill: 'api-design-principles', sampleCmd: '', note: '适合微服务与复杂异步编排后端团队。' },
+    { name: 'frontend-mobile-development', ver: '1.2.4', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: 'Web 前端 UI 与跨平台移动端应用工程实现', sampleSkill: 'react-state-management', sampleCmd: '', note: '搭配 ui-design 与 accessibility-compliance 体验更好。' },
+    { name: 'systems-programming', ver: '1.2.5', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: 'Rust、Go、C 与 C++ 高性能底层系统开发模式', sampleSkill: 'rust-async-patterns', sampleCmd: '', note: '适合系统工具、高性能服务端与原生扩展开发。' },
+    { name: 'jvm-languages', ver: '1.2.1', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: 'Java、Scala 与企业级后端架构设计模式', sampleSkill: 'java-pro', sampleCmd: '', note: '国内 Java/Spring 后端团队可结合内部规范按需微调。' },
+    { name: 'debugging-toolkit', ver: '1.2.2', lic: 'MIT', group: 'lang', cat: '语言与全栈开发', zh: '交互式排障、开发者体验优化与智能调试工作流', sampleSkill: 'debugging-strategies', sampleCmd: '', note: '遇到疑难堆栈或偶发 Bug 时的轻量排障包。' },
+
+    { name: 'llm-application-dev', ver: '2.0.15', lic: 'MIT', group: 'aiml', cat: 'AI/ML 与记忆', zh: 'LangGraph、RAG 检索增强、向量搜索与 AI Agent 应用架构开发', sampleSkill: 'rag-implementation', sampleCmd: '', note: '本仓库内版本号迭代最活跃的插件之一（v2.0.15）。' },
+    { name: 'llm-finetuning', ver: '1.0.1', lic: 'MIT', group: 'aiml', cat: 'AI/ML 与记忆', zh: '评测驱动的开源模型微调全周期（LoRA/QLoRA、DPO、GRPO/RLVR、Unsloth/TRL、GGUF/FP8 导出）', sampleSkill: 'llm-finetuning', sampleCmd: '', note: '强调先建评测基线再微调，适合需要私有化微调开源权重的团队。' },
+    { name: 'context-management', ver: '1.2.2', lic: 'MIT', group: 'aiml', cat: 'AI/ML 与记忆', zh: '长会话上下文持久化、压缩恢复与多轮交接管理', sampleSkill: 'context-management', sampleCmd: '', note: '长程开发会话防止失忆的实用轻量插件。' },
+    { name: 'deja-vu', ver: '0.24.0', lic: 'MIT', group: 'aiml', cat: 'AI/ML 与记忆（外部）', zh: '跨 43 款编码工具的本地 BM25 会话历史索引与 /deja 回忆（外部插件）', sampleSkill: '', sampleCmd: '/deja', note: '纯本地索引磁盘会话转录，不依赖外部云服务，隐私友好。' },
+    { name: 'pensyve', ver: '1.3.0', lic: 'Apache-2.0', group: 'aiml', cat: 'AI/ML 与记忆（外部）', zh: '跨会话实体感知记忆运行时、生命周期 Hook 与记忆整理代理（外部插件）', sampleSkill: '', sampleCmd: '', note: '注意：Pensyve Cloud 托管服务已于 2026-10-01 停服，目前仅支持开源自托管部署。' },
+    { name: 'data-engineering', ver: '1.3.4', lic: 'MIT', group: 'aiml', cat: 'AI/ML 与记忆', zh: 'ETL 数据管道、数仓建模、批处理作业与数据质量验证', sampleSkill: 'spark-optimization', sampleCmd: '', note: '可与 database-design、data-validation-suite 配合使用。' },
+
+    { name: 'kubernetes-operations', ver: '1.2.6', lic: 'MIT', group: 'infra', cat: '基础设施与运维', zh: 'K8s Manifest 生成、网络与安全策略、可观测性、GitOps 与自动扩缩容', sampleSkill: 'k8s-manifest-generator', sampleCmd: '', note: '生成集群变更前务必先在预发环境 diff / dry-run，禁止直接改生产集群。' },
+    { name: 'cloud-infrastructure', ver: '1.3.4', lic: 'MIT', group: 'infra', cat: '基础设施与运维', zh: '多云架构（AWS/Azure/GCP/OCI）、Terraform IaC、混合云网络与云成本治理', sampleSkill: 'terraform-module-library', sampleCmd: '', note: '执行 terraform apply 前严格执行人工审批与 plan 审阅。' },
+    { name: 'cicd-automation', ver: '1.2.6', lic: 'MIT', group: 'infra', cat: '基础设施与运维', zh: 'GitHub Actions / GitLab CI 流水线配置与自动化发布编排', sampleSkill: 'github-actions-templates', sampleCmd: '', note: '注意保持最小 permissions 与固定 Action 版本号。' },
+    { name: 'incident-response', ver: '1.4.2', lic: 'MIT', group: 'infra', cat: '基础设施与运维', zh: '生产事故分级响应、根因定位与故障复盘工作流', sampleSkill: 'incident-runbook-templates', sampleCmd: '', note: '线上止血与回滚动作必须由值班工程师核验执行。' },
+
+    { name: 'comprehensive-review', ver: '1.3.2', lic: 'MIT', group: 'quality', cat: '质量、架构与文档', zh: '从架构、安全与最佳实践多视角对代码与 PR 做深度综合评审', sampleSkill: 'code-review-excellence', sampleCmd: '', note: '比单一泛泛 Code Review 更有结构，建议与安全扫描搭配。' },
+    { name: 'plugin-eval', ver: '0.1.12', lic: 'MIT', group: 'quality', cat: '质量、架构与文档', zh: '针对 Claude Code 插件与技能的本地静态 Lint 与评分工具', sampleSkill: '', sampleCmd: '', note: '--depth quick 为零费用本地静态检查；LLM 评分层为实验性且消耗 API 费用。' },
+    { name: 'c4-architecture', ver: '1.0.1', lic: 'MIT', group: 'quality', cat: '质量、架构与文档', zh: '自底向上分析代码并自动产出 C4 架构上下文、容器与组件文档图', sampleSkill: 'c4-architecture', sampleCmd: '', note: '适合接手遗留仓库快速梳理架构全景。' },
+    { name: 'avoid-ai-writing', ver: '1.0.0', lic: 'MIT', group: 'quality', cat: '质量、架构与文档', zh: '审计并改写 README、Changelog、PR 描述与技术文档中的机器腔/AI 味', sampleSkill: 'avoid-ai-writing', sampleCmd: '', note: '支持只检不改、重写与原地编辑三种模式（主要针对英文技术文档）。' }
+  ];
+
+  var state = {
+    cat: 'all',
+    query: '',
+    harness: 'claude',
+    selected: PLUGINS[0].name
+  };
+
+  var catRowEl = document.getElementById('ws-cat-row');
+  var gridEl = document.getElementById('ws-grid');
+  var countEl = document.getElementById('ws-count');
+  var searchEl = document.getElementById('ws-search');
+  var detailNameEl = document.getElementById('ws-detail-name');
+  var detailMetaEl = document.getElementById('ws-detail-meta');
+  var detailDescEl = document.getElementById('ws-detail-desc');
+  var cmdTitleEl = document.getElementById('ws-cmd-title');
+  var cmdPreEl = document.getElementById('ws-cmd-pre');
+  var noteEl = document.getElementById('ws-note');
+
+  function getFiltered() {
+    var q = state.query.trim().toLowerCase();
+    return PLUGINS.filter(function (p) {
+      if (state.cat !== 'all' && p.group !== state.cat) return false;
+      if (!q) return true;
+      var hay = (p.name + ' ' + p.zh + ' ' + p.cat + ' ' + p.lic).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function buildInstallCommand(p) {
+    if (state.harness === 'claude') {
+      cmdTitleEl.textContent = 'Claude Code 会话内插件安装（按需单装，不污染全仓）';
+      var lines = [
+        '# 1. 添加插件市场（首次执行一次即可）',
+        '/plugin marketplace add wshobson/agents',
+        '',
+        '# 2. 仅安装当前选中的插件',
+        '/plugin install ' + p.name + '@claude-code-workflows'
+      ];
+      if (p.sampleCmd) {
+        lines.push('');
+        lines.push('# 3. 示例调用');
+        lines.push(p.sampleCmd);
+      }
+      return lines.join('\n');
+    }
+    if (state.harness === 'codex') {
+      cmdTitleEl.textContent = 'OpenAI Codex CLI 终端插件安装';
+      return [
+        '# 在终端添加市场并安装单个插件：',
+        'codex plugin marketplace add wshobson/agents',
+        'codex plugin add ' + p.name + '@claude-code-workflows',
+        '',
+        '# 提示：原生清单暴露源技能；如需生成版 TOML 代理请查看 docs/harnesses.md'
+      ].join('\n');
+    }
+    if (state.harness === 'cursor') {
+      cmdTitleEl.textContent = 'Cursor 插件市场接入说明';
+      return [
+        '# Cursor 使用仓库根目录的 .cursor-plugin/marketplace.json',
+        '# 在 Cursor 插件市场中添加仓库 wshobson/agents，然后按需勾选安装：',
+        p.name + ' (v' + p.ver + ')'
+      ].join('\n');
+    }
+    if (state.harness === 'opencode' || state.harness === 'antigravity' || state.harness === 'copilot') {
+      var targetMap = {
+        opencode: 'install-opencode',
+        antigravity: 'install-antigravity',
+        copilot: 'install-copilot'
+      };
+      cmdTitleEl.textContent = '从仓库克隆并通过适配器生成安装（需 uv + Python 3.12+）';
+      return [
+        'gh repo clone wshobson/agents ~/agents',
+        'cd ~/agents',
+        'make ' + targetMap[state.harness],
+        '',
+        '# 注意：make install-* 会生成并链接全部本地插件，装后请按需精简不需要的插件目录',
+        '# 当前关注插件目录：plugins/' + p.name
+      ].join('\n');
+    }
+    cmdTitleEl.textContent = '仅安装单个技能（不装子代理、命令与 Hook）';
+    var sk = p.sampleSkill || '<先在原仓 plugins/' + p.name + '/skills/ 查看具体技能名>';
+    return [
+      '# 方式 A：GitHub CLI（需 gh 2.90+）',
+      'gh skill install wshobson/agents ' + sk,
+      '',
+      '# 方式 B：npx skills 通用安装器（需 Node.js）',
+      'npx skills add wshobson/agents --skill ' + sk
+    ].join('\n');
+  }
+
+  function renderCats() {
+    var frag = document.createDocumentFragment();
+    CATS.forEach(function (c) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ws-cat-btn';
+      btn.setAttribute('aria-pressed', state.cat === c.key ? 'true' : 'false');
+      btn.textContent = c.label;
+      btn.addEventListener('click', function () {
+        state.cat = c.key;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    catRowEl.replaceChildren(frag);
+  }
+
+  function render() {
+    renderCats();
+    document.querySelectorAll('#ws-harness-row .ws-harness-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-harness') === state.harness ? 'true' : 'false');
+    });
+
+    var list = getFiltered();
+    countEl.textContent = '已匹配 ' + list.length + ' / ' + PLUGINS.length + ' 个高频核验插件（原仓共 93 项）';
+
+    var activeObj = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name === state.selected) {
+        activeObj = list[i];
+        break;
+      }
+    }
+    if (!activeObj && list.length > 0) {
+      activeObj = list[0];
+      state.selected = activeObj.name;
+    }
+
+    var frag = document.createDocumentFragment();
+    if (list.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'info-box';
+      var ep = document.createElement('p');
+      ep.textContent = '未找到匹配的插件关键词，请更换关键词或切换回「全部精选」。';
+      empty.appendChild(ep);
+      frag.appendChild(empty);
+    } else {
+      list.forEach(function (p) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ws-card';
+        btn.setAttribute('aria-pressed', p.name === state.selected ? 'true' : 'false');
+
+        var top = document.createElement('div');
+        top.className = 'ws-card-top';
+
+        var nm = document.createElement('span');
+        nm.className = 'ws-card-name';
+        nm.textContent = p.name;
+
+        var vr = document.createElement('span');
+        vr.className = 'ws-card-ver';
+        vr.textContent = 'v' + p.ver;
+
+        top.appendChild(nm);
+        top.appendChild(vr);
+
+        var zh = document.createElement('span');
+        zh.className = 'ws-card-zh';
+        zh.textContent = p.zh;
+
+        var meta = document.createElement('span');
+        meta.className = 'ws-card-meta';
+        meta.textContent = p.cat + ' · ' + p.lic;
+
+        btn.appendChild(top);
+        btn.appendChild(zh);
+        btn.appendChild(meta);
+
+        btn.addEventListener('click', function () {
+          state.selected = p.name;
+          render();
+        });
+        frag.appendChild(btn);
+      });
+    }
+    gridEl.replaceChildren(frag);
+
+    if (activeObj) {
+      detailNameEl.textContent = activeObj.name + '@claude-code-workflows';
+      detailMetaEl.textContent = 'v' + activeObj.ver + ' · ' + activeObj.lic + ' · ' + activeObj.cat;
+      detailDescEl.textContent = activeObj.zh;
+      var codeNode = document.createElement('code');
+      codeNode.textContent = buildInstallCommand(activeObj);
+      cmdPreEl.replaceChildren(codeNode);
+
+      var strong = document.createElement('strong');
+      strong.textContent = '选型与边界提示：';
+      var txt = document.createTextNode(activeObj.note);
+      noteEl.replaceChildren(strong, txt);
+    }
+  }
+
+  searchEl.addEventListener('input', function (e) {
+    state.query = e.target.value;
+    render();
+  });
+
+  document.querySelectorAll('#ws-harness-row .ws-harness-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.harness = btn.getAttribute('data-harness');
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  var lastAnn = '';
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动复制';
+      if (msg === lastAnn) msg += '\u00A0';
+      lastAnn = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

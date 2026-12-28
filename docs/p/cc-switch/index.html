@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC Switch 中文深度指南：164.6K+ Stars 20 款 AI 编码工具统一配置、本地路由与聚合切换 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="farion1231/cc-switch（164.6K+ Stars，v4.0.64，MIT 许可）中文深度指南：详解 Tauri 2 跨平台桌面助手如何一键切换 20 款 AI 工具的 API 供应商，掌握直连/本地路由/聚合三模式、MCP 与 Skills 统一同步、用量统计、WSL 配置与多平台安装。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/farion1231/cc-switch">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/cc-switch/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="CC Switch 中文深度指南：20 款 AI 工具供应商、MCP 与 Skills 一体化桌面管家">
+<meta property="og:description" content="164.6K+ Stars Rust + Tauri 2 开源桌面工具（MIT）：告别手改 JSON/TOML/YAML，支持直连、本地协议转换路由、多供应商模型聚合、会话阅读与 WebDAV/S3 云同步。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/cc-switch/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="farion1231/cc-switch 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CC Switch 中文深度指南：20 款 AI 工具配置切换与本地路由聚合">
+<meta name="twitter:description" content="内置 20 款 AI 编程工具能力矩阵查询器，覆盖 Windows/macOS/Linux 安装、WSL 镜像网络避坑与安全边界说明。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：Rust 熔铜橙 + 终端电光青（Tauri 2 多工具切换台风格） */
+  :root {
+    --accent: #ea580c;
+    --accent2: #fb923c;
+    --cyan: #14b8a6;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 146, 60, 0.46);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fdba74, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(20, 184, 166, 0.14) 0%, transparent 52%);
+  }
+  .ccs-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ccs-filter-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 15, 0.78);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ccs-filter-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .ccs-filter-btn[aria-pressed="true"] {
+    background: rgba(234, 88, 12, 0.2);
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+  .ccs-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ccs-tool-chip {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(12, 12, 20, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ccs-tool-chip:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .ccs-tool-chip[aria-pressed="true"] {
+    background: rgba(20, 184, 166, 0.16);
+    border-color: #2dd4bf;
+    color: #f0fdfa;
+    box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.32);
+  }
+  .ccs-chip-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ccs-chip-mode {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--accent2);
+    margin-top: 2px;
+  }
+  .ccs-inspector {
+    background: rgba(9, 10, 16, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .ccs-ins-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ccs-ins-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffedd5;
+  }
+  .ccs-ins-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ccs-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text2);
+  }
+  .ccs-tag.is-yes {
+    color: #99f6e4;
+    border-color: rgba(45, 212, 191, 0.42);
+    background: rgba(20, 184, 166, 0.14);
+  }
+  .ccs-tag.is-no {
+    color: var(--text3);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .ccs-tag.is-warn {
+    color: #fed7aa;
+    border-color: rgba(251, 146, 60, 0.42);
+    background: rgba(234, 88, 12, 0.15);
+  }
+  .ccs-ins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ccs-kv {
+    background: rgba(20, 20, 32, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .ccs-kv-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .ccs-kv-val {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .ccs-tip-box {
+    background: rgba(20, 184, 166, 0.09);
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.86rem;
+    color: var(--text2);
+  }
+  .ccs-tip-box strong {
+    color: #5eead4;
+  }
+  @media (max-width: 720px) {
+    .ccs-ins-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CC Switch (farion1231/cc-switch)",
+  "softwareVersion": "v4.0.64",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10+, macOS 12+, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/cc-switch/",
+  "codeRepository": "https://github.com/farion1231/cc-switch",
+  "description": "基于 Tauri 2 与 Rust 构建的跨平台桌面工具，集中管理 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw、DeepSeek Harness、Antigravity 等 20 款 AI 工具的供应商切换、本地协议路由、多供应商聚合、MCP、Skills、提示词、会话阅读与用量统计。",
+  "author": {
+    "@type": "Person",
+    "name": "Jason Young (farion1231)",
+    "url": "https://github.com/farion1231"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "平台运营与自媒体",
+      "item": "https://claude-skills.bt199.com/c/platform/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "farion1231/cc-switch",
+      "item": "https://claude-skills.bt199.com/p/cc-switch/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "用 CC Switch 切换 API 供应商时，会覆盖我原有的插件、Hook 和 MCP 配置吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。CC Switch 在切换供应商时只替换请求地址、API Key、模型名与接口协议等连接关键字段，你自己配置的插件、Hook、权限规则、MCP 与注释会原样保留。首次改写任意工具配置文件前，它还会把原文件自动备份至 ~/.cc-switch/backups/live-first-write/。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "直连、本地路由与聚合三种模式有什么区别，怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直连模式让客户端直接请求上游供应商，延迟最低；本地路由模式经本机 127.0.0.1:15721 转发，负责跨协议转换（例如在 Claude Code 里用 OpenAI/Gemini 格式接口，或在 Codex 里用 Claude）并提供自动故障转移与整流器；聚合模式把多家供应商模型放进同一个模型选择器（支持 Claude Code 2.1.243+、Claude Desktop、Codex、Antigravity），但聚合模式不提供故障转移。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 上如何用 CC Switch 管理 WSL 里的 Claude Code 或 Codex？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CC Switch 不会自动探测 WSL，需要在「设置 → 应用配置」中把目标工具配置目录改为 WSL 路径（例如 \\\\wsl.localhost\\Ubuntu\\home\\<用户名>\\.claude）。若同时启用本地路由或聚合模式，由于配置写入的是 127.0.0.1，WSL2 默认 NAT 网络无法连回 Windows 本地端口，需要把 WSL 网络切换为 mirrored 镜像模式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "开启本地路由后，为什么配置文件里变成了 127.0.0.1 和 PROXY_MANAGED？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是本地转发架构的正常设计：客户端将请求发往 CC Switch 的本机路由地址（默认 http://127.0.0.1:15721），占位密钥 PROXY_MANAGED 避免真实密钥重复暴露，真实供应商地址与 Key 统一保存在 CC Switch 本地数据库中。退出 CC Switch 时会自动写回直连配置（Claude Desktop 因仅启动时读取配置除外，路由期间需保持 CC Switch 运行）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "没有图形界面的 Linux 服务器或 SSH 环境能用 CC Switch 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CC Switch 官方桌面端依赖图形界面（Linux 需 glibc 2.35+ 与 WebKitGTK 4.1）。无界面服务器环境可使用社区维护的 CC Switch CLI（SaladDay/cc-switch-cli，支持 TUI 和命令行，可通过 brew install cc-switch-cli 安装），默认共用 ~/.cc-switch 数据目录并兼容 WebDAV 同步；如遇到数据库版本过新提示，升级 CLI 版跟进即可。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">farion1231/cc-switch</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 164.6K+ Stars · MIT License</span>
+        <span class="pill pill-green">🇨🇳 官方完整简体中文文档与手册</span>
+        <span class="pill pill-cyan">Tauri 2 · Rust · 20 款 AI 工具</span>
+      </div>
+      <h1><span class="accent-text">CC Switch</span> 中文深度指南：20 款 AI 工具配置、本地路由与 Skills 统一管家</h1>
+      <p class="hero-lead"><strong>farion1231/cc-switch</strong>（最新正式版 <code>v4.0.64</code>）是用 Rust + Tauri 2 构建的跨平台桌面控制中枢。它把 Claude Code、Codex、Gemini CLI、OpenClaw、DeepSeek Harness、Kimi Code、Antigravity 等 <strong>20 款 AI 工具</strong>分散在 JSON / TOML / YAML / <code>.env</code> 里的供应商、MCP、Skills、提示词与会话记录收敛到一个桌面面板：切换时<strong>只改连接关键字段</strong>，不碰你的 Hook 与自定义插件，并支持跨协议本地路由与多供应商模型聚合。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 164.6K+（核验 164,697）· v4.0.64</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与技术栈</div>
+          <div class="metric-value">MIT · Rust / Tauri 2 / SQLite</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">支持范围</div>
+          <div class="metric-value is-cyan">20 款工具 · 90+ 供应商预设</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档语言与唯一官网</div>
+          <div class="metric-value">简中主手册 · <code>ccswitch.io</code></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#tool-matrix" class="btn btn-primary">🎛️ 20 款工具能力与生效速查</a>
+        <a href="https://github.com/farion1231/cc-switch" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/farion1231/cc-switch/releases" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">⬇️ 下载正式安装包 Releases ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#tool-matrix">20 款工具能力速查器</a>
+      <a href="#modes">直连 / 路由 / 聚合三模式</a>
+      <a href="#unified">MCP / Skills / 会话 / 用量</a>
+      <a href="#install">全平台安装与 WSL 配置</a>
+      <a href="#safety">数据目录与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="tool-matrix">
+      <h2>🎛️ 20 款 AI 工具接入能力与生效规则查询器</h2>
+      <p class="section-intro">不同工具在 CC Switch 中分为<strong>切换式</strong>（同一时刻启用一家）与<strong>共存式</strong>（多家同时写入配置、在工具内选模型），重启要求与路由支持各不相同。先筛选类别，再点击任意工具查看核验后的真实支持矩阵：</p>
+
+      <div class="ccs-filter-bar" id="ccs-filter-bar" role="group" aria-label="按支持特性筛选工具">
+        <button type="button" class="ccs-filter-btn" data-filter="all" aria-pressed="true">全部 20 款工具</button>
+        <button type="button" class="ccs-filter-btn" data-filter="switch" aria-pressed="false">切换式（6）</button>
+        <button type="button" class="ccs-filter-btn" data-filter="coexist" aria-pressed="false">共存式（14）</button>
+        <button type="button" class="ccs-filter-btn" data-filter="routing" aria-pressed="false">支持本地路由（6）</button>
+        <button type="button" class="ccs-filter-btn" data-filter="agg" aria-pressed="false">支持聚合模式（4）</button>
+      </div>
+
+      <div class="ccs-tool-grid" id="ccs-tool-grid" role="group" aria-label="选择具体 AI 工具"></div>
+
+      <div class="ccs-inspector" aria-live="polite">
+        <div class="ccs-ins-head">
+          <div class="ccs-ins-title" id="ccs-ins-title">Claude Code</div>
+          <div class="ccs-ins-tags" id="ccs-ins-tags"></div>
+        </div>
+        <div class="ccs-ins-grid">
+          <div class="ccs-kv">
+            <div class="ccs-kv-label">供应商模式与托盘行为</div>
+            <div class="ccs-kv-val" id="ccs-ins-provider"></div>
+          </div>
+          <div class="ccs-kv">
+            <div class="ccs-kv-label">提示词管理目标文件</div>
+            <div class="ccs-kv-val" id="ccs-ins-prompt"></div>
+          </div>
+          <div class="ccs-kv">
+            <div class="ccs-kv-label">配置生效与重启要求</div>
+            <div class="ccs-kv-val" id="ccs-ins-effect"></div>
+          </div>
+          <div class="ccs-kv">
+            <div class="ccs-kv-label">会话恢复与用量统计</div>
+            <div class="ccs-kv-val" id="ccs-ins-session"></div>
+          </div>
+        </div>
+        <div class="ccs-tip-box" id="ccs-ins-tip"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="modes">
+      <h2>🔀 直连、本地路由与聚合模式怎么选？</h2>
+      <p class="section-intro">很多中文用户同时使用国内 Coding Plan、官方订阅、本地模型与多模型中转，CC Switch 提供三档连接架构，页面顶部标签仅用于查看，点击「开始路由 / 切换到聚合模式 / 回到直连」才会真正改写配置：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>模式</th>
+              <th>适用工具</th>
+              <th>核心工作原理</th>
+              <th>典型场景与限制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>直连（Direct）</strong></td>
+              <td>全部 20 款工具</td>
+              <td>将真实端点、API Key 与模型名写入工具配置，客户端直接请求上游供应商，不经本机中转。</td>
+              <td>同协议调用延迟最低；官方订阅（Claude Official、Google Official、Grok Official）必须走直连。</td>
+            </tr>
+            <tr>
+              <td><strong>本地路由（Routing）</strong></td>
+              <td>Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity</td>
+              <td>工具请求发往本机 <code>http://127.0.0.1:15721</code>（占位 Key <code>PROXY_MANAGED</code>），由 CC Switch 实时转换 Anthropic Messages / OpenAI Chat Completions / OpenAI Responses / Gemini Native 四类协议并转发。</td>
+              <td>适合<strong>跨协议混用</strong>（如 Claude Code 调 GPT/Gemini/本地模型，或 Codex 调 Claude）及<strong>故障转移队列 + 熔断器 + 整流器</strong>（Claude Desktop 路由不含故障转移）。</td>
+            </tr>
+            <tr>
+              <td><strong>聚合（Aggregation）</strong></td>
+              <td>Claude Code（需 2.1.243+）、Claude Desktop、Codex、Antigravity</td>
+              <td>把多家供应商的模型同时注入客户端的模型选择器，再指定一家默认供应商；你在工具内切模型，请求自动路由到对应供应商。</td>
+              <td>无需离开终端即可跨厂商切模型；<strong>不提供故障转移</strong>，暂不支持 Claude 官方订阅；同会话内切换模型会重建提示词缓存，首轮开销略高。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">💡 Codex 聚合模式看不到新模型？别只关终端窗口</div>
+        <p>原仓特别提醒：所有终端里的 <code>codex</code> 共用同一个后台守护进程。增删聚合供应商或修改模型列表后，仅关闭终端不够，需在 CC Switch 的 Codex 页面顶部点击「重启 Codex 守护进程」（会中断该进程内进行中的任务），桌面版则需彻底退出（macOS 按 ⌘Q）重开。Claude Code 则支持聚合模型热生效。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="unified">
+      <h2>🧩 MCP、Skills、提示词、会话阅读与用量看板</h2>
+      <p class="section-intro">除了切 API 供应商，CC Switch 面向高频多工具用户补齐了四个最耗时维护的周边模块：</p>
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>🔌 MCP 与 Skills 一次添加、跨工具勾选同步</h3>
+          <p>MCP 面板支持模板创建、从现有工具反向导入或 Deep Link（<code>ccswitch://</code>）导入，按工具勾选即可同步（覆盖除 Claude Desktop 和 OpenClaw 外的 18 款工具）。Skills 面板可检索 skills.sh、GitHub 仓库或 ZIP 一键安装，默认放 <code>~/.cc-switch/skills/</code>（可改至 <code>~/.agents/skills</code>）并优先软链接同步，更新卸载前自动在 <code>skill-backups/</code> 留存最近 20 个快照。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>📝 提示词保护与「项目」整套快照</h3>
+          <p>提示词库按工具分管（<code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>GEMINI.md</code> / <code>SOUL.md</code> 等），启用新模板前会自动把旧文件内容存回提示词库防丢失。在「设置 → 通用」打开「显示项目切换」后，可将 Claude Code 或 Codex 的供应商 + MCP + Skills + 提示词打包成项目方案，一套工作环境秒级切换。</p>
+        </div>
+        <div class="info-box">
+          <h3>📖 结构化会话阅读页与跨工具检索</h3>
+          <p>把分散在各工具的本地日志解析成可折叠阅读页：区分正文、思考过程、工具调用与图片，每轮工作一行摘要且失败步骤标红，支持全文搜索（<code>session-index.db</code>）、导出 Markdown 和复制恢复命令（注：OpenClaw、Hermes、DeepSeek Harness、WorkBuddy、ZCode 暂不支持恢复；Hermes 显示最近 500 条）。</p>
+        </div>
+        <div class="info-box">
+          <h3>📊 无需开路由也能查用量、额度与余额</h3>
+          <p>默认自动扫描各工具本地会话记录统计 Token、缓存命中率、输出速度与花费，提供趋势图与全年热力图；供应商卡片与系统托盘可直接显示官方订阅 5 小时/周重置倒计时（Claude、ChatGPT、Gemini、SuperGrok）、国产 Coding Plan 额度及账户余额，也支持自定义查询脚本与 models.dev 定价导入。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 Windows / macOS / Linux 安装与 WSL 避坑</h2>
+      <p class="section-intro">原仓官方唯一发布源为 GitHub Releases 与 <code>ccswitch.io</code>，请勿从非官方二次打包站下载安装包。支持中/繁/英/日/韩/德/俄/土 8 种语言与自动更新：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>Windows 10+（含 ARM64 与 WSL 提示）</h3>
+            <span class="pill pill-amber">MSI / 便携 ZIP</span>
+          </div>
+          <p class="os-note">前往 Releases 下载 <code>CC-Switch-v4.0.64-Windows.msi</code> 或绿色版 <code>Windows-Portable.zip</code>（ARM64 选 <code>-arm64</code> 后缀）。管理 WSL 需手动改配置目录路径。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">PowerShell 查看配置目录 &amp; WSL 路径示例</span>
+              <button type="button" class="copy-btn" data-copy-target="ccs-win-cmd">📋 复制</button>
+            </div>
+            <pre id="ccs-win-cmd"><code># 默认数据目录（备份、数据库、日志均在此）
+explorer "$HOME\.cc-switch"
+
+# 在「设置 → 应用配置」中指向 WSL 内的工具目录示例：
+# \\wsl.localhost\Ubuntu\home\&lt;你的用户名&gt;\.claude
+
+# 若 WSL 内需访问 Windows 上的本地路由 (127.0.0.1:15721)，
+# 请在 %USERPROFILE%\.wslconfig 中启用镜像网络：
+# [wsl2]
+# networkingMode=mirrored</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>macOS 12+（Apple 签名公证）</h3>
+            <span class="pill pill-cyan">Homebrew 推荐</span>
+          </div>
+          <p class="os-note">提供 Universal 通用包（Apple Silicon 与 Intel 均原生运行），已通过 Apple 代码签名与公证，可直接安装运行。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS Homebrew 安装与升级</span>
+              <button type="button" class="copy-btn" data-copy-target="ccs-mac-cmd">📋 复制</button>
+            </div>
+            <pre id="ccs-mac-cmd"><code># 推荐方式：Homebrew Cask
+brew install --cask cc-switch
+
+# 后续升级
+brew upgrade --cask cc-switch
+
+# 也可从 Releases 手动下载 CC-Switch-v4.0.64-macOS.dmg</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="os-grid" style="margin-top: 1.1rem;">
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>Linux 桌面（Ubuntu 22.04+ / Debian 12+ / Arch）</h3>
+            <span class="pill pill-green">deb / rpm / AppImage</span>
+          </div>
+          <p class="os-note">需 glibc 2.35+ 与 WebKitGTK 4.1（RHEL / Rocky / Alma 8–9 暂不支持）。Wayland+NVIDIA 遇界面点不动或白屏可用下方环境变量逃生。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Arch Linux 与 Wayland/GPU 排障启动</span>
+              <button type="button" class="copy-btn" data-copy-target="ccs-linux-cmd">📋 复制</button>
+            </div>
+            <pre id="ccs-linux-cmd"><code># Arch Linux (AUR)
+paru -S cc-switch-bin
+
+# Wayland + NVIDIA 内容区点不动 / 缩放黑屏：
+CC_SWITCH_GDK_BACKEND=wayland ./CC-Switch-*.AppImage
+
+# WebKitGTK 2.54.4+ 白屏或崩溃，切换软件渲染：
+CC_SWITCH_DISABLE_GPU=1 ./CC-Switch-*.AppImage</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>无桌面 Linux 服务器 / SSH 远程环境</h3>
+            <span class="pill pill-purple">社区 CLI 方案</span>
+          </div>
+          <p class="os-note">官方桌面端依赖 GUI。无界面环境可使用社区维护的 <code>SaladDay/cc-switch-cli</code>（TUI + 命令行），与桌面版共用 <code>~/.cc-switch</code> 目录与 WebDAV 同步。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">社区无界面 CLI（支持 7 款主流工具）</span>
+              <button type="button" class="copy-btn" data-copy-target="ccs-cli-cmd">📋 复制</button>
+            </div>
+            <pre id="ccs-cli-cmd"><code># 通过 Homebrew 安装社区 CLI 版（独立发版）
+brew install cc-switch-cli
+
+# 注意：若桌面版先升级导致“数据库版本过新”，
+# 请升级 cc-switch-cli 或等待其跟进 schema 版本</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="safety">
+      <h2>🛡️ 数据目录、云同步与使用安全边界</h2>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">💾 本地数据存放与多端云同步机制</div>
+        <ul class="prose-list">
+          <li><strong>核心目录</strong>：默认全部保存在 <code>~/.cc-switch/</code>（Windows 为 <code>C:\Users\&lt;用户名&gt;\.cc-switch</code>），包含 <code>cc-switch.db</code>（供应商/MCP/Skills/用量）、<code>backups/</code>（每 24 小时自动备份、保留最近 10 份）与 <code>backups/live-first-write/</code>（首次改写前各工具原始配置文件）。</li>
+          <li><strong>跨设备同步</strong>：内置 WebDAV（坚果云、Nextcloud、群晖 NAS）与 S3 兼容存储（Cloudflare R2、阿里云 OSS、腾讯云 COS、AWS S3）。修改自定义配置目录时，<code>settings.json</code>、<code>live-state.json</code> 与首次写入原件仍留在默认本机目录，不参与云同步。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 必须知晓的 4 条使用与合规边界</div>
+        <ul class="prose-list">
+          <li><strong>核对唯一官网防仿冒</strong>：作者在仓库简介与 README 中重点声明唯一官方网站为 <a href="https://ccswitch.io" target="_blank" rel="noopener noreferrer"><code>ccswitch.io</code> ↗</a>，下载安装包请认准官方 GitHub Releases 或 Homebrew Cask。</li>
+          <li><strong>「授权中心（Beta）」的条款风险</strong>：在侧栏授权中心登录多个账号并把官方订阅当作跨客户端供应商使用时（如将 Copilot / Codex OAuth / xAI OAuth 经路由给其他工具调用），<strong>可能违反对应厂商的服务条款（ToS）</strong>，存在账号受限风险，请务必自行评估。</li>
+          <li><strong>保护本地凭据与备份目录</strong>：<code>~/.cc-switch/</code> 中存有 API Key、<code>claude_accounts.json</code>、<code>codex_oauth_auth.json</code> 等敏感登录凭据；开启 WebDAV/S3 或把目录放进网盘前，务必确认存储空间私有且开启传输加密。</li>
+          <li><strong>「检测连通」不等于 Key 有效</strong>：供应商卡片上的“检测连通”仅测试上游地址网络可达，不发真实推理请求；401/404/405 报错请核对 API Key、模型名、上游接口协议是否与路由设置匹配，并在「用量统计 → 请求日志」排查原始返回。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我在 Claude Code 里用 <code>/model</code> 换了模型，切供应商再切回来怎么还原了？</h3>
+          <p>这是有意为之的设计：模型名归属于“关键连接字段”，按供应商卡片单独保存。切走时 CC Switch 不会把你临时在终端里改的模型反写回旧卡片，避免冻结插件等共享设置。若希望某个供应商长期默认某模型，直接在 CC Switch 中编辑该供应商卡片保存即可。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么当前正在使用的供应商卡片删不掉？</h3>
+          <p>为了遵循“最小侵入性”（卸载 CC Switch 也不破坏客户端正常运行），对 6 款切换式工具和聚合模式的默认供应商，必须先切换到其他供应商后才能删除原卡片；14 款共存式工具不受此限制，可直接移除任意条目。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：首次启动会清空我之前配好的 Claude Code 或 Codex 配置吗？</h3>
+          <p>不会。首次启动时，CC Switch 会自动将 Claude Code、Codex、Gemini CLI、Grok Build、Antigravity 的现有配置导入为名为 <code>default</code> 的供应商卡片，并补充官方供应商卡片，同时在首次改写前将原配置文件备份到 <code>backups/live-first-write/</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：怎么快速切回官方登录（如 Claude Official 或多个 ChatGPT 订阅号）？</h3>
+          <p>如当前处于路由模式，先点「回到直连」（Codex 的 OpenAI Official 除外），再切回内置的官方供应商卡片并按工具原生流程 <code>/login</code> 或 <code>codex login</code> 即可。Codex 卡片支持直接登录多个 ChatGPT Plus/Pro/Team 账号并在卡片上指定使用哪一个。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：CC Switch 的 Skills 管理功能和直接装本仓精选 Skills 冲突吗？</h3>
+          <p>完全不冲突且非常顺手：你可以把 CC Switch 当作跨 20 款工具的底层配置与 Skills 分发底座（设置同步目录为 <code>~/.agents/skills</code>），用来统一同步 <a href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><code>baoyu-skills</code></a>、<a href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer"><code>obsidian-skills</code></a> 或本仓原创的 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 等技能，免去逐个工具重复复制。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 平台运营与多工具协作相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/claudian/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📓 Obsidian 嵌 Agent · 16.4K+ ⭐</span>
+            <h3>YishenTu/claudian</h3>
+            <p>配好 Claude Code / Codex / DeepSeek Harness 供应商后，直接在 Obsidian 知识库侧边栏调用这些 Agent 写稿与整理笔记。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/trend-radar/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📡 舆情热点 + MCP · 64.9K+ ⭐</span>
+            <h3>sansan0/TrendRadar</h3>
+            <p>用 CC Switch 的统一 MCP 面板把 TrendRadar MCP Server 同步给多款 AI 客户端，随时对话查全网热榜与 RSS。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简输出</span>
+            <h3>zh-concise-mode</h3>
+            <p>在 CC Switch 的用量看板盯成本的同时，配合 L2 中文极简模式压缩日常排障的废话输出、进一步省 Token。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>farion1231/cc-switch</code> 官方中文文档（<code>README_ZH.md</code>，核验版本 <code>v4.0.64</code>）整理，已剔除所有赞助商商业推广与返佣链接，仅保留客观技术能力与风险边界。项目版权归原作者 <strong>Jason Young（@farion1231）</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener noreferrer">github.com/farion1231/cc-switch ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>📣 浏览更多平台运营与自媒体精选工具</h2>
+        <p>专题涵盖多工具管理、全网舆情监控、飞书/小红书/公众号工作流与知识库协作。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/platform/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回平台运营专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 探索热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var tools = [
+    {
+      id: 'claude-code', name: 'Claude Code', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: true, tray: '托盘一键切换', mcp: true, skills: true,
+      prompt: 'CLAUDE.md', sessions: '支持阅读、检索与恢复命令', usage: '支持（无需路由亦可扫描本地日志）',
+      effect: '热切换即刻生效，无需重启终端；聚合模式变动同样实时生效（聚合需 2.1.243+）。',
+      tip: '功能支持最完整的头号工具：支持直连、跨协议路由+故障转移、聚合、项目整套切换以及 VS Code 插件联动。'
+    },
+    {
+      id: 'claude-desktop', name: 'Claude Desktop', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: true, tray: '托盘一键切换', mcp: false, skills: false,
+      prompt: '–（面板内 MCP/Skills/提示词/会话作用于 Claude Code）', sessions: '–', usage: '仅路由模式下统计',
+      effect: '需完全退出并重启应用；路由模式下退出 CC Switch 会保留路由配置，使用期间需保持 CC Switch 运行。',
+      tip: '可直连 Anthropic 兼容端点，非 Claude 模型选“模型映射”经本地路由映射 Sonnet/Opus/Haiku 档位（路由不含故障转移）。'
+    },
+    {
+      id: 'codex', name: 'Codex', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: true, tray: '托盘一键切换', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持（含 ChatGPT 订阅额度与 Credits）',
+      effect: '直连需重启终端/CLI；聚合列表变动需彻底重启 Codex 后台守护进程（页面顶部提供一键重启按钮）。',
+      tip: 'OpenAI Official 是唯一可走路由并作为聚合默认供应商的官方卡片；还支持多 ChatGPT 账号卡片独立切换。'
+    },
+    {
+      id: 'gemini-cli', name: 'Gemini CLI', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: false, tray: '托盘一键切换', mcp: true, skills: true,
+      prompt: 'GEMINI.md', sessions: '支持阅读、检索与恢复', usage: '支持（含订阅额度显示）',
+      effect: '切换后需重启终端或 CLI；路由模式下若模型变更同样建议重启。',
+      tip: '支持通过通用供应商与 Claude Code、Codex 共用一份配置，认证方式字段随供应商切换自动同步。'
+    },
+    {
+      id: 'grok-build', name: 'Grok Build', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: false, tray: '托盘一键切换', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持（含 SuperGrok 额度显示）',
+      effect: '切换供应商需重启终端或 CLI；开启本地路由后可接入 Anthropic / OpenAI / Gemini 上游。',
+      tip: '支持切换式管理、故障转移队列与完整 MCP/Skills/提示词同步。'
+    },
+    {
+      id: 'antigravity', name: 'Antigravity', mode: 'switch', modeLabel: '切换式（单活）',
+      routing: true, agg: true, tray: '托盘一键切换', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '新开的 agy 命令行立即生效；桌面版只在启动时读取配置，改动直连或聚合列表后需重启桌面版。',
+      tip: '聚合模式仅接收与默认供应商同协议的供应商，授权中心支持多账号管理。'
+    },
+    {
+      id: 'opencode', name: 'OpenCode', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加（移除在主界面）', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '点击“添加”即写入 OpenCode 自身配置文件，与其他供应商共存，在工具内直接选择模型。',
+      tip: '无需先切走即可删除任意供应商卡片，适合在 OpenCode 内按项目挑选多家上游模型。'
+    },
+    {
+      id: 'openclaw', name: 'OpenClaw', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: false, skills: false,
+      prompt: '内置工作区编辑器（AGENTS.md、SOUL.md 与每日记忆）', sessions: '仅浏览搜索（暂不支持恢复）', usage: '暂不支持',
+      effect: '添加的供应商写入自身配置共存；工作区编辑器可直接维护 Agent 人格与记忆文件。',
+      tip: '相比其他工具，CC Switch 为 OpenClaw 提供了专属的工作区与每日记忆可视化编辑面板。'
+    },
+    {
+      id: 'hermes', name: 'Hermes Agent', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'SOUL.md 与记忆管理（MEMORY.md / USER.md）', sessions: '显示最近 500 个会话（暂不支持恢复）', usage: '暂不支持',
+      effect: '供应商共存写入配置；可直接在 CC Switch 中编辑 Hermes 的长期记忆与用户画像。',
+      tip: '同时打通 MCP 与 Skills 同步，并内置 Hermes 专用的 SOUL.md / MEMORY.md 记忆管理页。'
+    },
+    {
+      id: 'pi', name: 'Pi', mode: 'coexist', modeLabel: '共存式（启用 / 移除）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md、SYSTEM.md、APPEND_SYSTEM.md、提示词模板', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '界面按钮为“启用 / 移除”，可同时启用多个供应商共存并在 Pi 内选用。',
+      tip: '除常规提示词外，支持直接编辑 SYSTEM.md、APPEND_SYSTEM.md 与自定义提示词模板。'
+    },
+    {
+      id: 'minimax-code', name: 'MiniMax Code', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持（含 Coding Plan 额度）',
+      effect: '供应商共存写入自身配置，支持 MCP、Skills 与 AGENTS.md 集中同步。',
+      tip: '适合国内 MiniMax Coding Plan 用户统一查看剩余周期额度与跨工具共享 Skills。'
+    },
+    {
+      id: 'kimi-code', name: 'Kimi Code', mode: 'coexist', modeLabel: '共存式（多活 + 切换模型）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持（含多官方账号额度）',
+      effect: '支持共存添加并提供“切换”按钮指定当前模型；主模型或子代理池仍引用的模型不可移除。',
+      tip: '授权中心支持保存多个 Kimi 官方账号（独立凭据槽位），原生 OAuth 节点在供应商页受保护。'
+    },
+    {
+      id: 'deepseek-harness', name: 'DeepSeek Harness', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持浏览搜索（暂不支持恢复）', usage: '支持',
+      effect: '供应商共存写入配置；授权中心支持 DeepSeek Harness 官方登录（单账号）。',
+      tip: '与 Claude Code / Codex 共享同一套 MCP 服务器和 Skills 仓库，减少重复配置。'
+    },
+    {
+      id: 'oh-my-pi', name: 'Oh My Pi', mode: 'coexist', modeLabel: '共存式（启用 / 移除）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '使用“启用 / 移除”按钮管理多家共存供应商，支持 MCP / Skills / 会话与用量追踪。',
+      tip: '与 Pi 类似，适合多供应商并行配置与统一技能同步。'
+    },
+    {
+      id: 'copilot-cli', name: 'GitHub Copilot CLI', mode: 'coexist', modeLabel: '共存（BYOK）/ 打开终端（官方）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'copilot-instructions.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '自带模型卡（BYOK）共存写入配置；官方登录卡不改写配置文件，直接从卡片启动对应账号终端。',
+      tip: '授权中心支持登录多个 GitHub Copilot 账号，提示词独立同步到 copilot-instructions.md。'
+    },
+    {
+      id: 'workbuddy', name: 'WorkBuddy', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'MEMORY.md', sessions: '支持浏览搜索（暂不支持恢复）', usage: '支持',
+      effect: '共存写入配置，授权中心支持多账号登录，提示词对应写入 MEMORY.md。',
+      tip: '国产协同工具用户的 MCP、Skills 与用量记录可直接并入 CC Switch 统一管理。'
+    },
+    {
+      id: 'codebuddy-cli', name: 'CodeBuddy CLI', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'CODEBUDDY.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '供应商共存写入，提示词同步至 CODEBUDDY.md，授权中心支持多账号管理。',
+      tip: '支持完整 MCP、Skills 同步与会话恢复命令复制。'
+    },
+    {
+      id: 'zcode', name: 'ZCode', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持浏览搜索（暂不支持恢复）', usage: '支持',
+      effect: '供应商共存写入自身配置，支持 MCP、Skills、AGENTS.md 与本地用量扫描。',
+      tip: '适合智谱生态开发者与 Claude Code / Codex 共用同一套技能与 MCP 列表。'
+    },
+    {
+      id: 'qoder-cli', name: 'Qoder CLI', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '共存写入配置，授权中心支持多账号，会话支持阅读检索与恢复。',
+      tip: '同时支持 MCP、Skills 与 AGENTS.md 跨工具统一分发。'
+    },
+    {
+      id: 'step-code', name: 'Step Code', mode: 'coexist', modeLabel: '共存式（多活）',
+      routing: false, agg: false, tray: '托盘快速添加', mcp: true, skills: true,
+      prompt: 'AGENTS.md', sessions: '支持阅读、检索与恢复', usage: '支持',
+      effect: '供应商共存写入配置，完整支持 MCP、Skills、AGENTS.md 提示词与用量统计。',
+      tip: '可在「应用」页查看版本并一键升级，若不常用也能在侧栏按需隐藏。'
+    }
+  ];
+
+  var state = { filter: 'all', selectedId: 'claude-code' };
+  var gridEl = document.getElementById('ccs-tool-grid');
+  var titleEl = document.getElementById('ccs-ins-title');
+  var tagsEl = document.getElementById('ccs-ins-tags');
+  var providerEl = document.getElementById('ccs-ins-provider');
+  var promptEl = document.getElementById('ccs-ins-prompt');
+  var effectEl = document.getElementById('ccs-ins-effect');
+  var sessionEl = document.getElementById('ccs-ins-session');
+  var tipEl = document.getElementById('ccs-ins-tip');
+
+  function filteredTools() {
+    return tools.filter(function (t) {
+      if (state.filter === 'switch') return t.mode === 'switch';
+      if (state.filter === 'coexist') return t.mode === 'coexist';
+      if (state.filter === 'routing') return t.routing;
+      if (state.filter === 'agg') return t.agg;
+      return true;
+    });
+  }
+
+  function makeTag(label, kind) {
+    var span = document.createElement('span');
+    span.className = 'ccs-tag ' + kind;
+    span.textContent = label;
+    return span;
+  }
+
+  function renderInspector(tool) {
+    titleEl.textContent = tool.name;
+    var badges = [
+      makeTag(tool.mode === 'switch' ? '切换式' : '共存式', 'is-warn'),
+      makeTag(tool.routing ? '本地路由 ✓' : '本地路由 –', tool.routing ? 'is-yes' : 'is-no'),
+      makeTag(tool.agg ? '聚合模式 ✓' : '聚合模式 –', tool.agg ? 'is-yes' : 'is-no'),
+      makeTag(tool.mcp ? 'MCP 同步 ✓' : 'MCP –', tool.mcp ? 'is-yes' : 'is-no'),
+      makeTag(tool.skills ? 'Skills 同步 ✓' : 'Skills –', tool.skills ? 'is-yes' : 'is-no')
+    ];
+    tagsEl.replaceChildren.apply(tagsEl, badges);
+
+    providerEl.textContent = tool.modeLabel + ' · ' + tool.tray;
+    promptEl.textContent = tool.prompt;
+    effectEl.textContent = tool.effect;
+    sessionEl.textContent = '会话：' + tool.sessions + '；用量：' + tool.usage;
+
+    var strong = document.createElement('strong');
+    strong.textContent = '实战建议：';
+    var txt = document.createTextNode(tool.tip);
+    tipEl.replaceChildren(strong, txt);
+  }
+
+  function render() {
+    document.querySelectorAll('#ccs-filter-bar .ccs-filter-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+    });
+
+    var list = filteredTools();
+    var current = list.find(function (t) { return t.id === state.selectedId; }) || list[0];
+    state.selectedId = current.id;
+
+    var nodes = list.map(function (tool) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ccs-tool-chip';
+      btn.setAttribute('aria-pressed', tool.id === state.selectedId ? 'true' : 'false');
+
+      var n = document.createElement('span');
+      n.className = 'ccs-chip-name';
+      n.textContent = tool.name;
+
+      var m = document.createElement('span');
+      m.className = 'ccs-chip-mode';
+      var flags = [tool.mode === 'switch' ? '切换' : '共存'];
+      if (tool.routing) flags.push('路由');
+      if (tool.agg) flags.push('聚合');
+      m.textContent = flags.join(' · ');
+
+      btn.appendChild(n);
+      btn.appendChild(m);
+      btn.addEventListener('click', function () {
+        state.selectedId = tool.id;
+        render();
+      });
+      return btn;
+    });
+
+    gridEl.replaceChildren.apply(gridEl, nodes);
+    renderInspector(current);
+  }
+
+  document.querySelectorAll('#ccs-filter-bar .ccs-filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.filter = btn.getAttribute('data-filter');
+      render();
+    });
+  });
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+    }
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultText = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = (target.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+        if (btn._t) clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultText;
+        }, 2000);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

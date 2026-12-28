@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活人感写作（human-writing）中文深度指南：材料门槛、七遍改稿与反 AI 味硬规则自检 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="数字生命卡兹克开源的 KKKKhazix/human-writing（5.1K+ Stars，MIT，v1.2.0）中文深度指南：拆解非虚构五件材料门槛、5 份按需参考、v1.2.0 小说心理修复与蒸馏版 Lite，内置复刻 check_prose.py 的浏览器端反 AI 味硬规则自检器。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/KKKKhazix/human-writing">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/human-writing/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="活人感写作（human-writing）中文深度指南：反 AI 味规则与本地实时自检">
+<meta property="og:description" content="5.1K+ Stars 原生中文通用写作与改稿 Skill（MIT · v1.2.0）：拒绝翻案腔、黑话、冒号破折号与无材料凑字数，附网页端实时规则检查器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/human-writing/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="KKKKhazix/human-writing 活人感写作中文深度指南与规则自检器">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="活人感写作（human-writing）中文深度指南：反 AI 味硬规则自检器">
+<meta name="twitter:description" content="知乎、公众号、博客、科普、评测与小说通用中文写作 Skill：拆解材料门槛与 check_prose.py v1.2.0 硬规则。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：朱砂印泥红 + 宣纸暖金 */
+  :root {
+    --accent: #d95344;
+    --accent2: #f08a7a;
+    --cyan: #e6b980;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #b83d30, #d95344);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(217, 83, 68, 0.34);
+  }
+  .btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(240, 138, 122, 0.45);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #b83d30, #d95344);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fda498, #f3d29c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(196, 71, 58, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(230, 185, 128, 0.14) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .hw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .hw-sample-btn {
+    border: 1px solid var(--border);
+    background: rgba(14, 11, 13, 0.84);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .hw-sample-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .hw-sample-btn[aria-pressed="true"] {
+    background: rgba(217, 83, 68, 0.2);
+    border-color: #f08a7a;
+    color: #ffe4e0;
+  }
+  .hw-clear-btn {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text3);
+    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hw-clear-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .hw-editor {
+    width: 100%;
+    min-height: 170px;
+    resize: vertical;
+    background: #0a090d;
+    border: 1px solid rgba(230, 185, 128, 0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.93rem;
+    line-height: 1.72;
+  }
+  .hw-editor:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .hw-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .hw-stat {
+    background: rgba(12, 10, 14, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .hw-stat-k {
+    font-size: 0.74rem;
+    color: var(--text3);
+    font-weight: 600;
+  }
+  .hw-stat-v {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-top: 2px;
+    color: var(--text);
+  }
+  .hw-stat-v.is-fail {
+    color: #ff7675;
+  }
+  .hw-stat-v.is-warn {
+    color: #fdcb6e;
+  }
+  .hw-stat-v.is-pass {
+    color: #00b894;
+  }
+  .hw-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hw-result-box {
+    background: rgba(10, 9, 13, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .hw-result-box.is-fail-box {
+    border-color: rgba(255, 118, 117, 0.4);
+  }
+  .hw-result-box.is-warn-box {
+    border-color: rgba(253, 203, 110, 0.36);
+  }
+  .hw-result-head {
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hw-result-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hw-result-list li {
+    font-size: 0.83rem;
+    color: var(--text2);
+    line-height: 1.56;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid transparent;
+  }
+  .hw-result-list li.is-fail-item {
+    border-left-color: #ff7675;
+  }
+  .hw-result-list li.is-warn-item {
+    border-left-color: #fdcb6e;
+  }
+  .hw-result-list li.is-ok-item {
+    border-left-color: #00b894;
+    color: #a7f3d0;
+  }
+  .hw-privacy-note {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--text3);
+  }
+  @media (max-width: 780px) {
+    .hw-stats-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hw-results-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "活人感写作 (KKKKhazix/human-writing)",
+  "softwareVersion": "1.2.0",
+  "applicationCategory": "WritingApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/human-writing/",
+  "codeRepository": "https://github.com/KKKKhazix/human-writing",
+  "description": "数字生命卡兹克开源的通用中文写作、改稿与去 AI 味 Agent Skill（MIT，v1.2.0）：涵盖非虚构五件材料门槛、5 份按任务加载的文体参考、七遍改稿流程、check_prose.py 硬规则检查脚本与聊天窗口直贴蒸馏版 Lite。",
+  "author": {
+    "@type": "Person",
+    "name": "数字生命卡兹克 (KKKKhazix)",
+    "url": "https://github.com/KKKKhazix"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "内容创作",
+      "item": "https://claude-skills.bt199.com/c/creative/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "活人感写作 (human-writing)",
+      "item": "https://claude-skills.bt199.com/p/human-writing/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "human-writing 和 khazix-skills 里的 khazix-writer 有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "khazix-writer 绑定了数字生命卡兹克个人的公众号口吻与鲜明立场；human-writing（活人感写作）则是面向通用中文写作与改稿的独立仓库，不锁定单一博主语气、不建立长期作者画像，覆盖知乎、公众号、博客、科普、评测、小说、故事、对白与口播稿，且内置了完整的材料门槛、5 份文体参考和 check_prose.py 检查脚本。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么原仓写明不要在公文、合同、技术文档和翻译里使用这个 Skill？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v1.2.0 专门把 SKILL.md 的 description 压缩到两百来字并写明排除场景：公文、合同、API 技术文档、代码注释、直译稿与列表式短回复本身需要格式化结构、冒号键值或规范术语，硬套散文去 AI 味规则反而会破坏专业格式。触发范围收窄也能大幅减少日常问答误触发。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我用的是纯网页聊天窗口，装不了本地 Skill 文件夹怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库在 human-writing/dist/human-writing-lite.md 专门提供了不到两千字的蒸馏版。直接复制全文贴在聊天框或系统提示词里，后面接上你的原始材料和写作要求即可使用；但在网页里无法自动运行本地 check_prose.py，可以用本页内置的浏览器自检器做交稿前扫雷。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "装了 human-writing 以后，文章里的事实、数据和引语就不用人工核对了吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仍必须人工核对。该 Skill 会强迫模型在材料不足时先检索、追问或宁可写短也不编造亲历，但大模型的检索摘要与引用转述仍可能出错。公开发表前，所有关键数字、人物原话、时间线和商业评测结论都需要作者亲自复核一手来源。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">活人感写作（human-writing）</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 原生简体中文 · v1.2.0</span>
+        <span class="pill pill-amber">⭐ 5.1K+ Stars · MIT License</span>
+        <span class="pill pill-cyan">含检查脚本 + 网页直贴蒸馏版</span>
+      </div>
+      <h1><span class="accent-text">活人感写作</span> 中文深度指南：用材料门槛与动作级禁令治好 AI 中文腔</h1>
+      <p class="hero-lead"><strong>KKKKhazix/human-writing</strong> 是数字生命卡兹克开源的通用中文创作与改稿 Skill。它不靠堆砌“老铁、咱就是说”或故意写错别字装活人，而是用<strong>三道硬工程关卡</strong>治本：动笔前查有没有真实材料可写、按文体定向读取 5 份参考并留到初稿后再七遍改稿、交稿前用零第三方依赖的 <code>check_prose.py</code> 清零翻案腔、黑话与标点套路（连仓库自己的 README 都纳入了 CI 检查）。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 5.1K+（核验 5,142）· v1.2.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">作者与许可</div>
+          <div class="metric-value">KKKKhazix · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心构成</div>
+          <div class="metric-value is-cyan">5 份文体参考 + <code>check_prose.py</code> + Lite</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行依赖</div>
+          <div class="metric-value">Python 3 标准库（仅脚本自检需用）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#prose-checker" class="btn btn-primary">🔍 体验反 AI 味硬规则自检器</a>
+        <a href="https://github.com/KKKKhazix/human-writing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/KKKKhazix/human-writing/blob/main/human-writing/dist/human-writing-lite.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📄 聊天窗口蒸馏版 Lite ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#prose-checker">反 AI 味实时自检器</a>
+      <a href="#gates">核心三道门机制</a>
+      <a href="#v120">v1.2.0 关键演进</a>
+      <a href="#install">4 种安装与用法</a>
+      <a href="#boundaries">禁用场景与事实边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="prose-checker">
+      <h2>🔍 中文写作反 AI 味硬规则实时自检器</h2>
+      <p class="section-intro">本工具 1:1 复刻了原仓 <code>human-writing/scripts/check_prose.py</code>（v1.2.0）的核心硬规则与提醒层，包含 27 个绝对禁用黑话、翻案腔、破折号/提示性冒号分级放行、套话开头收尾、8 个模型路标与句长变异系数（CV）测算。粘贴你的中文草稿，实时查看哪些该改：</p>
+
+      <div class="hw-toolbar" id="hw-sample-bar">
+        <button type="button" class="hw-sample-btn" data-sample="ai" aria-pressed="true">🧪 典型 AI 味样稿（踩雷演示）</button>
+        <button type="button" class="hw-sample-btn" data-sample="edge" aria-pressed="false">⚖️ 时间比例与引语放行（v1.2.0 边界）</button>
+        <button type="button" class="hw-sample-btn" data-sample="clean" aria-pressed="false">✅ 清爽白话对照稿（零硬违规）</button>
+        <button type="button" class="hw-clear-btn" id="hw-clear-btn">清空重写</button>
+      </div>
+
+      <label for="hw-editor" class="visually-hidden">待检查中文稿件输入框</label>
+      <textarea id="hw-editor" class="hw-editor" spellcheck="false" placeholder="粘贴你的知乎回答、公众号草稿、评测或长帖文本，本地实时检查（不上传任何文字）……"></textarea>
+
+      <div class="hw-stats-bar" aria-live="polite">
+        <div class="hw-stat">
+          <div class="hw-stat-k">正文汉字数</div>
+          <div class="hw-stat-v" id="hw-stat-han">0</div>
+        </div>
+        <div class="hw-stat">
+          <div class="hw-stat-k">硬禁令失败项（必改）</div>
+          <div class="hw-stat-v is-pass" id="hw-stat-fail">0</div>
+        </div>
+        <div class="hw-stat">
+          <div class="hw-stat-k">人工复核提醒项</div>
+          <div class="hw-stat-v" id="hw-stat-warn">0</div>
+        </div>
+        <div class="hw-stat">
+          <div class="hw-stat-k">句长变异系数（CV）</div>
+          <div class="hw-stat-v" id="hw-stat-cv">--</div>
+        </div>
+      </div>
+
+      <div class="hw-results-grid" aria-live="polite">
+        <div class="hw-result-box is-fail-box">
+          <div class="hw-result-head">
+            <span>🔴 硬禁令失败项（命中即不可交稿）</span>
+          </div>
+          <ul class="hw-result-list" id="hw-fail-list"></ul>
+        </div>
+        <div class="hw-result-box is-warn-box">
+          <div class="hw-result-head">
+            <span>🟡 语境与节奏提醒（需结合文意人工判断）</span>
+          </div>
+          <ul class="hw-result-list" id="hw-warn-list"></ul>
+        </div>
+      </div>
+      <p class="hw-privacy-note">说明：检查完全在本地浏览器完成，不发送网络请求。正如原仓强调，脚本只抓表面形状与硬禁令，不能替你判断材料够不够扎实、判断有没有立场。</p>
+    </section>
+
+    <section class="section-card" id="gates">
+      <h2>🧱 为什么它比“请写得像人一点”管用？拆解三道门</h2>
+      <p class="section-intro">原仓 <code>SKILL.md</code> 开宗明义：<strong>活人感首先来自材料，其次来自说话位置，最后才是语气。</strong>整个写作链路拆成三道顺序不能颠倒的关口：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3>第一关：先清点材料，宁可写短也绝不注水</h3>
+            <p>非虚构稿计划超过 1200 字时，模型必须在内部逐条列出至少 <strong>5 件可追溯来源的具体材料</strong>（且能组成实际过程，不能是 5 句换皮道理）。材料不足时只能三选一：有公开事实可查就先联网研究；需要亲身经历就一次问完<strong>最多 3 个问题</strong>（不边问边硬凑初稿）；用户明确禁止追问且检索后仍不足 5 件，则自动缩小题目交一篇约 <strong>600 字</strong>的实在短答。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3>第二关：按任务只读命中的参考，初稿后再七遍改稿</h3>
+            <p>仓库把详细规则拆进 <code>references/</code> 下的 5 个文件：<code>forum-prose.md</code>（知乎/公众号/长帖节奏）、<code>reality.md</code>（真人/历史/评测事实边界）、<code>fiction.md</code>（小说/故事/对白）、<code>formats.md</code>（口播/演讲/教程/短内容）以及专门留到<strong>初稿完成后才加载</strong>的 <code>revision.md</code>（七遍改稿法：先救人，再看推进、拆表演性中文、听语序、清禁令、核现实/设定、砍弱结尾），避免动笔前被审稿规则捆死。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3>第三关：动作级翻案腔禁令 + <code>check_prose.py</code> 终检</h3>
+            <p>从 v1.1.0 起禁令升级到“修辞动作级”——不只是拦死字面 <code>不是……而是……</code>，连 <code>并非……而是……</code>、<code>与其说……不如……</code>、跨句 <code>。而是</code> 乃至先立假误解再推翻抬价的七类外衣都在清理范围，要求<strong>判断直接从正面下，再把依据放旁边</strong>。长稿保存后直接跑 <code>python3 scripts/check_prose.py 稿件.md</code>，直到失败项清零。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="v120">
+      <h2>🛠️ v1.2.0 实测修复了哪些社区高频痛点？</h2>
+      <p class="section-intro">结合原仓 <code>CHANGELOG.md</code> 与 <code>tests/</code> 核验，v1.2.0 合并了多位社区贡献者的真实反馈，解决了早期版本最容易被吐槽的 4 类误伤与漏检：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>📖 小说心理描写不再被“一刀切删光”</h3>
+          <p>早期有用户写十几万字长篇时反馈人物几乎没了心理活动。v1.2.0 修订了 <code>fiction.md</code>、<code>revision.md</code> 与蒸馏版：明确只删<strong>动作后面重复翻译情绪的废话</strong>，动作本身看不出来的心理权衡与神态照常保留。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>⚖️ 检查脚本大幅降误报、补齐盲区</h3>
+          <p>新增 <code>在当今……时代</code>（限首段）、句首 <code>众所周知</code>、末段引号外 <code>让我们……吧</code> 与 <code>不仅仅是……而是……</code> 硬拦截；同时放行 <code>10:30</code> / <code>1：1</code>、Markdown 表格对齐行 <code>| :--- |</code> 以及引号内人物对白，并新增标准库单元测试保证脚本词表与 <code>revision.md</code> 一字不差。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 4 种安装与使用方式（覆盖本地 Agent 与纯网页聊天）</h2>
+      <p class="section-intro">手动安装务必复制整个 <code>human-writing/</code> 文件夹，切勿只复制单个 <code>SKILL.md</code>，否则缺失 <code>references/</code> 5 份场景参考与 <code>scripts/check_prose.py</code>。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Agent 一句话安装 / 插件市场</h3>
+            <span class="pill pill-cyan">Claude Code / Codex 推荐</span>
+          </div>
+          <p class="os-note">装完后显示名为「活人感写作」，写作或改稿时可直接说“用活人感写作，把这些材料写成一篇知乎回答”。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Agent 对话安装 &amp; Claude Code 插件命令</span>
+              <button type="button" class="copy-btn" data-copy-target="hw-inst-auto">📋 复制</button>
+            </div>
+            <pre id="hw-inst-auto"><code># 方式 A：直接发给 Claude Code / Codex / Cursor 等 Agent
+帮我安装这个 skill：https://github.com/KKKKhazix/human-writing
+
+# 方式 B：Claude Code 插件市场通道
+/plugin marketplace add KKKKhazix/human-writing
+/plugin install human-writing@human-writing</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：手动安装与本地脚本自检</h3>
+            <span class="pill pill-amber">完整保留 scripts 与 references</span>
+          </div>
+          <p class="os-note">也可从 GitHub Releases 下载仅含技能目录的压缩包（附校验和），或把 <code>dist/human-writing-lite.md</code> 直接贴进网页对话。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">手动目录路径 &amp; 终端质检命令</span>
+              <button type="button" class="copy-btn" data-copy-target="hw-inst-manual">📋 复制</button>
+            </div>
+            <pre id="hw-inst-manual"><code># Claude Code 全局目录：~/.claude/skills/human-writing/
+# Codex / 通用标准目录：~/.agents/skills/human-writing/
+
+# 终端独立检查长稿（仅需 Python 3 标准库，无第三方依赖）
+python3 ~/.claude/skills/human-writing/scripts/check_prose.py draft.md</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 适用边界、禁用场景与事实核验提醒</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 使用前明确这 4 条边界，避免错用或误伤</div>
+        <ul class="prose-list">
+          <li><strong>明确排除 6 类文体</strong>：公文、法律合同、技术/API 文档、代码、直译稿和列表式短回复<strong>不要使用本 Skill</strong>（v1.2.0 已写入 frontmatter 防止误触发）。</li>
+          <li><strong>规则偏强，不替你负责事实核验</strong>：它能拦截“瞎编亲历”和注水车轱辘话，但无法替代作者复核新闻年份、财报数据、一手引语和专业评测结论。</li>
+          <li><strong>不保存长期个人画像</strong>：原仓明确声明“只服务当前作品，不建立长期作者画像，不生成个人规则库”。如果你想复刻固定公众号口吻，可对比 <a href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer"><code>khazix-skills</code></a> 中的 <code>khazix-writer</code>。</li>
+          <li><strong>中文语料与许可清白</strong>：MIT 许可开源，仓库内仅含原创写作规则与 Python 检查脚本，不含任何第三方受版权保护文章、训练语料或模型权重。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：<code>check_prose.py</code> 报了一堆“语境判断词”警告，必须全部改掉吗？</h3>
+          <p>不需要机械全删。脚本明确区分为<strong>需要修改（失败项，退出码 1）</strong>和<strong>需要人工判断（提醒项）</strong>两级：比如“化学沉淀”“排版对齐”“控制闭环”“不丢人”属于本义准确，直接保留即可；只有拿这些词给普通事情抬价时才需要换回白话。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：给它很少的提纲却要求写 3000 字，为什么它反过来追问我甚至拒绝直接出长文？</h3>
+          <p>这是 <code>SKILL.md</code> 刻意设计的“第一关材料门槛”。它宁可先问你最多 3 个具体问题，或者在你禁止追问时只写 600 字干货短答，也不愿替你编造虚假案例和反复换词凑字数。想要长文，先喂给它真实采访记录、数据表格或参考文档链接。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：写完中文长文后，怎样一站式完成配图、封面与公众号排版发布？</h3>
+          <p>推荐与 <a href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><code>JimLiu/baoyu-skills</code></a> 接力配合：先用 <code>human-writing</code> 把文字稿和叙事节奏打磨干净，再把定稿交给 <code>baoyu-cover-image</code>、<code>baoyu-article-illustrator</code> 与 <code>baoyu-post-to-wechat</code> 生成封面、插图并一键推送草稿箱。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：聊天窗口用的蒸馏版 <code>human-writing-lite.md</code> 和完整版差在哪里？</h3>
+          <p>蒸馏版压缩在两千字以内（约 2.8 KB），保留了材料门槛、白话底色与核心硬禁令，适合无法装目录的网页模型或较弱模型；完整版则按任务分别读取 5 份细分参考（小说/纪实/论坛/口播/七遍改稿）并能在本地反复跑 <code>check_prose.py</code> 闭环验收。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 中文写作与内容发布黄金搭档</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧰 同作者工具箱 · 24.6K+ ⭐</span>
+            <h3>KKKKhazix/khazix-skills</h3>
+            <p>先用其中的 <code>aihot</code> 追热点、<code>hv-analysis</code> 出带信源编号的万字横纵研报，再喂给 <code>human-writing</code> 写人话好文章。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🖼️ 自媒体配图与发布 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>成稿之后接力完成封面图、文章插图、小红书信息卡片与微信公众号 Markdown 排版发布。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/axton-obsidian-visual-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🗺️ 知识库可视化 · 3.7K+ ⭐</span>
+            <h3>axton-obsidian-visual-skills</h3>
+            <p>把定稿里的复杂流程与框架一键转成手绘 Excalidraw、防错 Mermaid 或 Obsidian Canvas 思维导图。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>KKKKhazix/human-writing</code>（<code>v1.2.0</code>）官方仓库的 <code>README.md</code>、<code>SKILL.md</code>、<code>CHANGELOG.md</code>、<code>references/revision.md</code> 与 <code>scripts/check_prose.py</code> 核验整理。项目版权归原作者 <strong>数字生命卡兹克（@KKKKhazix）</strong> 及社区贡献者所有，采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/KKKKhazix/human-writing" target="_blank" rel="noopener noreferrer">github.com/KKKKhazix/human-writing ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🎨 探索更多「内容创作」精选技能</h2>
+        <p>覆盖写作改稿、可视化图表、UI 设计与视频制作，全部附带真实仓库核验与实操边界。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/creative/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回内容创作专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var HARD_STOPS = ['说白了', '说穿了', '先说结论'];
+  var HARD_JARGON = [
+    '赋能', '抓手', '商业闭环', '价值闭环', '能力沉淀', '拉通', '底层逻辑',
+    '顶层设计', '认知跃迁', '价值释放', '能力建设', '降本增效', '内容矩阵',
+    '全链路', '组合拳', '打开想象空间', '结构性机会', '关键命题', '深层逻辑',
+    '技术底座', '公共底座', '技术主权', '单点风险', '主脊柱', '材料锚点',
+    '认知增量', '迭代闭环'
+  ];
+  var CONTEXT_JARGON = [
+    '沉淀', '颗粒度', '对齐', '协同', '链路', '生态位', '心智',
+    '范式', '方法论', '核心变量', '打法', '想象空间', '闭环', '不丢'
+  ];
+  var LYRIC_WORDS = [
+    '安放', '抵达', '微光', '褶皱', '丰盈', '滚烫', '轻盈', '赤裸', '剥开'
+  ];
+  var ROAD_SIGNS = [
+    '更微妙的是', '还有一层', '只说对了一半', '值得注意的是',
+    '需要指出的是', '从某种意义上说', '总而言之', '综上所述'
+  ];
+  var CONJUNCTIONS = [
+    '因为', '所以', '但是', '然而', '同时', '此外', '而且', '并且', '因此', '不仅'
+  ];
+
+  var PIVOT_PATTERNS = [
+    /(?:并)?不是[^。！？\n]{0,90}而是/g,
+    /不(?:仅仅|仅|只|单)是[^。！？\n]{0,90}而是/g,
+    /并非[^。！？\n]{0,90}而是/g,
+    /不在于[^。！？\n]{0,90}而在于/g,
+    /与其说[^。！？\n]{0,90}(?:不如|毋宁|倒不如)/g,
+    /[。！？!?]\s*而是/g,
+    /表面(?:上)?[^。！？\n]{0,90}(?:其实|实际|实则)/g,
+    /看似[^。！？\n]{0,90}(?:其实|实际|实则)/g
+  ];
+
+  var SEMANTIC_PIVOT_PATTERNS = [
+    /(?:总|一直|曾|都)?以为[^！？\n]{2,60}?(?:其实|才发现|才明白|才知道|后来才)/g,
+    /(?:总|都|一直)以为[^！？\n]{2,60}?[。，](?:可|但|其实)/g,
+    /回头(?:看|一看)?才(?:发现|明白|知道)/g,
+    /(?:并)?不是[^。！？\n]{1,40}，(?:更|才)?是[^，。！？\n]/g,
+    /从来(?:都)?(?:不是|与[^。！？，\n]{1,12}无关)/g,
+    /答案(?:是否定的|恰恰相反)|恰恰相反/g,
+    /[^，。！？\n]{1,12}不重要，(?:重要|要紧)的是/g,
+    /真正[^，。！？\n]{0,16}的(?:，)?是/g,
+    /不只(?:是)?[^。！？\n]{0,90}(?:还|也)/g
+  ];
+
+  var NOMINALIZATION_PATTERNS = [
+    /进行(?:了|一次|一场|着)?[^。，！？\n]{0,10}(?:调整|优化|升级|分析|讨论|沟通|梳理|复盘|迭代|探索|尝试|思考|规划|布局)/g,
+    /实现了?[^。，！？\n]{0,14}的?[^。，！？\n]{0,6}(?:提升|增长|突破|转变|跃升|落地)/g,
+    /完成了?对[^。，！？\n]{0,16}的/g,
+    /起到了?[^。，！？\n]{0,12}的?作用/g,
+    /具有[^。，！？\n]{0,10}(?:意义|价值)/g
+  ];
+
+  var samples = {
+    ai: '在当今 AI 飞速发展的时代，很多人都在谈论工具革命。说白了，写好一篇文章从来不是靠堆砌辞藻，而是靠底层逻辑的认知跃迁。\n\n一句话总结：这套全链路方案不仅对内容团队进行了深度优化，还实现了效率的显著提升——它真正成为企业降本增效的核心抓手。\n\n值得注意的是，我们在微光中安放焦虑，在褶皱里触摸时代的温度。总而言之，让我们一起拥抱这场变革吧！',
+    edge: '上周三上午 10:30，我把测试集按 1：1 拆成两组重新跑了一遍。老周看完日志说：“先别急着上线，缓存命中率掉了一半。”\n\n这次改动不只修掉了内存泄漏，还顺手把冷启动时间从四秒压到一秒二。排班表和文档对齐以后，夜班值守的人确实轻松不少，至少不丢数据了。',
+    clean: '他毕业后离开上海，去了成都。那套量化程序在本地已经跑了十个月，回撤不算大，他觉得可以辞职全职试一年。收入能不能稳住，当时没人说得准。\n\n头三个月行情平淡，每天盯完收盘不过下午三点，房租和社保照扣。第四个月策略撞上震荡市，连亏七天，他才把原本打算加到三倍的杠杆撤了下来。'
+  };
+
+  var editor = document.getElementById('hw-editor');
+  var statHan = document.getElementById('hw-stat-han');
+  var statFail = document.getElementById('hw-stat-fail');
+  var statWarn = document.getElementById('hw-stat-warn');
+  var statCv = document.getElementById('hw-stat-cv');
+  var failList = document.getElementById('hw-fail-list');
+  var warnList = document.getElementById('hw-warn-list');
+
+  function countHan(str) {
+    var m = str.match(/[\u4e00-\u9fff]/g);
+    return m ? m.length : 0;
+  }
+
+  function getLineNo(text, pos) {
+    var count = 1;
+    for (var i = 0; i < pos && i < text.length; i++) {
+      if (text.charCodeAt(i) === 10) count++;
+    }
+    return count;
+  }
+
+  function excerpt(val, width) {
+    var clean = val.replace(/\s+/g, ' ').trim();
+    return clean.length <= width ? clean : clean.slice(0, width - 1) + '…';
+  }
+
+  function maskNonProse(text) {
+    var blankKeepNewlines = function (m) {
+      return m.replace(/[^\n]/g, ' ');
+    };
+    var out = text
+      .replace(/^---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, blankKeepNewlines)
+      .replace(/```[\s\S]*?```/g, blankKeepNewlines)
+      .replace(/`[^`\n]*`/g, blankKeepNewlines)
+      .replace(/\]\([^\n)]*\)/g, blankKeepNewlines)
+      .replace(/https?:\/\/[^\s)>]+/g, blankKeepNewlines)
+      .replace(/<[^>\n]+>/g, blankKeepNewlines);
+    out = out.replace(/^[ \t]*\|?(?:[ \t]*:?-{3,}:?[ \t]*\|)+[ \t]*(?::?-{3,}:?[ \t]*)?$/gm, function (m) {
+      return m.replace(/:/g, '-');
+    });
+    return out;
+  }
+
+  function findNonOverlapping(text, terms) {
+    var sorted = terms.slice().sort(function (a, b) { return b.length - a.length; });
+    var occupied = [];
+    var hits = [];
+    sorted.forEach(function (term) {
+      var idx = text.indexOf(term);
+      while (idx !== -1) {
+        var end = idx + term.length;
+        var clash = occupied.some(function (sp) { return idx < sp[1] && end > sp[0]; });
+        if (!clash) {
+          occupied.push([idx, end]);
+          hits.push({ start: idx, end: end, term: term });
+        }
+        idx = text.indexOf(term, idx + 1);
+      }
+    });
+    hits.sort(function (a, b) { return a.start - b.start; });
+    return hits;
+  }
+
+  function runRegexes(text, regexList) {
+    var hits = [];
+    regexList.forEach(function (re) {
+      re.lastIndex = 0;
+      var m;
+      while ((m = re.exec(text)) !== null) {
+        hits.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    });
+    hits.sort(function (a, b) { return a.start - b.start; });
+    return hits;
+  }
+
+  function checkProse(raw) {
+    var prose = maskNonProse(raw);
+    var totalHan = countHan(prose);
+    var failures = [];
+    var warnings = [];
+
+    if (totalHan === 0) {
+      return { han: 0, failures: failures, warnings: warnings, cv: null };
+    }
+
+    // 1. Forbidden punctuation: dashes & colons (with v1.2.0 time/ratio & quote colon rules)
+    var quoteColons = [];
+    [
+      { sym: '：', label: '中文冒号', re: /：+/g },
+      { sym: ':', label: '英文冒号', re: /:+/g },
+      { sym: '—', label: '破折号', re: /—+/g },
+      { sym: '–', label: '连接号式破折号', re: /–+/g }
+    ].forEach(function (cfg) {
+      var hardLines = [];
+      var m;
+      while ((m = cfg.re.exec(prose)) !== null) {
+        var st = m.index;
+        var ed = st + m[0].length;
+        if (cfg.sym === '：' || cfg.sym === ':') {
+          var before = st > 0 ? prose.charAt(st - 1) : '';
+          var after = ed < prose.length ? prose.charAt(ed) : '';
+          if (/\d/.test(before) && /\d/.test(after)) {
+            continue;
+          }
+          var tail = prose.slice(ed, ed + 2).replace(/^\s+/, '');
+          if (tail && '「『“‘"'.indexOf(tail.charAt(0)) !== -1) {
+            quoteColons.push(getLineNo(raw, st));
+            continue;
+          }
+        }
+        hardLines.push(getLineNo(raw, st));
+      }
+      if (hardLines.length > 0) {
+        failures.push(cfg.label + '共 ' + hardLines.length + ' 处，出现在第 ' + hardLines.slice(0, 8).join('、') + ' 行。');
+      }
+    });
+    if (quoteColons.length > 0) {
+      warnings.push('引出原话的冒号 ' + quoteColons.length + ' 处（第 ' + quoteColons.slice(0, 8).join('、') + ' 行）。确认引号内确为直接原话，非提示性冒号。');
+    }
+
+    // 2. Hard stops & hard jargon
+    findNonOverlapping(prose, HARD_STOPS).forEach(function (h) {
+      failures.push('硬停词（第 ' + getLineNo(raw, h.start) + ' 行）：' + h.term);
+    });
+    var hardJargonHits = findNonOverlapping(prose, HARD_JARGON);
+    hardJargonHits.forEach(function (h) {
+      failures.push('绝对禁用黑话（第 ' + getLineNo(raw, h.start) + ' 行）：' + h.term);
+    });
+
+    // 3. Context jargon (exclude already matched hard jargon spans)
+    var ctxHits = findNonOverlapping(prose, CONTEXT_JARGON).filter(function (c) {
+      return !hardJargonHits.some(function (h) { return c.start < h.end && c.end > h.start; });
+    });
+    if (ctxHits.length > 0) {
+      var uniqTerms = [];
+      ctxHits.forEach(function (c) { if (uniqTerms.indexOf(c.term) === -1) uniqTerms.push(c.term); });
+      warnings.push('需辨语境词 ' + ctxHits.length + ' 处（' + uniqTerms.join('、') + '）：本义准确时保留，拿来抬价时换白话。');
+    }
+
+    // 4. Road signs (sentence start)
+    ROAD_SIGNS.forEach(function (sign) {
+      var re = sign === '还有一层'
+        ? /(?:^|[。！？!?]\s*)还有一层(?=(?:更|原因|问题|意思|考虑|变化|逻辑|价值|作用|风险|影响|值得|很少|不容易|常被|往往))[^。！？!?\n]{0,20}/gm
+        : new RegExp('(?:^|[。！？!?]\\s*)' + sign + '[^。！？!?\\n]{0,20}', 'gm');
+      var m;
+      while ((m = re.exec(prose)) !== null) {
+        var trimmed = m[0].replace(/^[。！？!?\s]+/, '');
+        var offset = m.index + (m[0].length - trimmed.length);
+        failures.push('模型路标（第 ' + getLineNo(raw, offset) + ' 行）：“' + excerpt(trimmed, 34) + '”');
+      }
+    });
+
+    // 5. Template openers & closers (v1.2.0 positional rules)
+    var proseLines = [];
+    var lineRe = /[^\n]+/g;
+    var lm;
+    while ((lm = lineRe.exec(prose)) !== null) {
+      var val = lm[0].trim();
+      if (!val || val.charAt(0) === '#' || val.charAt(0) === '|' || val.indexOf('![') === 0 || countHan(val) < 4) continue;
+      proseLines.push({ start: lm.index, end: lm.index + lm[0].length, text: lm[0] });
+    }
+    if (proseLines.length > 0) {
+      var firstLine = proseLines[0];
+      [/(?:^|[。！？!?])[ \t]*在当今[^，。！？\n]{0,16}(?:时代|社会|世界)/g, /(?:^|[。！？!?])[ \t]*在这个[^，。！？\n]{0,16}的(?:时代|年代)/g].forEach(function (re) {
+        var m;
+        while ((m = re.exec(firstLine.text)) !== null) {
+          var clean = m[0].replace(/^[。！？!?\s]+/, '');
+          failures.push('时代套话开头（第 ' + getLineNo(raw, firstLine.start + m.index) + ' 行）：“' + excerpt(clean, 34) + '”');
+        }
+      });
+      var lastLine = proseLines[proseLines.length - 1];
+      var unquotedLast = lastLine.text.replace(/“[^”\n]*”|「[^」\n]*」|『[^』\n]*』|"[^"\n]*"/g, function (s) {
+        return new Array(s.length + 1).join(' ');
+      });
+      var rallyRe = /(?:^|[。！？!?])[ \t]*(?:[^，。！？\n]{1,6}，)?让我们[^。！？\n]{0,30}吧/g;
+      var rm;
+      while ((rm = rallyRe.exec(unquotedLast)) !== null) {
+        var rClean = rm[0].replace(/^[。！？!?\s]+/, '');
+        failures.push('号召式结尾（第 ' + getLineNo(raw, lastLine.start + rm.index) + ' 行）：“' + excerpt(rClean, 34) + '”');
+      }
+    }
+    var commonRe = /(?:^|[。！？!?])[ \t]*众所周知/gm;
+    var cm;
+    while ((cm = commonRe.exec(prose)) !== null) {
+      var cClean = cm[0].replace(/^[。！？!?\s]+/, '');
+      var cOff = cm.index + (cm[0].length - cClean.length);
+      failures.push('套话开头（第 ' + getLineNo(raw, cOff) + ' 行）：“众所周知”');
+    }
+
+    // 6. Hard pivots & semantic pivot warnings
+    var pivots = runRegexes(prose, PIVOT_PATTERNS);
+    pivots.forEach(function (p) {
+      failures.push('禁用翻案句（第 ' + getLineNo(raw, p.start) + ' 行）：“' + excerpt(p.text, 44) + '”');
+    });
+    var occupied = pivots.map(function (p) { return [p.start, p.end]; });
+    runRegexes(prose, SEMANTIC_PIVOT_PATTERNS).forEach(function (sp) {
+      var clash = occupied.some(function (o) { return sp.start < o[1] && sp.end > o[0]; });
+      if (!clash) {
+        occupied.push([sp.start, sp.end]);
+        warnings.push('疑似翻案腔变形（第 ' + getLineNo(raw, sp.start) + ' 行）：“' + excerpt(sp.text, 38) + '”。若为先立假误解再抬价，改为正面陈述。');
+      }
+    });
+
+    // 7. Enumeration skeleton, nominalizations, lyric words, anaphora
+    var enumFirst = /(?:^|[。！？；，\s])首先[，,]?/.exec(prose);
+    if (enumFirst) {
+      var restSlice = prose.slice(enumFirst.index + enumFirst[0].length);
+      if (/(?:^|[。！？；，\s])(?:其次|再次|最后)[，,]?/.test(restSlice)) {
+        warnings.push('“首先……其次……最后”提纲骨架（第 ' + getLineNo(raw, enumFirst.index) + ' 行起）：可改为按事情发生顺序展开。');
+      }
+    }
+
+    runRegexes(prose, NOMINALIZATION_PATTERNS).slice(0, 4).forEach(function (nm) {
+      warnings.push('动词名词化（第 ' + getLineNo(raw, nm.start) + ' 行）：“' + excerpt(nm.text, 32) + '”，建议还原成直接动词。');
+    });
+
+    var lyricHits = findNonOverlapping(prose, LYRIC_WORDS);
+    if (lyricHits.length >= 2) {
+      var lTerms = [];
+      lyricHits.forEach(function (l) { if (lTerms.indexOf(l.term) === -1) lTerms.push(l.term); });
+      warnings.push('模型偏爱抒情词 ' + lyricHits.length + ' 处（' + lTerms.join('、') + '）：写具体物件可留，装饰抽象概念建议删。');
+    }
+
+    // 8. Three-plus anaphora
+    var sentRe = /[^。！？!?\n]+(?:[。！？!?]|$)/g;
+    var sm;
+    var anaphoraCount = 0;
+    while ((sm = sentRe.exec(prose)) !== null) {
+      var clauses = sm[0].split(/[，、；,;]/).map(function (c) { return c.trim(); }).filter(function (c) { return countHan(c) >= 3; });
+      if (clauses.length >= 3) {
+        var run = 1;
+        for (var i = 1; i < clauses.length; i++) {
+          if (clauses[i - 1].slice(0, 2) === clauses[i].slice(0, 2) && /^[\u4e00-\u9fff]{2}/.test(clauses[i])) {
+            run++;
+            if (run >= 3) {
+              anaphoraCount++;
+              if (anaphoraCount <= 3) {
+                warnings.push('三连以上同构排比（第 ' + getLineNo(raw, sm.index) + ' 行）：“' + excerpt(sm[0], 38) + '”，建议留两项。');
+              }
+              break;
+            }
+          } else {
+            run = 1;
+          }
+        }
+      }
+    }
+
+    // 9. Conjunction density & sentence length CV
+    var conjHits = findNonOverlapping(prose, CONJUNCTIONS);
+    if (totalHan >= 600 && (conjHits.length * 1000 / totalHan) > 7) {
+      warnings.push('连词密度偏高（每千字约 ' + Math.floor(conjHits.length * 1000 / totalHan) + ' 个）：中文小句可多靠语序与事理相接，试着删掉一半。');
+    }
+
+    var lengths = [];
+    var sLenRe = /[^。！？!?\n]+[。！？!?]/g;
+    var slm;
+    while ((slm = sLenRe.exec(prose)) !== null) {
+      var hc = countHan(slm[0]);
+      if (hc >= 4) lengths.push(hc);
+    }
+    var cvVal = null;
+    if (lengths.length >= 12) {
+      var sum = lengths.reduce(function (acc, v) { return acc + v; }, 0);
+      var mean = sum / lengths.length;
+      if (mean > 0) {
+        var variance = lengths.reduce(function (acc, v) { return acc + Math.pow(v - mean, 2); }, 0) / lengths.length;
+        cvVal = Math.sqrt(variance) / mean;
+        if (cvVal < 0.42) {
+          warnings.push('句长过于均匀（' + lengths.length + ' 句，变异系数 CV = ' + cvVal.toFixed(2) + ' < 0.42）：可拉大长短句高低差。');
+        }
+      }
+    }
+
+    return { han: totalHan, failures: failures, warnings: warnings, cv: cvVal };
+  }
+
+  function renderCheck() {
+    var res = checkProse(editor.value || '');
+    statHan.textContent = String(res.han);
+    statFail.textContent = String(res.failures.length);
+    statFail.className = 'hw-stat-v ' + (res.failures.length > 0 ? 'is-fail' : 'is-pass');
+    statWarn.textContent = String(res.warnings.length);
+    statWarn.className = 'hw-stat-v ' + (res.warnings.length > 0 ? 'is-warn' : 'is-pass');
+    statCv.textContent = res.cv === null ? '需 ≥12 句' : res.cv.toFixed(2);
+    statCv.className = 'hw-stat-v' + (res.cv !== null && res.cv < 0.42 ? ' is-warn' : '');
+
+    if (res.han === 0) {
+      var empty1 = document.createElement('li');
+      empty1.textContent = '请输入中文正文开始检查。';
+      failList.replaceChildren(empty1);
+
+      var empty2 = document.createElement('li');
+      empty2.textContent = '支持自动跳过代码块、网址、Markdown 表格对齐行与 10:30 类时间数字。';
+      warnList.replaceChildren(empty2);
+      return;
+    }
+
+    if (res.failures.length === 0) {
+      var okF = document.createElement('li');
+      okF.className = 'is-ok-item';
+      okF.textContent = '通过：未命中脚本覆盖的硬禁令失败项。';
+      failList.replaceChildren(okF);
+    } else {
+      var fNodes = res.failures.map(function (msg) {
+        var li = document.createElement('li');
+        li.className = 'is-fail-item';
+        li.textContent = msg;
+        return li;
+      });
+      failList.replaceChildren.apply(failList, fNodes);
+    }
+
+    if (res.warnings.length === 0) {
+      var okW = document.createElement('li');
+      okW.className = 'is-ok-item';
+      okW.textContent = '清爽：未触发语境词、抒情词或句型提醒（仍请人工冷读核验材料与事实）。';
+      warnList.replaceChildren(okW);
+    } else {
+      var wNodes = res.warnings.map(function (msg) {
+        var li = document.createElement('li');
+        li.className = 'is-warn-item';
+        li.textContent = msg;
+        return li;
+      });
+      warnList.replaceChildren.apply(warnList, wNodes);
+    }
+  }
+
+  document.querySelectorAll('#hw-sample-bar .hw-sample-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-sample');
+      document.querySelectorAll('#hw-sample-bar .hw-sample-btn').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      editor.value = samples[key] || '';
+      renderCheck();
+    });
+  });
+
+  document.getElementById('hw-clear-btn').addEventListener('click', function () {
+    document.querySelectorAll('#hw-sample-bar .hw-sample-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    editor.value = '';
+    renderCheck();
+    editor.focus();
+  });
+
+  editor.addEventListener('input', renderCheck);
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) {
+        area.remove();
+        reject(e);
+      }
+    });
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  editor.value = samples.ai;
+  renderCheck();
+})();
+</script>
+</body>
+</html>

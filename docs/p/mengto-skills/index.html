@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MengTo/Skills 中文深度指南：DesignCode 310 项 Web 交互、Three.js 3D、SVG 插画与游戏 Skills | Claude Code Skills 中文精选集</title>
+<meta name="description" content="DesignCode 创始人 Meng To 开源的 MengTo/Skills（14.4K+ Stars，MIT 许可）中文深度指南：梳理 12 大分类 310 项视觉交互、液态玻璃、水墨动效、Three.js 3D、14 种手写 SVG 插画与浏览器游戏技能，内置按需 npx skills add 命令生成器。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/MengTo/Skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/mengto-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="MengTo/Skills 中文深度指南：310 项 DesignCode 视觉交互与 Three.js 实战 Skills">
+<meta property="og:description" content="14.4K+ Stars MIT 开源技能图鉴：覆盖液态玻璃 UI、水墨悬停、Room 07 3D 室内、浏览器游戏、14 种 SVG 插画与教程复盘工作流，支持按需精准单装。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/mengto-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="MengTo/Skills DesignCode 310 项视觉交互与 3D 技能中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MengTo/Skills 中文深度指南：310 项 DesignCode 视觉与游戏 Skills">
+<meta name="twitter:description" content="12 大分类、可运行 demo/index.html 与 PROMPT.md：支持 Claude Code / Codex / Cursor 按需单装。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：翡翠琉璃绿 + 极光天青 */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(52, 211, 153, 0.46);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #10b981);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .mt-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .mt-pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+  }
+  .mt-pack-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 18, 0.8);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .mt-pack-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .mt-pack-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+  }
+  .mt-pack-tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #7dd3fc;
+    margin-bottom: 2px;
+  }
+  .mt-pack-title {
+    display: block;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .mt-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mt-skill-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 18, 0.74);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .mt-skill-toggle:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .mt-skill-toggle[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .mt-skill-slug {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #6ee7b7;
+  }
+  .mt-host-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mt-host-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 18, 0.8);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .mt-host-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .mt-host-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .mt-panel {
+    margin-top: 16px;
+    background: rgba(8, 12, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .mt-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mt-badge {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .mt-badge-sky {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .mt-summary {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .mt-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .mt-subblock {
+    background: #060a0f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .mt-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(16, 185, 129, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .mt-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .mt-boundary {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(253, 203, 110, 0.08);
+    border: 1px solid rgba(253, 203, 110, 0.35);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .mt-boundary strong {
+    color: var(--amber);
+  }
+  @media (max-width: 780px) {
+    .mt-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MengTo/Skills (DesignCode Agent Skills)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/mengto-skills/",
+  "codeRepository": "https://github.com/MengTo/Skills",
+  "description": "DesignCode 创始人 Meng To 开源的 310 项设计与构建 Agent Skills（MIT）：覆盖 12 大分类（Web 设计、3D 渲染、浏览器游戏、手写 SVG 插画、液态玻璃 UI、程序化短片与教程工作流），纯 Markdown 与独立 demo/index.html，兼容 Claude Code、Codex 与 Cursor。",
+  "author": {
+    "@type": "Person",
+    "name": "Meng To",
+    "url": "https://github.com/MengTo"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "内容创作",
+      "item": "https://claude-skills.bt199.com/c/creative/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MengTo/Skills",
+      "item": "https://claude-skills.bt199.com/p/mengto-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MengTo/Skills 里有 310 个技能，需要全部装进 Claude Code 或 Codex 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "强烈不建议全装。310 个技能同时挂在全局目录会拖慢启动并引发触发冲突。作者在仓库 ROOM-07.md 等文档中推荐按当前页面或场景精准单装 1 到 5 个技能，例如运行 npx skills add MengTo/Skills --skill build-a-cyberpunk-room build-readable-3d-books，或者直接把对应的 agent-skills/<category>/<skill>/SKILL.md 路径喂给 Agent 作为工作上下文。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "仓库里的技能都需要付费的外部模型或 3D 工具吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要全部付费。Web 设计（117 项）、手写 SVG 插画（14 项）、液态玻璃 UI（9 项）、像素游戏与多数 Three.js 场景技能都是纯 HTML/CSS/JS/WebGL/SVG 代码实现，零外部 API 即可在本地浏览器复现。只有部分涉及肖像换光、角色转 3D 或数字人口播的媒体/视频技能会提到 Seedream、Tripo3D、HeyGen、ElevenLabs、Blender 或 RunPod 等外部工具。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MengTo/Skills 和 OpenDesign 在前端视觉设计上有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenDesign 是带本地画布与 MCP 服务的开源设计工作台，强在 151 套品牌级 DESIGN.md 与整站设计系统同步；MengTo/Skills 是纯 Markdown 文件夹形式的技法图鉴，强在具体高表现力视觉交互单点（如液态玻璃折射、水墨悬停揭露、Room 07 3D 翻书、WebGL 粒子消散、14 套手写 SVG 插画规范与浏览器游戏系统），两者非常适合配合使用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "全英文文档对中文产品落地页会有影响吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "视觉与代码实现逻辑不受语言影响，但字体排印（如原仓常配的英文字体或细衬线排版）在中文页面上需要显式替换成思源黑体、苹方或思源宋体并适当放宽行高。若想把高频技能沉淀为团队中文规范，可配合本仓原创 skill-translator 汉化单个 SKILL.md 后再复用。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">🎨 内容创作</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">MengTo/Skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">✨ 14.4K+ Stars · MIT License</span>
+        <span class="pill pill-cyan">12 大分类 · 310 项视觉与游戏 Skills</span>
+        <span class="pill pill-amber">全英文文档 · 含独立可运行 Demo</span>
+      </div>
+      <h1><span class="accent-text">MengTo/Skills</span> 中文深度指南：DesignCode 310 项视觉交互与 3D 技法图鉴</h1>
+      <p class="hero-lead">由 DesignCode 创始人 <strong>Meng To</strong> 从自己真实上线的落地页（Exuvia、Folvra、Saltmere、Cinder Flight）、Three.js 室内场景（Room 07）、浏览器游戏（Rain Hollow、Alderford、Halcyon、Tideworks）与程序化短片中抽离并开源。全部采用轻量 <strong>Markdown 文件夹契约</strong>（<code>SKILL.md</code> + 独立 <code>demo/index.html</code> + <code>demo/PROMPT.md</code>），专为独立开发者与设计工程师准备，杜绝泛泛而谈的“再高级一点”。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 14.4K+（核验 14,476）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">作者与许可</div>
+          <div class="metric-value">Meng To · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">资产规模</div>
+          <div class="metric-value is-cyan">12 分类 · 310 项 <code>SKILL.md</code></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容工具</div>
+          <div class="metric-value">Claude Code / Codex / Cursor（纯英文）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#mengto-builder" class="btn btn-primary">🧰 视觉技能按需单装命令器</a>
+        <a href="https://github.com/MengTo/Skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/MengTo/Skills/blob/main/DEMOS.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🖼️ 查看可运行 Demo 清单 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#mengto-builder">按需命令生成器</a>
+      <a href="#taxonomy">12 大分类全景图鉴</a>
+      <a href="#methodology">文件夹契约与 4 条方法论</a>
+      <a href="#boundaries">中文化适配与外部依赖边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="mengto-builder">
+      <h2>🧰 DesignCode 视觉技能按需命令与提示词生成器</h2>
+      <p class="section-intro">310 个技能切忌一股脑全装。先选一个高频实战主题包，按需勾选 1–5 项具体技能，自动生成 <code>npx skills add</code> 单装命令和遵循 Meng To “每次只改 1–2 个视觉细节”原则的中文发令模板：</p>
+
+      <div class="mt-label" id="mt-pack-label">1. 选择实战主题包（均对应原仓真实案例）</div>
+      <div class="mt-pack-grid" id="mt-pack-grid" role="group" aria-labelledby="mt-pack-label"></div>
+
+      <div class="mt-label" id="mt-skill-label">2. 勾选要组合安装的技能（可多选，建议 1–4 项）</div>
+      <div class="mt-skill-list" id="mt-skill-list" role="group" aria-labelledby="mt-skill-label"></div>
+
+      <div class="mt-label" id="mt-host-label">3. 选择接入方式 / 编码工具</div>
+      <div class="mt-host-row" id="mt-host-row" role="group" aria-labelledby="mt-host-label">
+        <button type="button" class="mt-host-btn" data-host="npx" aria-pressed="true">npx skills add 单装（推荐）</button>
+        <button type="button" class="mt-host-btn" data-host="claude" aria-pressed="false">Claude Code 本地拷贝</button>
+        <button type="button" class="mt-host-btn" data-host="codex" aria-pressed="false">Codex / 通用 .agents 目录</button>
+        <button type="button" class="mt-host-btn" data-host="direct" aria-pressed="false">零安装：直接发原仓 URL 上下文</button>
+      </div>
+
+      <div class="mt-panel" aria-live="polite">
+        <div class="mt-badges" id="mt-badges"></div>
+        <p class="mt-summary" id="mt-summary"></p>
+
+        <div class="mt-code-grid">
+          <div class="mt-subblock">
+            <div class="mt-subhead">
+              <span id="mt-cmd-title">精准单装命令（不会装进其余 300+ 项）</span>
+              <button type="button" class="copy-btn" data-copy-target="mt-cmd-pre">📋 复制</button>
+            </div>
+            <pre class="mt-pre" id="mt-cmd-pre"><code></code></pre>
+          </div>
+          <div class="mt-subblock">
+            <div class="mt-subhead">
+              <span>中文实战发令模板（附中文排印提醒）</span>
+              <button type="button" class="copy-btn" data-copy-target="mt-prompt-pre">📋 复制</button>
+            </div>
+            <pre class="mt-pre" id="mt-prompt-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="mt-boundary" id="mt-boundary"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="taxonomy">
+      <h2>🗂️ 12 大分类全景（核验 310 项真实技能快照）</h2>
+      <p class="section-intro">整个仓库以 <code>agent-skills/&lt;category&gt;/&lt;skill-name&gt;/SKILL.md</code> 组织，可使用 <code>find agent-skills -name SKILL.md | sort</code> 获取实时清单。以下是 12 个目录的真实分布与最值得中文开发者优先试用的代表技能：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">MengTo/Skills 12 大分类数量、代表技能与依赖实情</caption>
+          <thead>
+            <tr>
+              <th scope="col">分类目录（数量）</th>
+              <th scope="col">核心内容与代表技能</th>
+              <th scope="col">运行依赖实情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>web-design/</code><br><strong>117 项</strong></td>
+              <td>落地页布局、GSAP/Lenis 滚动画、WebGL 交互、水墨悬停（<code>animate-ink-landscapes</code>、<code>reveal-ink-on-hover</code>）、湿玻璃折射（<code>refract-rain-glass</code>）、折纸字体（<code>fold-origami-lettering</code>）、先画图再写代码（<code>image-to-code</code>）与 20+ 视觉基调体系。</td>
+              <td>绝大多数纯 HTML/CSS/JS/WebGL 浏览器即跑；肖像抠图类提及 Seedream。</td>
+            </tr>
+            <tr>
+              <td><code>game-development/</code><br><strong>52 项</strong></td>
+              <td>Three.js 与 2D 像素浏览器游戏全栈：Rain Hollow Boss 战（<code>game-bosses</code>）、程序化地牢（<code>procedural-dungeons</code>）、Halcyon 像素类魂（<code>pixel-game</code>、<code>pixel-game-shaders</code>）、钓鱼/种田/烹饪小型 JS 示例及性能测试（<code>test-playable-web-games</code>）。</td>
+              <td>前端 Canvas/Three.js 为主；部分角色建模与动作参考提及 Tripo3D / Muse Video。</td>
+            </tr>
+            <tr>
+              <td><code>3d/</code><br><strong>51 项</strong></td>
+              <td>Room 07 室内 5 件套（赛博房间、可读 3D 翻书、360° 卡带检视、复古主机、站台灯箱）、粒子消散（<code>hover-particle-dissolve</code>）、交互地形、火漆印章、水体/神光/四季/木纹金属 PBR 与 200% Retina 渲染。</td>
+              <td>以 Three.js 为主，少数深度层重打光与布料解算使用 Blender。</td>
+            </tr>
+            <tr>
+              <td><code>codex/</code><br><strong>20 项</strong></td>
+              <td>灵感站点整页拼接截图（<code>stitched-full-page-capture</code>）、视频反推超详细 Prompt（<code>video-to-superprompt</code>）、HTML 拆解交互 Prompt、原创性对比审计（<code>audit-reference-originality</code>）与动画性能剖析。</td>
+              <td>需浏览器自动化或截图能力（Codex 浏览器 / Playwright）。</td>
+            </tr>
+            <tr>
+              <td><code>illustration/</code><br><strong>14 项</strong></td>
+              <td>14 套手写 SVG 矢量插画风格规范（扁平、粗描边卡通、高饱和波普、细线室内、粗黑块、谷物水粉、手绘墨线、复古徽章、半调网点、单线、等距单色等），每套附 3 张样卡、调色盘、无头渲染与 Linter。</td>
+              <td>纯 SVG 代码与本地 Linter，零付费画图 API，极适合产品官网空状态与卡片配图。</td>
+            </tr>
+            <tr>
+              <td><code>video-editing/</code><br><strong>14 项</strong></td>
+              <td>项目转 20–30 分钟 4K60 YouTube 教程（<code>project-to-tutorial-film</code>）、55 秒竖屏技术拆解短视频（<code>techniques-short</code>）、四宫格周报汇总（<code>weekly-project-roundup</code>）与按时间码逐镜审校。</td>
+              <td>偏重度视频工作流，部分链路用到 HeyGen Avatar、ElevenLabs 克隆声或 RunPod 渲染。</td>
+            </tr>
+            <tr>
+              <td><code>ui/</code><br><strong>9 项</strong></td>
+              <td>暗色液态玻璃折射（<code>black-liquid-glass</code>、<code>refract-liquid-glass</code>）、按压波纹着色、苔藓玻璃控件、<code>no-ai-design-slop</code> 与 <code>audit-ai-design-slop</code> 反 AI 味审计、<code>design-first-ui-prompting</code>。</td>
+              <td>纯 CSS / WebGL 着色器与设计评审清单，零外部依赖。</td>
+            </tr>
+            <tr>
+              <td><code>procedural-film/</code><br><strong>8 项</strong></td>
+              <td>基于 Three.js 制作第一人称程序化短片（《What the Hand Remembers》）：镜头调度、手部抓握接触、眼镜折射、空间 AR 读数与液态铬合金字标动画。</td>
+              <td>Three.js / Shader 代码驱动，无需传统视频生成抽卡。</td>
+            </tr>
+            <tr>
+              <td><code>game-combat/</code> &amp; <code>media/</code> &amp; <code>workflow/</code> &amp; <code>mac-development/</code><br><strong>25 项合计</strong></td>
+              <td>火/冰/雷/水 4 套 Three.js 战斗特效语言（7 项）；Unsplash/HTML 解说短视频（7 项）；项目提示词历史记录 <code>create-project-history</code>、打分迭代 <code>workflow-score-to-target</code> 与多会话管理（6 项）；SwiftUI + WKWebView 托管 Three.js 原生 Mac 应用（3 项）。</td>
+              <td>战斗特效与工作流零付费；Mac 开发需 macOS + Xcode；数字人技能需外部 API。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="methodology">
+      <h2>📐 为什么这个仓值得细读：文件夹契约与 4 条设计工程原则</h2>
+      <p class="section-intro">MengTo/Skills 不只是一堆成品特效，它完整展示了“怎样把一次成功的视觉实验沉淀成 Agent 下次能稳定复现的资产”：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>📁 统一的可复现文件夹契约</h3>
+          <p>每个独立视觉或交互技能目录都按固定骨架拆解，确保 <code>SKILL.md</code> 精炼不臃肿：</p>
+          <ul class="prose-list">
+            <li><code>SKILL.md</code>：仅写触发时机、步骤、默认参数（时长/间距/层次）与避坑检查表。</li>
+            <li><code>demo/index.html</code>：单文件可直接在浏览器打开验证的视觉或交互证明。</li>
+            <li><code>demo/PROMPT.md</code>：提供最小复现、完整还原与变体混改三类可直接复制的提示词。</li>
+            <li><code>REFERENCES.md</code> / <code>scripts/</code>：外部文档链接与辅助脚本与主指令彻底隔离。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>🧭 Meng To 的 4 条 AI 设计工程法则</h3>
+          <ul class="prose-list">
+            <li><strong>提示词即代码资产（Prompts are assets）</strong>：跑通一次的好效果要存成版本化文件与风格卡，而非埋在聊天记录里。</li>
+            <li><strong>约束胜过玄学（Specs beat vibes）</strong>：明确层级、具体数值与“每轮只改 1–2 个元素”的纪律，远胜笼统夸奖或重画整页。</li>
+            <li><strong>参考图胜过长段落（References beat paragraphs）</strong>：先用截图或样图锁死字号比例、留白节奏与配色，再落到代码。</li>
+            <li><strong>技能即 SOP（Skills are operating procedures）</strong>：告诉 Agent 先做什么、默认选什么值、哪些错绝不能犯。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>⚠️ 中文开发者使用边界与避坑指南</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">🔍 落地中文项目前需要注意的 4 件事</div>
+        <ul class="prose-list">
+          <li><strong>中文排印与字重显式覆盖</strong>：仓库所有 <code>SKILL.md</code> 与 <code>demo/</code> 均面向英文拉丁排版设计。照搬到中文落地页时，务必在需求里补充中文字体栈（如 <code>PingFang SC</code> / <code>Noto Sans SC</code> / <code>Source Han Serif</code>）、关闭过紧的负字距（<code>letter-spacing</code>）并适当加大正文行高。</li>
+          <li><strong>区分“纯代码零成本技能”与“外链工具链技能”</strong>：<code>web-design</code>、<code>ui</code>、<code>illustration</code>、<code>3d</code> 与 <code>game-combat</code> 绝大部分靠浏览器原生 HTML/CSS/SVG/WebGL 跑通；而 <code>video-editing</code> 与 <code>media</code> 中部分流程假设你拥有 HeyGen Avatar 6、ElevenLabs、Seedream 或 Blender/RunPod 账号，选型前先读对应 <code>SKILL.md</code> 前置条件。</li>
+          <li><strong>性能与移动端降级</strong>：折射玻璃着色器、实时粒子消散和 200% Retina Three.js 场景在核显笔记本或移动浏览器上开销较高。上线前建议同时调用仓库内的 <code>optimize-web-animations</code> 或 <code>optimize-threejs-games</code>，并为 <code>prefers-reduced-motion</code> 提供静态降级方案。</li>
+          <li><strong>团队复用建议先做轻量汉化</strong>：如果团队高频复用其中 3–5 个视觉技能，可用本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 将目标 <code>SKILL.md</code> 转成中文触发规则并补充本团队的设计 Token。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我在网页上想先看视觉效果，不想先克隆整个仓库怎么办？</h3>
+          <p>原仓根目录维护了 <a href="https://github.com/MengTo/Skills/blob/main/SCREENSHOTS.md" target="_blank" rel="noopener noreferrer"><code>SCREENSHOTS.md</code> ↗</a> 截图画廊与 <a href="https://github.com/MengTo/Skills/blob/main/DEMOS.md" target="_blank" rel="noopener noreferrer"><code>DEMOS.md</code> ↗</a> 可运行示例清单，挑中具体视觉效果后再复制对应的单个技能名执行 <code>npx skills add</code> 即可。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>workflow/create-project-history</code> 和 <code>workflow/workflow-score-to-target</code> 不做 3D 也能用吗？</h3>
+          <p>完全可以。<code>workflow/</code> 下的 6 个技能是通用工程协作 SOP：包括按锚定评分表做多轮盲审打分直达目标线（<code>workflow-score-to-target</code>）、自动在关键节点无头截屏做前后对比（<code>workflow-progress-screenshots</code>）以及把原始 Prompt 与改动记录成 <code>HISTORY.md</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：它和 <code>OpenDesign</code> 应该先装哪一个？</h3>
+          <p>如果你缺的是<strong>整站品牌设计系统、配色 Token 与组件一致性</strong>，优先看 <a href="/p/open-design/" target="_blank" rel="noopener noreferrer"><code>OpenDesign</code></a>（151 套品牌 <code>DESIGN.md</code> + MCP 同步）；如果页面骨架已定，你想在 Hero 区做出令人过目不忘的<strong>液态玻璃、水墨动效、3D 展品或手写 SVG 插画</strong>，挑 1–3 个 <code>MengTo/Skills</code> 技能精准增强效果最好。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：MIT 许可证允许把这些技能生成的代码和 SVG 风格用于商业项目吗？</h3>
+          <p>允许。仓库采用 MIT License 开源，可自由在商业项目中使用和修改技能产出代码；但若参照具体公开演示页做模仿，建议同时运行原仓自带的 <code>audit-reference-originality</code> 规避视觉雷同与素材版权风险，不要直接照搬他人品牌商标或摄影图。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 设计与视觉创作相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/open-design/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📐 设计系统工作台 · 109.9K+ ⭐</span>
+            <h3>nexu-io/open-design</h3>
+            <p>151 套品牌级 DESIGN.md 与 MCP 协同画布：先用它定好整站视觉系统，再用 MengTo/Skills 精雕单点交互。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/hyperframes/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎬 HTML 渲染视频 · 90.5K+ ⭐</span>
+            <h3>heygen-com/hyperframes</h3>
+            <p>把你用 MengTo/Skills 写出的高质感 HTML/CSS/GSAP 互动落地页，确定性渲染成 60fps 产品宣传 MP4。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 英文技能汉化</span>
+            <h3>skill-translator</h3>
+            <p>挑出最常用的 3 个 MengTo 英文视觉技能，无损转为贴合中文排印习惯的团队内部中文 Skill。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>MengTo/Skills</code> 官方仓库的 <code>README.md</code>、<code>CLAUDE.md</code>、<code>ROOM-07.md</code> 与 <code>agent-skills/</code> 真实目录核验整理。项目版权归原作者 <strong>Meng To（DesignCode）</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码与可运行 Demo 请访问 <a href="https://github.com/MengTo/Skills" target="_blank" rel="noopener noreferrer">github.com/MengTo/Skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🎨 探索更多「内容创作」精选技能</h2>
+        <p>覆盖视频渲染、落地页视觉、中文写作与知识可视化，全部附带真实仓库核验信息。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/creative/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回内容创作专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/creative/" target="_blank" rel="noopener noreferrer">内容创作</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var packs = [
+    {
+      id: 'landing-glass',
+      tag: 'web-design + ui',
+      title: '💎 落地页与液态玻璃交互',
+      summary: '来自 Exuvia / Cinder Flight / Saltmere 的核心网页技法：把“先画图再写代码”、去 AI 模板味、液态玻璃折射与扫描指示光组合用于高转化产品首页。',
+      boundary: '纯 HTML/CSS/JS/WebGL 本地运行，零付费 API；中文字体需显式指定思源黑体/苹方并保留 prefers-reduced-motion 降级。',
+      promptGoal: '重写我当前 SaaS 产品首页的 Hero 区与主按钮交互，先按已选技能定义视觉层次，每轮只调整 1-2 个视觉变量并保持中文标题清晰可读。',
+      skills: [
+        { slug: 'image-to-code', cat: 'web-design', label: '先图后码还原' },
+        { slug: 'no-ai-design-slop', cat: 'ui', label: '拦截 AI 模板味' },
+        { slug: 'black-liquid-glass', cat: 'ui', label: '暗色液态玻璃按钮' },
+        { slug: 'refract-rain-glass', cat: 'web-design', label: '雨滴玻璃折射' },
+        { slug: 'project-scan-ui', cat: 'web-design', label: '光束扫描面板' },
+        { slug: 'gradient-border-flashlight', cat: 'web-design', label: '光标手电筒渐变边框' }
+      ],
+      defaults: ['no-ai-design-slop', 'black-liquid-glass', 'gradient-border-flashlight']
+    },
+    {
+      id: 'ink-editorial',
+      tag: 'web-design',
+      title: '🖌️ 水墨动效与东方美学',
+      summary: '提炼自 Folvra、Stillhertz 与 Kyoto Machiya 的东方墨韵交互：干笔书法标题、滚动湿墨路线、悬停显现线稿与折纸字标动效，极契合中文品牌与文化产品。',
+      boundary: '若制作手绘水墨透明图层，原仓演示使用了 Seedream 5.5 抠图层；纯 SVG/Canvas 描边与滚动水墨无需外部画图 API。',
+      promptGoal: '为我的中文文化/独立产品展示页加入水墨风格首屏标题与滚动揭示交互，保留留白呼吸感，避免文字边缘出现白边锯齿。',
+      skills: [
+        { slug: 'ink-brush-heading', cat: 'web-design', label: '干笔水墨书法标题' },
+        { slug: 'animate-ink-landscapes', cat: 'web-design', label: '水墨山水背景动效' },
+        { slug: 'reveal-ink-on-hover', cat: 'web-design', label: '悬停揭露水墨线稿' },
+        { slug: 'paint-ink-on-scroll', cat: 'web-design', label: '滚动湿墨绘线' },
+        { slug: 'fold-origami-lettering', cat: 'web-design', label: '折纸字标折痕动效' }
+      ],
+      defaults: ['ink-brush-heading', 'reveal-ink-on-hover', 'paint-ink-on-scroll']
+    },
+    {
+      id: 'room07-3d',
+      tag: '3d · Room 07',
+      title: '🧊 Three.js 3D 室内与展品',
+      summary: '完整复刻 Room 07 的 5 个 Three.js 技能：从门口光影构图出发，做出能翻页不拉伸的 3D 书、可 360° 检视归位的游戏卡带、复古做旧硬件与发光站牌。',
+      boundary: '原生 Three.js 场景本地可跑；建议同时控制几何体面数并测试键盘与触屏交互，防止移动端帧率掉帧。',
+      promptGoal: '用 Three.js 搭建一个带暖色台灯与窗外冷光的书桌交互场景，支持点击拾取翻阅 3D 书本与 360° 旋转查看桌面物件，同时兼容键盘与触屏操作。',
+      skills: [
+        { slug: 'build-a-cyberpunk-room', cat: '3d', label: '室内冷暖光构图' },
+        { slug: 'build-readable-3d-books', cat: '3d', label: '可读 3D 翻书' },
+        { slug: 'inspect-game-cartridges', cat: '3d', label: '360° 物件检视' },
+        { slug: 'model-retro-consoles', cat: '3d', label: '复古塑料与线缆建模' },
+        { slug: 'animate-a-station-sign', cat: '3d', label: '发光切换站牌' }
+      ],
+      defaults: ['build-a-cyberpunk-room', 'build-readable-3d-books', 'inspect-game-cartridges']
+    },
+    {
+      id: 'svg-illustration',
+      tag: 'illustration (14 风格)',
+      title: '🎨 手写 SVG 矢量插画套组',
+      summary: '摆脱千篇一律的 AI 栅格插图：每项技能都自带固定调色盘、3 张样卡、无头渲染检查与 SVG Linter，直接输出清晰可缩放的手写代码矢量图。',
+      boundary: '零付费画图 API、零外部素材版权隐患；每次只选 1 种风格锁定全站视觉统一，不要在同一页面混用多种插画流派。',
+      promptGoal: '按所选 SVG 插画风格为我的产品空状态、引导卡片与 404 页面绘制 3 张风格统一的纯代码 SVG 插画，并通过无头渲染检查对齐与留白。',
+      skills: [
+        { slug: 'illustration-flat', cat: 'illustration', label: '扁平撞色无描边' },
+        { slug: 'illustration-grainy-gouache', cat: 'illustration', label: '颗粒感水粉孔版' },
+        { slug: 'illustration-ink-sketch', cat: 'illustration', label: '摇曳墨线速写' },
+        { slug: 'illustration-isometric-mono', cat: 'illustration', label: '等距单色立体' },
+        { slug: 'illustration-halftone-line', cat: 'illustration', label: '黑线半调网点' },
+        { slug: 'illustration-vintage-emblem', cat: 'illustration', label: '复古徽章线条' }
+      ],
+      defaults: ['illustration-grainy-gouache', 'illustration-isometric-mono']
+    },
+    {
+      id: 'browser-games',
+      tag: 'game-development + game-combat',
+      title: '🎮 浏览器 3D / 像素游戏',
+      summary: '提炼自 Rain Hollow、Alderford 与 Halcyon 的浏览器可玩游戏技法：覆盖程序化地牢、Boss 阶段战、元素法术特效与纯代码 2D 像素类魂战斗循环。',
+      boundary: '像素游戏与地牢算法可直接浏览器运行；若使用 3D 角色绑骨技能（character-rig / image-to-rigged-character），需额外配合 Tripo3D 或外部网格资产。',
+      promptGoal: '构建一个浏览器可直接试玩的轻量动作游戏原型，包含清晰的受击停顿、翻滚体力管理、阶段化 Boss 招式以及自动化路径可达性校验。',
+      skills: [
+        { slug: 'game-bosses', cat: 'game-development', label: '多阶段 Boss 设计' },
+        { slug: 'procedural-dungeons', cat: 'game-development', label: '程序化地牢与通路校验' },
+        { slug: 'pixel-game', cat: 'game-development', label: '2D 像素类魂循环' },
+        { slug: 'pixel-game-shaders', cat: 'game-development', label: '像素 WebGL2 着色器' },
+        { slug: 'build-elemental-spells', cat: 'game-combat', label: '火雷冰元素法术' },
+        { slug: 'test-playable-web-games', cat: 'game-development', label: '可玩性自动质检' }
+      ],
+      defaults: ['pixel-game', 'pixel-game-shaders', 'test-playable-web-games']
+    },
+    {
+      id: 'workflow-tutorial',
+      tag: 'workflow + video-editing',
+      title: '📋 项目复盘与打分迭代流',
+      summary: '不限视觉方向，任何 AI 编码项目都可直接套用：留存完整提示词演进史（HISTORY.md）、无头进度截屏、10 分制盲审迭代以及把真实项目拆解成教程大纲。',
+      boundary: 'workflow/ 组全部本地可跑；video-editing 中的全自动 4K60 成片与数字人镜头需额外配置录屏/语音/云端渲染环境。',
+      promptGoal: '为当前仓库建立带锚定评分表的迭代质检流程：每完成一轮改动自动截取前后对比图，记录有效提示词到 HISTORY.md，并整理成 5 章实战教程脚本。',
+      skills: [
+        { slug: 'create-project-history', cat: 'workflow', label: '记录项目 Prompt 历史' },
+        { slug: 'workflow-score-to-target', cat: 'workflow', label: '10 分制盲审达标迭代' },
+        { slug: 'workflow-progress-screenshots', cat: 'workflow', label: '自动进度对比截屏' },
+        { slug: 'plan-youtube-tutorial', cat: 'video-editing', label: '5 章实战教程策划' },
+        { slug: 'techniques-short', cat: 'video-editing', label: '55 秒技术拆解短视频' }
+      ],
+      defaults: ['create-project-history', 'workflow-score-to-target', 'workflow-progress-screenshots']
+    }
+  ];
+
+  var hostMeta = {
+    npx: {
+      label: 'npx skills add 跨端单装',
+      title: '官方推荐精准单装命令（Windows / macOS / Linux 通用）'
+    },
+    claude: {
+      label: 'Claude Code 手动单装',
+      title: '克隆后仅复制已选技能目录到 ~/.claude/skills/'
+    },
+    codex: {
+      label: 'Codex / 通用 .agents 目录',
+      title: '复制到通用 Agent Skills 目录（.agents/skills/）'
+    },
+    direct: {
+      label: '零安装直接引用',
+      title: '无需下载，把指定 SKILL.md 原仓地址直接交给 Agent 阅读'
+    }
+  };
+
+  var state = {
+    packId: 'landing-glass',
+    selected: ['no-ai-design-slop', 'black-liquid-glass', 'gradient-border-flashlight'],
+    host: 'npx'
+  };
+
+  var packGrid = document.getElementById('mt-pack-grid');
+  var skillList = document.getElementById('mt-skill-list');
+  var badgesEl = document.getElementById('mt-badges');
+  var summaryEl = document.getElementById('mt-summary');
+  var cmdTitleEl = document.getElementById('mt-cmd-title');
+  var cmdPreEl = document.getElementById('mt-cmd-pre');
+  var promptPreEl = document.getElementById('mt-prompt-pre');
+  var boundaryEl = document.getElementById('mt-boundary');
+
+  function getPack() {
+    return packs.find(function (p) { return p.id === state.packId; }) || packs[0];
+  }
+
+  function renderPacks() {
+    var nodes = packs.map(function (p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mt-pack-btn';
+      btn.setAttribute('aria-pressed', p.id === state.packId ? 'true' : 'false');
+
+      var tag = document.createElement('span');
+      tag.className = 'mt-pack-tag';
+      tag.textContent = p.tag;
+
+      var title = document.createElement('span');
+      title.className = 'mt-pack-title';
+      title.textContent = p.title;
+
+      btn.appendChild(tag);
+      btn.appendChild(title);
+      btn.addEventListener('click', function () {
+        state.packId = p.id;
+        state.selected = p.defaults.slice();
+        renderAll();
+      });
+      return btn;
+    });
+    packGrid.replaceChildren.apply(packGrid, nodes);
+  }
+
+  function renderSkillToggles() {
+    var pack = getPack();
+    var nodes = pack.skills.map(function (sk) {
+      var active = state.selected.indexOf(sk.slug) !== -1;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mt-skill-toggle';
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+      var mark = document.createElement('span');
+      mark.textContent = active ? '✓' : '+';
+
+      var label = document.createElement('span');
+      label.textContent = sk.label;
+
+      var slug = document.createElement('span');
+      slug.className = 'mt-skill-slug';
+      slug.textContent = sk.slug;
+
+      btn.appendChild(mark);
+      btn.appendChild(label);
+      btn.appendChild(slug);
+      btn.addEventListener('click', function () {
+        var idx = state.selected.indexOf(sk.slug);
+        if (idx === -1) {
+          state.selected.push(sk.slug);
+        } else if (state.selected.length > 1) {
+          state.selected.splice(idx, 1);
+        }
+        renderAll();
+      });
+      return btn;
+    });
+    skillList.replaceChildren.apply(skillList, nodes);
+  }
+
+  function buildCommand(pack, chosenObjs) {
+    var slugs = chosenObjs.map(function (s) { return s.slug; });
+    if (state.host === 'npx') {
+      return '# 在项目根目录仅安装已勾选的 ' + slugs.length + ' 项技能（与 ROOM-07.md 官方语法一致）\n' +
+        'npx skills add MengTo/Skills --skill ' + slugs.join(' ');
+    }
+    if (state.host === 'claude') {
+      var lines = [
+        '# 浅克隆仓库并仅拷贝已选技能目录（macOS/Linux；Windows 可用 Copy-Item -Recurse）',
+        'git clone --depth 1 https://github.com/MengTo/Skills.git mengto-skills',
+        'mkdir -p ~/.claude/skills'
+      ];
+      chosenObjs.forEach(function (s) {
+        lines.push('cp -r mengto-skills/agent-skills/' + s.cat + '/' + s.slug + ' ~/.claude/skills/');
+      });
+      return lines.join('\n');
+    }
+    if (state.host === 'codex') {
+      var cLines = [
+        '# 安装到通用 Agent Skills 目录（Codex / Gemini CLI / Copilot 通用）',
+        'git clone --depth 1 https://github.com/MengTo/Skills.git mengto-skills',
+        'mkdir -p .agents/skills'
+      ];
+      chosenObjs.forEach(function (s) {
+        cLines.push('cp -r mengto-skills/agent-skills/' + s.cat + '/' + s.slug + ' .agents/skills/');
+      });
+      return cLines.join('\n');
+    }
+    var urls = chosenObjs.map(function (s) {
+      return '- https://github.com/MengTo/Skills/blob/main/agent-skills/' + s.cat + '/' + s.slug + '/SKILL.md';
+    });
+    return '请先阅读以下 MengTo/Skills 的 SKILL.md 规范并严格按其默认参数与验收检查项执行：\n' + urls.join('\n');
+  }
+
+  function renderOutput() {
+    var pack = getPack();
+    var chosenObjs = pack.skills.filter(function (s) {
+      return state.selected.indexOf(s.slug) !== -1;
+    });
+    if (chosenObjs.length === 0) {
+      chosenObjs = [pack.skills[0]];
+      state.selected = [pack.skills[0].slug];
+    }
+
+    var hm = hostMeta[state.host];
+
+    var b1 = document.createElement('span');
+    b1.className = 'mt-badge';
+    b1.textContent = '已选 ' + chosenObjs.length + ' 项 · ' + hm.label;
+
+    var b2 = document.createElement('span');
+    b2.className = 'mt-badge-sky';
+    b2.textContent = '目录源：agent-skills/' + pack.tag;
+
+    badgesEl.replaceChildren(b1, b2);
+    summaryEl.textContent = pack.summary;
+    cmdTitleEl.textContent = hm.title;
+
+    var cmdCode = document.createElement('code');
+    cmdCode.textContent = buildCommand(pack, chosenObjs);
+    cmdPreEl.replaceChildren(cmdCode);
+
+    var promptCode = document.createElement('code');
+    promptCode.textContent =
+      '请先加载已安装的技能：' + chosenObjs.map(function (s) { return s.slug; }).join('、') + '。\n\n' +
+      '任务目标：' + pack.promptGoal + '\n' +
+      '约束条件：\n' +
+      '1. 先输出具体视觉规格与交互状态，再写代码，遵循“每轮只微调 1-2 个元素”。\n' +
+      '2. 适配简体中文排印（思源黑体/苹方，正常字距与行高），并在改动后核对深浅对比度与移动端帧率。';
+    promptPreEl.replaceChildren(promptCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '依赖与避坑提示：';
+    var txt = document.createTextNode(pack.boundary);
+    boundaryEl.replaceChildren(strong, txt);
+  }
+
+  function renderAll() {
+    document.querySelectorAll('#mt-host-row .mt-host-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-host') === state.host ? 'true' : 'false');
+    });
+    renderPacks();
+    renderSkillToggles();
+    renderOutput();
+  }
+
+  document.querySelectorAll('#mt-host-row .mt-host-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.host = btn.getAttribute('data-host');
+      renderAll();
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand('copy');
+        area.remove();
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) {
+        area.remove();
+        reject(e);
+      }
+    });
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      copyText((el.textContent || '').trim()).then(function () {
+        btn.classList.add('copied');
+        btn.textContent = '✅ 已复制';
+        if (btn._timer) clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

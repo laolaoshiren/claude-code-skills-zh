@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>liyupi/ai-guide 中文深度指南：23.2K+ Stars 鱼皮 AI 知识库与 Vibe Coding 六阶段学习路线 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="程序员鱼皮开源的 liyupi/ai-guide（23.2K+ Stars，文档 CC BY-NC-SA 4.0 / 代码 MIT）中文深度指南：拆解 Vibe Coding 零基础六阶段路线、OpenClaw 保姆级教程与 DeepSeek/Claude Code/Codex 工具导航，附新手路线与工具选型器及版权边界说明。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/liyupi/ai-guide">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/ai-guide/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="liyupi/ai-guide 中文深度指南：Vibe Coding 六阶段路线与 AI 工具导航">
+<meta property="og:description" content="23.2K+ Stars 中文开源 AI 知识库：覆盖 Vibe Coding 零基础教程、OpenClaw 保姆级部署与多 Agent 协作、DeepSeek/Claude Code/Codex 工具选型与双许可边界。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/ai-guide/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="liyupi/ai-guide 鱼皮 AI 知识库与 Vibe Coding 学习路线中文指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="liyupi/ai-guide 中文深度指南：Vibe Coding 路线与工具选型器">
+<meta name="twitter:description" content="内置新手学习路线与 AI 编程工具选型器，直达原仓精准目录，说明本地 VuePress 离线构建与双协议使用边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：湖蓝书卷 + 暖橙航标 */
+  :root {
+    --accent: #0284c7;
+    --accent2: #38bdf8;
+    --cyan: #fb923c;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.44);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(2, 132, 199, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(251, 146, 60, 0.14) 0%, transparent 50%);
+  }
+  .ag-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .ag-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ag-choice-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 19, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ag-choice-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .ag-choice-btn[aria-pressed="true"] {
+    background: rgba(2, 132, 199, 0.2);
+    border-color: var(--accent2);
+    color: #e0f2fe;
+  }
+  .ag-goal-btn[aria-pressed="true"] {
+    background: rgba(251, 146, 60, 0.18);
+    border-color: var(--cyan);
+    color: #ffedd5;
+  }
+  .ag-plan {
+    margin-top: 14px;
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .ag-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ag-badge-blue {
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #bae6fd;
+    background: rgba(2, 132, 199, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ag-badge-orange {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #fed7aa;
+    background: rgba(251, 146, 60, 0.16);
+    border: 1px solid rgba(251, 146, 60, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ag-summary {
+    font-size: 0.91rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .ag-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ag-box {
+    background: rgba(14, 17, 27, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .ag-box h3 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .ag-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ag-list li {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.56;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .ag-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+  }
+  .ag-cmd-box {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ag-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(2, 132, 199, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .ag-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #e0f2fe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  @media (max-width: 780px) {
+    .ag-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "liyupi/ai-guide 中文深度指南：23.2K+ Stars 鱼皮 AI 知识库与 Vibe Coding 六阶段学习路线",
+  "inLanguage": "zh-CN",
+  "url": "https://claude-skills.bt199.com/p/ai-guide/",
+  "description": "面向中文初学者的 liyupi/ai-guide 开源文档仓库导读：系统拆解 Vibe Coding 零基础六阶段路线、OpenClaw 保姆级教程、主流 AI 编程工具选型、VuePress 本地离线阅读方式以及 CC BY-NC-SA 4.0 / MIT 双协议边界。",
+  "author": {
+    "@type": "Organization",
+    "name": "Claude Code Skills 中文精选集",
+    "url": "https://github.com/laolaoshiren/claude-code-skills-zh"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "liyupi/ai-guide",
+    "codeRepository": "https://github.com/liyupi/ai-guide",
+    "author": {
+      "@type": "Person",
+      "name": "程序员鱼皮 (liyupi)",
+      "url": "https://github.com/liyupi"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "liyupi/ai-guide",
+      "item": "https://claude-skills.bt199.com/p/ai-guide/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "liyupi/ai-guide 可以用 npx skills add 安装成 Claude Code Skill 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。liyupi/ai-guide 本质上是基于 VuePress 1.9.10 构建的大型中文开源 Markdown 知识库与教程仓库，不包含 SKILL.md 或 .claude-plugin 定义。它适合在线查阅、克隆到本地检索，或在学习特定章节（如 OpenClaw 或 AGENTS.md 规范）时把对应 Markdown 当作上下文参考。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "完全没有编程基础的新手，应该先从仓库里哪几篇文档读起？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓建议零基础读者的第 1 天先读 Vibe Coding 零基础教程下的 00 Vibe Coding 简介与 01 快速上手，用零代码平台先做出第一个小作品建立正反馈，不要第一天就钻进命令行工具；第 1–2 周再读 02 AI 编程学习路线与 10 编程工具，做 3–5 个纯前端小工具练手感。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "仓库里的教程内容可以拿来做公司内部培训资料或付费课程讲义吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以未经授权商用。liyupi/ai-guide 采用双许可：全部 Markdown 教程文档与配图采用 CC BY-NC-SA 4.0（要求署名、禁止商业使用、衍生作品相同协议共享）；只有 .vuepress 目录下的建站主题、组件与脚本采用 MIT 许可。企业内训或出版转载需联系原作者获取书面授权。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "想系统学 OpenClaw 部署与 Skills 接入，仓库里有完整步骤吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有。仓库根目录单独维护了 OpenClaw 保姆级教程目录，涵盖从 00 导读、02 本地安装、04 云端部署、06 接入 QQ/飞书与微信教程、08 模型切换、10 OpenClaw Skills 技能系统、12 多 Agent 协作、13 记忆与成本控制到 14 安全指南和 15 一键卸载的完整链路。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer">🎁 中文文档</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">liyupi/ai-guide</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">📚 中文开源知识库 · 非 SKILL.md 插件</span>
+        <span class="pill pill-amber">⭐ 23.2K+ Stars · 持续更新</span>
+        <span class="pill pill-green">文档 CC BY-NC-SA 4.0 · 代码 MIT</span>
+      </div>
+      <h1><span class="accent-text">liyupi/ai-guide</span> 中文深度指南：Vibe Coding 六阶段路线与工具选型</h1>
+      <p class="hero-lead"><strong>liyupi/ai-guide</strong> 是程序员鱼皮维护的开源中文 AI 知识库与 Vibe Coding 零基础教程仓库（附简体、繁体与英文目录）。它不是可一键安装的 Agent Skill，而是面向刚接触 AI 编程与 Agent 生态的中文读者搭建的<strong>体系化地图</strong>：覆盖 Vibe Coding 六阶段路线、Claude Code / Codex / Cursor / DeepSeek Harness 工具教程，以及从部署到安全卸载的 <strong>OpenClaw 保姆级全套文档</strong>。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 23.2K+（核验 23,268）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源双许可</div>
+          <div class="metric-value">文档 CC BY-NC-SA 4.0 · 建站 MIT</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">三大主目录</div>
+          <div class="metric-value is-cyan">Vibe Coding / OpenClaw / AI 百科</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">阅读方式</div>
+          <div class="metric-value">GitHub 原文 · 在线站 · VuePress 本地</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#roadmap-picker" class="btn btn-primary">🧭 新手学习路线与工具选型器</a>
+        <a href="https://github.com/liyupi/ai-guide" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://ai.codefather.cn/vibe" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 在线阅读 Vibe Coding 教程 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#roadmap-picker">学习路线与工具选型器</a>
+      <a href="#structure">仓库三大板块地图</a>
+      <a href="#stages">六阶段核心方法论</a>
+      <a href="#local-use">本地克隆与 Agent 搭配</a>
+      <a href="#boundaries">双协议与内容边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="roadmap-picker">
+      <h2>🧭 新手学习路线与 AI 编程工具选型器</h2>
+      <p class="section-intro">面对几十万字的大型知识库，从头翻到尾很容易半途而废。先选你的当前背景与短期目标，直接定位 <code>liyupi/ai-guide</code> 中最该先看的目录和配套实践顺序：</p>
+
+      <div class="ag-label" id="ag-bg-label">1. 你的当前背景</div>
+      <div class="ag-btn-row" id="ag-bg-row" role="group" aria-labelledby="ag-bg-label"></div>
+
+      <div class="ag-label" id="ag-goal-label">2. 这 1–2 周最想解决的目标</div>
+      <div class="ag-btn-row" id="ag-goal-row" role="group" aria-labelledby="ag-goal-label"></div>
+
+      <div class="ag-plan" aria-live="polite">
+        <div class="ag-plan-head">
+          <span class="ag-badge-blue" id="ag-stage-badge"></span>
+          <span class="ag-badge-orange" id="ag-time-badge"></span>
+        </div>
+        <p class="ag-summary" id="ag-summary"></p>
+
+        <div class="ag-cols">
+          <div class="ag-box">
+            <h3>📂 推荐优先阅读的原仓目录</h3>
+            <ul class="ag-list" id="ag-paths"></ul>
+          </div>
+          <div class="ag-box">
+            <h3>🛠️ 建议上手顺序与工具选型</h3>
+            <ul class="ag-list" id="ag-tools"></ul>
+          </div>
+        </div>
+
+        <div class="ag-cmd-box">
+          <div class="ag-cmd-head">
+            <span id="ag-cmd-title">本地拉取并定位目标章节（可直接复制）</span>
+            <button type="button" class="copy-btn" data-copy-target="ag-cmd-pre">📋 复制</button>
+          </div>
+          <pre class="ag-pre" id="ag-cmd-pre"><code></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="structure">
+      <h2>🗺️ 仓库三大核心板块地图（经目录树核验）</h2>
+      <p class="section-intro">原仓库结构按受众拆成了三条主线，外加 <code>translations/en/</code> 与 <code>translations/zh-TW/</code> 多语言目录：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">顶层目录</th>
+              <th scope="col">核心子模块（真实目录结构）</th>
+              <th scope="col">最适合谁看</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Vibe Coding 零基础教程/</code></td>
+              <td><code>00 简介</code> · <code>01 快速上手</code> · <code>02 AI 编程学习路线</code> · <code>10 编程工具/</code>（含 Claude Code / Codex / Cursor / DeepSeek Harness 专题）· <code>15 模型动态/</code> · <code>20 项目实战/</code> · <code>30 经验技巧/</code> · <code>40 编程学习/</code> · <code>50 产品变现/</code> · <code>70 AI 编程概念大全/</code> · <code>90 常见问题</code></td>
+              <td>完全零基础入门者，或想系统补齐 <code>AGENTS.md</code>、上下文管理、Harness Engineering、SDD 与产品 SEO/GEO 的开发者。</td>
+            </tr>
+            <tr>
+              <td><code>OpenClaw 保姆级教程/</code></td>
+              <td>00 导读 → 02 本地安装 &amp; 03 一键脚本 &amp; 04 云端部署 → 06 接入 QQ/飞书 &amp; 微信教程 → 08 模型切换 → 10 Skills 技能系统 → 11 定时任务 → 12 多 Agent 协作 → 13 记忆与成本控制 → 14 安全指南 → 15 一键卸载</td>
+              <td>想在本地或云端部署 OpenClaw，接入国内 IM（QQ / 飞书 / 微信）并管理 Skills、记忆和 Token 成本的中文玩家。</td>
+            </tr>
+            <tr>
+              <td><code>AI/</code></td>
+              <td><code>鱼皮的 AI 指南/</code> · <code>关于 DeepSeek/</code> · <code>DeepSeek 使用指南/</code> &amp; <code>技术解析/</code> &amp; <code>资源汇总/</code> · <code>AI 应用场景/</code>（办公/视频/知识库/简历）· <code>AI 项目教程/</code>（含 Spring AI / LangChain）· <code>AI 行业资讯/</code></td>
+              <td>想查 DeepSeek 本地部署与提问方法、通用办公提效或 Java/Python 接入大模型框架的中文读者。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="stages">
+      <h2>📐 从“随便聊两句”到工程化：教程拆解的 6 个阶段</h2>
+      <p class="section-intro">原仓《AI 编程学习路线》把“写一个小玩具”与“做可维护产品”的鸿沟拆得非常直白：光靠随性对话很快会遇到上下文漂移与越改越崩，必须按阶段补齐方法论：</p>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>阶段 1–2：建立手感 + 吃透 1–2 款主力工具</h3>
+          <p>零基础先用零代码平台做出 3–5 个纯前端小工具，再转向可视化代码编辑器或终端 Agent。不同工具只需抓牢 5 项相通能力：对话/补全、计划与后台模式、MCP 与 Skills 扩展、多 Agent 拆分、以及 <code>AGENTS.md</code> 项目规则。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>阶段 3–4：核心工程习惯 + 三级项目实战</h3>
+          <p>用「小步快跑 + Git 提交存档」替代一句 Prompt 一把梭；按纯前端小工具 → 全栈带数据库应用 → 接入大模型 API 与第三方服务的梯队练手，同时引入 Agentic Engineering、Harness Engineering 与 SDD（规范驱动开发）。</p>
+        </div>
+        <div class="info-box">
+          <h3>阶段 5–6：防系统性退化 + 成本与持续输出</h3>
+          <p>识别上下文漂移、功能倒退与依赖膨胀四大常见失败模式；做好上下文预算、决策日志与模型分级控成本，按需延伸到 RAG / MCP 开发与产品部署、SEO/GEO。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="local-use">
+      <h2>💻 本地离线查阅 &amp; 与本仓 Skills 搭配方式</h2>
+      <p class="section-intro">仓库基于 VuePress 1.9.10 构建。既可以直接在 GitHub 或官网在线浏览，也可以浅克隆到本地配合编辑器全局全文搜索：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：本地克隆并用 VuePress 预览</h3>
+            <span class="pill pill-cyan">支持离线全文检索</span>
+          </div>
+          <p class="os-note">注意仓库含大量配图与多语言目录，使用 <code>--depth 1</code> 浅克隆可大幅缩短下载时间。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">浅克隆并启动本地文档服务</span>
+              <button type="button" class="copy-btn" data-copy-target="ag-clone">📋 复制</button>
+            </div>
+            <pre id="ag-clone"><code>git clone --depth 1 https://github.com/liyupi/ai-guide.git
+cd ai-guide
+npm install
+npm run docs:dev</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：学完路线后立刻落地实操 Skills</h3>
+            <span class="pill pill-green">从看教程切到真上手</span>
+          </div>
+          <p class="os-note">教程看懂 <code>AGENTS.md</code>、Skills 与长任务规划后，建议马上挑 2–3 个实用 Skill 在真实项目里跑通：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">新手零负担起步技能组合</span>
+              <button type="button" class="copy-btn" data-copy-target="ag-skills">📋 复制</button>
+            </div>
+            <pre id="ag-skills"><code># 1. 把英文高星 Skill 汉化并做安全预检（本仓原创）
+npx skills add laolaoshiren/claude-code-skills-zh --skill skill-translator
+
+# 2. 按需学习卡兹克 7 大实战技能或联网增强
+# 参考站内 /p/khazix-skills/ 与 /p/web-access/</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 双协议版权边界与阅读注意事项</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚖️ 双许可区分：个人免费读，文档严禁未经授权商用</div>
+        <ul class="prose-list">
+          <li><strong>Markdown 教程与配图（CC BY-NC-SA 4.0）</strong>：个人可免费阅读、分享和按相同协议非商用改编并署名；<strong>禁止直接搬运用于商业培训、付费专栏、企业内训教材或出版物</strong>，商用需另获原作者书面授权。</li>
+          <li><strong>建站代码（MIT License）</strong>：仅限 <code>.vuepress/</code> 目录下的站点主题、组件与侧边栏生成脚本允许自由商用。</li>
+        </ul>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">🔍 信息时效与客观消费提醒</div>
+        <ul class="prose-list">
+          <li><strong>模型版本与定价以官网为准</strong>：AI 工具价格、免费额度与模型命名迭代极快，文档里的对比测评适合建立选型框架，实际付费订阅前请核对各厂商官网最新条款。</li>
+          <li><strong>免费正文已足够完整，按需看待衍生课程</strong>：仓库内免费公开的 Markdown 教程本身已覆盖从入门到 OpenClaw 的主干路径；文档中提及的作者视频课或外部社区属于可选延展，初学者无需盲目囤课，先动手跑出 3 个小项目更有效。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：它为什么出现在 Claude Code Skills 中文精选集里，却没有 SKILL.md？</h3>
+          <p>很多刚接触 Claude Code / Codex / OpenClaw 的中文开发者，第一个卡点不是缺技能包，而是分不清 MCP、Agent Skills、<code>AGENTS.md</code>、Plan Mode 和 Vibe Coding 之间的关系。收录 <code>liyupi/ai-guide</code> 是为了让中文新手有免费、成体系的中文入门地图，建立认知后再按需挑装具体 Skills。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：有编程经验的程序员怎么高效利用这份仓库，不浪费时间？</h3>
+          <p>跳过零代码平台入门，直接定位三处内容：<code>Vibe Coding 零基础教程/10 编程工具/</code>（看 Claude Code、Codex、DeepSeek Harness 差异）、<code>30 经验技巧/</code>（看上下文工程、系统性失败模式与控成本），以及 <code>OpenClaw 保姆级教程/</code>（若需搭建个人 IM + 多 Agent 助手）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：仓库里提到的“Harness Engineering”和本仓里的实战技能怎么衔接？</h3>
+          <p>Harness Engineering 的核心是用规则文件、验证闭环和目标契约管住 Agent 不跑偏。落地时可直接结合 <a href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer"><code>khazix-skills</code></a> 里的 <code>leader</code>（防偷懒目标任务书）、<code>neat-freak</code>（收尾对齐文档与记忆）以及 <code>agent-cast</code>（多模型交叉审查）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：遇到国外英文顶流 Skill 看不懂或怕踩 Windows 路径坑怎么办？</h3>
+          <p>不必手动逐行机翻，直接安装本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a>：它会锁定 YAML 键名与代码命令，在汉化规则前自动扫描高危命令和 Windows PowerShell/GBK 兼容问题。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 看完路线图后的下一步实操推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/khazix-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🇨🇳 7 大实战技能 · 24.6K+ ⭐</span>
+            <h3>KKKKhazix/khazix-skills</h3>
+            <p>学完目标定义与多模型协作理念后，直接按需单装 <code>leader</code>、<code>agent-cast</code> 与 <code>neat-freak</code>。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/web-access/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🌐 完整联网能力 · 9.6K+ ⭐</span>
+            <h3>eze-is/web-access</h3>
+            <p>给 Claude Code / Codex / OpenClaw 补齐三层联网调度、日常浏览器 CDP 与站点经验积累。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 安全汉化</span>
+            <h3>skill-translator</h3>
+            <p>把海外英文高星 Skill 无损汉化为顺手中文工作流，附安全命令与 Windows/GBK 预检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>liyupi/ai-guide</code> 公开仓库目录、README 与《AI 编程学习路线》整理。教程文档与配图版权归 <strong>程序员鱼皮（@liyupi）</strong> 所有并遵循 <strong>CC BY-NC-SA 4.0</strong>（非商用），建站代码遵循 <strong>MIT License</strong>，原文请访问 <a href="https://github.com/liyupi/ai-guide" target="_blank" rel="noopener noreferrer">github.com/liyupi/ai-guide ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 回到中文专属专题，按场景挑真正能跑的 Skills</h2>
+        <p>把认知转化成顺手工作流：写作去 AI 味、电商 SOP、联网自动化与多模型协作一网打尽。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/chinese/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览中文专属专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer">中文文档</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var backgrounds = [
+    { key: 'zero', label: '🌱 完全零基础（非技术背景）' },
+    { key: 'dev', label: '💻 有开发基础（想切 AI 编程）' },
+    { key: 'openclaw', label: '🦞 想部署 OpenClaw 个人助手' },
+    { key: 'indie', label: '🚀 独立开发 / 产品上线变现' }
+  ];
+
+  var goals = [
+    { key: 'first', label: '快速做出第一个可运行作品' },
+    { key: 'tool', label: '选定 1–2 款主力 AI 编程工具' },
+    { key: 'stable', label: '避免项目越改越崩、控住成本' },
+    { key: 'offline', label: '离线查文档 / 给 Agent 当参考' }
+  ];
+
+  var matrix = {
+    zero: {
+      stage: '阶段 1 → 阶段 2（先出成果，再碰专业工具）',
+      time: '建议节奏：第 1 天出初版 · 1–2 周练 3–5 个小工具',
+      summary: '完全零基础不要第一天就死磕终端命令行。按原仓路线先用零代码平台跑通「提需求 → 预览 → 多轮微调」闭环，有了体感后再过渡到可视化 AI 代码编辑器。',
+      paths: [
+        'Vibe Coding 零基础教程/00 Vibe Coding 简介.md',
+        'Vibe Coding 零基础教程/01 快速上手 Vibe Coding.md',
+        'Vibe Coding 零基础教程/02 AI 编程学习路线.md',
+        'Vibe Coding 零基础教程/10 编程工具/02 AI 零代码平台.md',
+        'Vibe Coding 零基础教程/90 Vibe Coding 常见问题和解决.md'
+      ],
+      tools: [
+        '起步验证：零代码平台（如 Lovable、NoCode、秒哒），先做名片页、倒计时、计算器。',
+        '进阶切换：可视化编辑器（Cursor / Trae）或免费国内直连入口（WorkBuddy / DeepSeek Harness）。',
+        '必补安全感：只学 4 个 Git 基础命令（add / commit / diff / checkout）当后悔药。'
+      ],
+      cmd: 'git clone --depth 1 https://github.com/liyupi/ai-guide.git\n# 重点查看零基础起步章节：\nls "ai-guide/Vibe Coding 零基础教程"'
+    },
+    dev: {
+      stage: '阶段 2 → 阶段 5（跳过入门，直奔工具、上下文与工程化）',
+      time: '建议节奏：1 天扫完工具差异 · 1 周重构一个旧项目',
+      summary: '有代码基础的开发者最大瓶颈不是语法，而是对话工程、上下文漂移与规范驱动开发（SDD / Harness Engineering）。建议直奔工具专题和 30 经验技巧。',
+      paths: [
+        'Vibe Coding 零基础教程/10 编程工具/Claude Code/',
+        'Vibe Coding 零基础教程/10 编程工具/Codex/',
+        'Vibe Coding 零基础教程/10 编程工具/DeepSeek Harness/',
+        'Vibe Coding 零基础教程/30 经验技巧/',
+        'Vibe Coding 零基础教程/70 AI 编程概念大全/'
+      ],
+      tools: [
+        '可视化主力：Cursor / Trae 适合精细 Diff 审查与日常 IDE 协同。',
+        '复杂长程任务：Claude Code 或 Codex CLI，结合 AGENTS.md、MCP 与 Agent Skills。',
+        '工程规范：单对话单目标 + 每次小步提交 Git + 企业代码必须人工过安全与异常处理审查。'
+      ],
+      cmd: 'git clone --depth 1 https://github.com/liyupi/ai-guide.git\n# 查看主流工具专题与进阶技巧：\nls "ai-guide/Vibe Coding 零基础教程/10 编程工具"\nls "ai-guide/Vibe Coding 零基础教程/30 经验技巧"'
+    },
+    openclaw: {
+      stage: 'OpenClaw 专项路线（部署 → 接 IM → Skills 与安全）',
+      time: '建议节奏：半天跑通本地/云端部署 · 1 周接入技能与定时任务',
+      summary: '仓库根目录单独维护了 16+ 篇 OpenClaw 保姆级中文教程，重点不仅在装起来，更在看懂 13 记忆与成本控制以及 14 安全指南，防止 Token 失控或权限裸奔。',
+      paths: [
+        'OpenClaw 保姆级教程/00 OpenClaw 保姆级教程导读.md',
+        'OpenClaw 保姆级教程/02 本地安装 OpenClaw.md（或 04 云端部署）',
+        'OpenClaw 保姆级教程/06 OpenClaw 接入 QQ 和飞书.md & 微信教程',
+        'OpenClaw 保姆级教程/10 OpenClaw Skills 技能系统.md',
+        'OpenClaw 保姆级教程/13 记忆管理与成本控制.md & 14 安全指南.md'
+      ],
+      tools: [
+        '通道选择：先在本地或低配云主机隔离环境试跑，确认无误再接 QQ / 飞书 / 微信。',
+        '能力扩展：在 10 号文档看懂 Skills 机制后，结合本仓「中文专属」按需单装可信 Skill。',
+        '安全兜底：上线前务必读完 14 安全指南，并留好 15 一键卸载脚本备查。'
+      ],
+      cmd: 'git clone --depth 1 https://github.com/liyupi/ai-guide.git\n# 按编号顺序查阅 OpenClaw 教程：\nls "ai-guide/OpenClaw 保姆级教程"'
+    },
+    indie: {
+      stage: '阶段 4 → 阶段 5（全栈交付 → 部署上线 → SEO/GEO 与变现）',
+      time: '建议节奏：2–4 周跑通 1 个可上线最小可行产品（MVP）',
+      summary: '想把 AI 编程变成可上线产品，重点不在炫技模型，而在需求拆解、可控全栈架构、一键部署（如 Vercel / Docker）、SEO/GEO 收录和付费闭环。',
+      paths: [
+        'Vibe Coding 零基础教程/20 项目实战/',
+        'Vibe Coding 零基础教程/50 产品变现/',
+        'Vibe Coding 零基础教程/30 经验技巧/',
+        'Vibe Coding 零基础教程/60 Vibe Coding 资源大全.md'
+      ],
+      tools: [
+        '快速上线：静态/全栈 MVP 可先用 Vercel 验证，有合规或定制需求再迁移 Docker / 云服务器。',
+        '开发协同：先写清晰规范文档（SDD）与 AGENTS.md，再让 Claude Code / Codex 分模块实现。',
+        '内容与推广：上线文档可搭配本仓 zh-readme、Humanizer-zh 或电商/社媒技能加速冷启动。'
+      ],
+      cmd: 'git clone --depth 1 https://github.com/liyupi/ai-guide.git\n# 直达项目实战与产品变现板块：\nls "ai-guide/Vibe Coding 零基础教程/20 项目实战"\nls "ai-guide/Vibe Coding 零基础教程/50 产品变现"'
+    }
+  };
+
+  var goalTweaks = {
+    first: {
+      tip: '【当前目标加餐】限定自己只做一个单页实用工具，别加登录和数据库；能跑起来并分享给朋友就算首战告捷。',
+      cmdExtra: '\n# 先读完 01 快速上手，10 分钟跑通首个作品后再看后续章节'
+    },
+    tool: {
+      tip: '【当前目标加餐】工具不用全装全学，从「可视化编辑器」和「命令行 Agent」里各挑 1 款吃透即可，核心工作流彼此相通。',
+      cmdExtra: '\n# 查看工具对比总览：\n# ai-guide/Vibe Coding 零基础教程/10 编程工具/00 AI 编程工具大全.md'
+    },
+    stable: {
+      tip: '【当前目标加餐】立刻给项目补上 AGENTS.md 约定技术栈与目录，每完成一个小功能提交一次 Git，并在单次对话结束时主动开新会话防漂移。',
+      cmdExtra: '\n# 建议搭配站内 /p/khazix-skills/ 的 leader 与 neat-freak 管住长任务'
+    },
+    offline: {
+      tip: '【当前目标加餐】浅克隆后可用 npm run docs:dev 在本地 VuePress 检索，或直接用编辑器搜索 Markdown；请遵守文档 CC BY-NC-SA 4.0 非商用协议。',
+      cmdExtra: '\ncd ai-guide\nnpm install\nnpm run docs:dev'
+    }
+  };
+
+  var state = { bg: 'zero', goal: 'first' };
+  var bgRow = document.getElementById('ag-bg-row');
+  var goalRow = document.getElementById('ag-goal-row');
+  var stageBadge = document.getElementById('ag-stage-badge');
+  var timeBadge = document.getElementById('ag-time-badge');
+  var summaryEl = document.getElementById('ag-summary');
+  var pathsEl = document.getElementById('ag-paths');
+  var toolsEl = document.getElementById('ag-tools');
+  var cmdPre = document.getElementById('ag-cmd-pre');
+
+  function render() {
+    var bFrag = document.createDocumentFragment();
+    backgrounds.forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ag-choice-btn';
+      btn.setAttribute('aria-pressed', b.key === state.bg ? 'true' : 'false');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function () {
+        state.bg = b.key;
+        render();
+      });
+      bFrag.appendChild(btn);
+    });
+    bgRow.replaceChildren(bFrag);
+
+    var gFrag = document.createDocumentFragment();
+    goals.forEach(function (g) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ag-choice-btn ag-goal-btn';
+      btn.setAttribute('aria-pressed', g.key === state.goal ? 'true' : 'false');
+      btn.textContent = g.label;
+      btn.addEventListener('click', function () {
+        state.goal = g.key;
+        render();
+      });
+      gFrag.appendChild(btn);
+    });
+    goalRow.replaceChildren(gFrag);
+
+    var plan = matrix[state.bg];
+    var tweak = goalTweaks[state.goal];
+    stageBadge.textContent = plan.stage;
+    timeBadge.textContent = plan.time;
+    summaryEl.textContent = plan.summary + ' ' + tweak.tip;
+
+    var pFrag = document.createDocumentFragment();
+    plan.paths.forEach(function (p) {
+      var li = document.createElement('li');
+      var code = document.createElement('code');
+      code.textContent = p;
+      li.appendChild(code);
+      pFrag.appendChild(li);
+    });
+    pathsEl.replaceChildren(pFrag);
+
+    var tFrag = document.createDocumentFragment();
+    plan.tools.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      tFrag.appendChild(li);
+    });
+    toolsEl.replaceChildren(tFrag);
+
+    var codeEl = document.createElement('code');
+    codeEl.textContent = plan.cmd + tweak.cmdExtra;
+    cmdPre.replaceChildren(codeEl);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 请手动复制';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 1800);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

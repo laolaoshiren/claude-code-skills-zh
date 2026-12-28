@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendRadar 中文深度指南：64.9K+ Stars 全网热点 + RSS + 联网搜索与 MCP 舆情助手 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="sansan0/TrendRadar（64.9K+ Stars，v6.13.0 / MCP v5.0.0，GPL-3.0 许可）中文深度指南：拆解 11 平台热榜 + RSS + 定时联网搜索三源聚合、10 渠道推送组合配置、AI 兴趣筛选与简报分析、31 工具 MCP 服务接入与 127.0.0.1/Bearer Token 远程安全边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/sansan0/TrendRadar">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/trend-radar/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="TrendRadar 中文深度指南：全网热榜、RSS、联网搜索与 31 工具 MCP 舆情系统">
+<meta property="og:description" content="64.9K+ Stars 原生中文开源舆情雷达（GPL-3.0）：内置多渠道推送与部署组合生成器，覆盖 Docker/Actions/uv 三种部署、AI 筛选翻译与 MCP v5.0 安全远程接入。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/trend-radar/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="sansan0/TrendRadar 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrendRadar 中文深度指南：三源舆情监控、10 渠道推送与 MCP v5.0 接入">
+<meta name="twitter:description" content="一键组合飞书/企微/钉钉/Telegram/邮件等 10 渠道与 Docker/GitHub Actions/uv 部署命令，附带 MCP v5.0 远程认证避坑。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：雷达翡翠绿 + 信号晴空蓝（实时情报扫描风格） */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #0284c7);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.19) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
+  }
+  .tr-step-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .tr-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tr-pill-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 18, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .tr-pill-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .tr-pill-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.19);
+    border-color: #34d399;
+    color: #ecfdf5;
+  }
+  .tr-pill-btn.is-opt[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .tr-output-box {
+    margin-top: 16px;
+    background: rgba(8, 11, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .tr-out-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tr-subcard {
+    background: #06090f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tr-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(16, 185, 129, 0.11);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .tr-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .tr-notes {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+  .tr-notes ul {
+    margin: 6px 0 0 18px;
+  }
+  .tr-notes li {
+    margin-bottom: 4px;
+  }
+  .tr-notes strong {
+    color: #7dd3fc;
+  }
+  @media (max-width: 780px) {
+    .tr-out-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrendRadar (sansan0/TrendRadar)",
+  "softwareVersion": "v6.13.0",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux, Docker",
+  "inLanguage": "zh-CN",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://claude-skills.bt199.com/p/trend-radar/",
+  "codeRepository": "https://github.com/sansan0/TrendRadar",
+  "description": "面向中文用户与运营团队的 AI 舆情监控与热点聚合工具（GPL-3.0）：聚合 11 个默认热榜、RSS 订阅与定时联网搜索，支持关键词正则与 AI 自然语言筛选、LiteLLM 多模型简报分析、10 渠道推送及内置 31 个工具的 TrendRadar MCP Server v5.0.0。",
+  "author": {
+    "@type": "Person",
+    "name": "sansan0",
+    "url": "https://github.com/sansan0"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "平台运营与自媒体",
+      "item": "https://claude-skills.bt199.com/c/platform/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "sansan0/TrendRadar",
+      "item": "https://claude-skills.bt199.com/p/trend-radar/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "用 GitHub Actions 部署 TrendRadar 时，为什么官方要求点 Use this template 而不是 Fork？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓明确提示直接 Fork 可能导致部分工作流运行异常，应点击 Use this template 创建独立仓库。同时 GitHub Actions 默认不保存本地数据，需配置 S3/Cloudflare R2 远程存储以获得增量追踪，且引入了 7 天有效期的 Check In 签到续期机制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "升级到 TrendRadar MCP v5.0.0 后，为什么局域网或外网客户端连不上 3333 端口了？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "出于安全考虑，mcp-v5.0.0 把默认监听地址从 0.0.0.0 改为 127.0.0.1（仅限本机访问）。如需从其他设备远程连接，请配置 MCP_HTTP_TOKEN 启用 Bearer 令牌认证（先用 curl 确认无令牌返回 401）并配合 HTTPS Nginx 反向代理，或直接走 SSH 本地端口转发隧道，不要把未鉴权的 3333 端口裸露到公网。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Docker 部署时，为什么不能把真实 Webhook 和 API Key 直接写进 docker/.env？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库中的 docker/.env 已纳入 Git 版本控制，直接填写容易在 git push 时泄露凭据。正确做法是在宿主机环境变量中设置，或写入已被 Git 忽略的 docker/.env.local，并在 docker 目录执行所有命令时显式带上 --env-file .env.local。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "daily、current、incremental 三种推送模式有什么区别？每小时都收到重复新闻怎么改？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "daily 汇总当天全部匹配新闻，current 展示当前热榜实时在榜条目，incremental 仅在出现首次上榜的新增条目时推送且零重复。如觉得每小时重复推送干扰，将 report.mode 改为 incremental，或用 schedule.preset 选 morning_evening（白天增量推、晚间 19:00-21:00 汇总一次）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "TrendRadar 是什么开源许可证？二次开发或商用需要注意什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TrendRadar 采用 GNU General Public License v3.0（GPL-3.0）开源。它是强传染性 Copyleft 协议：个人自部署、企业内部监控使用完全免费，但如果你基于其源码修改并对外分发衍生软件，必须同样按 GPL-3.0 开放修改后的源码并保留原作者署名与许可声明。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">sansan0/TrendRadar</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 原生简体中文主仓 · 64.9K+ Stars</span>
+        <span class="pill pill-cyan">v6.13.0 · MCP v5.0.0（31 工具）</span>
+        <span class="pill pill-amber">GPL-3.0 License</span>
+      </div>
+      <h1><span class="accent-text">TrendRadar</span> 中文深度指南：三源舆情聚合、10 渠道推送与 MCP 对话分析</h1>
+      <p class="hero-lead"><strong>sansan0/TrendRadar</strong> 是面向自媒体、公关、投研与日常信息降噪打造的开源舆情雷达。它把<strong>11 个默认中文热榜</strong>、<strong>RSS/Atom 订阅</strong>与 <strong>v6.12 定时联网搜索</strong>三类数据源合而为一，支持关键词正则与 AI 自然语言兴趣筛选、LiteLLM 多模型简报分析、10 种国内/海外推送渠道，以及内置 <strong>31 个工具与 5 个资源</strong>的 MCP Server，让你直接在 Claude Code / Cursor / Cherry Studio 中自然语言追查全网趋势。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 64.9K+（核验 64,905）· v6.13.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与运行栈</div>
+          <div class="metric-value">GPL-3.0 · Python 3.12+ / uv / Docker</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">数据与推送能力</div>
+          <div class="metric-value is-cyan">热榜 + RSS + 联网搜索 · 10 渠道</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">MCP 分析服务</div>
+          <div class="metric-value">MCP v5.0.0（FastMCP 4.2 · 31 工具）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#channel-builder" class="btn btn-primary">📡 推送渠道与部署组合生成器</a>
+        <a href="https://github.com/sansan0/TrendRadar" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://sansan0.github.io/TrendRadar/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🎛️ 在线可视化配置编辑器 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#channel-builder">渠道与部署组合器</a>
+      <a href="#sources">三数据源与筛选引擎</a>
+      <a href="#mcp">MCP v5.0 接入指南</a>
+      <a href="#deploy">三种部署方式对比</a>
+      <a href="#security">安全红线与 GPL-3.0 边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="channel-builder">
+      <h2>📡 多渠道推送与部署组合生成器</h2>
+      <p class="section-intro">勾选你的部署方式、要推送的渠道与可选 AI/MCP 模块，实时生成对应所需的严格变量名清单、启动命令与各平台易踩坑提醒（支持多账号用英文分号 <code>;</code> 分隔）：</p>
+
+      <div class="tr-step-label" id="tr-deploy-label">1. 选择部署环境</div>
+      <div class="tr-btn-row" id="tr-deploy-row" role="group" aria-labelledby="tr-deploy-label">
+        <button type="button" class="tr-pill-btn" data-deploy="docker" aria-pressed="true">Docker Compose（推荐 · 本地 SQLite）</button>
+        <button type="button" class="tr-pill-btn" data-deploy="actions" aria-pressed="false">GitHub Actions（无服务器 + R2）</button>
+        <button type="button" class="tr-pill-btn" data-deploy="uv" aria-pressed="false">本地 uv 运行（Win / macOS / Linux）</button>
+      </div>
+
+      <div class="tr-step-label" id="tr-ch-label">2. 多选推送渠道（可组合多个）</div>
+      <div class="tr-btn-row" id="tr-ch-row" role="group" aria-labelledby="tr-ch-label">
+        <button type="button" class="tr-pill-btn" data-ch="feishu" aria-pressed="true">飞书自定义机器人</button>
+        <button type="button" class="tr-pill-btn" data-ch="wework" aria-pressed="false">企业微信群机器人</button>
+        <button type="button" class="tr-pill-btn" data-ch="wechat" aria-pressed="false">个人微信（企微纯文本）</button>
+        <button type="button" class="tr-pill-btn" data-ch="dingtalk" aria-pressed="false">钉钉机器人</button>
+        <button type="button" class="tr-pill-btn" data-ch="telegram" aria-pressed="false">Telegram Bot</button>
+        <button type="button" class="tr-pill-btn" data-ch="email" aria-pressed="false">邮件 HTML 简报</button>
+        <button type="button" class="tr-pill-btn" data-ch="ntfy" aria-pressed="false">ntfy（支持自托管）</button>
+        <button type="button" class="tr-pill-btn" data-ch="bark" aria-pressed="false">Bark（iOS）</button>
+        <button type="button" class="tr-pill-btn" data-ch="slack" aria-pressed="false">Slack</button>
+        <button type="button" class="tr-pill-btn" data-ch="webhook" aria-pressed="false">通用 Webhook (Discord等)</button>
+      </div>
+
+      <div class="tr-step-label" id="tr-opt-label">3. 叠加 AI / 搜索 / MCP 能力</div>
+      <div class="tr-btn-row" id="tr-opt-row" role="group" aria-labelledby="tr-opt-label">
+        <button type="button" class="tr-pill-btn is-opt" data-opt="ai" aria-pressed="true">AI 分析简报（DeepSeek/LiteLLM）</button>
+        <button type="button" class="tr-pill-btn is-opt" data-opt="websearch" aria-pressed="false">定时联网搜索（v6.12 第三源）</button>
+        <button type="button" class="tr-pill-btn is-opt" data-opt="mcp" aria-pressed="true">MCP Server v5.0（含远程令牌建议）</button>
+      </div>
+
+      <div class="tr-output-box" aria-live="polite">
+        <div class="tr-out-grid">
+          <div class="tr-subcard">
+            <div class="tr-subhead">
+              <span id="tr-env-title">环境变量 / Secrets 清单（名称必须严格一致）</span>
+              <button type="button" class="copy-btn" data-copy-target="tr-env-pre">📋 复制</button>
+            </div>
+            <pre class="tr-pre" id="tr-env-pre"><code></code></pre>
+          </div>
+          <div class="tr-subcard">
+            <div class="tr-subhead">
+              <span id="tr-cmd-title">对应启动与校验命令</span>
+              <button type="button" class="copy-btn" data-copy-target="tr-cmd-pre">📋 复制</button>
+            </div>
+            <pre class="tr-pre" id="tr-cmd-pre"><code></code></pre>
+          </div>
+        </div>
+        <div class="tr-notes" id="tr-notes"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="sources">
+      <h2>🔎 三大数据源、精准筛选与统一调度架构</h2>
+      <p class="section-intro">不爱手改 YAML 的用户可以直接用官方<a href="https://sansan0.github.io/TrendRadar/" target="_blank" rel="noopener noreferrer">在线可视化配置编辑器 ↗</a>（支持 8 种界面语言，提供引导模式与 7 文件双向同步的专业模式）：</p>
+
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>🔥 源 1：11 个默认中文热榜</h3>
+          <p>覆盖知乎、抖音、bilibili 热搜、华尔街见闻、贴吧、百度热搜、财联社热门、澎湃新闻、凤凰网、今日头条、微博。基于 <code>newsnow</code> API，支持自定义 <code>api_url</code> 自建源以及 <code>expected_domain</code> 域名防劫持校验。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>📰 源 2：RSS / Atom 订阅</h3>
+          <p>与热榜共用关键词匹配与分组统计，支持新鲜度天数过滤与 <code>guid &gt; url</code> 优先级去重；配合 <code>ai_translation</code> 可把 Hacker News 等海外源批量译成中文。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🌐 源 3：定时联网搜索（v6.12+）</h3>
+          <p>在 <code>config/search_queries.txt</code> 空行写主题，支持 <code>site:gov.cn</code>、<code>-site:</code>、<code>!排除词</code>、<code>@条数</code>、<code>~7d</code>；结果独立成区不被热榜过滤误伤，按相关性与权威度漏斗精选。</p>
+        </div>
+      </div>
+
+      <h3>关键词语法（<code>frequency_words.txt</code>）与 AI 兴趣筛选（<code>ai_interests.txt</code>）</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>机制 / 语法</th>
+              <th>写法示例</th>
+              <th>实际效果与避坑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>词组与必须词 / 过滤词</strong></td>
+              <td><code>华为</code> + <code>+发布</code> + <code>!广告</code> + <code>@5</code></td>
+              <td>空行分隔不同词组；<code>+</code> 必须同时出现，<code>!</code> 排除干扰，<code>@数字</code> 限制单组最大条数。</td>
+            </tr>
+            <tr>
+              <td><strong>全局过滤区</strong></td>
+              <td><code>[GLOBAL_FILTER]</code> 下写 <code>震惊</code>、<code>标题党</code></td>
+              <td>优先级最高，任何词组命中全局过滤词均直接拒绝，建议控制在 5–15 个词。</td>
+            </tr>
+            <tr>
+              <td><strong>正则 + 显示别名</strong></td>
+              <td><code>/(?&lt;![a-z])ai(?![a-z])/ =&gt; AI 相关</code></td>
+              <td>避免 <code>ai</code> 误匹配 <code>training</code>，<code>=&gt;</code> 后的名称会优雅展示在推送消息与 HTML 报告中。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 自然语言筛选</strong></td>
+              <td><code>filter.method: ai</code> + <code>min_score: 0.7</code></td>
+              <td>在 <code>ai_interests.txt</code> 用大白话描述关注方向，AI 提取标签批量打分；异常时自动回退关键词匹配不中断推送。</td>
+            </tr>
+            <tr>
+              <td><strong>统一时间线调度</strong></td>
+              <td><code>schedule.preset: "morning_evening"</code></td>
+              <td><code>timeline.yaml</code> 内置 5 套预设（<code>always_on</code> / <code>morning_evening</code> / <code>office_hours</code> / <code>night_owl</code> / <code>custom</code>），支持分时段切换关键词/AI 筛选策略。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="mcp">
+      <h2>🔌 TrendRadar MCP Server v5.0.0 接入 AI 客户端</h2>
+      <p class="section-intro">除了被动收推送，TrendRadar 内置基于 FastMCP 4.2 的 MCP Server（<strong>31 个工具 + 5 个资源</strong>），把本地 <code>output/news/</code>、<code>output/rss/</code>、<code>output/search/</code> SQLite 数据开放给 Claude Code、Cursor、Cline、Cherry Studio 对话分析。仓库自带 <code>2025-12-30</code> 至 <code>2026-01-04</code> 测试数据，首次查询前可先调 <code>list_available_dates(source="local")</code> 验通。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：STDIO 模式（本机推荐 · 免手动起服）</h3>
+            <span class="pill pill-green">零端口暴露</span>
+          </div>
+          <p class="os-note">适用于 Claude Code / Cursor / Cline / Cherry Studio。Windows 路径需使用双反斜杠 <code>C:\\Users\\...</code> 且避免中文路径。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">MCP JSON 配置（STDIO 模式）</span>
+              <button type="button" class="copy-btn" data-copy-target="tr-mcp-stdio">📋 复制</button>
+            </div>
+            <pre id="tr-mcp-stdio"><code>{
+  "mcpServers": {
+    "trendradar": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "C:\\path\\to\\TrendRadar",
+        "run",
+        "python",
+        "-m",
+        "mcp_server.server"
+      ]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Streamable HTTP 模式（本机或安全远程）</h3>
+            <span class="pill pill-cyan">127.0.0.1:3333</span>
+          </div>
+          <p class="os-note">v5.0.0 默认只监听 <code>127.0.0.1:3333/mcp</code>。先运行 <code>start-http.bat</code>（Win）或 <code>./start-http.sh</code>（macOS/Linux）启动服务。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Streamable HTTP 配置 &amp; SSH 安全隧道</span>
+              <button type="button" class="copy-btn" data-copy-target="tr-mcp-http">📋 复制</button>
+            </div>
+            <pre id="tr-mcp-http"><code># 客户端配置（本机或 Docker）：
+# URL: http://127.0.0.1:3333/mcp
+# 如开启远程 MCP_HTTP_TOKEN，请求头带 Authorization: Bearer &lt;令牌&gt;
+
+# 远程 VPS 最省心的零公网暴露方案（SSH 隧道）：
+ssh -N -L 127.0.0.1:13333:127.0.0.1:3333 user@your-vps
+# 本地客户端直接填 http://127.0.0.1:13333/mcp</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>高频 MCP 工具速览（31 工具中的核心代表）</h3>
+      <ul class="prose-list">
+        <li><strong>热榜与 RSS 检索</strong>：<code>search_news</code>（支持 <code>include_rss</code>）、<code>get_latest_rss</code>、<code>aggregate_news</code>（跨平台去重聚合）、<code>compare_periods</code>（周/月环比对比）、<code>get_trending_topics</code>、<code>find_related_news</code>。</li>
+        <li><strong>联网搜索与正文深读</strong>：<code>get_latest_web_search</code>、<code>search_web_history</code>、<code>live_web_search</code>（实时全网搜）、<code>read_article</code> / <code>read_articles_batch</code>（通过 DeepSeek Fetch 或 Jina Reader 抽干净 Markdown）。</li>
+        <li><strong>AI 写稿直推各渠道</strong>：<code>get_channel_format_guide</code>（让 AI 先查飞书/钉钉/Telegram 格式与字节上限）配合直推工具，把分析报告按平台自动分批发出。</li>
+        <li><strong>数据运维与时间解析</strong>：<code>list_available_dates</code>、<code>resolve_date_range</code>、<code>sync_from_remote</code>、<code>trigger_crawl</code>、<code>check_version</code>。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="deploy">
+      <h2>🚀 三种部署方式怎么选？</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>部署方案</th>
+              <th>数据存储</th>
+              <th>适合人群</th>
+              <th>关键注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Docker Compose（推荐）</strong></td>
+              <td>本地 <code>./output</code> SQLite</td>
+              <td>有 NAS、VPS 或常开电脑的个人与团队</td>
+              <td>双镜像分离：<code>wantcat/trendradar</code>（抓取推送）与 <code>wantcat/trendradar-mcp</code>（AI 分析），按需启停；支持内置 <code>http://localhost:8080</code> 报告页。</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Actions</strong></td>
+              <td>S3 / Cloudflare R2（需配置）</td>
+              <td>无服务器、想零硬件成本上手的新手</td>
+              <td>必须点 <strong>Use this template</strong> 而非 Fork；存在 ±15 分钟定时偏差；每 <strong>7 天</strong>需运行一次 <code>Check In</code> 续期（注意 Check In 会清理旧运行日志）；可选自动发布到 Cloudflare Pages 加速国内访问。</td>
+            </tr>
+            <tr>
+              <td><strong>本地 uv 运行</strong></td>
+              <td>本地 <code>./output</code> SQLite</td>
+              <td>Windows / macOS / Linux 开发者调试或接本地 MCP</td>
+              <td>无需预装 Python，<code>uv sync</code> 自动配置 Python 3.12+；Windows 可直接双击 <code>setup-windows.bat</code>，启动前读取项目根 <code>.env</code>（支持 <code>--doctor</code> 自检）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="security">
+      <h2>🛡️ 安全边界、上游礼仪与开源许可说明</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 上线前必须核对的 5 条红线</div>
+        <ul class="prose-list">
+          <li><strong>切勿泄露 Webhook 与 API Key</strong>：公开仓库绝不要把真实密钥写进 <code>config/config.yaml</code> 或已被 Git 跟踪的 <code>docker/.env</code>。Actions 用 Repository Secrets，Docker 用忽略文件 <code>docker/.env.local</code>（配 <code>--env-file .env.local</code>）。</li>
+          <li><strong>MCP 远程暴露必须验 401</strong>：对外开放 HTTP MCP 前，必须配置 <code>MCP_HTTP_TOKEN</code> 并用 <code>curl -i http://127.0.0.1:3333/mcp</code> 确认无令牌返回 <code>401</code> 及 <code>WWW-Authenticate: Bearer</code>，再经 HTTPS Nginx 代理；不要直接暴露 3333 端口。</li>
+          <li><strong><code>read_article</code> 仅传公开网址</strong>：该工具会把目标 URL 发往 DeepSeek Fetch 或 Jina Reader 提取正文，严禁传入内网链接、带鉴权参数的私有文档或未公开稿件地址。</li>
+          <li><strong>合理控制频率，尊重上游数据源</strong>：默认热榜依赖开源项目 <code>newsnow</code> 公共 API，请勿将定时周期缩得过短（建议不低于 30 分钟）；企业高频使用建议自建 <code>newsnow</code> 并配置 <code>api_url</code>。</li>
+          <li><strong>注意 GPL-3.0 Copyleft 约束</strong>：本仓采用 <strong>GPL-3.0</strong> 许可。自用与团队内部署完全自由，若二次开发并对外分发或封装为闭源商业产品，须遵循 GPL-3.0 开源义务。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：飞书机器人为什么偶尔收不到，或者开启 AI 分析后延迟几分钟？</h3>
+          <p>先确认你使用的是<strong>群组自定义机器人</strong>而非将于 2026 年 6 月 30 日下线的旧「飞书机器人助手 (BotBuilder)」。此外原仓说明：启用 AI 分析后，飞书偶发（约 5% 概率）出现数分钟延迟，属于平台对 AI 生成文本的常规风控审核，并非部署故障。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：配置了邮件推送却报错 <code>HTML文件不存在或未提供: None</code>？</h3>
+          <p>邮件推送强依赖生成的 HTML 报告。请在 <code>config/config.yaml</code> 中确认 <code>storage.formats.html: true</code>。另外 v6.12 起发送邮件前会自动净化脚本与交互按钮并缩减约 70% 体积，远离 Gmail 102KB 截断红线。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：AI 分析和定时联网搜索可以共用一个 DeepSeek API Key 吗？</h3>
+          <p>可以。当 <code>ai.model</code> 使用 DeepSeek（默认 <code>deepseek/deepseek-flash</code>，旧名 <code>deepseek/deepseek-v4-flash</code> 仍兼容）时，联网搜索可直接复用 <code>AI_API_KEY</code>；如需分开计费或单独给 <code>trendradar-mcp</code> 实时搜索授权，可单独配置 <code>WEB_SEARCH_API_KEY</code> 或 <code>DEEPSEEK_API_KEY</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：只想用 TrendRadar 当“定时全网政策/竞品搜索追踪器”，不看娱乐热榜行吗？</h3>
+          <p>可以。在 <code>config/config.yaml</code> 中把 <code>platforms.enabled</code> 与 <code>rss.enabled</code> 设为 <code>false</code>，只开启 <code>web_search.enabled: true</code> 并填好 <code>config/search_queries.txt</code>，再在 <code>timeline.yaml</code> 中仅对需要时段设 <code>search: true</code> 即可节省搜索额度。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：TrendRadar 抓到的热点素材，怎么继续做成公众号或小红书图文？</h3>
+          <p>可以用 MCP 在 Claude Code 里先对当日热点做交叉深挖，再用 <a href="/p/agent-reach/" target="_blank" rel="noopener noreferrer"><code>agent-reach</code></a> 补充检索多平台一手原文，最后交给 <a href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><code>baoyu-skills</code></a> 生成封面图、配图与排版，形成完整的“监测 → 选题 → 成稿 → 视觉分发”流水线。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 平台运营与情报链路相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/agent-reach/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🌐 跨平台互联网抓取 · 高星精选</span>
+            <h3>Panniantong/Agent-Reach</h3>
+            <p>TrendRadar 负责定时推送与热点雷达，Agent-Reach 负责在对话中按需深挖多平台一手帖子与正文。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/larksuite-cli/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🪶 飞书官方 CLI · 企业协同</span>
+            <h3>larksuite/cli</h3>
+            <p>不仅能给飞书群推热点简报，还能进一步把舆情分析结果写入飞书多维表格、云文档与知识库。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">✍️ 自媒体多模态创作 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>接住 TrendRadar 挖出的热门选题，快速产出公众号排版、信息图、封面图与小红书图文卡片。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>sansan0/TrendRadar</code> 官方中文 README 与 <code>pyproject.toml</code>（核验版本 <code>v6.13.0</code> / <code>MCP v5.0.0</code>）整理。项目版权归原作者 <strong>@sansan0</strong> 所有，采用 <strong>GNU General Public License v3.0（GPL-3.0）</strong> 开源，完整源码与文档请访问 <a href="https://github.com/sansan0/TrendRadar" target="_blank" rel="noopener noreferrer">github.com/sansan0/TrendRadar ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>📣 探索更多平台运营与中文专属 Skills</h2>
+        <p>覆盖热点监控、多工具配置、飞书协作、小红书与公众号全流程实战指南。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/platform/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回平台运营专题</a>
+        <a href="/c/chinese/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🇨🇳 浏览中文专属专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    deploy: 'docker',
+    channels: { feishu: true },
+    opts: { ai: true, websearch: false, mcp: true }
+  };
+
+  var channelDefs = {
+    feishu: {
+      vars: ['FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/your_token'],
+      note: '飞书请使用「群组自定义机器人」Webhook（原 BotBuilder 助手将于 2026-06-30 下线）；多群用英文分号 ; 分隔。'
+    },
+    wework: {
+      vars: ['WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your_key'],
+      note: '企业微信群机器人默认发送 markdown 富文本，超长内容自动分批。'
+    },
+    wechat: {
+      vars: [
+        'WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your_key',
+        'WEWORK_MSG_TYPE=text'
+      ],
+      note: '个人微信推送依托企业微信应用插件机制，必须将 WEWORK_MSG_TYPE 设为 text，自动去除 Markdown 语法。'
+    },
+    dingtalk: {
+      vars: ['DINGTALK_WEBHOOK_URL=https://oapi.dingtalk.com/robot/send?access_token=your_token'],
+      note: '钉钉仅 PC 端支持新建自定义机器人，安全设置的自定义关键词必须填写“热点”。'
+    },
+    telegram: {
+      vars: [
+        'TELEGRAM_BOT_TOKEN=123456789:your_bot_token',
+        'TELEGRAM_CHAT_ID=your_chat_id'
+      ],
+      note: 'Telegram 需成对配置 Token 与 Chat ID；多账号用 ; 分隔时两者顺序必须严格一一对应。'
+    },
+    email: {
+      vars: [
+        'EMAIL_FROM=sender@example.com',
+        'EMAIL_PASSWORD=your_smtp_auth_code',
+        'EMAIL_TO=receiver@example.com'
+      ],
+      note: '邮件推送需在 config/config.yaml 开启 storage.formats.html: true；QQ/163/Gmail 请填授权码或应用专用密码而非登录密码。'
+    },
+    ntfy: {
+      vars: [
+        'NTFY_TOPIC=trendradar-yourname-8492',
+        '# 可选：NTFY_SERVER_URL=https://ntfy.yourdomain.com',
+        '# 可选：NTFY_TOKEN=tk_your_token'
+      ],
+      note: '使用公共 ntfy.sh 时主题名不可含中文且须带随机后缀防猜测，勿推送敏感内部信息。'
+    },
+    bark: {
+      vars: ['BARK_URL=https://api.day.app/your_device_key'],
+      note: 'Bark 仅支持 iOS，通过 APNs 推送且自动按 4KB 分批，支持自建 bark-server。'
+    },
+    slack: {
+      vars: ['SLACK_WEBHOOK_URL=https://hooks.slack.com/services/T000/B000/XXXX'],
+      note: 'Slack 自动转换为 mrkdwn 并按 4KB 分批；推送私有频道前须先将 App 加入该频道。'
+    },
+    webhook: {
+      vars: [
+        'GENERIC_WEBHOOK_URL=https://discord.com/api/webhooks/xxx/yyy',
+        'GENERIC_WEBHOOK_TEMPLATE={"content": "{content}"}'
+      ],
+      note: '通用 Webhook 支持 {title} 与 {content} 占位符，可对接 Discord、Matrix、IFTTT 或自建接口。'
+    }
+  };
+
+  var envTitleEl = document.getElementById('tr-env-title');
+  var cmdTitleEl = document.getElementById('tr-cmd-title');
+  var envPreEl = document.getElementById('tr-env-pre');
+  var cmdPreEl = document.getElementById('tr-cmd-pre');
+  var notesEl = document.getElementById('tr-notes');
+
+  function render() {
+    document.querySelectorAll('#tr-deploy-row .tr-pill-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-deploy') === state.deploy ? 'true' : 'false');
+    });
+    document.querySelectorAll('#tr-ch-row .tr-pill-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.channels[b.getAttribute('data-ch')] ? 'true' : 'false');
+    });
+    document.querySelectorAll('#tr-opt-row .tr-pill-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.opts[b.getAttribute('data-opt')] ? 'true' : 'false');
+    });
+
+    var envLines = [];
+    var notes = [];
+    var seenVar = {};
+
+    function pushUnique(line) {
+      var key = line.split('=')[0];
+      if (!line.startsWith('#') && seenVar[key]) return;
+      seenVar[key] = true;
+      envLines.push(line);
+    }
+
+    var selectedCh = Object.keys(state.channels).filter(function (k) { return state.channels[k]; });
+    if (selectedCh.length === 0) {
+      envLines.push('# 未勾选推送渠道：仅生成本地/网页版 HTML 报告（output/index.html）');
+      notes.push('当前未选推送渠道，可在浏览器访问输出 HTML 报告，或配合 MCP 对话查询。');
+    } else {
+      selectedCh.forEach(function (k) {
+        channelDefs[k].vars.forEach(pushUnique);
+        notes.push(channelDefs[k].note);
+      });
+    }
+
+    if (state.deploy === 'actions') {
+      envLines.push('');
+      envLines.push('# GitHub Actions 远程持久化（Cloudflare R2 / S3）');
+      pushUnique('STORAGE_BACKEND=remote');
+      pushUnique('S3_BUCKET_NAME=trendradar-data');
+      pushUnique('S3_ACCESS_KEY_ID=your_access_key');
+      pushUnique('S3_SECRET_ACCESS_KEY=your_secret_key');
+      pushUnique('S3_ENDPOINT_URL=https://<account-id>.r2.cloudflarestorage.com');
+      notes.push('GitHub Actions 必须通过 Use this template 建仓，且每 7 天在 Actions 运行一次 Check In 续期（执行前注意 Check In 会清空旧 workflow 记录）。');
+    }
+
+    if (state.opts.ai) {
+      envLines.push('');
+      envLines.push('# AI 分析简报（LiteLLM，默认 deepseek/deepseek-flash）');
+      pushUnique('AI_ANALYSIS_ENABLED=true');
+      pushUnique('AI_API_KEY=sk-your-api-key');
+      pushUnique('AI_MODEL=deepseek/deepseek-flash');
+    }
+
+    if (state.opts.websearch) {
+      envLines.push('');
+      envLines.push('# 定时联网搜索（v6.12+；使用 DeepSeek 时可复用 AI_API_KEY）');
+      pushUnique('WEB_SEARCH_ENABLED=true');
+      pushUnique('# 如单独配置搜索密钥：WEB_SEARCH_API_KEY=sk-your-search-key');
+      notes.push('联网搜索主题写在 config/search_queries.txt（空行分主题），结果独立展示不受热榜关键词过滤影响。');
+    }
+
+    if (state.opts.mcp) {
+      envLines.push('');
+      envLines.push('# MCP Server v5.0.0（仅远程 HTTPS 代理访问时开启令牌）');
+      pushUnique('MCP_HOST=127.0.0.1');
+      pushUnique('MCP_PORT=3333');
+      pushUnique('MCP_HTTP_TOKEN=<python -c "import secrets; print(secrets.token_urlsafe(32))">');
+      notes.push('MCP v5.0 默认只绑定 127.0.0.1；若跨设备访问请启用 MCP_HTTP_TOKEN 并先用 curl 确认无令牌返回 401，或走 SSH 隧道。');
+    }
+
+    var cmdLines = [];
+    if (state.deploy === 'docker') {
+      envTitleEl.textContent = '写入 docker/.env.local（勿写进 Git 跟踪的 docker/.env）';
+      cmdTitleEl.textContent = 'Docker Compose 启动与验证命令';
+      cmdLines.push('git clone https://github.com/sansan0/TrendRadar.git');
+      cmdLines.push('cd TrendRadar/docker');
+      cmdLines.push('# 1. 把左侧凭据保存到 docker/.env.local（已被 .gitignore 忽略）');
+      if (state.opts.mcp) {
+        cmdLines.push('docker compose --env-file .env.local pull');
+        cmdLines.push('docker compose --env-file .env.local up -d');
+        cmdLines.push('# 验证未带令牌返回 401（如已设置 MCP_HTTP_TOKEN）：');
+        cmdLines.push('curl -i --max-time 5 http://127.0.0.1:3333/mcp');
+      } else {
+        cmdLines.push('docker compose --env-file .env.local pull trendradar');
+        cmdLines.push('docker compose --env-file .env.local up -d trendradar');
+      }
+      cmdLines.push('# 手动立即执行一次采集测试：');
+      cmdLines.push('docker exec -it trendradar python manage.py run');
+    } else if (state.deploy === 'actions') {
+      envTitleEl.textContent = '逐条添加到 GitHub Repository Secrets（名称严格匹配）';
+      cmdTitleEl.textContent = 'GitHub Actions 部署核对步骤';
+      cmdLines.push('# 1. 打开 https://github.com/sansan0/TrendRadar');
+      cmdLines.push('#    点击右上角绿色 "Use this template" 创建自己的仓库（勿直接 Fork）');
+      cmdLines.push('# 2. 进入 Settings -> Secrets and variables -> Actions');
+      cmdLines.push('#    逐个新建左侧列出的 Repository Secrets');
+      cmdLines.push('# 3. 打开自己仓库的 Actions -> "Get Hot News" -> Run workflow 测试');
+      if (state.opts.mcp) {
+        cmdLines.push('# 4. 本机若要跑 MCP 对话分析，拉取仓库后通过 sync_from_remote 同步 R2 数据');
+      }
+    } else {
+      envTitleEl.textContent = '保存到项目根目录 .env（进程已有环境变量优先）';
+      cmdTitleEl.textContent = '本地 uv 运行命令（Windows PowerShell / macOS / Linux）';
+      cmdLines.push('# 如未安装 uv（Windows PowerShell）：');
+      cmdLines.push('powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"');
+      cmdLines.push('');
+      cmdLines.push('git clone https://github.com/sansan0/TrendRadar.git');
+      cmdLines.push('cd TrendRadar');
+      cmdLines.push('uv sync');
+      cmdLines.push('# 写入根目录 .env 并运行一次抓取：');
+      cmdLines.push('uv run python -m trendradar');
+      if (state.opts.mcp) {
+        cmdLines.push('');
+        cmdLines.push('# 如用 HTTP 模式启动 MCP（Windows 用 start-http.bat / Unix 用 ./start-http.sh）：');
+        cmdLines.push('uv run trendradar-mcp --transport http --port 3333');
+      }
+    }
+
+    var envCode = document.createElement('code');
+    envCode.textContent = envLines.join('\n');
+    envPreEl.replaceChildren(envCode);
+
+    var cmdCode = document.createElement('code');
+    cmdCode.textContent = cmdLines.join('\n');
+    cmdPreEl.replaceChildren(cmdCode);
+
+    var noteTitle = document.createElement('strong');
+    noteTitle.textContent = '当前组合核验提醒：';
+    var ul = document.createElement('ul');
+    notes.forEach(function (n) {
+      var li = document.createElement('li');
+      li.textContent = n;
+      ul.appendChild(li);
+    });
+    notesEl.replaceChildren(noteTitle, ul);
+  }
+
+  document.querySelectorAll('#tr-deploy-row .tr-pill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.deploy = btn.getAttribute('data-deploy');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#tr-ch-row .tr-pill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ch = btn.getAttribute('data-ch');
+      state.channels[ch] = !state.channels[ch];
+      render();
+    });
+  });
+
+  document.querySelectorAll('#tr-opt-row .tr-pill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var opt = btn.getAttribute('data-opt');
+      state.opts[opt] = !state.opts[opt];
+      render();
+    });
+  });
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+    }
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultText = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = (target.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+        if (btn._t) clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultText;
+        }, 2000);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

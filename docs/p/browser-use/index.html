@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browser Use 中文深度指南：124.5K+ Stars 原生 CDP + Python REPL 浏览器自动化与安全边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="124.5K+ Stars 开源浏览器 Agent 基础设施 browser-use/browser-use（v1.0.12，MIT）中文深度指南：拆解原生 CDP + 持久 Python REPL 架构、CLI Skill 与 --cli-mcp 接入、4 种本地/复用登录态浏览器模式、精准锁版本规范及凭据/端口/合规安全红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/browser-use/browser-use">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/browser-use/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Browser Use 中文深度指南：原生 CDP + Python REPL 浏览器自动化与安全边界">
+<meta property="og:description" content="124.5K+ Stars（MIT，v1.0.12）：通过 CLI Skill、--cli-mcp（4 工具）与 Python 1.0 SDK 让 Claude Code / Codex / 本地 Ollama 驱动真实浏览器，内置模式与安全清单生成器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/browser-use/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="browser-use/browser-use 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Browser Use 中文深度指南：原生 CDP 浏览器自动化与安全清单">
+<meta name="twitter:description" content="v1.0.12（MIT）：支持本地临时 Chromium、接管已开 Chrome 登录态、本地 Ollama 与域名白名单，明确标注非沙箱风险与合规边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：深海雷达天蓝 + 终端信号翠绿 */
+  :root {
+    --accent: #0ea5e9;
+    --accent2: #38bdf8;
+    --cyan: #10b981;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    box-shadow: 0 4px 18px rgba(14, 165, 233, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(16, 185, 129, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #0284c7, #059669);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(14, 165, 233, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 85% 24%, rgba(16, 185, 129, 0.14) 0%, transparent 52%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .bu-group-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .bu-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bu-chip {
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 22, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .bu-chip:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .bu-chip[aria-pressed="true"] {
+    background: rgba(14, 165, 233, 0.18);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3);
+  }
+  .bu-toggle {
+    border: 1px solid var(--border);
+    background: rgba(10, 14, 22, 0.76);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .bu-toggle:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .bu-toggle[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #10b981;
+    color: #d1fae5;
+  }
+  .bu-output-shell {
+    margin-top: 16px;
+    background: rgba(7, 11, 18, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .bu-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bu-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bu-mode-badge {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .bu-risk-badge {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    background: rgba(16, 185, 129, 0.14);
+    color: #a7f3d0;
+  }
+  .bu-risk-badge.is-warn {
+    border-color: rgba(253, 203, 110, 0.48);
+    background: rgba(253, 203, 110, 0.14);
+    color: #fde68a;
+  }
+  .bu-risk-badge.is-high {
+    border-color: rgba(255, 118, 117, 0.55);
+    background: rgba(255, 118, 117, 0.15);
+    color: #fecaca;
+  }
+  .bu-summary {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .bu-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .bu-pane {
+    background: #05080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .bu-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(14, 165, 233, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .bu-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #e0f2fe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .bu-checklist {
+    list-style: none;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: var(--text2);
+  }
+  .bu-checklist li {
+    position: relative;
+    padding-left: 1.25rem;
+    line-height: 1.56;
+  }
+  .bu-checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: 800;
+  }
+  .bu-checklist li.is-caution::before {
+    content: '!';
+    color: #fdcb6e;
+  }
+  .bu-checklist li.is-danger::before {
+    content: '⚠';
+    color: #ff7675;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  .arch-flow {
+    background: #060a12;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: #bae6fd;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 0.85rem 0;
+  }
+  @media (max-width: 820px) {
+    .bu-split {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bu-chip,
+    .bu-toggle,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Browser Use (browser-use/browser-use)",
+  "softwareVersion": "1.0.12",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/browser-use/",
+  "codeRepository": "https://github.com/browser-use/browser-use",
+  "description": "面向 AI Agent 的开源浏览器自动化基础设施（MIT，v1.0.12）：以原生 Chrome DevTools Protocol（CDP）与持久 Python REPL 驱动本地 Chrome/Chromium 或远程浏览器，提供 CLI Skill、--cli-mcp（4 工具）与 Python SDK 三条接入路径。",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Magnus Müller"
+    },
+    {
+      "@type": "Person",
+      "name": "Gregor Žunič"
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent",
+      "item": "https://claude-skills.bt199.com/c/agent/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "browser-use/browser-use",
+      "item": "https://claude-skills.bt199.com/p/browser-use/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Browser Use 1.0 和早期 0.x 版本的核心架构差别是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browser Use 1.0 将核心运行机制收敛为「大模型写 Python 代码 + 单一持久 REPL + browser-harness 辅助函数 + 原生 Chrome DevTools Protocol（CDP）」，底层 Agent 循环基于 Pydantic AI，不再依赖旧版重封装动作循环。从 0.x 升级前应阅读仓库根目录的 MIGRATING.md，并用 == 精确锁定版本（如 browser-use==1.0.12）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以完全免费、不注册云账号在本地使用 Browser Use 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Python 库和 CLI 本身采用 MIT 许可开源。显式传入 Browser('chromium') 即可启动全新本地 Chrome/Chromium/Edge（临时 profile 用完销毁），配合自有 OpenAI/Anthropic/Google API Key，或用 ChatOpenAI(model, base_url='http://localhost:11434/v1', api_key='ollama') 连接本地 Ollama 模型即可零云费用运行；同时建议设 BROWSER_USE_AUTO_LOGIN=false 禁止自动弹出云登录。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "传入 sensitive_data 密码后，模型就绝对接触不到明文了吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是绝对隔离。原仓 README 明确提醒：sensitive_data 虽然会在单元格输出、检查点、工具结果和任务日志里脱敏为 <secret:name>，但它并非安全沙箱——模型编写的 Python 代码仍可读取变量值，且页面截图、js() 读取表单或云端 live_view 链接均可能泄露密码。敏感任务务必限定域名键并在容器或虚拟机中隔离运行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Browser('chromium') 和 Browser('chrome') 的本地安全隐患有哪些？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browser('chromium') 与 Browser('chrome', profile='...') 会在 127.0.0.1 开启无鉴权调试端口，在多人共享机器上其他本地用户可能直接附着到该浏览器及其登录态；而 Browser('chrome') 会直接操作你当前打开的 Chrome 真实登录会话，且其主框架域名拦截受限。运行不可信网页或多人环境时应使用独立容器或专用隔离测试账号。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何在 Claude Code、Codex 或 OpenClaw 中通过 MCP 或 Skill 接入？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有两条官方路径：一是用 uv tool install browser-use==1.0.12 安装后执行 browser-use skill install 注册内置技能并用 browser-use --doctor 诊断连接；二是启动内置 MCP 服务 browser-use --cli-mcp，对外暴露 browser_exec、browser_screenshot、browser_login 与 browser_feedback 四个工具（mcp 已是 1.0.12 核心依赖，无需额外安装 extras）。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">🎁 原创技能</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">browser-use/browser-use</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🌐 124.5K+ Stars · MIT License</span>
+        <span class="pill pill-green">v1.0.12 · 原生 CDP + 持久 Python REPL</span>
+        <span class="pill pill-amber">含 CLI Skill · 4 工具 MCP · Python 3.11+</span>
+      </div>
+      <h1><span class="accent-text">Browser Use</span> 中文深度指南：原生 CDP 浏览器控制与安全合规边界</h1>
+      <p class="hero-lead"><strong>browser-use/browser-use</strong> 是 AI Agent 生态中极具代表性的开源浏览器控制基础设施。自 <strong>v1.0</strong> 起，它将架构精简为「大模型写 Python → 单一持久 REPL → <code>browser-harness</code> 辅助层 → 原生 Chrome DevTools Protocol（CDP）」，既可通过 CLI Skill / <code>--cli-mcp</code> 直接交给 Claude Code、Codex、OpenClaw 调用，也能作为纯本地 Python 库搭配自有 API 或 Ollama 免费运行。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 124.5K+（核验 124,585）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核验版本与许可</div>
+          <div class="metric-value">v1.0.12 · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行内核与依赖</div>
+          <div class="metric-value is-cyan">Raw CDP + Pydantic AI + MCP</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">环境前置</div>
+          <div class="metric-value">Python 3.11–3.14 · 推荐精确锁版</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#mode-builder" class="btn btn-primary">🧭 打开模式与安全清单生成器</a>
+        <a href="https://github.com/browser-use/browser-use" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://docs.browser-use.com" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方文档（英文）↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#architecture">v1.0 架构与三条接入路径</a>
+      <a href="#mode-builder">模式与安全清单生成器</a>
+      <a href="#browser-modes">4 种浏览器模式与 6 个内置 Skill</a>
+      <a href="#cost-controls">工程特性与 Token 成本控制</a>
+      <a href="#safety">安全、隐私与合规红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="architecture">
+      <h2>⚙️ v1.0 架构变化与三条接入路径怎么选</h2>
+      <p class="section-intro">如果你对 Browser Use 的印象还停留在 0.x 版本，v1.0.12 已经发生了根本性演进：底层改为直接由大模型在持久 Python REPL 中调用 <code>browser-harness</code> 辅助函数并操作原生 CDP，输出直接回传给模型继续下一步。</p>
+
+      <pre class="arch-flow"><code>任务输入（自然语言目标）
+  │
+  ▼ 模型在持久 Python REPL 写一个执行单元
+  new_tab(url); bu.click(41); js(...)
+  │
+  ▼ 通过原生 Chrome DevTools Protocol (CDP) 驱动真实浏览器
+  执行结果 / DOM 状态 / 截图回传模型
+  │
+  ▼ 满足条件时调用 finish(result) 返回结构化结果或纯文本</code></pre>
+
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>路径 1：CLI + Agent Skill（编码 Agent 首选）</h3>
+          <p>适合已在使用 Claude Code、Codex、OpenClaw、Cursor 等终端 Agent 的中文开发者。通过 <code>uv tool install browser-use==1.0.12</code> 安装后跑 <code>browser-use skill install</code> 注册技能，出现连接故障可直接跑 <code>browser-use --doctor</code> 诊断。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>路径 2：MCP Server（免 Shell 场景）</h3>
+          <p><code>mcp</code> 已作为 1.0.12 核心依赖内置，无需额外装 extras。运行 <code>browser-use --cli-mcp</code> 暴露 4 个工具：<code>browser_exec</code>、<code>browser_screenshot</code>、<code>browser_login</code> 与 <code>browser_feedback</code>，适合只开放 MCP 协议的客户端。</p>
+        </div>
+        <div class="info-box">
+          <h3>路径 3：Python 1.0 SDK（工程集成）</h3>
+          <p>适合写入自家自动化脚本、QA 回归或数据采集流水线。支持 <code>output_model_schema</code> 结构化输出、文件上传/下载工作区、自定义 <code>@tools.action</code>，以及自由切换 OpenAI / Anthropic / Google / 本地 Ollama。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📌 开源本地能力 vs 托管云服务（客观口径说明）</div>
+        <p>原仓同时由商业团队维护托管浏览器基础设施（调用无参数 <code>Browser()</code> 时默认连接远程云浏览器，需配置 <code>BROWSER_USE_API_KEY</code>）。如果你希望完全开源免费、数据不出本机，请显式传入 <code>Browser('chromium')</code> 或 <code>Browser('chrome')</code> 并指定自己的模型 Key / 本地 Ollama，同时注意<strong>npm 上名为 <code>browser-use</code> 的包为非官方移植</strong>，官方仅维护 PyPI <code>browser-use</code>（与云端 SDK <code>browser-use-sdk</code>）。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="mode-builder">
+      <h2>🧭 浏览器自动化模式与安全清单生成器</h2>
+      <p class="section-intro">不同接入形态和浏览器启动模式的安全隔离级别差异很大。按需点选下方组合，实时生成可直接复制的真实命令/代码，以及必须核对的安全与合规检查项：</p>
+
+      <div class="bu-group-label" id="bu-surface-label">1. 选择接入形态</div>
+      <div class="bu-btn-row" id="bu-surface-row" role="group" aria-labelledby="bu-surface-label">
+        <button type="button" class="bu-chip" data-surface="cli-skill" aria-pressed="true">CLI + Agent Skill（Claude / Codex）</button>
+        <button type="button" class="bu-chip" data-surface="mcp" aria-pressed="false">MCP Server（--cli-mcp 4 工具）</button>
+        <button type="button" class="bu-chip" data-surface="python" aria-pressed="false">Python 1.0 SDK（脚本/应用集成）</button>
+      </div>
+
+      <div class="bu-group-label" id="bu-browser-label">2. 选择浏览器运行模式</div>
+      <div class="bu-btn-row" id="bu-browser-row" role="group" aria-labelledby="bu-browser-label">
+        <button type="button" class="bu-chip" data-browser="chromium-temp" aria-pressed="true">本地临时 Chromium（推荐起步）</button>
+        <button type="button" class="bu-chip" data-browser="chromium-persist" aria-pressed="false">本地持久化 Profile（保留登录态）</button>
+        <button type="button" class="bu-chip" data-browser="chrome-open" aria-pressed="false">接管已开 Chrome（高风险慎用）</button>
+        <button type="button" class="bu-chip" data-browser="chrome-profile" aria-pressed="false">克隆 Chrome Profile 副本</button>
+        <button type="button" class="bu-chip" data-browser="local-ollama" aria-pressed="false">纯本地 Chromium + Ollama（零云外发）</button>
+      </div>
+
+      <div class="bu-group-label" id="bu-guard-label">3. 叠加安全加固与省成本开关（可多选）</div>
+      <div class="bu-btn-row" id="bu-guard-row" role="group" aria-labelledby="bu-guard-label">
+        <button type="button" class="bu-toggle" data-guard="domainGuard" aria-pressed="true">🛡️ 域名白名单 + 禁 IP 直连</button>
+        <button type="button" class="bu-toggle" data-guard="noTelemetry" aria-pressed="true">🔇 关闭匿名遥测</button>
+        <button type="button" class="bu-toggle" data-guard="noAutoLogin" aria-pressed="true">🚫 禁用自动弹云端登录</button>
+        <button type="button" class="bu-toggle" data-guard="noJudge" aria-pressed="false">💰 关闭跑后 Judge 评审（省 Token）</button>
+        <button type="button" class="bu-toggle" data-guard="scopedSecret" aria-pressed="false">🔑 域限定 sensitive_data 凭据</button>
+      </div>
+
+      <div class="bu-output-shell" aria-live="polite">
+        <div class="bu-status-bar">
+          <div class="bu-badge-row">
+            <span class="bu-mode-badge" id="bu-mode-badge">CLI + Agent Skill · 本地临时 Chromium</span>
+            <span class="bu-risk-badge" id="bu-risk-badge">隔离等级：标准（推荐日常调试）</span>
+          </div>
+        </div>
+        <p class="bu-summary" id="bu-summary"></p>
+
+        <div class="bu-split">
+          <div class="bu-pane">
+            <div class="bu-pane-head">
+              <span id="bu-code-title">可直接复制的安装与启动代码</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="bu-code-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="bu-pre" id="bu-code-pre"><code></code></pre>
+          </div>
+          <div class="bu-pane">
+            <div class="bu-pane-head">
+              <span>当前组合安全与合规检查清单</span>
+            </div>
+            <ul class="bu-checklist" id="bu-checklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="browser-modes">
+      <h2>📋 4 种浏览器模式与仓库内置 6 个技能一览</h2>
+      <p class="section-intro">以下内容全部核验自 <code>browser-use/browser-use</code>（v1.0.12）根目录 <code>skills/</code> 与官方文档说明，便于在本地隐私、登录态复用与跨平台限制之间做取舍：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Browser Use 四种浏览器模式技术机制、适用场景与平台限制对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">浏览器模式</th>
+              <th scope="col">启动机制与数据保留</th>
+              <th scope="col">适用场景与平台注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Browser('chromium')</code></td>
+              <td>拉起本机 Chrome / Chromium / Edge，并创建<strong>独立临时 Profile</strong>，任务结束后自动删除；无显示器环境（Docker/CI）自动 headless。</td>
+              <td>最稳妥的默认本地模式。支持 <code>headless=</code>、<code>executable_path=</code>，需要跨次保留登录态时可改传专用 <code>user_data_dir='~/bu-profile'</code>。</td>
+            </tr>
+            <tr>
+              <td><code>Browser('chrome')</code></td>
+              <td>通过 CDP 直连你<strong>当前打开的 Chrome 浏览器</strong>，直接共享个人 Cookie 与所有登录态。</td>
+              <td>需先在浏览器地址栏打开 <code>chrome://inspect/#remote-debugging</code> 授权一次。<strong>高风险</strong>：主框架域名拦截在此模式下受限，切勿用来跑陌生提示词或不可信页面。</td>
+            </tr>
+            <tr>
+              <td><code>Browser('chrome', profile='Work')</code></td>
+              <td>把本机指定名称的 Chrome Profile 复制一份临时副本（关闭同步）后拉起独立进程。</td>
+              <td>适合隔离复用工作区登录态。<strong>Windows 限制</strong>：macOS/Linux 上原 Chrome 可保持打开，但 Windows 上需先关闭占用该目录的 Chrome 进程。</td>
+            </tr>
+            <tr>
+              <td><code>Browser()</code>（默认无参）</td>
+              <td>连接托管云端浏览器，结束后自动停止；stderr 默认打印交互式 <code>live_view</code> 监控链接。</td>
+              <td>需配置云端 API Key；注意<strong>任何拿到 <code>live_view</code> 链接的人都能接管该浏览器</strong>，生产或日志集中采集环境建议加 <code>live_view=False</code>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>仓库内置 <code>skills/</code> 目录（6 个模块化技能）</h3>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3><code>browser-use</code> &amp; <code>open-source</code></h3>
+          <p>分别面向通用 CLI 浏览器操控与纯开源 Python 1.0 SDK 集成，指导 Agent 正确使用 REPL、CDP 辅助函数与版本锁定。</p>
+        </div>
+        <div class="info-box">
+          <h3><code>qa</code> &amp; <code>remote-browser</code></h3>
+          <p>面向端到端网页回归测试（QA）以及通过 <code>cdp_url</code> 连接远程容器/远端浏览器的场景指引。</p>
+        </div>
+        <div class="info-box">
+          <h3><code>cloud</code> &amp; <code>x402</code></h3>
+          <p>面向托管云端浏览器管理与 x402 协议调用场景；若仅做本地浏览器自动化，无需启用云端或支付相关能力。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="cost-controls">
+      <h2>💰 关键工程特性、精确锁版与 Token 成本控制</h2>
+      <p class="section-intro">浏览器任务每次循环都可能携带页面状态与多张截图，很容易把 Token 烧穿。落地前优先配置好以下 5 个工程参数：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>强制用 <code>==</code> 精确锁死版本（严禁 <code>&gt;=</code>）</h3>
+            <p>原仓在 <code>README.md</code> 与 <code>pyproject.toml</code> 中多次强调：该项目迭代速度极快且可能调整 API，安装和项目依赖必须固定为 <code>browser-use==1.0.12</code>，升级前先看 Release Notes，避免自动拉新破坏线上流水线。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>按需关闭跑后 <code>judge</code> 评审与视觉高亮</h3>
+            <p>v1.0 默认在每次执行完后向同一模型<strong>额外发一次 Judge 请求</strong>（默认携带最后几张截图与最终页面，用于输出 <code>result.judgement</code> 的成败判断与防拦截经验），其 Token 会计入 <code>result.usage</code> 与 <code>result.cost_usd</code>。对简单固定任务可设 <code>judge=False</code> 省成本并减少截图二次外发；纯数据提取场景还可设 <code>use_vision=False</code> 与 <code>highlight_actions=False</code>。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>用 <code>mode='ultrafast'</code> 与结构化输出控步数</h3>
+            <p>对标准后台表单与列表页，开启 <code>Agent(task, mode='ultrafast')</code> 基于无障碍树（accessibility tree）ID 操作，减少视觉定位轮次；再配合 Pydantic <code>output_model_schema=MyModel</code> 强约束 <code>result.structured_output</code>，避免模型反复重试格式化。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>文件上传与下载全部收口到 <code>workspace</code></h3>
+            <p>把待上传文件放进 <code>Agent(task, workspace='./work')</code>，浏览器下载的文件会自动落盘到 <code>agent.workspace/downloads</code>（重名自动加 <code>(1)</code> 永不覆写），通过 <code>result.downloads</code> 审计产出物，避免把宿主机任意目录暴露给模型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="safety">
+      <h2>🛡️ 浏览器自动化安全、隐私与合规红线（必读）</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 四条不可忽视的技术安全边界（原仓明确提示）</div>
+        <ul class="prose-list">
+          <li><strong><code>sensitive_data</code> 不是安全沙箱</strong>：虽然凭据在 REPL 输出、检查点和日志里会被替换成 <code>&lt;secret:name&gt;</code>，但模型写的 Python 代码本身可以读到值，且页面截图、<code>js()</code> 读取输入框值或云端 <code>live_view</code> 都会把密码暴露出去。生产账号绝不直接塞给未隔离的 Agent。</li>
+          <li><strong>本地 <code>127.0.0.1</code> 调试端口无鉴权</strong>：<code>Browser('chromium')</code> 和 <code>Browser('chrome', profile=...)</code> 开启的本地 CDP 端口没有认证机制；在多人共用服务器或跳板机上，同机其他用户可直接附着接管浏览器与登录态，必须改用独立 Docker 容器或 VM。</li>
+          <li><strong>域名白/黑名单并非网络硬隔离</strong>：<code>allowed_domains</code> / <code>prohibited_domains</code> / <code>block_ip_addresses=True</code> 只防对齐模型误走偏——它拦截主框架导航和 <code>http_get</code>，但<strong>不拦截页面自身发起的 <code>fetch</code> / iframe / 图片请求</strong>，也管不住模型在 REPL 里自行导入其他 Python 网络库。</li>
+          <li><strong>防提示词注入（Indirect Prompt Injection）</strong>：网页正文、评论区或隐藏 DOM 可能藏有恶意指令，诱导浏览器去读另一个标签页里的后台数据或点击危险按钮；执行外部不可信网页浏览时，务必使用空白临时 Profile，绝不复用日常主浏览器。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚖️ 合规使用与高危操作人工确认红线</div>
+        <ul class="prose-list">
+          <li><strong>遵守目标网站规则与法律法规</strong>：仅在获得授权的内部系统、测试环境或公开合规页面使用；严格遵守目标站点服务条款（ToS）、<code>robots.txt</code> 以及数据安全与个人信息保护相关法规，严禁用于未授权抓取、绕过付费墙、恶意撞库或攻击性高频请求。</li>
+          <li><strong>不可逆操作必须人工确认</strong>：涉及资金支付、订单提交、公开发帖、修改权限或删除线上数据的流程，应在提交前停止并要求人工审核（例如拆成“填表预览”与“人工点确认”两段）。</li>
+          <li><strong>按需关闭匿名遥测与自动登录</strong>：设置 <code>ANONYMIZED_TELEMETRY=false</code> 或执行 <code>browser-use telemetry disable</code> 可彻底关闭匿名统计（原仓声明不上报任务正文、输入内容、代码或密钥）；本地运行且不打算用云端网关时，建议同步设置 <code>BROWSER_USE_AUTO_LOGIN=false</code>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：Claude Code 已经装了 Browser Use CLI，为什么还经常出现端口或浏览器连不上？</h3>
+          <p>先在终端运行官方内置自检命令 <code>browser-use --doctor</code>，它会输出本机 Chrome 路径、远程调试开关与权限故障原因。若使用 <code>Browser('chrome')</code> 连接已打开浏览器，需先在 Chrome 中打开 <code>chrome://inspect/#remote-debugging</code> 开启一次调试授权；Windows 用户克隆 Profile 时要确保目标 Chrome 已先退出。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>--cli-mcp</code> 和 <code>--mcp</code> 两个参数有什么区别？</h3>
+          <p>两者启动的是同一个 4 工具 MCP 服务（<code>browser_exec</code>、<code>browser_screenshot</code>、<code>browser_login</code>、<code>browser_feedback</code>）。区别在于：<code>browser-use --cli-mcp</code> 优先驱动你已打开的 Chrome（带登录态），连不上才退回临时 Chromium；而 <code>--mcp</code> 在 0.x 遗留配置下会始终只使用独立临时 Chromium，更适合与个人浏览器隔离的场景。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：国内能否接入 DeepSeek、Qwen 等 OpenAI 兼容网关或本地 Ollama？</h3>
+          <p>可以。v1.0 的 <code>ChatOpenAI(model, base_url=..., api_key=...)</code> 支持任意 OpenAI 兼容接口（如国内大模型中转或本地 Ollama <code>http://localhost:11434/v1</code>）；同时原生内置 <code>ChatAnthropic</code>、<code>ChatGoogle</code> 以及 Pydantic AI 模型字符串格式。注意复杂多步骤网页操作对模型的工具调用与代码纠错能力要求较高，小参数本地模型建议配 <code>mode='ultrafast'</code> 与简单明确的步骤。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：只想给 Claude Code 做前端 QA 自检，选 <code>browser-use</code> 还是 <code>gstack</code>？</h3>
+          <p>如果你只需要把浏览器操控嵌入自己的 Python 业务脚本、需要自定义 CDP/REPL 逻辑或独立 MCP，选 <code>browser-use</code>；如果你的诉求是面向软件研发全生命周期的固定角色工作流（含浏览器 QA 验收、设计评审与发布检查），可以对比站内的 <a href="/p/gstack/" target="_blank" rel="noopener noreferrer"><code>gstack</code></a> 详解页。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 AI Agent 生态相关深度指南</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/ruflo/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🐝 多 Agent 元基座 · 85.5K+ ⭐</span>
+            <h3>ruvnet/ruflo</h3>
+            <p>内含 48 个原生插件（含 Playwright 测试插件、向量记忆与成本追踪），适合需要多智能体编排与安全审计的团队。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/oh-my-claudecode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">⚡ Teams-first 编排 · 41.4K+ ⭐</span>
+            <h3>Yeachan-Heo/oh-my-claudecode</h3>
+            <p>用 <code>/team</code> 与 <code>omc team</code> 在 Claude Code 里调度多模型并行开发与验证，含跑前风控扫描 <code>omc lookout</code>。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简模式</span>
+            <h3>zh-concise-mode</h3>
+            <p>浏览器自动化调试日志往往很长，配合中文极简输出模式减少无意义复述，把上下文留给真正的排障信息。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>browser-use/browser-use</code>（v1.0.12）官方仓库公开文档、<code>pyproject.toml</code> 与 <code>skills/</code> 目录核验整理。开源项目版权归原作者 <strong>Magnus Müller、Gregor Žunič 及社区贡献者</strong> 所有，采用 <strong>MIT License</strong> 开源；完整源码与升级迁移说明请访问 <a href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">github.com/browser-use/browser-use ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🤖 继续探索 AI Agent 精选专题</h2>
+        <p>对比多 Agent 编排、持久向量记忆、浏览器自动化与技能安全治理全貌，按实际工作流组合工具。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/agent/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回 AI Agent 专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 浏览热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent 专题</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">中文极简模式</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    surface: 'cli-skill',
+    browser: 'chromium-temp',
+    guards: {
+      domainGuard: true,
+      noTelemetry: true,
+      noAutoLogin: true,
+      noJudge: false,
+      scopedSecret: false
+    }
+  };
+
+  var surfaceLabels = {
+    'cli-skill': 'CLI + Agent Skill',
+    'mcp': 'MCP Server (--cli-mcp)',
+    'python': 'Python 1.0 SDK'
+  };
+
+  var browserMeta = {
+    'chromium-temp': {
+      label: '本地临时 Chromium',
+      riskLevel: 'ok',
+      riskText: '隔离等级：较高（临时 Profile 跑完自动销毁）',
+      summary: '启动全新本地 Chrome/Chromium/Edge 与独立临时目录，不触碰日常浏览器 Cookie，最适合自动化测试与常规网页任务。',
+      browserExpr: "Browser('chromium'"
+    },
+    'chromium-persist': {
+      label: '本地持久化 Profile',
+      riskLevel: 'warn',
+      riskText: '隔离等级：中等（独立目录保留专用账号登录态）',
+      summary: '通过 user_data_dir 把自动化登录态固定到独立文件夹，与个人主浏览器彻底分开，避免每次任务重复扫码登录。',
+      browserExpr: "Browser('chromium', user_data_dir='./bu-isolated-profile'"
+    },
+    'chrome-open': {
+      label: '接管已开 Chrome',
+      riskLevel: 'high',
+      riskText: '隔离等级：高危（直接共享个人主浏览器登录态）',
+      summary: '通过 chrome://inspect/#remote-debugging 附着到当前打开的 Chrome；注意此模式下主框架域名拦截受限，严禁执行不可信网页或陌生提示词。',
+      browserExpr: "Browser('chrome'"
+    },
+    'chrome-profile': {
+      label: '克隆 Chrome Profile 副本',
+      riskLevel: 'warn',
+      riskText: '隔离等级：中等（临时副本，Windows 需先关原 Chrome）',
+      summary: '复制本地指定 Chrome Profile 的临时副本并关闭同步，兼顾登录态复用与原目录保护；注意在多人共享机器上仍会开放本地 127.0.0.1 调试端口。',
+      browserExpr: "Browser('chrome', profile='Work'"
+    },
+    'local-ollama': {
+      label: '纯本地 Chromium + Ollama',
+      riskLevel: 'ok',
+      riskText: '隔离等级：隐私优先（浏览器与推理均在本地）',
+      summary: '用本地 Chromium 搭配 Ollama OpenAI 兼容端点，页面内容与截图不发往第三方云端模型 API，适合内网与隐私敏感调试。',
+      browserExpr: "Browser('chromium'"
+    }
+  };
+
+  var badgeEl = document.getElementById('bu-mode-badge');
+  var riskEl = document.getElementById('bu-risk-badge');
+  var summaryEl = document.getElementById('bu-summary');
+  var codeTitleEl = document.getElementById('bu-code-title');
+  var codePreEl = document.getElementById('bu-code-pre');
+  var checklistEl = document.getElementById('bu-checklist');
+
+  function buildSnippet() {
+    var g = state.guards;
+    var b = browserMeta[state.browser];
+    var envLines = [];
+    if (g.noTelemetry) envLines.push('ANONYMIZED_TELEMETRY=false');
+    if (g.noAutoLogin) envLines.push('BROWSER_USE_AUTO_LOGIN=false');
+
+    if (state.surface === 'cli-skill') {
+      codeTitleEl.textContent = '终端安装与 Agent 对话注册指令（锁版 1.0.12）';
+      var lines = [
+        '# 1. 精确锁版本安装 CLI（推荐 uv，需 Python 3.11+）',
+        'uv tool install browser-use==1.0.12',
+        'browser-use skill install'
+      ];
+      if (g.noTelemetry) {
+        lines.push('browser-use telemetry disable');
+      }
+      if (g.noAutoLogin) {
+        lines.push('# PowerShell: $env:BROWSER_USE_AUTO_LOGIN="false"');
+        lines.push('# macOS/Linux: export BROWSER_USE_AUTO_LOGIN=false');
+      }
+      lines.push('');
+      lines.push('# 2. 诊断本地浏览器与连接状态');
+      lines.push('browser-use --doctor');
+      if (state.browser === 'chrome-open') {
+        lines.push('# 注意：需先在 Chrome 打开 chrome://inspect/#remote-debugging 开启远程调试');
+      } else if (state.browser === 'local-ollama') {
+        lines.push('# 搭配本地 Ollama 时，CLI 侧执行建议在 Python 脚本或自定义网关指定 base_url=http://localhost:11434/v1');
+      }
+      if (g.domainGuard) {
+        lines.push('# 安全建议：在发给 Agent 的任务提示中同时明确允许访问的域名范围，高危提交前先暂停确认');
+      }
+      return lines.join('\n');
+    }
+
+    if (state.surface === 'mcp') {
+      codeTitleEl.textContent = 'MCP Server 接入配置（4 工具：browser_exec / screenshot / login / feedback）';
+      var mcpCmd = state.browser === 'chrome-open' ? '--cli-mcp' : '--mcp';
+      var envObj = {};
+      if (g.noTelemetry) envObj.ANONYMIZED_TELEMETRY = 'false';
+      if (g.noAutoLogin) envObj.BROWSER_USE_AUTO_LOGIN = 'false';
+      var cfg = {
+        mcpServers: {
+          'browser-use': {
+            command: 'uvx',
+            args: ['--from', 'browser-use==1.0.12', 'browser-use', mcpCmd]
+          }
+        }
+      };
+      if (Object.keys(envObj).length > 0) {
+        cfg.mcpServers['browser-use'].env = envObj;
+      }
+      var prefix = '# ' + (mcpCmd === '--cli-mcp'
+        ? '--cli-mcp 优先连接已打开的 Chrome；连不上时退回独立 Chromium\n'
+        : '--mcp 偏向保持独立临时 Chromium 隔离（如 0.x 迁移场景）\n');
+      return prefix + JSON.stringify(cfg, null, 2);
+    }
+
+    codeTitleEl.textContent = 'Python 1.0 SDK 最小可运行示例（uv add "browser-use==1.0.12"）';
+    var pyLines = [];
+    if (envLines.length > 0) {
+      pyLines.push('# 运行前环境变量：' + envLines.join('  '));
+    }
+    pyLines.push('from browser_use import Agent, Browser, ChatOpenAI');
+    pyLines.push('');
+    var bArgs = [];
+    if (g.domainGuard) {
+      bArgs.push("allowed_domains=['example.com', '*.example.org']");
+      bArgs.push('block_ip_addresses=True');
+    }
+    var browserCall = b.browserExpr + (bArgs.length ? ', ' + bArgs.join(', ') : '') + ')';
+    pyLines.push('browser = ' + browserCall);
+    if (state.browser === 'local-ollama') {
+      pyLines.push("llm = ChatOpenAI('qwen3:14b', base_url='http://localhost:11434/v1', api_key='ollama')");
+    } else {
+      pyLines.push("# 也可替换为 ChatAnthropic / ChatGoogle 或 OpenAI 兼容网关 base_url");
+      pyLines.push("llm = ChatOpenAI('gpt-4.1-mini')  # 读取 OPENAI_API_KEY");
+    }
+
+    var agentArgs = [
+      "    '打开目标文档页并提取最新版本号，不执行任何写入或提交操作',",
+      '    llm=llm,',
+      '    browser=browser,',
+      "    workspace='./bu-workspace',",
+    ];
+    if (g.noJudge) {
+      agentArgs.push('    judge=False,  # 关闭跑后额外评测请求，节省 Token 且避免二次外发截图');
+    }
+    if (g.scopedSecret) {
+      agentArgs.push("    sensitive_data={'https://*.example.com': {'demo_token': '<从环境变量读取>'}},");
+    }
+    pyLines.push('agent = Agent(');
+    pyLines.push(agentArgs.join('\n'));
+    pyLines.push(')');
+    pyLines.push('result = agent.run_sync()');
+    pyLines.push('print(result.final_result())');
+    return pyLines.join('\n');
+  }
+
+  function buildChecklist() {
+    var g = state.guards;
+    var items = [];
+
+    items.push({
+      tone: 'ok',
+      text: '版本已精确锁定 browser-use==1.0.12，避免用 >= 自动拉取破坏性更新。'
+    });
+
+    if (state.browser === 'chrome-open') {
+      items.push({
+        tone: 'danger',
+        text: '高危提醒：接管已开 Chrome 会直接暴露个人所有登录态，且主框架域名拦截在此模式受限；仅限完全可信的个人内部任务。'
+      });
+    } else if (state.browser === 'chrome-profile') {
+      items.push({
+        tone: 'caution',
+        text: 'Windows 用户注意：克隆 Chrome Profile 前须先关闭原 Chrome 进程；共享主机上 127.0.0.1 调试端口无认证。'
+      });
+    } else {
+      items.push({
+        tone: 'caution',
+        text: '本地 Chromium 会在 127.0.0.1 开启无鉴权 CDP 端口：多人共享服务器请改在独立容器/VM 内运行。'
+      });
+    }
+
+    if (g.domainGuard) {
+      items.push({
+        tone: 'caution',
+        text: '已启用 allowed_domains + block_ip_addresses：记住它仅约束主框架导航与 http_get，不是沙箱，不能阻止页面内 fetch/iframe 或模型自定义 Python 请求。'
+      });
+    } else {
+      items.push({
+        tone: 'caution',
+        text: '未开域名白名单：建议在生产或半自动任务中显式限定 allowed_domains 与 prohibited_domains。'
+      });
+    }
+
+    if (g.scopedSecret) {
+      items.push({
+        tone: 'danger',
+        text: '凭据红线：sensitive_data 仅做日志脱敏而非沙箱——模型写的 Python、页面截图与 js() 仍可能读到明文，请仅用于最小权限测试账号。'
+      });
+    }
+
+    if (g.noJudge) {
+      items.push({
+        tone: 'ok',
+        text: '已关闭 judge=False：省去跑后额外一次视觉评审请求，降低 Token 成本并减少截图二次外发。'
+      });
+    } else {
+      items.push({
+        tone: 'caution',
+        text: '默认开启跑后 Judge 评审（会消耗额外一次模型调用并附带末几张截图），低成本批量跑可勾选关闭。'
+      });
+    }
+
+    items.push({
+      tone: 'ok',
+      text: '合规底线：遵守目标站点 ToS 与 robots.txt；付款、删数据、公开发帖等不可逆动作前必须人工确认。'
+    });
+
+    return items;
+  }
+
+  function render() {
+    var b = browserMeta[state.browser];
+    document.querySelectorAll('#bu-surface-row .bu-chip').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-surface') === state.surface ? 'true' : 'false');
+    });
+    document.querySelectorAll('#bu-browser-row .bu-chip').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-browser') === state.browser ? 'true' : 'false');
+    });
+    document.querySelectorAll('#bu-guard-row .bu-toggle').forEach(function (btn) {
+      var key = btn.getAttribute('data-guard');
+      btn.setAttribute('aria-pressed', state.guards[key] ? 'true' : 'false');
+    });
+
+    badgeEl.textContent = surfaceLabels[state.surface] + ' · ' + b.label;
+    riskEl.textContent = b.riskText;
+    riskEl.className = 'bu-risk-badge' + (b.riskLevel === 'warn' ? ' is-warn' : (b.riskLevel === 'high' ? ' is-high' : ''));
+    summaryEl.textContent = b.summary;
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = buildSnippet();
+    codePreEl.replaceChildren(codeNode);
+
+    var frag = document.createDocumentFragment();
+    buildChecklist().forEach(function (item) {
+      var li = document.createElement('li');
+      if (item.tone === 'caution') li.className = 'is-caution';
+      if (item.tone === 'danger') li.className = 'is-danger';
+      li.textContent = item.text;
+      frag.appendChild(li);
+    });
+    checklistEl.replaceChildren(frag);
+  }
+
+  document.querySelectorAll('#bu-surface-row .bu-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.surface = btn.getAttribute('data-surface');
+      render();
+    });
+  });
+  document.querySelectorAll('#bu-browser-row .bu-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.browser = btn.getAttribute('data-browser');
+      render();
+    });
+  });
+  document.querySelectorAll('#bu-guard-row .bu-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-guard');
+      state.guards[key] = !state.guards[key];
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  var lastAnn = '';
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动复制';
+      if (msg === lastAnn) msg += '\u00A0';
+      lastAnn = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

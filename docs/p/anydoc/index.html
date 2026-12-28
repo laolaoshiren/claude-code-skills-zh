@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>firecrawl/anydoc 中文深度指南：24.1K+ Stars 纯 Rust 4.4ms 办公文档转 Markdown 与 Agent Skill | Claude Code Skills 中文精选集</title>
+<meta name="description" content="Firecrawl 开源的 firecrawl/anydoc（v0.2.5，24.1K+ Stars，MIT）中文深度指南：纯 Rust 毫秒级将 Word/PPT/Excel/ODF/RTF/EPUB/CSV/文本 PDF 转为 GFM Markdown，提供 Agent Skill、CLI、Node/Python/WASM 绑定、扫描版 PDF 无本地 OCR 边界与 Windows PowerShell 5.1 管道避坑。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/firecrawl/anydoc">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/anydoc/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="firecrawl/anydoc 中文深度指南：纯 Rust 毫秒级办公文档转 Markdown">
+<meta property="og:description" content="24.1K+ Stars MIT 开源文档转换引擎（v0.2.5）：覆盖 8 大格式 21 种扩展名、中位耗时 4.4 ms、支持 LaTeX 数学公式与浏览器 WASM 本地离线转换。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/anydoc/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="firecrawl/anydoc 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="firecrawl/anydoc 中文深度指南：21 种办公文档转 Markdown 与 OCR 边界">
+<meta name="twitter:description" content="一行 npx skills add firecrawl/anydoc 接入 Agent，支持 CLI / Node / Python / Rust / WASM；明确扫描件 PDF 无本地 OCR 限制。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：Rust 铁锈炽橙 + 熔岩金（Rust Forge Orange & Gold） */
+  :root {
+    --accent: #ea580c;
+    --accent2: #fb923c;
+    --cyan: #facc15;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fb923c, #fde047);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #fb923c, #facc15);
+    color: #0f0a06;
+    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.34);
+  }
+  .btn-primary:hover {
+    color: #0f0a06;
+    box-shadow: 0 8px 26px rgba(250, 204, 21, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #fb923c, #facc15);
+    color: #0f0a06;
+  }
+  .nav-star:hover {
+    color: #0f0a06;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 82% 26%, rgba(250, 204, 21, 0.12) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ad-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 7px;
+  }
+  .ad-label:first-of-type {
+    margin-top: 0;
+  }
+  .ad-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ad-btn {
+    border: 1px solid var(--border);
+    background: rgba(15, 11, 8, 0.84);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ad-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .ad-btn[aria-pressed="true"] {
+    background: rgba(234, 88, 12, 0.22);
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+  .ad-btn.is-gold[aria-pressed="true"] {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: #facc15;
+    color: #fef9c3;
+  }
+  .ad-panel {
+    margin-top: 16px;
+    background: rgba(13, 9, 7, 0.9);
+    border: 1px solid rgba(251, 146, 60, 0.34);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .ad-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ad-panel-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fed7aa;
+  }
+  .ad-ext-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ad-ext-pill {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    color: #fef08a;
+  }
+  .ad-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .ad-info-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .ad-info-k {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .ad-info-v {
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+  .ad-codebox {
+    background: #0a0705;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ad-codehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(234, 88, 12, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .ad-pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #fff7ed;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .ad-warn {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(255, 118, 117, 0.08);
+    border: 1px solid rgba(255, 118, 117, 0.38);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .ad-warn strong {
+    color: var(--red);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .ad-info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ad-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "firecrawl/anydoc",
+  "softwareVersion": "v0.2.5",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux, WebAssembly",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/anydoc/",
+  "codeRepository": "https://github.com/firecrawl/anydoc",
+  "description": "Firecrawl 开源的纯 Rust 高速办公文档转 GitHub-Flavored Markdown 引擎与 Agent Skill（MIT）：覆盖 Word/PowerPoint/Excel/OpenDocument/RTF/EPUB/CSV/文本 PDF 共 8 大类 21 种后缀，中位耗时 4.4 ms，提供 CLI、Node.js、Python、Rust 与浏览器 WASM 绑定。",
+  "author": {
+    "@type": "Organization",
+    "name": "Firecrawl",
+    "url": "https://github.com/firecrawl"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "开发效率",
+      "item": "https://claude-skills.bt199.com/c/dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "firecrawl/anydoc",
+      "item": "https://claude-skills.bt199.com/p/anydoc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "anydoc 本地能直接识别扫描版 PDF 或纯图片 PDF 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。anydoc 是纯 Rust 确定性解析引擎，不内置 OCR 模型。遇到含文本层的 PDF 可在本地通过 pdf-inspector 离线转换；遇到扫描件或纯图片页会直接返回 NeedsOcr 错误（CLI 退出码 3）。虽然支持通过 --ocr hosted 可选调用 Firecrawl Parse 云端 OCR，但该选项会将整份文档（无法按页裁剪）上传到外部服务，涉及涉密合同、财务报表或个人隐私文件时严禁开启，请改用本地 OCR 预处理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "在 Windows PowerShell 5.1 里运行官方示例 npx @firecrawl/anydoc - --format csv < data.csv 报错怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows PowerShell 5.1 不支持 Bash 风格的输入重定向符 <。读取本地文件时直接把文件名作为参数即可（npx -y @firecrawl/anydoc .\\data.csv）；确需通过标准输入传入 CSV 时，改用管道写法：Get-Content -Raw -Encoding UTF8 .\\data.csv | npx -y @firecrawl/anydoc - --format csv。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "文档里的数学公式、PPT 演讲者备注和内嵌图片会怎么处理？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Word/PowerPoint 的 OMML、OpenDocument/EPUB 的 MathML 以及 RTF 公式会统一转为 GitHub-Flavored LaTeX（行内 $...$ 与独立 $$ 块）；PPT 演讲者备注、脚注/尾注与合并单元格表格均会被保留。对于内嵌二进制图片，Markdown 中输出其替代文本（alt text），原始图片字节与 MIME 类型完整保留在 toDocument() 返回的 document.assets 对象中；外部 URL 图片则输出为常规 Markdown 图片链接。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Agent 读取几百页的 Word 或财报 PDF 时，怎么防止输出撑爆上下文？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓内置的 SKILL.md（convert-documents-to-markdown）已将此写入明确规则：转换大文档时优先传 -o out.md 先将 Markdown 落盘，再按章节或行号区间分段读取，而不是直接打印到 stdout 灌进上下文。也可搭配 Context Mode 做本地 FTS5 按需检索。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">firecrawl/anydoc</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 24.1K+ Stars · v0.2.5</span>
+        <span class="pill pill-green">MIT License · 纯 Rust 无 ML 依赖</span>
+        <span class="pill pill-cyan">⚡ 中位 4.4 ms · 8 类 21 种格式</span>
+      </div>
+      <h1><span class="accent-text">firecrawl/anydoc</span> 中文深度指南：纯 Rust 毫秒级办公文档转 Markdown</h1>
+      <p class="hero-lead">由 <strong>Firecrawl</strong> 开源的纯 Rust 文档转换库与 Agent Skill（核验 <strong>24,113 Stars</strong>）。它把 <strong>Word、PowerPoint、Excel、OpenDocument、RTF、EPUB、CSV 与文本 PDF</strong> 共 21 种扩展名统一解析到同一中间文档模型，再经单一序列化器输出干净的 GitHub-Flavored Markdown——不依赖 LibreOffice 或重型模型，中位单篇耗时仅 <strong>4.4 ms</strong>，一行 <code>npx skills add firecrawl/anydoc</code> 即可让 Claude Code / Codex / Cursor 直接读懂各类办公文档。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 24.1K+ · v0.2.5</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">语言与开源许可</div>
+          <div class="metric-value">Rust · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">速度 / 评测得分</div>
+          <div class="metric-value is-cyan">4.4 ms 中位 · 14/14 格式 81 分</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">多端分发形态</div>
+          <div class="metric-value">Skill / CLI / Node / Python / WASM</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#format-builder" class="btn btn-primary">🧪 格式支持与命令生成器</a>
+        <a href="https://github.com/firecrawl/anydoc" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://firecrawl.github.io/anydoc/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🌐 浏览器 WASM 离线试转 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#format-builder">格式速查与命令生成器</a>
+      <a href="#benchmark">7 款转换器横向基准</a>
+      <a href="#architecture">统一 IR 模型与错误处理</a>
+      <a href="#ocr-boundary">扫描版 PDF 与隐私红线</a>
+      <a href="#windows-tips">Windows 与 Agent 最佳实践</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="format-builder">
+      <h2>🧪 21 种文档格式速查 &amp; 多端 CLI / SDK 命令生成器</h2>
+      <p class="section-intro">先点选你要处理的办公文档类型，再切换目标集成形态（Agent Skill / CLI / Node.js / Python / Rust / 浏览器 WASM）与运行选项，立即生成经原仓 <code>v0.2.5</code> 核验的代码与命令：</p>
+
+      <div class="ad-label" id="ad-fmt-label">1. 选择文档格式家族（覆盖全部 21 种扩展名）</div>
+      <div class="ad-row" id="ad-fmt-row" role="group" aria-labelledby="ad-fmt-label">
+        <button type="button" class="ad-btn" data-fmt="word" aria-pressed="true">📝 Word (.doc/.docx/.docm)</button>
+        <button type="button" class="ad-btn" data-fmt="ppt" aria-pressed="false">📊 PowerPoint (.ppt/.pptx 等 7 种)</button>
+        <button type="button" class="ad-btn" data-fmt="excel" aria-pressed="false">📈 Excel (.xls/.xlsx/.xlsm/.xlsb)</button>
+        <button type="button" class="ad-btn" data-fmt="odf" aria-pressed="false">📂 OpenDocument (.odt/.ods/.odp)</button>
+        <button type="button" class="ad-btn" data-fmt="rtf" aria-pressed="false">📄 RTF (.rtf)</button>
+        <button type="button" class="ad-btn" data-fmt="epub" aria-pressed="false">📚 EPUB (.epub)</button>
+        <button type="button" class="ad-btn" data-fmt="csv" aria-pressed="false">🧾 CSV (.csv)</button>
+        <button type="button" class="ad-btn" data-fmt="pdf" aria-pressed="false">📕 PDF (.pdf · 含 OCR 边界)</button>
+      </div>
+
+      <div class="ad-label" id="ad-runtime-label">2. 选择接入形态</div>
+      <div class="ad-row" id="ad-runtime-row" role="group" aria-labelledby="ad-runtime-label">
+        <button type="button" class="ad-btn is-gold" data-runtime="skill" aria-pressed="true">🤖 Agent Skill 安装</button>
+        <button type="button" class="ad-btn is-gold" data-runtime="cli" aria-pressed="false">💻 CLI（npx @firecrawl/anydoc）</button>
+        <button type="button" class="ad-btn is-gold" data-runtime="node" aria-pressed="false">🟢 Node.js SDK</button>
+        <button type="button" class="ad-btn is-gold" data-runtime="python" aria-pressed="false">🐍 Python SDK</button>
+        <button type="button" class="ad-btn is-gold" data-runtime="rust" aria-pressed="false">🦀 Rust Crate</button>
+        <button type="button" class="ad-btn is-gold" data-runtime="wasm" aria-pressed="false">🌐 浏览器 WASM</button>
+      </div>
+
+      <div class="ad-label" id="ad-opt-label">3. 场景开关（CLI / SDK 自动联动）</div>
+      <div class="ad-row" id="ad-opt-row" role="group" aria-labelledby="ad-opt-label">
+        <button type="button" class="ad-btn" data-opt="toFile" aria-pressed="true">💾 输出落盘 -o out.md（大文档推荐）</button>
+        <button type="button" class="ad-btn" data-opt="stdin" aria-pressed="false">📥 从 stdin / 内存字节读取</button>
+        <button type="button" class="ad-btn" data-opt="hostedOcr" aria-pressed="false">☁️ 托管 OCR（--ocr hosted，涉密勿开）</button>
+        <button type="button" class="ad-btn" data-opt="ps" aria-pressed="false">🪟 Windows PowerShell 5.1 语法</button>
+      </div>
+
+      <div class="ad-panel" aria-live="polite">
+        <div class="ad-panel-head">
+          <span class="ad-panel-title" id="ad-title">Word 文档 · Agent Skill 安装</span>
+          <div class="ad-ext-row" id="ad-exts"></div>
+        </div>
+
+        <div class="ad-info-grid">
+          <div class="ad-info-card">
+            <div class="ad-info-k">格式探测机制</div>
+            <div class="ad-info-v" id="ad-detect"></div>
+          </div>
+          <div class="ad-info-card">
+            <div class="ad-info-k">结构与公式还原能力</div>
+            <div class="ad-info-v" id="ad-struct"></div>
+          </div>
+          <div class="ad-info-card">
+            <div class="ad-info-k">基准评分 / 特殊边界</div>
+            <div class="ad-info-v" id="ad-bench"></div>
+          </div>
+        </div>
+
+        <div class="ad-codebox">
+          <div class="ad-codehead">
+            <span id="ad-code-caption">一键复制代码 / 命令</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="ad-code-pre">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre class="ad-pre" id="ad-code-pre"><code></code></pre>
+        </div>
+
+        <div class="ad-warn" id="ad-warn" hidden></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="benchmark">
+      <h2>📊 与 6 款主流文档转换器横向基准（原仓 100 份真实文档实测）</h2>
+      <p class="section-intro">原仓在 100 份涵盖 14 种格式的真实办公文档上，对比了 <code>libreoffice</code>、<code>unstructured</code>、<code>markitdown</code>、<code>pandoc</code>、<code>docling</code> 与 <code>mammoth</code>（测试机：Windows 11, Ryzen 9 9950X3D）：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">anydoc 与 6 款文档转换工具覆盖格式、中位耗时与质量评分对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">工具</th>
+              <th scope="col">格式覆盖</th>
+              <th scope="col">单篇中位耗时</th>
+              <th scope="col">综合质量分</th>
+              <th scope="col">完整性 / 结构 / 格式 / 整洁度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>anydoc（纯 Rust）</strong></td>
+              <td><strong>14 / 14</strong></td>
+              <td><strong>4.4 ms</strong></td>
+              <td><strong>81</strong></td>
+              <td>87 / 79 / 78 / 81</td>
+            </tr>
+            <tr>
+              <td><strong>mammoth</strong></td>
+              <td>1 / 14（仅 docx）</td>
+              <td>52.5 ms</td>
+              <td>70</td>
+              <td>84 / 71 / 75 / 51</td>
+            </tr>
+            <tr>
+              <td><strong>markitdown</strong></td>
+              <td>6 / 14</td>
+              <td>134.8 ms</td>
+              <td>65</td>
+              <td>78 / 66 / 60 / 52</td>
+            </tr>
+            <tr>
+              <td><strong>unstructured</strong></td>
+              <td>8 / 14</td>
+              <td>572.9 ms</td>
+              <td>63</td>
+              <td>76 / 59 / 51 / 63</td>
+            </tr>
+            <tr>
+              <td><strong>docling</strong></td>
+              <td>4 / 14</td>
+              <td>513.6 ms</td>
+              <td>57</td>
+              <td>60 / 60 / 57 / 51</td>
+            </tr>
+            <tr>
+              <td><strong>pandoc</strong></td>
+              <td>5 / 14</td>
+              <td>102.1 ms</td>
+              <td>56</td>
+              <td>74 / 57 / 56 / 38</td>
+            </tr>
+            <tr>
+              <td><strong>libreoffice</strong></td>
+              <td>12 / 14</td>
+              <td>1129.5 ms</td>
+              <td>40</td>
+              <td>59 / 42 / 40 / 24</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📐 客观看待基准数据（原仓主动披露的方法说明）</div>
+        <p>该评测集包含私有商业文档因此未公开分发，质量分由 LLM 裁判双盲比对前 6 页 LibreOffice 渲染图得出；耗时口径上，anydoc 与 Python 库测量的是热启动库调用（不含进程启动），而外部 CLI 工具包含进程拉起时间。但即便如此，单篇毫秒级无进程阻塞（Node 走 libuv 线程池、Python 释放 GIL）以及全覆盖老旧 <code>.doc/.ppt/.xls</code> 的工程优势依然非常显著。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="architecture">
+      <h2>🏗️ 统一 Document 中间模型与可编程错误码</h2>
+      <p class="section-intro">相比把十几种格式拼成一堆各自为政的脚本，anydoc 让所有非 PDF 格式汇聚到同一个 <code>Document</code> 中间表示再经单一 GFM 序列化器输出，PDF 则交由同厂 Rust 库 <code>pdf-inspector</code> 本地解析：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>核心工程优势</h3>
+          <ul class="prose-list">
+            <li><strong>按字节魔数识别格式</strong>：通过 PDF 头、RTF 组标记、OLE 流名与 ZIP mimetype 识别真实格式，后缀写错的文件也能准确解析（仅无魔数的 CSV 需依赖扩展名或显式 <code>--format csv</code>）。</li>
+            <li><strong>公式与复杂结构完整保留</strong>：Word/PPT（OMML）、ODF/EPUB（MathML）与 RTF 数学公式统一转成 <code>$...$</code> 与 <code>$$</code> LaTeX；同时保留合并单元格表头、嵌套任务列表、脚注/尾注与 PPT 演讲者备注。</li>
+            <li><strong>图片资产不丢失</strong>：内嵌二进制图片在 Markdown 中渲染为 alt 文本，原始字节和 MIME 类型通过 <code>toDocument()</code> 完整保留在 <code>document.assets</code>，便于后续落盘或做视觉识别。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>明确错误分级（便于批处理管线容错）</h3>
+          <ul class="prose-list">
+            <li><code>NeedsOcr</code>（CLI 退出码 <code>3</code>）：PDF 包含纯图片或扫描页，并列出具体页码列表 <code>pages</code>。</li>
+            <li><code>Encrypted</code>：文件被密码加密，可直接归入待人工处理队列而不中断批处理。</li>
+            <li><code>ResourceLimit</code>：触及内置安全上限（防 ZIP 炸弹解压、过深嵌套或节点数爆炸）。</li>
+            <li><code>Unsupported</code> / <code>Malformed</code> / <code>MissingPart</code> / <code>Io</code>：结构损坏或缺失关键部件时明确报出故障内部部件名。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="ocr-boundary">
+      <h2>🚨 扫描版 PDF 无本地 OCR 限制与隐私红线</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">⚠️ 使用 <code>--ocr hosted</code> 前必须清楚的 4 条事实</div>
+        <ul class="prose-list">
+          <li><strong>本地完全不含 OCR</strong>：anydoc 为保体积与毫秒级速度，不打包任何 OCR 模型。扫描件 PDF（或带扫描附件页的混合 PDF）在本地运行一定会直接失败并返回 <code>NeedsOcr</code>（CLI 退出码 <code>3</code>）。</li>
+          <li><strong>开启托管 OCR 会上传整份文件</strong>：加上 <code>--ocr hosted</code>（Node <code>{ ocr: 'hosted' }</code> / Python <code>ocr="hosted"</code>）后，由于 Firecrawl Parse 服务端不支持仅按页裁切，<strong>整份 PDF 文档都会离开本机发送至云端接口</strong>（默认免注册有速率限制，配 <code>FIRECRAWL_API_KEY</code> 可提额，也可借 <code>--api-url</code> 指向自建 Parse 服务）。</li>
+          <li><strong>涉密与隐私文档严禁开启</strong>：企业合同、财报底稿、证件扫描件或内网技术标书遇到退出码 <code>3</code> 时，请勿开启 <code>--ocr hosted</code>，建议先用本地 OCR 工具预处理再交由 Agent 阅读。</li>
+          <li><strong>绝对零联网方案</strong>：Rust 原生 crate（<code>anydoc</code>）与浏览器 WASM 包（<code>@firecrawl/anydoc-wasm</code>）本身不包含任何 <code>ocr</code> 选项，代码层面零网络调用；官方 <a href="https://firecrawl.github.io/anydoc/" target="_blank" rel="noopener noreferrer">在线演示页 ↗</a> 也是纯前端 WASM 本地执行，文档不离机。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="windows-tips">
+      <h2>🪟 Windows PowerShell 5.1 与 Agent 实战避坑</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">💡 国内开发者落地高频提醒</div>
+        <ul class="prose-list">
+          <li><strong>PowerShell 5.1 别直接复制 <code>&lt; data.csv</code></strong>：原仓示例 <code>npx @firecrawl/anydoc - --format csv &lt; data.csv</code> 属于 Bash 语法，在 Windows 默认 PowerShell 5.1 中会直接报 <code>&lt; 运算符保留供将来使用</code>。直接传文件路径 <code>npx -y @firecrawl/anydoc .\data.csv</code>，或用管道 <code>Get-Content -Raw -Encoding UTF8 .\data.csv | npx -y @firecrawl/anydoc - --format csv</code>。</li>
+          <li><strong>CLI 需要 Node 20+</strong>：首次跑 <code>npx -y @firecrawl/anydoc</code> 会按当前操作系统下载对应平台的预编译原生二进制；常驻使用建议 <code>npm install -g @firecrawl/anydoc</code> 省去重复检查。</li>
+          <li><strong>大文档务必加 <code>-o out.md</code></strong>：几百页 Word 需求文档或长 Excel 表切忌直接打到 stdout 塞给大模型；按原仓 <code>SKILL.md</code> 第 4 条规则，先落盘再用局部行号读取或配合 Context Mode 按关键字检索。</li>
+          <li><strong>中文文件名与旧版 Office</strong>：对国内企业常见的历史 <code>.doc</code>、<code>.xls</code>、<code>.ppt</code> 与带宏 <code>.docm/.xlsm</code> 格式原生开箱支持，无需本机安装 Microsoft Office 或 LibreOffice。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：在 Claude Code / Codex / Cursor 里装完 <code>firecrawl/anydoc</code> 后怎么用？</h3>
+          <p>运行 <code>npx skills add firecrawl/anydoc</code> 安装 <code>convert-documents-to-markdown</code> 技能后，直接用中文让 Agent 读文档即可（例如「帮我把 <code>docs/2026需求评审.docx</code> 转成 Markdown 并提炼接口变更清单」）。Agent 会自动调用 <code>npx -y @firecrawl/anydoc</code>，并在大文档场景下用 <code>-o</code> 写临时文件分段查看。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>--parse-mode</code> 的 <code>auto</code>、<code>fast</code>、<code>ocr</code> 三个选项有什么区别？</h3>
+          <p>仅在启用 <code>--ocr hosted</code> 时生效：<code>auto</code>（默认）先提取文本层、仅对扫描页回退 OCR；<code>fast</code> 仅提纯文本；<code>ocr</code> 强制对每一页都跑 OCR（适合复杂版式或嵌入字体乱码的 PDF）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：在 Node.js / Python 服务端代码里，应该调用命令行还是直接引库？</h3>
+          <p>原仓明确建议在代码项目内直接引入原生绑定库（Node 用 <code>@firecrawl/anydoc</code>，Python 用 <code>firecrawl-anydoc</code>，Rust 用 <code>anydoc</code>），跳过每次子进程启动开销，且 Node 端运行在 libuv 线程池、Python 端自动释放 GIL，高并发不阻塞主线程。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：把公司 Word/PDF PRD 转成 Markdown 后，下一步怎么无缝接规格驱动开发？</h3>
+          <p>转出的干净 GFM Markdown 可直接作为 <a href="/p/spec-kit/" target="_blank" rel="noopener noreferrer"><code>github/spec-kit</code></a> 的需求输入，先冻结功能规格与验收条件，再交给编码 Agent 实现，大幅降低长文档理解偏差。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 文档处理与研发工作流相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/vercel-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📦 官方技能安装器 · 45.5K+ ⭐</span>
+            <h3>vercel-labs/skills</h3>
+            <p>驱动 <code>npx skills add firecrawl/anydoc</code> 的底层跨客户端包管理器，支持 78 个 AI 工具与锁文件。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/context-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">⚡ 上下文压缩沙箱 · 45.0K+ ⭐</span>
+            <h3>mksglu/context-mode</h3>
+            <p>anydoc 转换出超大 Markdown 财报或标书后，用本地 SQLite FTS5 按需检索，绝不撑爆上下文。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/spec-kit/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📋 规格驱动开发 · GitHub 官方</span>
+            <h3>github/spec-kit</h3>
+            <p>把 Word/PPT 评审文档转为 Markdown 后，顺手导入 Spec Kit 走规格→计划→任务→编码闭环。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于 <code>firecrawl/anydoc</code>（<code>v0.2.5</code>）公开文档、Skill 定义与 Node 绑定说明整理的中文指南。项目版权归原作者 <strong>Firecrawl</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/firecrawl/anydoc" target="_blank" rel="noopener noreferrer">github.com/firecrawl/anydoc ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 探索更多开发效率精选 Skills</h2>
+        <p>站内「开发效率」专题持续维护经人工实测的高星研发工具、文档管线与代码审查指南。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/dev/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览开发效率专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    fmt: 'word',
+    runtime: 'skill',
+    toFile: true,
+    stdin: false,
+    hostedOcr: false,
+    ps: false
+  };
+
+  var formats = {
+    word: {
+      name: 'Word 文档',
+      sample: 'report.docx',
+      out: 'report.md',
+      fmtArg: 'docx',
+      rustEnum: 'anydoc::Format::Docx',
+      exts: ['.doc', '.docx', '.docm'],
+      detect: '内容魔数自动识别（旧版 .doc 查 OLE 流名，.docx/.docm 查 ZIP 内容类型），后缀写错也能解析。',
+      struct: '保留标题锚点、列表原始编号、合并单元格表格、脚注/尾注与 OMML 数学公式（转 LaTeX $...$ / $$）。',
+      bench: '基准分：docx 88 / doc 87 / docm 84（全面领先 markitdown 71、pandoc 68、mammoth 70）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    ppt: {
+      name: 'PowerPoint 演示稿',
+      sample: 'slides.pptx',
+      out: 'slides.md',
+      fmtArg: 'pptx',
+      rustEnum: 'anydoc::Format::Pptx',
+      exts: ['.ppt', '.pps', '.pot', '.pptx', '.pptm', '.ppsx', '.ppsm'],
+      detect: '字节魔数自动识别（覆盖旧版二进制 .ppt/.pps/.pot 与新版 OOXML 演示稿）。',
+      struct: '提取每页正文、表格、OMML 公式以及容易被其他工具遗漏的演讲者备注（speaker notes）。',
+      bench: '基准分：ppt 80 / pptx 74（优于 markitdown pptx 66、docling 52、libreoffice 24–26）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    excel: {
+      name: 'Excel 电子表格',
+      sample: 'finance.xlsx',
+      out: 'finance.md',
+      fmtArg: 'xlsx',
+      rustEnum: 'anydoc::Format::Xlsx',
+      exts: ['.xls', '.xlsx', '.xlsm', '.xlsb'],
+      detect: '字节魔数自动识别，同时支持老旧 .xls、带宏 .xlsm 与二进制工作簿 .xlsb。',
+      struct: '按工作表输出干净 GFM 表格与表头结构，统一走共享转义序列化器，避免管道符错乱。',
+      bench: '基准分：xls 80 / xlsm 76 / xlsx 72（显著高于 markitdown xlsx 55、docling 47）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    odf: {
+      name: 'OpenDocument 开放文档',
+      sample: 'proposal.odt',
+      out: 'proposal.md',
+      fmtArg: 'odt',
+      rustEnum: 'anydoc::Format::Odt',
+      exts: ['.odt', '.ods', '.odp'],
+      detect: '读取 ZIP 包内的 mimetype 声明，自动区分文字、表格与演示稿。',
+      struct: '支持完整章节、表格、脚注以及 MathML 数学公式转 GitHub-Flavored LaTeX。',
+      bench: '基准分：odp 86 / ods 82 / odt 80（远高于 LibreOffice 转换 23–51）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    rtf: {
+      name: 'RTF 富文本',
+      sample: 'contract.rtf',
+      out: 'contract.md',
+      fmtArg: 'rtf',
+      rustEnum: 'anydoc::Format::Rtf',
+      exts: ['.rtf'],
+      detect: '直接识别 RTF 起始分组魔数（{\\rtf），无需依赖文件名后缀。',
+      struct: '还原层级、表格、引用与 RTF 数学公式，避免常见编码乱码与控制字残留。',
+      bench: '基准分：rtf 88（大幅领先 libreoffice 53、unstructured 46、pandoc 45）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    epub: {
+      name: 'EPUB 电子书',
+      sample: 'handbook.epub',
+      out: 'handbook.md',
+      fmtArg: 'epub',
+      rustEnum: 'anydoc::Format::Epub',
+      exts: ['.epub'],
+      detect: '读取 EPUB ZIP 包 mimetype 自动识别。',
+      struct: '保留目录结构、跨章节链接、脚注与 MathML 公式；大部头建议搭配 -o 落盘分段读。',
+      bench: '基准分：epub 77（高于 unstructured 72、markitdown 72、pandoc 52）。',
+      needsFormat: false,
+      isPdf: false
+    },
+    csv: {
+      name: 'CSV 表格数据',
+      sample: 'data.csv',
+      out: 'data.md',
+      fmtArg: 'csv',
+      rustEnum: 'anydoc::Format::Csv',
+      exts: ['.csv'],
+      detect: '注意：CSV 没有文件头魔数！从字节流或 stdin 读取时必须显式传入 --format csv / "csv"。',
+      struct: '转换为标准对齐的 GFM 表格并正确转义单元格内特殊字符。',
+      bench: '纯内存毫秒级转换；Windows PowerShell 5.1 传 stdin 请用管道而非 < 重定向。',
+      needsFormat: true,
+      isPdf: false
+    },
+    pdf: {
+      name: 'PDF 文档（本地文本层 / 可选托管 OCR）',
+      sample: 'scan.pdf',
+      out: 'scan.md',
+      fmtArg: 'pdf',
+      rustEnum: 'anydoc::Format::Pdf',
+      exts: ['.pdf'],
+      detect: '识别 %PDF- 文件头魔数，文本型 PDF 由本地 Rust pdf-inspector 直接解析。',
+      struct: '文本型 PDF 离线高保真输出；扫描版或纯图片页无本地 OCR，会报 NeedsOcr（CLI 退出码 3）。',
+      bench: '可选 --ocr hosted（支持 --parse-mode auto|fast|ocr），但会上传整份 PDF 至云端，涉密文件严禁启用。',
+      needsFormat: false,
+      isPdf: true
+    }
+  };
+
+  var runtimeLabels = {
+    skill: 'Agent Skill 安装',
+    cli: 'CLI 命令行',
+    node: 'Node.js SDK',
+    python: 'Python SDK',
+    rust: 'Rust Crate',
+    wasm: '浏览器 WebAssembly'
+  };
+
+  var titleEl = document.getElementById('ad-title');
+  var extsEl = document.getElementById('ad-exts');
+  var detectEl = document.getElementById('ad-detect');
+  var structEl = document.getElementById('ad-struct');
+  var benchEl = document.getElementById('ad-bench');
+  var captionEl = document.getElementById('ad-code-caption');
+  var codePreEl = document.getElementById('ad-code-pre');
+  var warnEl = document.getElementById('ad-warn');
+
+  function render() {
+    var f = formats[state.fmt];
+
+    document.querySelectorAll('#ad-fmt-row .ad-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-fmt') === state.fmt ? 'true' : 'false');
+    });
+    document.querySelectorAll('#ad-runtime-row .ad-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-runtime') === state.runtime ? 'true' : 'false');
+    });
+    document.querySelectorAll('#ad-opt-row .ad-btn').forEach(function (btn) {
+      var k = btn.getAttribute('data-opt');
+      btn.setAttribute('aria-pressed', state[k] ? 'true' : 'false');
+    });
+
+    titleEl.textContent = f.name + ' · ' + runtimeLabels[state.runtime];
+    var extNodes = f.exts.map(function (ext) {
+      var sp = document.createElement('span');
+      sp.className = 'ad-ext-pill';
+      sp.textContent = ext;
+      return sp;
+    });
+    extsEl.replaceChildren.apply(extsEl, extNodes);
+
+    detectEl.textContent = f.detect;
+    structEl.textContent = f.struct;
+    benchEl.textContent = f.bench;
+
+    var lines = [];
+    var warnText = '';
+
+    if (state.runtime === 'skill') {
+      captionEl.textContent = '一行安装 Agent Skill（兼容 Claude Code / Codex / Cursor / OpenCode 等）';
+      lines.push(
+        '# 1. 安装 convert-documents-to-markdown 技能（依赖 npx skills 与 Node 20+）',
+        'npx skills add firecrawl/anydoc',
+        '',
+        '# 2. 装完后直接对 Agent 说（大文档自动加 -o 落盘分段读取）：',
+        '# 「帮我用 anydoc 把 ' + f.sample + ' 转成 ' + f.out + '，并总结里面的关键表格和结论」'
+      );
+      if (state.hostedOcr) {
+        warnText = '若遇到扫描版 PDF（退出码 3），Agent 会提示需要 OCR；仅在确认文档非涉密时再明确授权使用 --ocr hosted。';
+      }
+    } else if (state.runtime === 'cli') {
+      captionEl.textContent = state.ps ? 'Windows PowerShell 5.1+ 命令行（需 Node 20+）' : 'macOS / Linux / Git Bash 命令行（需 Node 20+）';
+      var filePath = state.ps ? ('.\\' + f.sample) : f.sample;
+      var outFlag = state.toFile ? (' -o ' + (state.ps ? ('.\\' + f.out) : f.out)) : '';
+      var ocrFlag = state.hostedOcr ? ' --ocr hosted --parse-mode auto' : '';
+
+      if (state.stdin) {
+        var fmtFlag = f.needsFormat ? (' --format ' + f.fmtArg) : '';
+        if (state.ps) {
+          lines.push(
+            '# PowerShell 5.1 不支持 < 重定向，文本/CSV 请用管道传入：',
+            'Get-Content -Raw -Encoding UTF8 ' + filePath + ' | npx -y @firecrawl/anydoc -' + fmtFlag + outFlag + ocrFlag
+          );
+          if (!f.needsFormat) {
+            lines.push('# 提示：二进制办公文档在 PowerShell 建议直接传文件路径，避免文本编码破坏字节流：', 'npx -y @firecrawl/anydoc ' + filePath + outFlag + ocrFlag);
+          }
+        } else {
+          lines.push('npx -y @firecrawl/anydoc -' + fmtFlag + outFlag + ocrFlag + ' < ' + filePath);
+        }
+      } else {
+        lines.push('npx -y @firecrawl/anydoc ' + filePath + outFlag + ocrFlag);
+      }
+      lines.push('', '# 常驻高频使用可全局安装永久命令：', '# npm install -g @firecrawl/anydoc');
+      if (state.hostedOcr) {
+        warnText = '启用 --ocr hosted 会把整份文件上传至 Firecrawl Parse 云端进行 OCR（不支持仅传单页）；涉密合同或内部财务报表请勿开启！';
+      } else if (f.isPdf) {
+        warnText = '纯本地运行不内置 OCR：扫描版或纯图片 PDF 会以退出码 3 失败并提示 NeedsOcr。';
+      }
+    } else if (state.runtime === 'node') {
+      captionEl.textContent = 'Node.js（@firecrawl/anydoc，运行在 libuv 线程池不阻塞事件循环）';
+      lines.push(
+        '// npm install @firecrawl/anydoc',
+        "import { toMarkdown, toMarkdownBytes, toDocument } from '@firecrawl/anydoc';",
+        ''
+      );
+      if (state.stdin) {
+        if (f.needsFormat) {
+          lines.push("const markdown = await toMarkdownBytes(bytes, '" + f.fmtArg + "');");
+        } else {
+          lines.push('const markdown = await toMarkdownBytes(bytes); // 自动按字节魔数识别格式');
+        }
+      } else if (state.hostedOcr) {
+        lines.push("const markdown = await toMarkdown('" + f.sample + "', { ocr: 'hosted', parseMode: 'auto' });");
+      } else {
+        lines.push("const markdown = await toMarkdown('" + f.sample + "');");
+      }
+      lines.push(
+        '',
+        '// 如需同时拿到内嵌图片原始字节（document.assets）：',
+        'const document = await toDocument(bytes);'
+      );
+      if (state.hostedOcr) {
+        warnText = "Node.js 传入 { ocr: 'hosted' } 时会将整份文件上传至 Firecrawl Parse（可配 apiKey 或 FIRECRAWL_API_KEY）；涉密文档严禁开启。";
+      }
+    } else if (state.runtime === 'python') {
+      captionEl.textContent = 'Python（firecrawl-anydoc，自动释放 GIL 支持多线程并发）';
+      lines.push(
+        '# pip install firecrawl-anydoc',
+        'import anydoc',
+        ''
+      );
+      if (state.stdin) {
+        if (f.needsFormat) {
+          lines.push('markdown = anydoc.to_markdown_bytes(data, "' + f.fmtArg + '")');
+        } else {
+          lines.push('markdown = anydoc.to_markdown_bytes(data)  # 自动识别格式');
+        }
+      } else if (state.hostedOcr) {
+        lines.push('markdown = anydoc.to_markdown("' + f.sample + '", ocr="hosted", parse_mode="auto")');
+      } else {
+        lines.push('markdown = anydoc.to_markdown("' + f.sample + '")');
+      }
+      lines.push(
+        '',
+        '# 如需获取内嵌媒体资产与完整结构模型：',
+        'doc = anydoc.to_document(data)'
+      );
+      if (state.hostedOcr) {
+        warnText = 'Python 传入 ocr="hosted" 会将整份文档发往 Firecrawl Parse（失败抛出 anydoc.HostedError）；涉密扫描件切勿使用。';
+      }
+    } else if (state.runtime === 'rust') {
+      captionEl.textContent = 'Rust 原生 Crate（cargo add anydoc · 纯本地零网络请求）';
+      lines.push(
+        '// cargo add anydoc',
+        state.stdin
+          ? (f.needsFormat
+            ? 'let markdown = anydoc::to_markdown_bytes(&bytes, ' + f.rustEnum + ')?;'
+            : 'let markdown = anydoc::to_markdown_bytes(&bytes, None)?;')
+          : 'let markdown = anydoc::to_markdown("' + f.sample + '")?;',
+        '',
+        '// 如需访问中间文档模型与内嵌资源：',
+        'let document = anydoc::to_document(&bytes, None)?;'
+      );
+      if (state.hostedOcr) {
+        warnText = '注意：Rust 原生 crate 没有 ocr 选项，且在代码层面绝不发起任何网络请求；扫描版 PDF 会返回 Err(ConvertError::NeedsOcr { pages })。';
+      }
+    } else if (state.runtime === 'wasm') {
+      captionEl.textContent = '浏览器端 WebAssembly（@firecrawl/anydoc-wasm · 文件不离开用户浏览器）';
+      lines.push(
+        '// npm install @firecrawl/anydoc-wasm',
+        "import init, { toMarkdownBytes, toDocument } from '@firecrawl/anydoc-wasm';",
+        '',
+        'await init();',
+        f.needsFormat
+          ? "const markdown = toMarkdownBytes(uint8Array, '" + f.fmtArg + "');"
+          : 'const markdown = toMarkdownBytes(uint8Array);',
+        'const document = toDocument(uint8Array);'
+      );
+      if (state.hostedOcr) {
+        warnText = '注意：浏览器 WASM 版本纯本地在前端沙箱内运行，不含托管 OCR 网络请求，保护用户文档隐私不离机。';
+      }
+    }
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = lines.join('\n');
+    codePreEl.replaceChildren(codeNode);
+
+    if (warnText) {
+      warnEl.hidden = false;
+      var st = document.createElement('strong');
+      st.textContent = '安全与边界提示：';
+      warnEl.replaceChildren(st, document.createTextNode(warnText));
+    } else {
+      warnEl.hidden = true;
+      warnEl.replaceChildren();
+    }
+  }
+
+  document.querySelectorAll('#ad-fmt-row .ad-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.fmt = btn.getAttribute('data-fmt');
+      render();
+    });
+  });
+  document.querySelectorAll('#ad-runtime-row .ad-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.runtime = btn.getAttribute('data-runtime');
+      render();
+    });
+  });
+  document.querySelectorAll('#ad-opt-row .ad-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-opt');
+      state[k] = !state[k];
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copy-status') ? btn.nextElementSibling : null;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(btn, true);
+        }).catch(function () {
+          showFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

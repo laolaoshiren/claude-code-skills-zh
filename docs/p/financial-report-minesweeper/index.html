@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>financial-report-minesweeper 中文深度指南：A 股唐朝 7 层 30 条财报排雷与计分体系 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="terancejiang/financial-report-minesweeper（461 Stars）中文深度指南：拆解基于唐朝《手把手教你读财报》的 7 层 30 条评分规则 + Layer 0 一票否决门槛、Tushare Pro + 年报 PDF 双数据源、Windows PowerShell 手动安装与金融合规免责红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/terancejiang/financial-report-minesweeper">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/financial-report-minesweeper/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="financial-report-minesweeper 中文深度指南：A 股财报 7 层排雷维度与计分体系">
+<meta property="og:description" content="基于唐朝《手把手教你读财报》的 Claude Code 财报排雷 Skill：Tushare Pro 量化数据 + 年报 PDF 附注双源核查。仅供研究学习，不构成投资建议。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/financial-report-minesweeper/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="terancejiang/financial-report-minesweeper A 股财报排雷中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="financial-report-minesweeper 中文深度指南：A 股财报排雷维度速查清单">
+<meta name="twitter:description" content="内置 7 层排雷规则速查与权重计分模拟器、Windows 手动安装步骤与金融免责/无许可证风险提示。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：财报审计绯红警戒 + 核查琥珀金 */
+  :root {
+    --accent: #e11d48;
+    --accent2: #fb7185;
+    --cyan: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.36);
+  }
+  .btn-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 26px rgba(251, 113, 133, 0.45);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #ffffff;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.21) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.14) 0%, transparent 50%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fda4af, #fb7185 52%, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .compliance-banner {
+    background: rgba(225, 29, 72, 0.11);
+    border: 1px solid rgba(251, 113, 133, 0.55);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #ffe4e6;
+    line-height: 1.68;
+  }
+  .compliance-banner strong {
+    color: #fda4af;
+  }
+  .ms-score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(10, 8, 14, 0.88);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .ms-score-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .ms-score-num {
+    font-family: var(--mono);
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #fde68a;
+  }
+  .ms-tier-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0;
+  }
+  .ms-tier-pill.is-mid {
+    border-color: rgba(251, 191, 36, 0.5);
+    background: rgba(245, 158, 11, 0.18);
+    color: #fde68a;
+  }
+  .ms-tier-pill.is-high {
+    border-color: rgba(251, 113, 133, 0.55);
+    background: rgba(225, 29, 72, 0.22);
+    color: #fecdd3;
+  }
+  .ms-tier-pill.is-veto {
+    border-color: #f43f5e;
+    background: rgba(225, 29, 72, 0.38);
+    color: #ffffff;
+  }
+  .ms-score-meta {
+    font-size: 0.81rem;
+    color: var(--text2);
+  }
+  .ms-reset-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ms-reset-btn:hover {
+    border-color: #fb7185;
+    color: #fff;
+  }
+  .ms-combo-note {
+    font-size: 0.81rem;
+    color: #fda4af;
+    margin-bottom: 12px;
+    min-height: 1.3em;
+  }
+  .ms-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .ms-filter-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 16, 0.82);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ms-filter-btn:hover {
+    border-color: #fb7185;
+    color: var(--text);
+  }
+  .ms-filter-btn[aria-pressed="true"] {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: #fb7185;
+    color: #ffe4e6;
+  }
+  .ms-src-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 16, 0.78);
+    color: var(--text2);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ms-src-btn[aria-pressed="true"] {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .ms-rule-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .ms-rule-card {
+    background: rgba(9, 9, 15, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ms-rule-card.is-warn {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(245, 158, 11, 0.08);
+  }
+  .ms-rule-card.is-fail {
+    border-color: rgba(225, 29, 72, 0.65);
+    background: rgba(225, 29, 72, 0.12);
+  }
+  .ms-rule-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ms-rule-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ms-rule-id {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #fda4af;
+    margin-right: 6px;
+  }
+  .ms-rule-src {
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.34);
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .ms-rule-thresh {
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+  .ms-rule-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ms-rule-book {
+    font-size: 0.74rem;
+    color: var(--text3);
+  }
+  .ms-state-group {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .ms-state-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text3);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ms-state-btn[aria-pressed="true"].st-pass {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+  .ms-state-btn[aria-pressed="true"].st-warn {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .ms-state-btn[aria-pressed="true"].st-fail {
+    background: rgba(225, 29, 72, 0.3);
+    border-color: #fb7185;
+    color: #ffffff;
+  }
+  .ms-sim-disclaimer {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--text3);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .ms-rule-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Financial Report Minesweeper (terancejiang/financial-report-minesweeper)",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "url": "https://claude-skills.bt199.com/p/financial-report-minesweeper/",
+  "codeRepository": "https://github.com/terancejiang/financial-report-minesweeper",
+  "description": "基于唐朝《手把手教你读财报（新准则升级版）》构建的 A 股财报排雷 Claude Code Skill，采用 Tushare Pro 量化数据与年报 PDF 附注双数据源，按 7 层 30 条评分规则加 2 条一票否决门槛输出风险排查报告。仅供研究学习与数据排查参考，不构成任何投资建议。",
+  "author": {
+    "@type": "Person",
+    "name": "terancejiang",
+    "url": "https://github.com/terancejiang"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "金融 / 商业",
+      "item": "https://claude-skills.bt199.com/c/finance/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "terancejiang/financial-report-minesweeper",
+      "item": "https://claude-skills.bt199.com/p/financial-report-minesweeper/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么仓库简介写 28 条规则，而 README 正文写“7 层 30 条”？实际有多少项检查？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "经核验原仓库 README，排雷体系已由早期 28 条扩充了两条 A 股实战补充（5.8 其他应收款异常与 5.9 监管处罚/立案调查）：目前 Layer 1 至 Layer 6 共 30 条计分规则（6+3+5+5+9+2），外加 Layer 0 的 2 条一票否决门槛（审计意见与年报按时披露），合计 32 项编号检查点。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用这个 Skill 扫出“低风险 0-10 分”，是不是就能直接买这只股票？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "绝对不是。正如原书所言“财报是用来排除企业的，不是用来发现牛股的”。排雷得分低仅代表历史财务指标在规则阈值内未触发明显异常信号，不代表企业估值合理、护城河稳固或未来股价会上涨；所有财务数据必须对照交易所正式年报公告人工复核，本工具仅供研究学习，不构成投资建议。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 用户能直接运行仓库里的 bash install.sh 吗？Skill 安装到哪里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows 原生 PowerShell 5.1 不能直接执行 install.sh（除非使用 Git Bash 或 WSL）。Windows 用户可直接克隆仓库、安装 Python 依赖（tushare、pandas、requests）、复制 .env.example 为 .env 填入 TUSHARE_TOKEN，并用 PowerShell 把 skill/SKILL.md、skill/references/checklist-rules.md 复制到 $HOME\\.claude\\commands\\minesweeper\\，将 skill/download-report.md 复制到 $HOME\\.claude\\commands\\。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "该仓库有开源许可证吗？使用时需要注意什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "经核验 GitHub 仓库根目录当前未放置 LICENSE 文件（No License）。在开源法律惯例下，无明确许可证即默认作者保留所有权利，建议仅用于个人学习与财报研究，未经作者授权请勿商业打包或二次分发；另外请务必将包含 TUSHARE_TOKEN 的 .env 文件保持在本地忽略状态，切勿上传到公开仓库。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融 / 商业</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">terancejiang/financial-report-minesweeper</span>
+    </nav>
+
+    <div class="compliance-banner" role="note" aria-label="金融合规与免责声明">
+      <strong>🚨 A 股财报研究合规声明：</strong>本页介绍的 <code>terancejiang/financial-report-minesweeper</code>、下方计分模拟器及全部排雷规则，<strong>仅供研究学习与数据排查参考，不构成任何投资建议或实盘交易指令，不承诺收益，关键财务数据须以交易所正式公告为准</strong>。自动化规则无法替代专业审计或人工精读附注，请独立审慎判断风险。
+    </div>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">💰 金融商业 · 461 Stars</span>
+        <span class="pill pill-green">🇨🇳 原生简体中文 · A 股财报排雷</span>
+        <span class="pill pill-cyan">Tushare Pro + 年报 PDF 双数据源</span>
+      </div>
+      <h1><span class="accent-text">financial-report-minesweeper</span> 中文深度指南：唐朝 7 层 30 条 A 股财报排雷体系</h1>
+      <p class="hero-lead"><strong>terancejiang/financial-report-minesweeper</strong> 基于唐朝《手把手教你读财报（新准则升级版）》将 A 股财务排雷方法程序化为 Claude Code 命令技能：输入 <code>/minesweeper 600519</code> 或公司简称，自动拉取 <strong>Tushare Pro 10 年三表与同行数据</strong> + <strong>最新年报 PDF 附注</strong>，按 <strong>Layer 0 两项一票否决 + Layer 1–6 共 30 条评分规则</strong>（由早期 28 条扩充 5.8/5.9 实战补充而来）生成结构化风险排查报告，并随仓附带 8 章读书笔记。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / Forks</div>
+          <div class="metric-value is-star">⭐ 461 · 90 Forks</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">许可证核验（重要）</div>
+          <div class="metric-value">未声明 LICENSE（建议仅个人研学）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">规则与数据源</div>
+          <div class="metric-value is-cyan">7 层（2 门槛 + 30 评分）· 双源</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行前置条件</div>
+          <div class="metric-value">Python 3.9+ · Tushare Pro Token</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#minesweeper-checklist" class="btn btn-primary">🚨 7 层排雷维度速查与计分模拟</a>
+        <a href="https://github.com/terancejiang/financial-report-minesweeper" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/terancejiang/financial-report-minesweeper/tree/main/%E6%89%8B%E6%8A%8A%E6%89%8B%E8%AF%BB%E8%B4%A2%E6%8A%A5" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📚 仓库 8 章读书笔记 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#minesweeper-checklist">7 层排雷维度速查清单</a>
+      <a href="#scoring">权重与高危组合加分</a>
+      <a href="#architecture">双数据源与输出产物</a>
+      <a href="#install">Windows / macOS 安装</a>
+      <a href="#boundaries">合规、权限与许可证红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="minesweeper-checklist">
+      <h2>🚨 A 股财报 7 层排雷维度速查与计分权重模拟器</h2>
+      <p class="section-intro">按层级或数据源（Tushare 量化 vs 年报 PDF 附注）筛选全部 32 项编号规则；点击任意卡片的 <code>PASS / WARN / FAIL</code> 可直观体验原仓加权计分与高危组合加分机制：</p>
+
+      <div class="ms-score-bar" aria-live="polite">
+        <div class="ms-score-left">
+          <span class="ms-score-num" id="ms-score-num">0 分</span>
+          <span class="ms-tier-pill" id="ms-tier-pill">低风险（0–10）</span>
+          <span class="ms-score-meta" id="ms-score-meta">触发：0 WARN · 0 FAIL · 组合加分 +0</span>
+        </div>
+        <button type="button" class="ms-reset-btn" id="ms-reset-btn">↺ 重置模拟</button>
+      </div>
+      <div class="ms-combo-note" id="ms-combo-note" aria-live="polite"></div>
+
+      <div class="ms-filter-row" id="ms-layer-row" role="group" aria-label="按排雷层级筛选"></div>
+      <div class="ms-filter-row" id="ms-src-row" role="group" aria-label="按数据源筛选"></div>
+
+      <div class="ms-rule-list" id="ms-rule-list"></div>
+      <p class="ms-sim-disclaimer">提示：上述模拟器严格按原仓 README 权重表复刻，仅用于帮助理解规则体系与组合加分逻辑，不代表任何真实上市公司财务结论。</p>
+    </section>
+
+    <section class="section-card" id="scoring">
+      <h2>⚖️ 计分权重体系与三大高危组合加分</h2>
+      <p class="section-intro">单张报表容易粉饰，但三表同时造假并保持逻辑自洽的难度极高——因此原仓将 <strong>Layer 4 三表交叉验证</strong> 的单条权重设为最高，并对书中点名的经典造假组合叠加额外分值：</p>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>各层级基础分值（按原仓 README 核验）</h3>
+          <ul class="prose-list">
+            <li><strong>Layer 0 门槛检查（2 条）</strong>：任一 FAIL 直接 <strong>一票否决排除</strong>（非标准无保留意见 / 逾期未披露）。</li>
+            <li><strong>Layer 4 三表交叉验证（5 条）</strong>：WARN <code>+3</code> / FAIL <code>+7</code>（权重最高）。</li>
+            <li><strong>Layer 2 现金流信号（3 条）</strong>：WARN <code>+3</code> / FAIL <code>+6</code>。</li>
+            <li><strong>Layer 1 利润表（6 条）&amp; Layer 3 资产负债表（5 条）</strong>：WARN <code>+2</code> / FAIL <code>+5</code>。</li>
+            <li><strong>Layer 5 非财务信号（9 条）&amp; Layer 6 行业特有（2 条）</strong>：WARN <code>+1</code> / FAIL <code>+3</code>。</li>
+          </ul>
+        </div>
+        <div class="info-box is-bad">
+          <h3>三大高危组合加分与风险分档</h3>
+          <ul class="prose-list">
+            <li><strong>3.2 FAIL（存货周转率↓ + 毛利率↑）</strong>：额外 <code>+10 分</code>（原书重点警告信号）。</li>
+            <li><strong>2.3 FAIL + 4.1 FAIL（高现金高息借债 + 经营 CF/净利 &lt; 1）</strong>：额外 <code>+8 分</code>（账面现金疑点 + 纸面利润）。</li>
+            <li><strong>1.2 FAIL + 3.1 FAIL（毛利↑应收↑应付↓ + 应收增速远超收入）</strong>：额外 <code>+6 分</code>（赊销冲收入证据链）。</li>
+            <li><strong>风险分档</strong>：<code>0–10</code> 低风险 · <code>11–25</code> 中风险 · <code>26–45</code> 高风险 · <code>46+</code> 极高风险 · <code>L0 FAIL</code> 直接排除。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="architecture">
+      <h2>🔌 双数据源协同与本地输出目录</h2>
+      <p class="section-intro">只靠财务 API 抓不到运费明细、前五大客户、独董辞职与监管立案措辞；只让大模型直接读几百页 PDF 又容易算错比率。仓库通过 <code>scripts/</code> 内置双源分工解决该痛点：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">financial-report-minesweeper 双数据源与输出产物说明</caption>
+          <thead>
+            <tr>
+              <th scope="col">数据源 / 模块</th>
+              <th scope="col">核心脚本与覆盖层级</th>
+              <th scope="col">优势与排查盲区</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tushare Pro API（主）</strong></td>
+              <td><code>scripts/minesweeper_data.py</code><br><code>scripts/tushare_collector.py</code><br>覆盖 Layer 0–4 与部分 5–6</td>
+              <td>结构化提取 10 年三表、审计意见、大股东持股与同行对比，无 OCR 数字提取错位；注意免费账号部分高阶接口可能受 Tushare 积分权限限制。</td>
+            </tr>
+            <tr>
+              <td><strong>年报 PDF 附注（辅）</strong></td>
+              <td><code>scripts/download_report.py</code><br><code>skill/download-report.md</code><br>覆盖 1.3、5.3–5.6、5.8–5.9、6.2</td>
+              <td>提取运费明细、高管/独董离任、前五大客户、非经营性资金占用、警示函/立案调查与研发资本化附注；需人工核对原始公告全文防漏读。</td>
+            </tr>
+            <tr>
+              <td><strong>本地输出与知识库</strong></td>
+              <td><code>output/{stock_code}/</code><br><code>手把手读财报/ch1–ch8.md</code></td>
+              <td>运行后落盘 <code>raw_data.md</code>、<code>report.md</code> 与 <code>analysis_log.md</code>（已写入 <code>.gitignore</code>），方便回溯每条阈值依据。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装配置与 Windows PowerShell 5.1 避坑步骤</h2>
+      <p class="section-intro">原仓将主技能部署到 Claude Code 的 <code>~/.claude/commands/minesweeper/</code> 与 <code>~/.claude/commands/download-report.md</code>，调用命令为 <code>/minesweeper 600519</code>、<code>/minesweeper 贵州茅台</code> 或 <code>/minesweeper 000858 2023</code>：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>Windows PowerShell 5.1+ 手动安装</h3>
+            <span class="pill pill-amber">替代 Bash install.sh</span>
+          </div>
+          <p class="os-note">Windows 默认无法直接执行 <code>bash install.sh</code>，按下面 PowerShell 命令即可零报错部署（每行独立，勿使用 <code>&amp;&amp;</code>）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="ms-cmd-win">📋 复制</button>
+            </div>
+            <pre id="ms-cmd-win"><code>git clone https://github.com/terancejiang/financial-report-minesweeper.git
+Set-Location financial-report-minesweeper
+pip install tushare pandas requests
+Copy-Item .env.example .env
+# 编辑 .env，将 your_token_here 替换为你的 TUSHARE_TOKEN（切勿提交到 Git）
+
+New-Item -ItemType Directory -Force "$HOME\.claude\commands\minesweeper\references" | Out-Null
+Copy-Item -Force ".\skill\SKILL.md" "$HOME\.claude\commands\minesweeper\"
+Copy-Item -Force ".\skill\references\checklist-rules.md" "$HOME\.claude\commands\minesweeper\references\"
+Copy-Item -Force ".\skill\download-report.md" "$HOME\.claude\commands\"</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>macOS / Linux 一键或手动安装</h3>
+            <span class="pill pill-cyan">含依赖与 Token 引导</span>
+          </div>
+          <p class="os-note">先到 Tushare Pro 免费注册账号获取 Token；运行 <code>bash install.sh</code> 会自动检查依赖、配置 <code>.env</code> 并安装两个命令文件。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS / Linux Shell</span>
+              <button type="button" class="copy-btn" data-copy-target="ms-cmd-unix">📋 复制</button>
+            </div>
+            <pre id="ms-cmd-unix"><code>git clone https://github.com/terancejiang/financial-report-minesweeper.git
+cd financial-report-minesweeper
+bash install.sh
+
+# 装好后在 Claude Code 对话中测试：
+# /minesweeper 600519
+# /minesweeper 000858 2023</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 金融合规红线、许可证与凭证安全边界</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 必读合规与法律边界</div>
+        <ul class="prose-list">
+          <li><strong>非投资建议声明</strong>：本工具与全部规则 <strong>仅供研究学习与数据排查参考，不构成任何投资建议或实盘交易指令，不承诺收益，关键财务数据须以交易所正式公告为准</strong>。</li>
+          <li><strong>行业特征差异可能误报或漏报</strong>：银行、保险、券商、房地产等特殊商业模式行业不完全适用通用制造/消费类阈值；同样，规则“全绿”也不意味着企业没有商业衰退或估值泡沫风险。</li>
+          <li><strong>仓库未声明开源许可证</strong>：经核验根目录目前无 <code>LICENSE</code> 文件（默认保留所有权利），建议仅做个人学习与非商业研究，二次分发或集成到商用产品前必须取得作者书面授权；原方法论版权归《手把手教你读财报》作者唐朝及出版社所有，请支持正版书籍。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔐 Token 与本地数据安全提示</div>
+        <ul class="prose-list">
+          <li><strong>保护 <code>TUSHARE_TOKEN</code></strong>：仅保存在本地 <code>.env</code> 文件中，不要在聊天提示词、截图或公开 Git 提交中暴露 Token。</li>
+          <li><strong>注意脚本路径依赖</strong>：因为 Skill 复制到 <code>~/.claude/commands/minesweeper/</code> 而数据脚本位于本地克隆仓库的 <code>scripts/</code>，执行 <code>/minesweeper</code> 时建议在克隆后的项目目录中启动 Claude Code，确保脚本与 <code>.env</code> 正常读取。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：Tushare Pro 免费注册的账号，能跑通全部 30 条规则吗？</h3>
+          <p>基础财报与行情拉取支持免费注册 Token，但 Tushare 不同接口（如部分审计意见、股东持股或历史同行明细）有积分分级门槛；若个别接口报积分不足，可结合年报 PDF 与交易所公告手工补齐对应项，并查看 <code>output/{stock_code}/analysis_log.md</code> 确认哪些规则已实测、哪些因缺数跳过。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么 5.8「其他应收款异常」和 5.9「监管处罚/立案调查」特别重要？</h3>
+          <p>原仓作者结合 A 股近年真实案例指出：部分公司在审计意见仍为“标准无保留”的当年，年报里已经出现监管警示函、立案调查或“非经营性资金占用：适用”等字样。这两条实战补充规则把排查前移到审计师出具保留意见之前。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：想看美股市场广度、回测审计或股息复盘，应该配哪个仓库？</h3>
+          <p>A 股排雷专注本仓即可；涉及美股市场状态评估、仓位纪律与防过拟合量化回测研究，可查阅同专题的 <a href="/p/claude-trading-skills/" target="_blank" rel="noopener noreferrer"><code>tradermonty/claude-trading-skills</code></a>（MIT，英文/日文文档，同样仅供研究学习、不构成投资建议）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：排查多只股票时如何避免报告太长导致上下文迅速耗尽？</h3>
+          <p>每次排雷完报告已落盘到 <code>output/{stock_code}/report.md</code>，建议每家公司单独开干净会话执行，并在日常对话配合本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 减少过程寒暄。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关金融投研与配套技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/claude-trading-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧪 量化研究与风控 · 11.3K+ ⭐</span>
+            <h3>claude-trading-skills</h3>
+            <p>MIT 开源 94 项美股投研与防过拟合量化研究 Skills，含零付费 API 五件套起步路径与纪律门禁。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/dbskill/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🏢 中文商业模式诊断 · 11.8K+ ⭐</span>
+            <h3>dontbesilent2025/dbskill</h3>
+            <p>除了财务数字排雷，用中文商业诊断与对标拆解框架从生意的底层逻辑交叉审视公司质量。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简模式</span>
+            <h3>zh-concise-mode</h3>
+            <p>高频排查多家公司财报疑点时，减少冗余开场白与重复铺垫，保留关键数字与风险结论。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与版权声明：</strong>本页基于 <code>terancejiang/financial-report-minesweeper</code> 官方中文 README 与仓库目录核验整理。项目归原作者 <strong>terancejiang</strong> 所有（仓库当前未附明确 LICENSE 文件，请仅用于个人学习研究）；财报分析方法论源自唐朝所著《手把手教你读财报（新准则升级版）》（机械工业出版社），强烈建议购买支持正版原书。原仓地址：<a href="https://github.com/terancejiang/financial-report-minesweeper" target="_blank" rel="noopener noreferrer">github.com/terancejiang/financial-report-minesweeper ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>💰 浏览更多金融与商业 Agent Skills</h2>
+        <p>站内金融商业专题覆盖 A 股财报排雷、中文对抗验证投研、商业诊断与量化研究框架，均标注真实数据来源与合规边界。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/finance/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回金融商业专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融商业</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var WEIGHTS = {
+    L0: { warn: 0, fail: 0 },
+    L1: { warn: 2, fail: 5 },
+    L2: { warn: 3, fail: 6 },
+    L3: { warn: 2, fail: 5 },
+    L4: { warn: 3, fail: 7 },
+    L5: { warn: 1, fail: 3 },
+    L6: { warn: 1, fail: 3 }
+  };
+
+  var LAYERS = [
+    { key: 'all', label: '全部 32 项' },
+    { key: 'L0', label: 'L0 门槛 (2)' },
+    { key: 'L1', label: 'L1 利润表 (6)' },
+    { key: 'L2', label: 'L2 现金流 (3)' },
+    { key: 'L3', label: 'L3 资产负债表 (5)' },
+    { key: 'L4', label: 'L4 交叉验证 (5)' },
+    { key: 'L5', label: 'L5 非财务 (9)' },
+    { key: 'L6', label: 'L6 行业 (2)' }
+  ];
+
+  var SOURCES = [
+    { key: 'all', label: '全部数据源' },
+    { key: 'tushare', label: '📊 Tushare 量化' },
+    { key: 'pdf', label: '📄 年报 PDF 附注' }
+  ];
+
+  var RULES = [
+    { id: '0.1', layer: 'L0', src: 'tushare', title: '审计意见非「标准无保留」', thresh: 'FAIL → 一票否决直接排除', book: '第 1 章第 4 节', vetoOnly: true },
+    { id: '0.2', layer: 'L0', src: 'tushare', title: '年报逾期未按时披露', thresh: '超过 4 月 30 日截止日未披露 → FAIL 直接排除', book: '第 1 章第 2 节', vetoOnly: true },
+
+    { id: '1.1', layer: 'L1', src: 'tushare', title: '毛利率异常高 + 大幅波动', thresh: 'WARN：YoY >5pp 或高于同行 15pp｜FAIL：>10pp 且高于同行', book: '第 3 章 + 第 8 章' },
+    { id: '1.2', layer: 'L1', src: 'tushare', title: '毛利率↑ + 应收↑ + 应付↓', thresh: 'WARN：部分满足｜FAIL：三项同时满足（三角异常）', book: '第 2 章 + 第 8 章' },
+    { id: '1.3', layer: 'L1', src: 'pdf', title: '运费增长 << 收入增长', thresh: 'WARN：运费增速 < 收入增速 50%｜FAIL：< 25%', book: '第 1 章 + 第 8 章' },
+    { id: '1.4', layer: 'L1', src: 'tushare', title: '其他业务收入占比突增', thresh: 'WARN：>5% 且 YoY +3pp｜FAIL：>15% 或 YoY +10pp', book: '第 3 章 + 第 8 章' },
+    { id: '1.5', layer: 'L1', src: 'tushare', title: '三费费用率异常下降', thresh: 'WARN：低于 3 年均值 3pp 或低于同行｜FAIL：低于 5pp', book: '第 3 章 + 第 8 章' },
+    { id: '1.6', layer: 'L1', src: 'tushare', title: '资产减值损失暴增（洗大澡）', thresh: 'WARN：YoY >50%｜FAIL：YoY >100% 或 >5% 净利润', book: '第 2 章 + 第 8 章' },
+
+    { id: '2.1', layer: 'L2', src: 'tushare', title: '经营 CF 好 + 投资 CF 持续大负', thresh: 'WARN：投资 CF > 经营 CF 的 80%（多年）｜FAIL：>100%（3+ 年）', book: '第 4 章 + 第 8 章' },
+    { id: '2.2', layer: 'L2', src: 'tushare', title: '经营现金流持续为负', thresh: 'WARN：近 5 年 2 年为负｜FAIL：连续 3+ 年为负', book: '第 4 章第 1–2 节' },
+    { id: '2.3', layer: 'L2', src: 'tushare', title: '高现金余额 + 高息借债', thresh: 'WARN：现金覆盖有息负债仍高基准 +2pp｜FAIL：+4pp（存贷双高）', book: '第 4 章 + 第 5 章' },
+
+    { id: '3.1', layer: 'L3', src: 'tushare', title: '应收账款增速 > 收入增速', thresh: 'WARN：>1.5x｜FAIL：>2x', book: '第 2 章 + 第 8 章' },
+    { id: '3.2', layer: 'L3', src: 'tushare', title: '存货周转率↓ + 毛利率↑', thresh: 'WARN：周转降 >10% 且毛利升｜FAIL：强烈背离（额外 +10 分）', book: '第 8 章最高警报' },
+    { id: '3.3', layer: 'L3', src: 'tushare', title: '在建工程迟迟不转固', thresh: 'WARN：CIP 增 >30% 无对应固资增加｜FAIL：持续 3+ 年', book: '第 2 章 + 第 8 章' },
+    { id: '3.4', layer: 'L3', src: 'tushare', title: '长期待摊费用大增', thresh: 'WARN：YoY >50%｜FAIL：YoY >100%', book: '第 2 章第 1 节' },
+    { id: '3.5', layer: 'L3', src: 'tushare', title: '坏账计提比例低于同行', thresh: 'WARN：显著低于同行中位数｜FAIL：低于同行中位数 50%', book: '第 5 章 + 第 8 章' },
+
+    { id: '4.1', layer: 'L4', src: 'tushare', title: '经营 CF / 净利润 < 1', thresh: 'WARN：近 5 年 2 年 <1｜FAIL：连续 3+ 年 <1', book: '第 4 章第 1 节' },
+    { id: '4.2', layer: 'L4', src: 'tushare', title: '销售收现 / 营业收入 < 1', thresh: 'WARN：<0.9｜FAIL：<0.8 持续 2+ 年', book: '第 4 章 + 第 5 章' },
+    { id: '4.3', layer: 'L4', src: 'tushare', title: '利润膨胀 → 资产同步膨胀', thresh: 'WARN：资产增速远超收入增速｜FAIL：强烈背离', book: '第 5 章第 1 节' },
+    { id: '4.4', layer: 'L4', src: 'tushare', title: '核心利润 vs 净利润背离', thresh: 'WARN：偏差 >20%｜FAIL：偏差 >40%', book: '第 3 章第 3 节' },
+    { id: '4.5', layer: 'L4', src: 'tushare', title: '净利润增长 + 自由现金流持续为负', thresh: 'WARN：2 年｜FAIL：3+ 年', book: '第 4 章第 1 节' },
+
+    { id: '5.1', layer: 'L5', src: 'tushare', title: '频繁更换审计机构', thresh: 'WARN：事务所名称变化｜FAIL：多次更换', book: '第 7 章第 2 节' },
+    { id: '5.2', layer: 'L5', src: 'tushare', title: '控股大股东持续减持', thresh: 'WARN：控股股东持股比例连续下降｜FAIL：持续大额减持', book: '第 8 章第 2 节' },
+    { id: '5.3', layer: 'L5', src: 'pdf', title: '财务总监频繁更换', thresh: '查年报“离任”信息：异常频繁更换触发风险预警', book: '第 8 章第 2 节' },
+    { id: '5.4', layer: 'L5', src: 'pdf', title: '独立董事集体辞职', thresh: '查年报“离任”信息：独董集体请辞触发强烈预警', book: '第 8 章第 2 节' },
+    { id: '5.5', layer: 'L5', src: 'pdf', title: '主要供应商/客户可疑', thresh: 'WARN：前 5 大客户占比 >50%｜查关联方与空壳疑点', book: '第 1 章 + 第 8 章' },
+    { id: '5.6', layer: 'L5', src: 'pdf', title: '跨行业频繁并购', thresh: '查年报投资状况分析：频繁跨界并购推高商誉与并表水分', book: '第 2 章 + 第 8 章' },
+    { id: '5.7', layer: 'L5', src: 'tushare', title: '商誉占净资产比例过大', thresh: 'WARN：商誉/净资产 >20%｜FAIL：>40%', book: '第 2 章 + 第 5 章' },
+    { id: '5.8', layer: 'L5', src: 'pdf', title: '其他应收款异常（实战补充）', thresh: 'WARN：占总资产 >3% 或 YoY >30%｜FAIL：>5% 或非经营性占用“适用”', book: '第 2 章 + A 股实战' },
+    { id: '5.9', layer: 'L5', src: 'pdf', title: '监管处罚 / 立案调查（实战补充）', thresh: 'WARN：警示函或行政处罚｜FAIL：公司/控股股东/实控人被立案调查', book: 'A 股实战案例补充' },
+
+    { id: '6.1', layer: 'L6', src: 'tushare', title: '农林渔牧高危生物资产行业', thresh: 'WARN：行业分类属于农林渔牧 → 自动标记警惕盘点难度', book: '第 2 章第 1 节' },
+    { id: '6.2', layer: 'L6', src: 'pdf', title: '研发支出资本化比例过高', thresh: 'WARN：>30%｜FAIL：>50%', book: '第 2 章第 1 节' }
+  ];
+
+  var state = {
+    layer: 'all',
+    src: 'all',
+    marks: {}
+  };
+
+  var scoreNumEl = document.getElementById('ms-score-num');
+  var tierPillEl = document.getElementById('ms-tier-pill');
+  var scoreMetaEl = document.getElementById('ms-score-meta');
+  var comboNoteEl = document.getElementById('ms-combo-note');
+  var layerRow = document.getElementById('ms-layer-row');
+  var srcRow = document.getElementById('ms-src-row');
+  var ruleList = document.getElementById('ms-rule-list');
+
+  function calcScore() {
+    var score = 0;
+    var warnCount = 0;
+    var failCount = 0;
+    var vetoed = false;
+
+    RULES.forEach(function (r) {
+      var st = state.marks[r.id] || 'pass';
+      if (st === 'warn') {
+        warnCount += 1;
+        score += WEIGHTS[r.layer].warn;
+      } else if (st === 'fail') {
+        failCount += 1;
+        if (r.layer === 'L0') vetoed = true;
+        else score += WEIGHTS[r.layer].fail;
+      }
+    });
+
+    var comboBonus = 0;
+    var combos = [];
+    if (state.marks['3.2'] === 'fail') {
+      comboBonus += 10;
+      combos.push('3.2 FAIL（存货周转↓+毛利↑）+10');
+    }
+    if (state.marks['2.3'] === 'fail' && state.marks['4.1'] === 'fail') {
+      comboBonus += 8;
+      combos.push('2.3+4.1 FAIL（高现金高息借债+利润无现金）+8');
+    }
+    if (state.marks['1.2'] === 'fail' && state.marks['3.1'] === 'fail') {
+      comboBonus += 6;
+      combos.push('1.2+3.1 FAIL（毛利↑应收↑应付↓+应收超增）+6');
+    }
+
+    var total = score + comboBonus;
+    scoreNumEl.textContent = vetoed ? '一票否决' : (total + ' 分');
+
+    tierPillEl.className = 'ms-tier-pill';
+    if (vetoed) {
+      tierPillEl.classList.add('is-veto');
+      tierPillEl.textContent = 'Layer 0 FAIL · 直接排除';
+    } else if (total >= 46) {
+      tierPillEl.classList.add('is-high');
+      tierPillEl.textContent = '极高风险（46+）';
+    } else if (total >= 26) {
+      tierPillEl.classList.add('is-high');
+      tierPillEl.textContent = '高风险（26–45）';
+    } else if (total >= 11) {
+      tierPillEl.classList.add('is-mid');
+      tierPillEl.textContent = '中风险（11–25）';
+    } else {
+      tierPillEl.textContent = '低风险（0–10）';
+    }
+
+    scoreMetaEl.textContent = '触发：' + warnCount + ' WARN · ' + failCount + ' FAIL · 组合加分 +' + comboBonus;
+    comboNoteEl.textContent = combos.length > 0 ? '⚡ 已触发高危组合加分：' + combos.join('；') : '';
+  }
+
+  function renderFilters() {
+    var lFrag = document.createDocumentFragment();
+    LAYERS.forEach(function (ly) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ms-filter-btn';
+      btn.textContent = ly.label;
+      btn.setAttribute('aria-pressed', state.layer === ly.key ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        state.layer = ly.key;
+        renderFilters();
+        renderRules();
+      });
+      lFrag.appendChild(btn);
+    });
+    layerRow.replaceChildren(lFrag);
+
+    var sFrag = document.createDocumentFragment();
+    SOURCES.forEach(function (sr) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ms-src-btn';
+      btn.textContent = sr.label;
+      btn.setAttribute('aria-pressed', state.src === sr.key ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        state.src = sr.key;
+        renderFilters();
+        renderRules();
+      });
+      sFrag.appendChild(btn);
+    });
+    srcRow.replaceChildren(sFrag);
+  }
+
+  function renderRules() {
+    var filtered = RULES.filter(function (r) {
+      if (state.layer !== 'all' && r.layer !== state.layer) return false;
+      if (state.src !== 'all' && r.src !== state.src) return false;
+      return true;
+    });
+
+    var frag = document.createDocumentFragment();
+    filtered.forEach(function (r) {
+      var cur = state.marks[r.id] || 'pass';
+      var card = document.createElement('article');
+      card.className = 'ms-rule-card' + (cur === 'warn' ? ' is-warn' : (cur === 'fail' ? ' is-fail' : ''));
+
+      var head = document.createElement('div');
+      head.className = 'ms-rule-head';
+
+      var title = document.createElement('div');
+      title.className = 'ms-rule-title';
+      var idSpan = document.createElement('span');
+      idSpan.className = 'ms-rule-id';
+      idSpan.textContent = r.layer + ' · ' + r.id;
+      title.appendChild(idSpan);
+      title.appendChild(document.createTextNode(r.title));
+
+      var srcSpan = document.createElement('span');
+      srcSpan.className = 'ms-rule-src';
+      srcSpan.textContent = r.src === 'tushare' ? 'Tushare' : '年报 PDF';
+
+      head.appendChild(title);
+      head.appendChild(srcSpan);
+
+      var thresh = document.createElement('div');
+      thresh.className = 'ms-rule-thresh';
+      thresh.textContent = r.thresh;
+
+      var foot = document.createElement('div');
+      foot.className = 'ms-rule-foot';
+
+      var book = document.createElement('span');
+      book.className = 'ms-rule-book';
+      book.textContent = '依据：' + r.book;
+
+      var grp = document.createElement('div');
+      grp.className = 'ms-state-group';
+
+      var opts = r.vetoOnly
+        ? [{ k: 'pass', l: 'PASS' }, { k: 'fail', l: 'FAIL 否决' }]
+        : [{ k: 'pass', l: 'PASS' }, { k: 'warn', l: 'WARN +' + WEIGHTS[r.layer].warn }, { k: 'fail', l: 'FAIL +' + WEIGHTS[r.layer].fail }];
+
+      opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ms-state-btn st-' + o.k;
+        b.textContent = o.l;
+        b.setAttribute('aria-pressed', cur === o.k ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          state.marks[r.id] = o.k;
+          calcScore();
+          renderRules();
+        });
+        grp.appendChild(b);
+      });
+
+      foot.appendChild(book);
+      foot.appendChild(grp);
+
+      card.appendChild(head);
+      card.appendChild(thresh);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    ruleList.replaceChildren(frag);
+  }
+
+  document.getElementById('ms-reset-btn').addEventListener('click', function () {
+    state.marks = {};
+    calcScore();
+    renderRules();
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  renderFilters();
+  renderRules();
+  calcScore();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dbskill 中文深度指南：11.8K+ Stars 商业诊断与中文内容 41 项实战 Agent Skills | Claude Code Skills 中文精选集</title>
+<meta name="description" content="dontbesilent2025/dbskill（v5.1.0，11.8K+ Stars）中文深度指南：拆解 /dbs 调度台 6 种组合策略、商业诊断与对标过滤、AI 味三件套、短视频数据与口播处理、~/.dbs/ 跨会话存档，以及 All Rights Reserved 版权与合规边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/dontbesilent2025/dbskill">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/dbskill/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="dbskill 中文深度指南：商业诊断、去 AI 味三件套与 41 项中文业务 Skills">
+<meta property="og:description" content="11.8K+ Stars 原生简体中文商业与内容技能工具箱（v5.1.0）：/dbs 智能调度台、商业诊断、JTBD、对标五重过滤、内容风险排雷与本地知识库。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/dbskill/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="dontbesilent2025/dbskill 商业诊断与中文内容 Skills 深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dbskill 中文深度指南：11.8K+ Stars 商业诊断与中文内容工具箱">
+<meta name="twitter:description" content="41 个中文实战 Skill + 4,176 个知识原子，支持 Claude Code / Codex / 豆包 / WorkBuddy / Grok Bot，附调度选择器与版权边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：商务赤铜琥珀金 + 智库钢青 */
+  :root {
+    --accent: #d97706;
+    --accent2: #fbbf24;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #0b0b12;
+    box-shadow: 0 4px 18px rgba(217, 119, 6, 0.34);
+  }
+  .btn-primary:hover {
+    color: #0b0b12;
+    box-shadow: 0 8px 26px rgba(251, 191, 36, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #0b0b12;
+  }
+  .nav-star:hover {
+    color: #0b0b12;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(217, 119, 6, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 85% 26%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .dbs-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .dbs-scene-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dbs-scene-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 11, 18, 0.8);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .dbs-scene-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .dbs-scene-btn[aria-pressed="true"] {
+    background: rgba(217, 119, 6, 0.18);
+    border-color: #fbbf24;
+    color: #fef3c7;
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.3);
+  }
+  .dbs-scene-tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #38bdf8;
+    margin-bottom: 2px;
+  }
+  .dbs-scene-title {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dbs-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dbs-mode-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 11, 18, 0.78);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 13px;
+    min-height: 36px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .dbs-mode-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .dbs-mode-btn[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .dbs-panel {
+    background: rgba(8, 9, 15, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .dbs-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .dbs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dbs-badge {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(217, 119, 6, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .dbs-pattern-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .dbs-summary {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .dbs-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .dbs-skill-chip {
+    font-family: var(--mono);
+    font-size: 0.77rem;
+    color: #fef3c7;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .dbs-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dbs-subblock {
+    background: #06070d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .dbs-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(217, 119, 6, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .dbs-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #fef3c7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .dbs-note {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .dbs-note strong {
+    color: #7dd3fc;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .dbs-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "dbskill (dontbesilent2025/dbskill)",
+  "softwareVersion": "5.1.0",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://github.com/dontbesilent2025/dbskill/blob/main/LICENSE",
+  "url": "https://claude-skills.bt199.com/p/dbskill/",
+  "codeRepository": "https://github.com/dontbesilent2025/dbskill",
+  "description": "dontbesilent 制作的原生中文商业诊断与内容工程 AI Skills 工具箱（v5.1.0，41 个公开 Skill、4,176 个知识原子），通过 /dbs 调度台覆盖商业模式诊断、对标过滤、JTBD、AI 味三件套、短视频数据与口播处理、跨会话存档与本地知识库。",
+  "author": {
+    "@type": "Person",
+    "name": "dontbesilent",
+    "url": "https://github.com/dontbesilent2025"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "金融 / 商业",
+      "item": "https://claude-skills.bt199.com/c/finance/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "dontbesilent2025/dbskill",
+      "item": "https://claude-skills.bt199.com/p/dbskill/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "dbskill 是开源协议（如 MIT）吗？能不能免费用于自己的商业项目或客户咨询？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "dbskill 当前采用 All Rights Reserved 保留所有权利许可（2026-11-02 之前发布的旧版本沿用 CC BY-NC 4.0）。根据官方 LICENSE 说明，你可以免费安装和使用 Skill，包括用于自己的生意、给自己的客户提供服务，以及在本机修改后自用；但未经书面许可，不得转载、再分发、打包进其他产品、出售、公开发布修改版，也不得用于训练 AI 模型。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Skills CLI 安装和 Claude Code 插件市场安装有什么区别？为什么命令名不一样？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "通过 npx -y skills add dontbesilent2025/dbskill -g --all 安装后，调用的是短命令（如 /dbs、/dbs-diagnosis）；通过 claude plugin marketplace add 与 claude plugin install dbs@dontbesilent-skills 安装后，命令前会带上插件命名空间前缀 dbs:（如 /dbs:dbs、/dbs:dbs-diagnosis）。若只需单个技能，可直接安装对应单项插件（如 dbs-diagnosis@dontbesilent-skills），避免同一环境重复安装。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "dbskill 的 41 个 Skill 都要背下来吗？不知道选哪个怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要背诵。直接把真实情况、关键数字和问题发给总入口 /dbs 即可。/dbs 会先看你要的最终结果，按“能少用就少用”的原则在 6 种调度模式（单用、顺序衔接、并行各做、先判后做、对照比较、先写后查）中安排具体 Skill，开始前会先说明编排理由，需要方向抉择时把选项交给你拍板。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "哪些 Skill 有系统平台限制或需要额外外部凭据？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "大多数商业诊断、写作和存档 Skill 仅依赖对话与本地文件读写；但 /dbs-video-info-overlay（口播顶部透明信息动画导出）仅支持 macOS；/dbs-social-data 查询抖音同题爆款与达人数据时需要外部服务凭证（仅提取自己抖音作品文字稿可用官方 CLI 免费完成）；使用三位视频编号隐藏款时需要 Agent 能够访问 GitHub。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融 / 商业</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">dontbesilent2025/dbskill</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">💰 金融商业 · 11.8K+ Stars</span>
+        <span class="pill pill-green">🇨🇳 原生简体中文 + 5 语 README</span>
+        <span class="pill pill-cyan">v5.1.0 · 41 个业务 Skills · 4,176 知识原子</span>
+      </div>
+      <h1><span class="accent-text">dbskill</span> 中文深度指南：商业诊断、去 AI 味三件套与 <code>/dbs</code> 调度体系</h1>
+      <p class="hero-lead"><strong>dontbesilent2025/dbskill</strong> 是由中文商业创作者 <strong>dontbesilent</strong> 整理的中文业务与内容 AI Skills 工具箱（<code>v5.1.0</code>）。它把 16,152 条公开商业推文蒸馏为 <strong>4,176 个知识原子</strong> 与 <strong>41 个分工明确的 Skill</strong>（仓库 <code>skills/</code> 共 42 个目录，含 39 项当前业务 Skill、2 个兼容入口与 1 个更新入口），以 <code>/dbs</code> 作为统一调度台，覆盖生意诊断、对标拆解、内容生产与风险排雷、口播视频处理、决策复盘与本地知识库。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 11.8K+（核验 11,850）· v5.1.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">许可协议（重点核验）</div>
+          <div class="metric-value">All Rights Reserved（免费自用/服务客户）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心资产规模</div>
+          <div class="metric-value is-cyan">41 业务 Skill + 4,176 知识原子</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">适配客户端</div>
+          <div class="metric-value">Claude Code / Codex / 豆包 / WorkBuddy / Grok</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#dbs-router" class="btn btn-primary">🧭 商业诊断与 Skill 调度选择器</a>
+        <a href="https://github.com/dontbesilent2025/dbskill" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/dontbesilent2025/dbskill/blob/main/docs/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方新手入门手册 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#dbs-router">交互式调度选择器</a>
+      <a href="#orchestration">/dbs 6 种调度逻辑</a>
+      <a href="#catalog">8 大能力域全拆解</a>
+      <a href="#install">多端安装与更新</a>
+      <a href="#boundaries">版权与使用边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="dbs-router">
+      <h2>🧭 商业诊断框架与 Skill 调度选择器</h2>
+      <p class="section-intro">面对 41 个细分 Skill 容易挑花眼——选择你当下的核心业务卡点和安装通道，直接生成准确的命令前缀、组合方式与可复制中文提问模板：</p>
+
+      <div class="dbs-label" id="dbs-scene-label">1. 选择你当前要解决的业务场景</div>
+      <div class="dbs-scene-grid" id="dbs-scene-grid" role="group" aria-labelledby="dbs-scene-label">
+        <button type="button" class="dbs-scene-btn" data-scene="diagnosis" aria-pressed="true">
+          <span class="dbs-scene-tag">/dbs-diagnosis · /dbs-benchmark</span>
+          <span class="dbs-scene-title">🏢 商业诊断与找对标</span>
+        </button>
+        <button type="button" class="dbs-scene-btn" data-scene="goal" aria-pressed="false">
+          <span class="dbs-scene-tag">/dbs-goal · /dbs-jtbd</span>
+          <span class="dbs-scene-title">🎯 明确目标与顾客任务</span>
+        </button>
+        <button type="button" class="dbs-scene-btn" data-scene="writing" aria-pressed="false">
+          <span class="dbs-scene-tag">/dbs-ai-check · /dbs-speak-human</span>
+          <span class="dbs-scene-title">✍️ AI 味三件套与改稿</span>
+        </button>
+        <button type="button" class="dbs-scene-btn" data-scene="content" aria-pressed="false">
+          <span class="dbs-scene-tag">/dbs-content · /dbs-content-risk-check</span>
+          <span class="dbs-scene-title">📣 内容选题与发布排雷</span>
+        </button>
+        <button type="button" class="dbs-scene-btn" data-scene="video" aria-pressed="false">
+          <span class="dbs-scene-tag">/dbs-social-data · /dbs-video-pause</span>
+          <span class="dbs-scene-title">🎬 短视频数据与口播剪辑</span>
+        </button>
+        <button type="button" class="dbs-scene-btn" data-scene="knowledge" aria-pressed="false">
+          <span class="dbs-scene-tag">/dbs-save · /dbs-knowledge</span>
+          <span class="dbs-scene-title">🗂️ 跨会话存档与团队知识库</span>
+        </button>
+      </div>
+
+      <div class="dbs-label" id="dbs-mode-label">2. 选择安装与运行通道（决定命令是否带 <code>dbs:</code> 前缀）</div>
+      <div class="dbs-mode-row" id="dbs-mode-row" role="group" aria-labelledby="dbs-mode-label">
+        <button type="button" class="dbs-mode-btn" data-mode="skills-cli" aria-pressed="true">Skills CLI 全局装（短命令）</button>
+        <button type="button" class="dbs-mode-btn" data-mode="cc-plugin-all" aria-pressed="false">Claude Code 插件整装（带 dbs:）</button>
+        <button type="button" class="dbs-mode-btn" data-mode="cc-plugin-one" aria-pressed="false">Claude Code 单装指定插件</button>
+        <button type="button" class="dbs-mode-btn" data-mode="grok-bot" aria-pressed="false">Grok Bot 创业 / 内容教练</button>
+      </div>
+
+      <div class="dbs-panel" aria-live="polite">
+        <div class="dbs-panel-head">
+          <div class="dbs-badges">
+            <span class="dbs-badge" id="dbs-badge">商业诊断与找对标 · Skills CLI</span>
+            <span class="dbs-pattern-badge" id="dbs-pattern">推荐调度：先单用诊断，再接对标拆解</span>
+          </div>
+        </div>
+        <p class="dbs-summary" id="dbs-summary"></p>
+        <div class="dbs-skill-list" id="dbs-skill-list"></div>
+
+        <div class="dbs-code-grid">
+          <div class="dbs-subblock">
+            <div class="dbs-subhead">
+              <span id="dbs-install-title">终端安装命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="dbs-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="dbs-pre" id="dbs-install-pre"><code></code></pre>
+          </div>
+          <div class="dbs-subblock">
+            <div class="dbs-subhead">
+              <span>实测中文提问示例（附事实与数字）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="dbs-prompt-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="dbs-pre" id="dbs-prompt-pre"><code></code></pre>
+          </div>
+        </div>
+        <div class="dbs-note" id="dbs-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="orchestration">
+      <h2>⚙️ <code>/dbs</code> 调度台的 6 种实战编排模式</h2>
+      <p class="section-intro">与简单堆砌 Prompt 的合集不同，<code>dbskill</code> 的核心设计是总入口 <code>/dbs</code>——遵循“一个够用就不叠两个”的克制原则，先解释打算怎么安排，再推进执行：</p>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>1. 单一深挖</h3>
+          <p>问题聚焦商业模式本身时，仅调用 <code>dbs-diagnosis</code>，避免无关框架稀释上下文。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>2. 顺序串联</h3>
+          <p>后一步消费前一步产物：先用 <code>dbs-content</code> 定创作方案，成稿后再跑 <code>dbs-content-risk-check</code> 查平台审核红线。</p>
+        </div>
+        <div class="info-box">
+          <h3>3. 并行独立</h3>
+          <p>互不依赖的任务各自交付：<code>dbs-ai-check</code> 扫 AI 味与 <code>dbs-wechat-html</code> 排版公众号 HTML 并行给出结果。</p>
+        </div>
+        <div class="info-box">
+          <h3>4. 先判后做</h3>
+          <p>用 <code>dbs-content-value</code> 先判断选题能否留人及有无商业价值，成立后再由 <code>dbs-content</code> 展开方案。</p>
+        </div>
+        <div class="info-box">
+          <h3>5. 多因对照</h3>
+          <p>稿子流量低可能有多重原因：让 <code>dbs-content-value</code> 和 <code>dbs-resonate</code> 分别归因，再由 <code>/dbs</code> 横向比较。</p>
+        </div>
+        <div class="info-box">
+          <h3>6. 先写后审</h3>
+          <p>对克制表达要求高的说明文，先用 <code>dbs-plain-writing</code> 按事实成稿，再用 <code>dbs-ai-check</code> 逐句回查修正。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📋 8 大能力域与关键 Skill 拆解（按 v5.1.0 目录核验）</h2>
+      <p class="section-intro">仓库按业务链路划分了清晰的功能边界，尤其把“去 AI 味”按受众拆成三套互不串岗的专用工具：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">dbskill 8 大能力域与代表技能一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">能力域</th>
+              <th scope="col">代表命令</th>
+              <th scope="col">解决的核心痛点与输出交付</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>商业判断与问题澄清</strong>（9 项）</td>
+              <td><code>/dbs-diagnosis</code><br><code>/dbs-benchmark</code><br><code>/dbs-jtbd</code><br><code>/dbs-goal</code> / <code>/dbs-goal-hold</code></td>
+              <td>拆解客单价、续费与成交卡点并给出明天第一件事；五重过滤法挑可模仿同行；JTBD 还原顾客切换动机；<code>dbs-goal-hold</code> 专治 Agent 嫌难偷换目标或遇阻甩锅。另有 <code>dbs-deconstruct</code>、<code>dbs-theory-grounding</code>、<code>dbs-standard-answer</code>、<code>dbs-good-question</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>内容创作与发布</strong>（11 项）</td>
+              <td><code>/dbs-content</code><br><code>/dbs-title-cover-intro</code><br><code>/dbs-content-risk-check</code><br><code>/dbs-wechat-html</code></td>
+              <td>覆盖选题价值评估、小红书/B 站/抖音/视频号标题封面与开头、短视频口播流畅度（<code>dbs-script-flow</code>）、发布前逐句敏感词排雷与三行贴片声明、15 种风格公众号 HTML 排版。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 味三件套</strong>（分工明确）</td>
+              <td><code>/dbs-ai-check</code><br><code>/dbs-speak-human</code><br><code>/dbs-plain-writing</code></td>
+              <td><strong>公众号/长文</strong>用 <code>dbs-ai-check</code> 只出诊断报告不替你瞎改；<strong>微信/私信/客服口语</strong>用 <code>dbs-speak-human</code> 改成人话；<strong>产品功能与更新说明</strong>用 <code>dbs-plain-writing</code>（借鉴 ASD-STE100 原则）按事实平铺直叙。</td>
+            </tr>
+            <tr>
+              <td><strong>视频数据与剪辑</strong>（4 项）</td>
+              <td><code>/dbs-social-data</code><br><code>/dbs-video-pause</code><br><code>/dbs-video-navigation</code><br><code>/dbs-video-info-overlay</code></td>
+              <td>查抖音同题爆款、高赞作品、评论痛点与达人报价（需外部凭证；自己作品可用官方 CLI 免费提稿）；自动剪短口播静音停顿；生成章节进度条；导出顶部透明信息动画（<strong>仅 macOS</strong>）。</td>
+            </tr>
+            <tr>
+              <td><strong>行动、学习与决策</strong>（3 项）</td>
+              <td><code>/dbs-action</code><br><code>/dbs-learning</code><br><code>/dbs-decision</code></td>
+              <td>用阿德勒视角拆解“知道却不做”的执行阻滞；把课题拆成自适应连续学习文章；为长期商业/职业/投资决策建立本地跟踪与结果回填档案。</td>
+            </tr>
+            <tr>
+              <td><strong>存档、报告与多视角</strong>（5 项）</td>
+              <td><code>/dbs-save</code> / <code>/dbs-restore</code><br><code>/dbs-report</code><br><code>/dbs-chatroom</code> / <code>-austrian</code></td>
+              <td>将诊断状态持久化到本机 <code>~/.dbs/</code> 实现跨会话续接与多份报告合并；多专家辩论或请哈耶克、米塞斯做奥派经济学视角分析。</td>
+            </tr>
+            <tr>
+              <td><strong>本地资料与效率工具</strong>（7 项）</td>
+              <td><code>/dbs-knowledge</code><br><code>/dbs-team-drive</code><br><code>/dbs-computer-use</code><br><code>/dbs-speed-up</code></td>
+              <td>把本地文件夹建成 SOT 分层知识库或多人飞书共享盘待办；跨平台后台桌面操作（付款/删除/发送前强制确认）；长任务持续进度条与可拆分并行提速。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📚 随仓开放的离线知识资产（安装 Skill 时不会自动下载）</div>
+        <p>若希望自行检索或搭建本地 RAG，可直接查阅原仓库中的 <code>books/dontbesilent-开源推文集.md</code>（另含 PDF/EPUB）、<code>知识库/原子库/atoms.jsonl</code>（4,176 个结构化知识原子）及 <code>知识库/Skill知识包/</code>。注意 <code>books/</code> 目录仅限免费阅读，须遵守 <code>books/LICENSE</code>。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 多端安装、Windows 提示与无损更新</h2>
+      <p class="section-intro">以下安装命令均在系统终端运行（不要直接粘贴到聊天框）。Windows PowerShell 5.1+ 与 macOS/Linux 均可直接使用 <code>npx</code> 或 Claude Code 插件命令：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Skills CLI 通用安装（推荐）</h3>
+            <span class="pill pill-amber">自动识别多款 Agent</span>
+          </div>
+          <p class="os-note">装好后使用短命令（如 <code>/dbs</code>、<code>/dbs-diagnosis</code>）。只想装给某一个客户端时去掉 <code>--all</code> 按交互菜单选择。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell / macOS / Linux</span>
+              <button type="button" class="copy-btn" data-copy-target="dbs-cmd-cli">📋 复制</button>
+            </div>
+            <pre id="dbs-cmd-cli"><code># 全局安装到所有已识别 Agent（Claude Code / Codex / WorkBuddy 等）
+npx -y skills add dontbesilent2025/dbskill -g --all
+
+# 装好后在对话中直接输入：
+/dbs 新手入门</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Claude Code 插件市场（整装或单装）</h3>
+            <span class="pill pill-cyan">支持单技能独立安装</span>
+          </div>
+          <p class="os-note">插件方式命令带 <code>dbs:</code> 前缀（如 <code>/dbs:dbs-diagnosis</code>）。与 Skills CLI 二选一，避免列表重复。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code 终端</span>
+              <button type="button" class="copy-btn" data-copy-target="dbs-cmd-plugin">📋 复制</button>
+            </div>
+            <pre id="dbs-cmd-plugin"><code># 添加官方插件市场
+claude plugin marketplace add dontbesilent2025/dbskill
+
+# 整套安装（41 个公开技能 + 调度台）
+claude plugin install dbs@dontbesilent-skills
+
+# 或仅单装商业诊断模块
+claude plugin install dbs-diagnosis@dontbesilent-skills</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">🔄 对话内无损升级与本地存档保护</div>
+        <p>后续版本更新只需在 Agent 对话中说一句「<strong>更新 dbskill</strong>」，内置 <code>dbs-update</code> 会同步官方新版、自动清理下线旧技能，并保留你存放在本机 <code>~/.dbs/</code> 目录下的历史诊断存档与决策记录。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 许可协议红线、商业边界与隐私注意</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">⚖️ 重要版权核验：非 MIT，当前为 All Rights Reserved</div>
+        <ul class="prose-list">
+          <li><strong>允许免费商用自用</strong>：你可以在个人生意、内部工作以及面向自身客户的咨询服务中免费使用，也可在本机自行修改自用。</li>
+          <li><strong>禁止再分发与模型训练</strong>：未经作者书面许可，不得转载、打包进第三方付费/免费产品、出售、公开发布修改版，或将文本与知识原子用于训练 AI 模型（2026-11-02 前旧版本按 CC BY-NC 4.0 执行）。</li>
+          <li><strong>商业诊断不承诺结果</strong>：所有商业诊断与内容建议仅作为结构化思考与证据验证参考，不保证转化率、流量或收入增长，也不替代持牌法律、财税与投资顾问意见。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 局部技能权限与外部凭据提醒</div>
+        <ul class="prose-list">
+          <li><strong>桌面操控确认门禁</strong>：<code>dbs-computer-use</code> 可调用本机界面自动化工具，原仓约束其在付款、删除、发送消息前暂停等待确认，但涉及敏感账号与支付页面仍建议人工接管。</li>
+          <li><strong>聊天记录同步脱敏</strong>：<code>dbs-sync-to-dondon</code> 会读取本机 Claude Code / Codex / WorkBuddy / Grok 近期记录并脱敏后推送，如工作会话包含客户机密或 API Key，请先审阅输出再决定是否推送或开启自动同步。</li>
+          <li><strong>视频编号隐藏款与联网依赖</strong>：输入 <code>/dbs 123</code> 调用视频三位编号内容时需从 GitHub 拉取；<code>dbs-social-data</code> 查询第三方平台数据需自行准备合规外部服务凭证。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：<code>dbskill</code> 和 <a href="/p/wondelai-skills/" target="_blank" rel="noopener noreferrer"><code>wondelai/skills</code></a> 都做商业诊断，中文用户怎么选？</h3>
+          <p>两者定位高度互补：<code>dbskill</code> 是原生简体中文语境，围绕个体创业、知识付费、中小业务与国内内容平台（小红书/抖音/B 站/公众号）打磨，强项是“拿着真实成交数字快速查卡点 + 中文去 AI 味 + 短视频实操”；<code>wondelai/skills</code>（MIT）把 52 本欧美经典商业/营销/UX/软件工程畅销书做成英文框架与 14 条跨会话引导路径，适合系统化搭建 SaaS 产品定位、定价实验与软件架构。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：提问时怎么写才能让 <code>/dbs-diagnosis</code> 不说空话？</h3>
+          <p>官方 README 给出了三条实操要求：① 附上真实数字（客单价、咨询量、说贵人数、复购率、流失环节）；② 改稿类任务贴完整原文而不是摘要；③ 明确你要的是“下一步核实清单”“对比方案”还是“可直接发给客户的文字”。事实越具体，模型越不容易套用泛化商业黑话。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：在 Grok Bot 里用创业教练或内容教练，必须会敲终端命令吗？</h3>
+          <p>不需要。README 提供了现成的 <code>dbs 创业教练</code> 和 <code>dbs 内容教练</code> 链接，添加到 Grok Bot 后发一句「你好」即可自动部署；若自动安装失败，再按 README 提供的两行 <code>git clone</code> + <code>install.py</code> 文本原样发给 Bot 即可完成安装。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：搭配哪些站内技能能形成更完整的商业/内容闭环？</h3>
+          <p>如果你同时做电商视觉与高转化文案，可以配合 <a href="/p/ecommerce-visual-copywriting/" target="_blank" rel="noopener noreferrer"><code>ecommerce-visual-copywriting</code></a>；如果希望在日常商业排查时压缩模型冗长寒暄、省 Token，可搭配本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关金融商业与效率技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/wondelai-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📚 商业经典书框架 · 4.4K+ ⭐</span>
+            <h3>wondelai/skills</h3>
+            <p>MIT 开源 67 项 Skills：52 本经典商业/营销/UX/代码书框架 + 14 条分步引导路径 + <code>hillclimb</code> 质量打分循环。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/ecommerce-visual-copywriting/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🛒 电商视觉与转化文案</span>
+            <h3>ecommerce-visual-copywriting</h3>
+            <p>承接商业诊断与定位结果，进一步落地中文电商详情页、视觉卖点与转化文案结构。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文极简模式</span>
+            <h3>zh-concise-mode</h3>
+            <p>多轮商业复盘与排查中保持结论先行、减少重复铺垫，显著降低长会话 Token 消耗。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与许可声明：</strong>本页基于 <code>dontbesilent2025/dbskill</code> 官方中文 README 与 <code>.claude-plugin/marketplace.json</code>（<code>v5.1.0</code>）核验整理。项目版权归原作者 <strong>dontbesilent</strong> 所有，采用 <strong>All Rights Reserved</strong> 许可条款（免费自用与服务客户，禁止未经书面许可再分发或训练模型），完整条款请查阅 <a href="https://github.com/dontbesilent2025/dbskill/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">原仓库 LICENSE ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>💰 浏览更多金融与商业 Agent Skills</h2>
+        <p>站内「金融 / 商业」专题汇集 A 股财报排雷、量化策略研究、商业诊断与经典书框架，均经真实仓库核验。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/finance/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回金融商业专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融商业</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    scene: 'diagnosis',
+    mode: 'skills-cli'
+  };
+
+  var scenes = {
+    diagnosis: {
+      title: '商业诊断与找对标',
+      primarySkill: 'dbs-diagnosis',
+      pattern: '推荐调度：先单用 /dbs-diagnosis 定位，再串 /dbs-benchmark',
+      summary: '面向营收停滞、续费偏低、客户嫌贵或不知先改产品还是定价的生意问题，先用事实消解假问题，再用五重过滤法筛选可模仿同行。',
+      skills: ['/dbs', '/dbs-diagnosis', '/dbs-benchmark', '/dbs-deconstruct', '/dbs-standard-answer'],
+      prompt: '我做收纳咨询，客单价 3,000 元。最近 10 个咨询里有 6 个说贵，3 个没有回复。请判断下一步先核实什么，并给出明天要做的第一件事',
+      note: '实操提示：提问时尽量带真实客单价、咨询量、转化与流失数据；若不想记子命令，直接发给总入口 /dbs 即可自动编排。',
+      grokCoach: 'startup'
+    },
+    goal: {
+      title: '明确目标与顾客任务',
+      primarySkill: 'dbs-goal',
+      pattern: '推荐调度：动手前 /dbs-goal 定标准 + 执行中 /dbs-goal-hold 纠偏',
+      summary: '把模糊愿望落成可检查的目标卡与验收标准，防止 Agent 嫌难偷换小目标或遇阻停手；配合 /dbs-jtbd 分析顾客切换产品的真实推力与阻力。',
+      skills: ['/dbs-goal', '/dbs-goal-hold', '/dbs-jtbd', '/dbs-good-question', '/dbs-theory-grounding'],
+      prompt: '帮我把“三个月内把老学员续费率从 25% 提上来”整理成可检查的目标卡和验收边界，先用 JTBD 拆一下老学员为什么不续费',
+      note: '边界说明：dbs-goal 负责开工前定目标，dbs-goal-hold 负责执行中守住目标，两者不要混用。',
+      grokCoach: 'startup'
+    },
+    writing: {
+      title: 'AI 味三件套与改稿',
+      primarySkill: 'dbs-ai-check',
+      pattern: '推荐调度：先写后查（/dbs-plain-writing → /dbs-ai-check）',
+      summary: '按文体分流处理 AI 痕迹：长文用 dbs-ai-check 出体检报告（你说“我想改”才追问意图）；微信/客服消息用 dbs-speak-human 改口语；产品文档用 dbs-plain-writing 去营销腔。',
+      skills: ['/dbs-ai-check', '/dbs-speak-human', '/dbs-plain-writing', '/dbs-resonate', '/dbs-wechat-html'],
+      prompt: '请先扫描下面这段公众号正文里的 AI 写作痕迹并逐处标出问题，先不要替我整篇重写：[粘贴完整正文]',
+      note: '选型避坑：dbs-speak-human 适合私信/微信/群聊，不适合长文与产品说明；调用后当前对话里 Agent 回复也会切换到口语标准。',
+      grokCoach: 'content'
+    },
+    content: {
+      title: '内容选题与发布排雷',
+      primarySkill: 'dbs-content-risk-check',
+      pattern: '推荐调度：先判后做（/dbs-content-value → /dbs-content → /dbs-content-risk-check）',
+      summary: '先评估选题能不能留住目标受众，再出多平台（小红书/B 站/抖音/视频号）标题封面与开头，发布前逐句查平台审核风险并给出最小改动与三行贴片声明。',
+      skills: ['/dbs-content-value', '/dbs-content', '/dbs-title-cover-intro', '/dbs-script-flow', '/dbs-content-risk-check', '/dbs-spread'],
+      prompt: '这是准备发小红书和视频号的短视频逐字稿，请逐句检查平台审核风险并给最小修改方案，同时保留原有观点力度：[粘贴文稿]',
+      note: '合规提醒：风险检查可辅助降低明显违规概率，但各平台审核规则随时动态变化，发布前仍需以平台最新社区规范为准。',
+      grokCoach: 'content'
+    },
+    video: {
+      title: '短视频数据与口播剪辑',
+      primarySkill: 'dbs-social-data',
+      pattern: '推荐调度：选题调研 /dbs-social-data + 本地成片 /dbs-video-*',
+      summary: '围绕抖音等平台查同题爆款、高赞作品、评论痛点与达人数据，或对本地口播视频自动剪静音气口、生成章节进度条与顶部信息叠加动画。',
+      skills: ['/dbs-social-data', '/dbs-video-pause', '/dbs-video-navigation', '/dbs-video-info-overlay'],
+      prompt: '帮我处理这条本地口播 MP4：压缩超过 0.6 秒的静音停顿但保留自然换气，并按话题切分章节导航条',
+      note: '平台与凭证限制：dbs-video-info-overlay 仅支持 macOS；dbs-social-data 查外部爆款与达人数据需要额外服务凭证（自己抖音作品可用官方 CLI 免费提文字稿）。',
+      grokCoach: 'content'
+    },
+    knowledge: {
+      title: '跨会话存档与团队知识库',
+      primarySkill: 'dbs-save',
+      pattern: '推荐调度：/dbs-save 存档 → /dbs-restore 续接 → /dbs-report 汇总',
+      summary: '把多轮商业诊断结论存到本地 ~/.dbs/ 避免换会话丢失，也可把本地杂乱文件夹或团队飞书资料整理成 Agent 可检索维护的 SOT 知识库与共用待办。',
+      skills: ['/dbs-save', '/dbs-restore', '/dbs-report', '/dbs-knowledge', '/dbs-content-system', '/dbs-team-drive', '/dbs-decision'],
+      prompt: '把刚才我们讨论的续费率诊断结论和待验证假设保存到本地存档，方便我下周复盘时恢复继续推进',
+      note: '数据位置：dbs-save 默认保存在本机 ~/.dbs/，使用「更新 dbskill」升级时不会覆盖用户存档与决策记录。',
+      grokCoach: 'startup'
+    }
+  };
+
+  var modes = {
+    'skills-cli': {
+      label: 'Skills CLI 全局装',
+      title: '终端安装（短命令 /dbs-*）',
+      cmdPrefix: '/',
+      buildInstall: function () {
+        return 'npx -y skills add dontbesilent2025/dbskill -g --all\n' +
+          '# 仅装给单个 Agent 时去掉 --all 按菜单选择';
+      }
+    },
+    'cc-plugin-all': {
+      label: 'Claude Code 插件整装',
+      title: 'Claude Code 终端（命令带 dbs: 前缀）',
+      cmdPrefix: '/dbs:',
+      buildInstall: function () {
+        return 'claude plugin marketplace add dontbesilent2025/dbskill\n' +
+          'claude plugin install dbs@dontbesilent-skills';
+      }
+    },
+    'cc-plugin-one': {
+      label: 'Claude Code 单装插件',
+      title: '仅安装当前场景核心单插件（减少上下文占用）',
+      cmdPrefix: '/dbs:',
+      buildInstall: function (sc) {
+        return 'claude plugin marketplace add dontbesilent2025/dbskill\n' +
+          'claude plugin install ' + sc.primarySkill + '@dontbesilent-skills';
+      }
+    },
+    'grok-bot': {
+      label: 'Grok Bot 教练模式',
+      title: 'Grok Bot 自动安装兜底指令（若直接添加教练未自动装上）',
+      cmdPrefix: '/',
+      buildInstall: function (sc) {
+        return '# 在官方 README 打开对应教练链接添加即可；若提示装不上再发送：\n' +
+          'git clone --depth 1 https://github.com/dontbesilent2025/dbskill /tmp/dbskill 2>/dev/null || git -C /tmp/dbskill pull --ff-only\n' +
+          'python3 /tmp/dbskill/tools/grok/install.py --coach ' + sc.grokCoach;
+      }
+    }
+  };
+
+  var badgeEl = document.getElementById('dbs-badge');
+  var patternEl = document.getElementById('dbs-pattern');
+  var summaryEl = document.getElementById('dbs-summary');
+  var skillListEl = document.getElementById('dbs-skill-list');
+  var installTitleEl = document.getElementById('dbs-install-title');
+  var installPreEl = document.getElementById('dbs-install-pre');
+  var promptPreEl = document.getElementById('dbs-prompt-pre');
+  var noteEl = document.getElementById('dbs-note');
+
+  function render() {
+    var sc = scenes[state.scene];
+    var md = modes[state.mode];
+
+    document.querySelectorAll('#dbs-scene-grid .dbs-scene-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-scene') === state.scene ? 'true' : 'false');
+    });
+    document.querySelectorAll('#dbs-mode-row .dbs-mode-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+
+    badgeEl.textContent = sc.title + ' · ' + md.label;
+    patternEl.textContent = sc.pattern;
+    summaryEl.textContent = sc.summary;
+    installTitleEl.textContent = md.title;
+
+    var chipsFrag = document.createDocumentFragment();
+    sc.skills.forEach(function (rawCmd) {
+      var chip = document.createElement('span');
+      chip.className = 'dbs-skill-chip';
+      var bare = rawCmd.replace(/^\//, '');
+      chip.textContent = md.cmdPrefix + bare;
+      chipsFrag.appendChild(chip);
+    });
+    skillListEl.replaceChildren(chipsFrag);
+
+    var installCode = document.createElement('code');
+    installCode.textContent = md.buildInstall(sc);
+    installPreEl.replaceChildren(installCode);
+
+    var promptCode = document.createElement('code');
+    promptCode.textContent = md.cmdPrefix + sc.primarySkill + ' ' + sc.prompt;
+    promptPreEl.replaceChildren(promptCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '使用提示与边界：';
+    noteEl.replaceChildren(strong, document.createTextNode(sc.note));
+  }
+
+  document.querySelectorAll('#dbs-scene-grid .dbs-scene-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.scene = btn.getAttribute('data-scene');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#dbs-mode-row .dbs-mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl && statusEl.classList.contains('copy-status')) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl && statusEl.classList.contains('copy-status')) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep-Research-skills 中文深度指南：2.8K+ Stars 人在回路双语深研大纲与并行检索 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="Weizhena/Deep-Research-skills（2.8K+ Stars，MIT 许可）中文深度指南：基于 RhinoInsight 论文思想，拆解 /research 大纲扩展、/research-deep 并行搜索与 /research-report 成稿 5 条命令，详述 ~/.codex/config.toml 修改提示、OpenCode Exa 开关与 PyYAML 依赖。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/Weizhena/Deep-Research-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/deep-research-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Deep-Research-skills 中文深度指南：中英双语结构化大纲与人在回路深研">
+<meta property="og:description" content="2.8K+ Stars 开源深研技能包（MIT）：支持 Claude Code / OpenCode / Codex，通过大纲对象与字段可控扩展 + 并行检索产出带目录 Markdown 调研报告。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/deep-research-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Weizhena/Deep-Research-skills 中英双语深研工作流中文指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deep-Research-skills 中文深度指南：中英双语深研大纲参数配置器">
+<meta name="twitter:description" content="5 条可控命令覆盖学术综述、技术选型、市场竞品与尽调：内置深研矩阵参数配置器与 ~/.codex/config.toml 安全提示。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：深研翡翠雷达绿 + 信号琥珀金 + 观测天青 */
+  :root {
+    --accent: #059669;
+    --accent2: #34d399;
+    --cyan: #38bdf8;
+    --signal: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #047857, #059669 58%, #0284c7);
+    box-shadow: 0 4px 18px rgba(5, 150, 105, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(52, 211, 153, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #047857, #059669);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(5, 150, 105, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.12) 0%, transparent 48%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #6ee7b7, #34d399 52%, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* 交互小工具：中英双语深研大纲参数配置器 */
+  .drs-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .drs-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .drs-btn {
+    border: 1px solid var(--border);
+    background: rgba(8, 16, 14, 0.82);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .drs-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .drs-btn[aria-pressed="true"] {
+    background: rgba(5, 150, 105, 0.22);
+    border-color: #34d399;
+    color: #ecfdf5;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+  }
+  .drs-scale-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+  }
+  .drs-scale-box {
+    background: rgba(8, 16, 14, 0.76);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .drs-scale-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 7px;
+  }
+  .drs-panel {
+    background: rgba(6, 13, 12, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .drs-meter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .drs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .drs-badge {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #a7f3d0;
+    background: rgba(5, 150, 105, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.44);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .drs-load-pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #d1fae5;
+    background: rgba(5, 150, 105, 0.16);
+  }
+  .drs-load-pill.is-warn {
+    color: #fef3c7;
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.48);
+  }
+  .drs-load-pill.is-heavy {
+    color: #fee2e2;
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+  .drs-note {
+    font-size: 0.88rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .drs-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .drs-box {
+    background: #050a09;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .drs-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(5, 150, 105, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .drs-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .drs-config-alert {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .drs-config-alert strong {
+    color: #fbbf24;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .drs-scale-grid,
+    .drs-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drs-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Deep-Research-skills (Weizhena/Deep-Research-skills)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/deep-research-skills/",
+  "codeRepository": "https://github.com/Weizhena/Deep-Research-skills",
+  "description": "面向 Claude Code、OpenCode 与 Codex 的中英双语结构化深度研究工作流技能（MIT 许可，受 RhinoInsight 论文启发）：采用大纲生成（/research）、对象与字段可扩展补充（/research-add-items、/research-add-fields）、并行代理检索（/research-deep）与报告合成（/research-report）的人在回路机制。",
+  "author": {
+    "@type": "Person",
+    "name": "Weizhena (Lan Zheng)",
+    "url": "https://github.com/Weizhena"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "学术科研",
+      "item": "https://claude-skills.bt199.com/c/academic/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Weizhena/Deep-Research-skills",
+      "item": "https://claude-skills.bt199.com/p/deep-research-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "在 Codex 上安装 Deep-Research-skills 为什么会改动 ~/.codex/config.toml？有哪些风险？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "为了支持并行子代理搜索与人在回路确认交互，原仓的 scripts/install-codex.sh（或手动配置）会向 ~/.codex/config.toml 写入 multi_agent = true、default_mode_request_user_input = true、suppress_unstable_features_warning = true 以及 [agents.web_researcher] 段。由于这些属于全局特性开关，运行脚本前务必先备份 ~/.codex/config.toml，并在执行前检查脚本内容。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "在 OpenCode 里跑 /research-deep 搜索质量很差，是怎么回事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓 README 明确强调：在 OpenCode 中，任何模型要启用 websearch 都必须设置环境变量 OPENCODE_ENABLE_EXA=1（仅 export 只对当前终端生效，需写入 shell 配置文件才会持久生效）。未设置该变量时 OpenCode 只剩下基础 web fetch，深度检索阶段表现会大幅下降。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么复制完 skills/research-zh/* 后命令跑不起来？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "常见原因是漏装了配套搜索 Agent、模块或 Python 依赖。Claude Code 必须同时复制 agents/web-search-agent.md 和 agents/web-search-modules 到 ~/.claude/agents/；OpenCode 须复制到 ~/.config/opencode/agents/；Codex 须复制 agents-codex/web-researcher.toml 和 web-search-modules 到 ~/.codex/agents/；三个平台都必须安装 PyYAML（建议直接安装安全版本 PyYAML>=6.0.5）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用 /research-deep 生成的学术综述 report.md 可以直接当参考文献或研究结论发表吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。并行子代理检索的是公开网页、技术博客、文档与网络论文摘要，容易混入过期版本参数、二手转述偏差或缺失原始实验条件。用于论文综述、Benchmark 对比或尽职调查时，研究者必须在第一阶段确认边界，并在成稿后逐条回溯原始论文 DOI、发布日期与一手官方公告核验。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🌐 英文技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">Weizhena/Deep-Research-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 完整中英双语 4 套技能目录</span>
+        <span class="pill pill-cyan">MIT License · 2.8K+ Stars</span>
+        <span class="pill pill-amber">📄 源自 RhinoInsight 论文控制思想</span>
+      </div>
+      <h1><span class="accent-text">Deep-Research-skills</span> 中文深度指南：人在回路的双语深研大纲与并行检索</h1>
+      <p class="hero-lead"><strong>Weizhena/Deep-Research-skills</strong> 受论文 <a href="https://arxiv.org/abs/2511.18743" target="_blank" rel="noopener noreferrer">RhinoInsight (arXiv:2511.18743) ↗</a> 中“模型行为与上下文控制机制”启发，把容易发散失控的开放式深研拆成<strong>「先定矩阵大纲 → 人工增删对象与字段 → 并行子代理填表落盘 JSON → 汇总成带目录 Markdown 报告」</strong>三段可控管线，原生提供中/英双语包并支持 Claude Code、OpenCode 与 Codex CLI。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 2.8K+（核验 2,795）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与作者</div>
+          <div class="metric-value">MIT · Weizhena (Lan Zheng)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心目录结构</div>
+          <div class="metric-value is-cyan"><code>research-zh/en</code> + <code>research-codex-zh/en</code></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">关键前置依赖</div>
+          <div class="metric-value">Python + PyYAML · 联网检索代理</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#outline-configurator" class="btn btn-primary">🎛️ 中英双语深研大纲配置器</a>
+        <a href="https://github.com/Weizhena/Deep-Research-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/Weizhena/Deep-Research-skills/blob/master/README.zh.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#outline-configurator">双语深研大纲配置器</a>
+      <a href="#commands">5 条命令与三阶段管线</a>
+      <a href="#platforms">三平台环境配置差异</a>
+      <a href="#config-safety">配置改动与核验边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="outline-configurator">
+      <h2>🎛️ 中英双语深研大纲参数配置器</h2>
+      <p class="section-intro">开跑 <code>/research-deep</code> 前先估算好“调研对象数 × 字段维度数”的矩阵体量，能避免子代理并发过多导致 Token 失控或检索限流。在下方组合你的宿主、语言包、调研场景与矩阵规模，即时生成安装命令与三阶段执行脚本：</p>
+
+      <div class="drs-label" id="drs-host-label">1. 选择宿主工具与命令格式</div>
+      <div class="drs-pill-row" id="drs-host-row" role="group" aria-labelledby="drs-host-label">
+        <button type="button" class="drs-btn" data-host="claude-new" aria-pressed="true">Claude Code 2.1.0+</button>
+        <button type="button" class="drs-btn" data-host="claude-old" aria-pressed="false">Claude Code 旧版 (&lt;2.1.0)</button>
+        <button type="button" class="drs-btn" data-host="opencode" aria-pressed="false">OpenCode（需 EXA 开关）</button>
+        <button type="button" class="drs-btn" data-host="codex" aria-pressed="false">Codex CLI（改 config.toml）</button>
+      </div>
+
+      <div class="drs-label" id="drs-lang-label">2. 选择语言包 &amp; 终端系统</div>
+      <div class="drs-pill-row" id="drs-lang-row" role="group" aria-labelledby="drs-lang-label">
+        <button type="button" class="drs-btn" data-lang="zh" aria-pressed="true">🇨🇳 中文技能包 (research-zh)</button>
+        <button type="button" class="drs-btn" data-lang="en" aria-pressed="false">🌐 英文技能包 (research-en)</button>
+        <button type="button" class="drs-btn" data-os="unix" aria-pressed="true">macOS / Linux Shell</button>
+        <button type="button" class="drs-btn" data-os="win" aria-pressed="false">Windows PowerShell 5.1+</button>
+      </div>
+
+      <div class="drs-label" id="drs-scene-label">3. 选择深研场景预设（对应原仓 4 类典型场景）</div>
+      <div class="drs-pill-row" id="drs-scene-row" role="group" aria-labelledby="drs-scene-label">
+        <button type="button" class="drs-btn" data-scene="academic" aria-pressed="true">📚 学术论文与 Benchmark 综述</button>
+        <button type="button" class="drs-btn" data-scene="tech" aria-pressed="false">⚙️ 技术对比与框架选型</button>
+        <button type="button" class="drs-btn" data-scene="market" aria-pressed="false">📊 竞品分析与行业趋势</button>
+        <button type="button" class="drs-btn" data-scene="dd" aria-pressed="false">🔎 公司研究与尽职调查</button>
+      </div>
+
+      <div class="drs-scale-grid">
+        <div class="drs-scale-box">
+          <div class="drs-scale-title" id="drs-items-label">4. 规划调研对象数量（Items）</div>
+          <div class="drs-pill-row" id="drs-items-row" role="group" aria-labelledby="drs-items-label">
+            <button type="button" class="drs-btn" data-items="5" aria-pressed="false">5 项（快速试水）</button>
+            <button type="button" class="drs-btn" data-items="10" aria-pressed="true">10 项（推荐平衡）</button>
+            <button type="button" class="drs-btn" data-items="17" aria-pressed="false">17 项（原仓示例）</button>
+            <button type="button" class="drs-btn" data-items="25" aria-pressed="false">25 项（高并发重型）</button>
+          </div>
+        </div>
+        <div class="drs-scale-box">
+          <div class="drs-scale-title" id="drs-fields-label">5. 每项采集字段维度（Fields）</div>
+          <div class="drs-pill-row" id="drs-fields-row" role="group" aria-labelledby="drs-fields-label">
+            <button type="button" class="drs-btn" data-fields="4" aria-pressed="false">4 字段（精简速览）</button>
+            <button type="button" class="drs-btn" data-fields="6" aria-pressed="true">6 字段（结构均衡）</button>
+            <button type="button" class="drs-btn" data-fields="10" aria-pressed="false">10 字段（深度详表）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drs-panel" aria-live="polite">
+        <div class="drs-meter-bar">
+          <div class="drs-badges">
+            <span class="drs-badge" id="drs-badge"></span>
+            <span class="drs-load-pill" id="drs-load-pill"></span>
+          </div>
+        </div>
+        <p class="drs-note" id="drs-note"></p>
+
+        <div class="drs-code-grid">
+          <div class="drs-box">
+            <div class="drs-box-head">
+              <span>步骤 A：技能 + 搜索 Agent + PyYAML 完整安装命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="drs-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="drs-pre" id="drs-install-pre"><code></code></pre>
+          </div>
+          <div class="drs-box">
+            <div class="drs-box-head">
+              <span>步骤 B：三阶段人在回路执行指令与推荐字段</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="drs-run-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="drs-pre" id="drs-run-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="drs-config-alert" id="drs-config-alert"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="commands">
+      <h2>🧭 5 条命令与三阶段人在回路工作流</h2>
+      <p class="section-intro">为什么很多“一键深度研究”容易跑偏？因为模型在没有锁定范围前就开始狂搜、塞爆上下文。<code>Deep-Research-skills</code> 用 5 条命令把「定清单」与「深挖查证」彻底解耦：</p>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>阶段 1：生成结构化大纲（<code>/research &lt;主题&gt;</code>）</h3>
+            <p>输入研究主题（如 <code>/research AI Agent Demo 2025</code> 或某个学术评测方向），Agent 先产出包含待调研对象清单（<code>items</code>）和统一采集字段定义（<code>fields</code>）的结构化大纲，此时不急着展开重型抓取。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">1.5</div>
+          <div class="step-body">
+            <h3>人在回路扩展与裁剪（<code>/research-add-items</code> · <code>/research-add-fields</code>）</h3>
+            <p>审阅大纲后发现漏了重要基线模型、论文或对比指标？用 <code>/research-add-items</code> 增补对象，用 <code>/research-add-fields</code> 增补字段维度（也可以直接删掉不关心的冗余对象以省 Token）。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>阶段 2：并行子代理深度检索（<code>/research-deep</code>）</h3>
+            <p>确认大纲无误后启动 <code>/research-deep</code>，调度配套 <code>web-search-agent</code> / <code>web_researcher</code> 按对象逐个并行联网检索并收集结构化字段，结果以 JSON 格式落盘保存，减少主上下文污染。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>阶段 3：从 JSON 汇总成完整报告（<code>/research-report</code>）</h3>
+            <p>读取所有已完成的 JSON 调研结果，统一综合为带目录的 <code>report.md</code> Markdown 报告，方便继续整理成综述初稿或团队技术选型评审材料。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="platforms">
+      <h2>⚙️ Claude Code / OpenCode / Codex 三端安装差异速查</h2>
+      <p class="section-intro">三个平台的技能包、搜索子代理存放位置以及必备环境变量并不相同，漏掉其中任意一步都会导致无法并行搜索：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Deep-Research-skills 在 Claude Code、OpenCode 与 Codex 三个平台的安装路径与额外配置对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">宿主平台</th>
+              <th scope="col">技能目录复制来源 → 目标</th>
+              <th scope="col">搜索 Agent 与模块路径</th>
+              <th scope="col">额外必需配置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td><code>skills/research-zh/*</code>（或 <code>research-en</code>）→ <code>~/.claude/skills/</code></td>
+              <td><code>agents/web-search-agent.md</code> + <code>agents/web-search-modules</code> → <code>~/.claude/agents/</code></td>
+              <td><code>pip install pyyaml</code>；2.1.0+ 支持 <code>/research</code>，旧版用 <code>run /research</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>OpenCode</strong></td>
+              <td>同 Claude Code（<code>~/.claude/skills/</code>）</td>
+              <td><code>agents/web-search-opencode.md</code> → <code>~/.config/opencode/agents/web-search.md</code> + <code>web-search-modules</code></td>
+              <td><strong>必须设置 <code>OPENCODE_ENABLE_EXA=1</code></strong>（写入 <code>~/.bashrc</code> 或系统环境变量才持久生效），否则只有弱 <code>web fetch</code>；另需 <code>pyyaml</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>Codex CLI</strong></td>
+              <td><code>skills/research-codex-zh/*</code>（或 <code>-en</code>）→ <code>~/.codex/skills/</code></td>
+              <td><code>agents-codex/web-researcher.toml</code> + <code>agents-codex/web-search-modules</code> → <code>~/.codex/agents/</code></td>
+              <td><strong>须更新 <code>~/.codex/config.toml</code></strong>（运行 <code>bash scripts/install-codex.sh</code> 或手动写入多代理配置）+ <code>pyyaml</code>；经 <code>/skills</code> 或自然语言触发。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="config-safety">
+      <h2>⚠️ 环境配置改动警告与学术核验红线</h2>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔧 Codex 全局配置 <code>~/.codex/config.toml</code> 改动提醒（动手前必看）</div>
+        <p>原仓为 Codex 提供的安装脚本 <code>bash scripts/install-codex.sh</code>（或 README 手动步骤）会修改用户全局配置文件 <code>~/.codex/config.toml</code>，写入以下内容：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-title">会被写入 ~/.codex/config.toml 的配置段（建议修改前先备份原文件）</span>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" data-copy-target="drs-toml-snippet">📋 复制</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre id="drs-toml-snippet"><code>suppress_unstable_features_warning = true
+
+[features]
+multi_agent = true
+default_mode_request_user_input = true
+
+[agents.web_researcher]
+description = "Use this agent when you need to research information on the internet..."
+config_file = "agents/web-researcher.toml"</code></pre>
+        </div>
+        <ul class="prose-list">
+          <li><strong>全局影响范围</strong>：<code>multi_agent = true</code>、<code>default_mode_request_user_input = true</code> 与隐藏不稳定特性提示会影响你所有 Codex 会话，并非仅限单一项目；如不希望脚本自动覆盖，请先备份 <code>~/.codex/config.toml</code> 再按需手工合并。</li>
+          <li><strong>PyYAML 安全版本建议</strong>：所有平台均依赖 Python 与 <code>pyyaml</code>，建议显式安装较新安全版本 <code>pip install --upgrade "PyYAML&gt;=6.0.5"</code>。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 学术调研、尽调合规与并发成本边界</div>
+        <ul class="prose-list">
+          <li><strong>公开网页抓取不能代替一手文献核验</strong>：并行搜索子代理读取的是公开网络资料（网页、博客、论文摘要、新闻），可能出现过期价格、错误转述或二次引用断章取义。用于学术综述或论文文献分析时，<strong>必须人工核验原始论文 DOI、实验设置与数据口径</strong>，研究者对最终学术诚信负全责。</li>
+          <li><strong>尽职调查仅供参考</strong>：用于公司调研与投资分析时，输出仅作初步信息整理，不构成投资建议，财务与合规信息必须以交易所正式公告或一手审计报告为准。</li>
+          <li><strong>务必在阶段 1 严控大纲规模</strong>：<code>/research-deep</code> 会对每个对象并发派发子代理搜索，25 个对象 × 10 个字段会产生大量检索调用与 Token 消耗；先保留核心 5–10 个目标跑通，再决定是否通过 <code>/research-add-items</code> 扩容。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：和 <code>Imbad0202/academic-research-skills</code> 里的 <code>deep-research</code> 技能有什么区别？</h3>
+          <p><code>Weizhena/Deep-Research-skills</code> 是轻量、MIT 许可、面向<strong>任意“多对象 × 多字段”结构化调研</strong>（学术 Benchmark 综述、技术选型、产品竞品、公司尽调）的通用工具，强项在于三阶段 JSON 落盘和跨 Claude Code / OpenCode / Codex 三端适配；而 <a href="/p/academic-research-skills/" target="_blank" rel="noopener noreferrer"><code>academic-research-skills</code></a> 专注完整学术论文生产流水线（含双道学术诚信门禁、魔鬼代言人审稿与 APA/IEEE 排版，CC BY-NC 4.0 非商用许可）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：Windows 用户能不能直接跑 <code>bash scripts/install-codex.sh</code>？</h3>
+          <p>Windows 默认 PowerShell 5.1 不含原生 Bash（除非你使用 Git Bash 或 WSL）。在 Windows 上配置 Codex 更稳妥的做法是：用 PowerShell 复制技能与 <code>agents-codex</code> 文件到 <code>$HOME\.codex\</code>，再手动备份并编辑 <code>$HOME\.codex\config.toml</code>（上方交互器切到 Windows PowerShell 即可生成对应步骤）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：跑完 <code>/research-deep</code> 后如果某个对象检索不全，要整轮重跑吗？</h3>
+          <p>不必整轮推倒重来。得益于每个调研对象的结果独立保存为结构化 JSON 文件，你可以在检查 JSON 结果后只补查缺失对象，或通过 <code>/research-add-fields</code> 增补遗漏维度，再重新运行 <code>/research-report</code> 合成最新的 <code>report.md</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：深研生成的 <code>report.md</code> 很长，后续怎么整理进个人笔记库或转成论文素材？</h3>
+          <p>可以把 <code>report.md</code> 与核验后的核心论文 PDF 归档进个人 Obsidian Vault，搭配 <a href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer"><code>obsidian-skills</code></a> 做长期知识沉淀，或者将多份已核验调研文档与核心论文一起交给 <a href="/p/book-to-skill/" target="_blank" rel="noopener noreferrer"><code>book-to-skill</code></a> 折合成课题私有检索 Skill。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 学术科研与深研生态关联推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/academic-research-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎓 论文全管线 · 62K+ ⭐</span>
+            <h3>academic-research-skills</h3>
+            <p>用本工具完成前期横向 Benchmark 调研后，把已核实资料带入 ARS 完成完整论文起草、魔鬼代言人评审与双道诚信门禁。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/codex-claude-academic-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🇨🇳 中文论文与 PPT · 6.9K+ ⭐</span>
+            <h3>codex-claude-academic-skills</h3>
+            <p>把深研产出的 <code>report.md</code> 快速转成中文组会 PPT、Word 阅读报告或论文章节草稿，同样原生支持 Claude Code 与 Codex。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧠 官方知识库 · 60K+ ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>把多轮 <code>report.md</code> 调研结果与结构化字段收进 Obsidian Bases 与 Canvas，长期维护个人科研雷达库。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>Weizhena/Deep-Research-skills</code> 官方英文/中文 README、目录结构与 LICENSE 原文整理。项目灵感源自 RhinoInsight（arXiv:2511.18743），代码与技能版权归原作者 <strong>Weizhena（Lan Zheng）</strong> 所有，采用 <strong>MIT License</strong> 开源，完整仓库请访问 <a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener noreferrer">github.com/Weizhena/Deep-Research-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🔬 浏览学术科研专题全部 16 项精选技能</h2>
+        <p>覆盖文献综述、论文投稿规范、科研绘图、中文 Word 排版与技术书蒸馏全场景。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/academic/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回学术科研专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer">中文极简省 Token</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    host: 'claude-new',
+    lang: 'zh',
+    os: 'unix',
+    scene: 'academic',
+    items: 10,
+    fields: 6
+  };
+
+  var scenes = {
+    academic: {
+      zhTopic: '2026 长上下文推理与检索增强 Benchmark 综述',
+      enTopic: 'Long-Context Reasoning and RAG Benchmarks 2026',
+      zhFields: '论文标题与年份、核心方法机制、评测数据集、主要指标与基线对比、开源代码/权重、已知局限',
+      enFields: 'Paper & Year, Core Method, Benchmarks, Key Metrics vs Baseline, Code Availability, Limitations',
+      zhAddItem: '补入 2 篇最新顶会基线论文',
+      zhAddField: '增加「复现硬件成本与公开 DOI」字段'
+    },
+    tech: {
+      zhTopic: '本地部署向量数据库与混合检索框架对比',
+      enTopic: 'Self-Hosted Vector Databases & Hybrid Search Comparison',
+      zhFields: '核心架构与语言、索引算法支持、中文分词/混合检索、内存占用与扩展性、开源协议、社区维护活跃度',
+      enFields: 'Architecture, Index Types, Hybrid Search, Memory & Scaling, License, Maintenance Activity',
+      zhAddItem: '补入轻量嵌入式方案作对照组',
+      zhAddField: '增加「Windows 兼容性与备份恢复机制」字段'
+    },
+    market: {
+      zhTopic: 'AI 编程 Agent 桌面与 CLI 工具格局 2026',
+      enTopic: 'AI Coding Agent CLI & Desktop Landscape 2026',
+      zhFields: '所属团队与发布时间、核心交互形态、支持模型与本地化、计费模式、开源与插件生态、主要用户痛点',
+      enFields: 'Vendor & Release, UX Form, Model Support, Pricing, Plugin Ecosystem, User Pain Points',
+      zhAddItem: '补入 3 款国产编码工具',
+      zhAddField: '增加「企业私有化部署支持」字段'
+    },
+    dd: {
+      zhTopic: '开源 AI 基础设施赛道代表项目尽职调查',
+      enTopic: 'Open-Source AI Infrastructure Due Diligence',
+      zhFields: '团队背景与融资轮次、核心产品与护城河、商业化模式、公开财务/增长信号、主要竞品威胁、合规与技术风险',
+      enFields: 'Team & Funding, Core Moat, Monetization, Public Traction, Key Competitors, Regulatory & Tech Risks',
+      zhAddItem: '补入 2 家上下游关键生态伙伴',
+      zhAddField: '增加「一手公告/信源日期核验」字段'
+    }
+  };
+
+  function buildInstall() {
+    var clone = 'git clone https://github.com/Weizhena/Deep-Research-skills.git';
+    var isZh = state.lang === 'zh';
+    var isWin = state.os === 'win';
+    var pip = 'pip install --upgrade "PyYAML>=6.0.5"';
+
+    if (state.host === 'claude-new' || state.host === 'claude-old') {
+      var skDir = isZh ? 'research-zh' : 'research-en';
+      if (isWin) {
+        return clone + '\n' +
+          'Set-Location Deep-Research-skills\n' +
+          'New-Item -ItemType Directory -Force "$HOME\\.claude\\skills", "$HOME\\.claude\\agents" | Out-Null\n' +
+          'Copy-Item -Recurse -Force ".\\skills\\' + skDir + '\\*" "$HOME\\.claude\\skills\\"\n' +
+          'Copy-Item -Force ".\\agents\\web-search-agent.md" "$HOME\\.claude\\agents\\"\n' +
+          'Copy-Item -Recurse -Force ".\\agents\\web-search-modules" "$HOME\\.claude\\agents\\"\n' +
+          pip;
+      }
+      return clone + '\n' +
+        'cd Deep-Research-skills\n' +
+        'mkdir -p ~/.claude/skills ~/.claude/agents\n' +
+        'cp -r skills/' + skDir + '/* ~/.claude/skills/\n' +
+        'cp agents/web-search-agent.md ~/.claude/agents/\n' +
+        'cp -r agents/web-search-modules ~/.claude/agents/\n' +
+        pip;
+    }
+
+    if (state.host === 'opencode') {
+      var ocDir = isZh ? 'research-zh' : 'research-en';
+      if (isWin) {
+        return clone + '\n' +
+          'Set-Location Deep-Research-skills\n' +
+          'New-Item -ItemType Directory -Force "$HOME\\.claude\\skills", "$HOME\\.config\\opencode\\agents" | Out-Null\n' +
+          'Copy-Item -Recurse -Force ".\\skills\\' + ocDir + '\\*" "$HOME\\.claude\\skills\\"\n' +
+          'Copy-Item -Force ".\\agents\\web-search-opencode.md" "$HOME\\.config\\opencode\\agents\\web-search.md"\n' +
+          'Copy-Item -Recurse -Force ".\\agents\\web-search-modules" "$HOME\\.config\\opencode\\agents\\"\n' +
+          '# 必需：开启 OpenCode Exa 搜索（当前会话生效；持久化请写入用户环境变量）\n' +
+          '$env:OPENCODE_ENABLE_EXA = "1"\n' +
+          pip;
+      }
+      return clone + '\n' +
+        'cd Deep-Research-skills\n' +
+        'mkdir -p ~/.claude/skills ~/.config/opencode/agents\n' +
+        'cp -r skills/' + ocDir + '/* ~/.claude/skills/\n' +
+        'cp agents/web-search-opencode.md ~/.config/opencode/agents/web-search.md\n' +
+        'cp -r agents/web-search-modules ~/.config/opencode/agents/\n' +
+        '# 必需：开启 Exa 深度检索（写入 ~/.bashrc 或 ~/.zshrc 永久生效）\n' +
+        'export OPENCODE_ENABLE_EXA=1\n' +
+        pip;
+    }
+
+    var cxDir = isZh ? 'research-codex-zh' : 'research-codex-en';
+    if (isWin) {
+      return clone + '\n' +
+        'Set-Location Deep-Research-skills\n' +
+        'New-Item -ItemType Directory -Force "$HOME\\.codex\\skills", "$HOME\\.codex\\agents" | Out-Null\n' +
+        'Copy-Item -Recurse -Force ".\\skills\\' + cxDir + '\\*" "$HOME\\.codex\\skills\\"\n' +
+        'Copy-Item -Force ".\\agents-codex\\web-researcher.toml" "$HOME\\.codex\\agents\\"\n' +
+        'Copy-Item -Recurse -Force ".\\agents-codex\\web-search-modules" "$HOME\\.codex\\agents\\"\n' +
+        '# 修改全局配置前先备份，再按下方示例手动合并到 $HOME\\.codex\\config.toml\n' +
+        'Copy-Item "$HOME\\.codex\\config.toml" "$HOME\\.codex\\config.toml.bak" -ErrorAction SilentlyContinue\n' +
+        pip;
+    }
+    return clone + '\n' +
+      'cd Deep-Research-skills\n' +
+      'mkdir -p ~/.codex/skills ~/.codex/agents\n' +
+      'cp -r skills/' + cxDir + '/* ~/.codex/skills/\n' +
+      'cp agents-codex/web-researcher.toml ~/.codex/agents/\n' +
+      'cp -r agents-codex/web-search-modules ~/.codex/agents/\n' +
+      '# 先备份再审阅 scripts/install-codex.sh（会写入 ~/.codex/config.toml）\n' +
+      'cp ~/.codex/config.toml ~/.codex/config.toml.bak 2>/dev/null || true\n' +
+      'bash scripts/install-codex.sh\n' +
+      pip;
+  }
+
+  function buildRunScript() {
+    var sc = scenes[state.scene];
+    var isZh = state.lang === 'zh';
+    var topic = isZh ? sc.zhTopic : sc.enTopic;
+    var fieldsDesc = isZh ? sc.zhFields : sc.enFields;
+    var scaleHint = isZh
+      ? '（先收敛至 ' + state.items + ' 个对象 × ' + state.fields + ' 个核心字段）'
+      : ' (scope to ' + state.items + ' items x ' + state.fields + ' fields)';
+
+    if (state.host === 'codex') {
+      if (isZh) {
+        return '# Codex 可通过 /skills -> List Skills 选中技能，或直接自然语言触发：\n' +
+          '# 阶段 1：生成可控大纲\n' +
+          '请使用 research 技能为「' + topic + '」生成调研大纲' + scaleHint + '，推荐字段包括：' + fieldsDesc + '。\n\n' +
+          '# 阶段 1.5（人工审阅后按需增删）：\n' +
+          '用 research-add-items ' + sc.zhAddItem + '；用 research-add-fields ' + sc.zhAddField + '。\n\n' +
+          '# 阶段 2 & 3：确认大纲无误后再启动并行深研与汇总\n' +
+          '大纲已确认，请运行 research-deep 执行并行调研，完成后用 research-report 汇总为 report.md。';
+      }
+      return '# In Codex, open /skills -> List Skills or trigger naturally:\n' +
+        '# Phase 1: Build outline\n' +
+        'Use the research skill to build an outline for "' + topic + '"' + scaleHint + '. Suggested fields: ' + fieldsDesc + '.\n\n' +
+        '# Phase 1.5 (Optional human-in-the-loop expansion):\n' +
+        'Run research-add-items / research-add-fields to refine scope before searching.\n\n' +
+        '# Phase 2 & 3:\n' +
+        'Outline approved. Run research-deep for parallel investigation, then run research-report to generate report.md.';
+    }
+
+    var prefix = state.host === 'claude-old' ? 'run ' : '';
+    return '# 阶段 1：生成对象与字段大纲（建议控制在 ' + state.items + ' 项 × ' + state.fields + ' 字段）\n' +
+      prefix + '/research ' + topic + '\n' +
+      '# 建议字段参考：' + fieldsDesc + '\n\n' +
+      '# 阶段 1.5（人在回路检查大纲，按需增补或裁剪后再深搜）：\n' +
+      prefix + '/research-add-items\n' +
+      prefix + '/research-add-fields\n\n' +
+      '# 阶段 2：并行子代理逐项联网深研并写 JSON\n' +
+      prefix + '/research-deep\n\n' +
+      '# 阶段 3：把 JSON 结果汇总成带目录的 report.md\n' +
+      prefix + '/research-report';
+  }
+
+  var badgeEl = document.getElementById('drs-badge');
+  var loadPillEl = document.getElementById('drs-load-pill');
+  var noteEl = document.getElementById('drs-note');
+  var installPreEl = document.getElementById('drs-install-pre');
+  var runPreEl = document.getElementById('drs-run-pre');
+  var alertEl = document.getElementById('drs-config-alert');
+
+  function render() {
+    document.querySelectorAll('#drs-host-row .drs-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-host') === state.host ? 'true' : 'false');
+    });
+    document.querySelectorAll('#drs-lang-row .drs-btn[data-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === state.lang ? 'true' : 'false');
+    });
+    document.querySelectorAll('#drs-lang-row .drs-btn[data-os]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-os') === state.os ? 'true' : 'false');
+    });
+    document.querySelectorAll('#drs-scene-row .drs-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-scene') === state.scene ? 'true' : 'false');
+    });
+    document.querySelectorAll('#drs-items-row .drs-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-items')) === state.items ? 'true' : 'false');
+    });
+    document.querySelectorAll('#drs-fields-row .drs-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-fields')) === state.fields ? 'true' : 'false');
+    });
+
+    var cells = state.items * state.fields;
+    var hostNames = {
+      'claude-new': 'Claude Code 2.1+',
+      'claude-old': 'Claude Code 旧版',
+      opencode: 'OpenCode',
+      codex: 'Codex CLI'
+    };
+    badgeEl.textContent = hostNames[state.host] + ' · ' + (state.lang === 'zh' ? '中文包' : '英文包') + ' · ' + state.items + '×' + state.fields + ' 矩阵（' + cells + ' 采集格）';
+
+    loadPillEl.className = 'drs-load-pill';
+    if (cells <= 60) {
+      loadPillEl.textContent = '并发负载：轻量可控（推荐起步）';
+    } else if (cells <= 120) {
+      loadPillEl.className = 'drs-load-pill is-warn';
+      loadPillEl.textContent = '并发负载：中等（注意监控额度与限流）';
+    } else {
+      loadPillEl.className = 'drs-load-pill is-heavy';
+      loadPillEl.textContent = '并发负载：偏高（建议先拆两批或精简对象数）';
+    }
+
+    noteEl.textContent = '当前预估共需并行核查 ' + state.items + ' 个调研对象、填写约 ' + cells + ' 个字段单元。务必在阶段 1 人工审阅并删掉边缘对象后再执行 /research-deep。';
+
+    var instCode = document.createElement('code');
+    instCode.textContent = buildInstall();
+    installPreEl.replaceChildren(instCode);
+
+    var runCode = document.createElement('code');
+    runCode.textContent = buildRunScript();
+    runPreEl.replaceChildren(runCode);
+
+    var alertMsg = '';
+    if (state.host === 'codex') {
+      alertMsg = 'Codex 安装会修改全局 ~/.codex/config.toml，开启 multi_agent = true、default_mode_request_user_input = true 与 suppress_unstable_features_warning = true。请先备份原文件再运行 scripts/install-codex.sh 或手工合并。';
+    } else if (state.host === 'opencode') {
+      alertMsg = 'OpenCode 必须设置 OPENCODE_ENABLE_EXA=1 才能启用 websearch；只执行当前终端临时环境变量退出即失效，未开启时将退化为较弱的 web fetch。';
+    } else if (state.host === 'claude-old') {
+      alertMsg = 'Claude Code 2.1.0 以前版本不支持直接斜杠触发，需使用 run /research 等前缀；同时别漏复制 agents/web-search-agent.md 与 web-search-modules 目录。';
+    } else {
+      alertMsg = '除复制 skills 目录外，必须同时安装 agents/web-search-agent.md、agents/web-search-modules 与 PyYAML；科研与尽调结果落盘后须人工核验一手来源与发布日期。';
+    }
+
+    var strong = document.createElement('strong');
+    strong.textContent = '环境与合规提示：';
+    var txt = document.createTextNode(alertMsg);
+    alertEl.replaceChildren(strong, txt);
+  }
+
+  document.querySelectorAll('#drs-host-row .drs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.host = btn.getAttribute('data-host');
+      render();
+    });
+  });
+  document.querySelectorAll('#drs-lang-row .drs-btn[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.lang = btn.getAttribute('data-lang');
+      render();
+    });
+  });
+  document.querySelectorAll('#drs-lang-row .drs-btn[data-os]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.os = btn.getAttribute('data-os');
+      render();
+    });
+  });
+  document.querySelectorAll('#drs-scene-row .drs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.scene = btn.getAttribute('data-scene');
+      render();
+    });
+  });
+  document.querySelectorAll('#drs-items-row .drs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.items = Number(btn.getAttribute('data-items'));
+      render();
+    });
+  });
+  document.querySelectorAll('#drs-fields-row .drs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.fields = Number(btn.getAttribute('data-fields'));
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

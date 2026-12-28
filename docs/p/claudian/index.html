@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claudian 中文深度指南：16.4K+ Stars Obsidian 嵌入 Claude Code / Codex 等 7 大 Agent 插件 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="YishenTu/claudian（16.4K+ Stars，v2.3.66，MIT 许可）中文深度指南：在 Obsidian 桌面端知识库内直接嵌入 Claude Code、Codex、Antigravity、DeepSeek Harness、Grok Build、OpenCode、Pi 七大编码 Agent，详解行内词级 Diff 改写、Zen 禅模式、Projects、定时任务、跨会话协作与零遥测隐私边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/YishenTu/claudian">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/claudian/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Claudian 中文深度指南：把 7 大 AI 编码 Agent 直接装进 Obsidian 知识库">
+<meta property="og:description" content="16.4K+ Stars MIT 开源 Obsidian 桌面插件（realclaudian）：支持行内词级 Diff 改写、/side 支线对话、定时任务、多 Profile 切换与独立交互组件。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/claudian/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="YishenTu/claudian Obsidian Agent 插件中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudian 中文深度指南：Obsidian 嵌入 7 大编码 Agent 与工作流详解">
+<meta name="twitter:description" content="覆盖社区市场与 Bun 源码安装、7 大 Agent 后端与 Vault 场景搭配器、与 obsidian-skills 分工对比及零遥测隐私边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：靛蓝墨韵 + 冰青玉（知识库沉浸写作台风格） */
+  :root {
+    --accent: #4f46e5;
+    --accent2: #818cf8;
+    --cyan: #2dd4bf;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #4338ca, #2563eb);
+    box-shadow: 0 4px 18px rgba(79, 70, 229, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(129, 140, 248, 0.46);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #4338ca, #2563eb);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #a5b4fc, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(79, 70, 229, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(45, 212, 191, 0.14) 0%, transparent 50%);
+  }
+  .cld-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .cld-agent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cld-agent-btn {
+    border: 1px solid var(--border);
+    background: rgba(11, 12, 20, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 9px 11px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cld-agent-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .cld-agent-btn[aria-pressed="true"] {
+    background: rgba(79, 70, 229, 0.24);
+    border-color: #818cf8;
+    color: #eef2ff;
+  }
+  .cld-agent-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cld-agent-sub {
+    display: block;
+    font-size: 0.73rem;
+    color: #5eead4;
+    margin-top: 2px;
+  }
+  .cld-scene-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cld-scene-btn {
+    border: 1px solid var(--border);
+    background: rgba(11, 12, 20, 0.78);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cld-scene-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cld-scene-btn[aria-pressed="true"] {
+    background: rgba(45, 212, 191, 0.18);
+    border-color: #2dd4bf;
+    color: #f0fdfa;
+  }
+  .cld-board {
+    background: rgba(8, 10, 18, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .cld-board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cld-board-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #e0e7ff;
+  }
+  .cld-layout-pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #99f6e4;
+    background: rgba(45, 212, 191, 0.15);
+    border: 1px solid rgba(45, 212, 191, 0.38);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .cld-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cld-meta-item {
+    background: rgba(20, 22, 36, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .cld-meta-k {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 3px;
+  }
+  .cld-meta-v {
+    font-size: 0.86rem;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+  .cld-prompt-box {
+    background: #060812;
+    border: 1px solid rgba(129, 140, 248, 0.28);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cld-prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(79, 70, 229, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .cld-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.66;
+    color: #e0e7ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .cld-warn {
+    margin-top: 11px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(253, 203, 110, 0.08);
+    border: 1px solid rgba(253, 203, 110, 0.36);
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+  .cld-warn strong {
+    color: var(--amber);
+  }
+  @media (max-width: 720px) {
+    .cld-meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Claudian (YishenTu/claudian)",
+  "softwareVersion": "2.3.66",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Windows, macOS, Linux (Obsidian Desktop v1.13.0+)",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/claudian/",
+  "codeRepository": "https://github.com/YishenTu/claudian",
+  "description": "开源 Obsidian 桌面插件（插件 ID: realclaudian，MIT 许可），将 Claude Code、Codex、Antigravity CLI、DeepSeek Harness、Grok Build、OpenCode 与 Pi 嵌入 Obsidian 知识库，让 Vault 成为 Agent 的工作目录，支持行内词级 Diff 编辑、Projects、Scheduled Tasks、Cross-session messaging、Profiles、/side 支线对话与交互组件。",
+  "author": {
+    "@type": "Person",
+    "name": "Yishen Tu",
+    "url": "https://github.com/YishenTu"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "平台运营与自媒体",
+      "item": "https://claude-skills.bt199.com/c/platform/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "YishenTu/claudian",
+      "item": "https://claude-skills.bt199.com/p/claudian/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Claudian 支持 Obsidian 手机版（iOS / Android）吗？最低版本要求是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不支持手机版。其 manifest.json 明确标记 isDesktopOnly: true，且 minAppVersion 为 1.13.0。因为它需要直接调度本机安装的编码 Agent CLI（如 Claude Code、Codex、DeepSeek Harness 等）并在本地文件系统执行命令，因此仅适用于 Windows、macOS 与 Linux 桌面端 Obsidian。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claudian 和官方的 obsidianmd/obsidian-skills 有什么区别，应该装哪个？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者定位完全互补而非替代：Claudian 是运行在 Obsidian 内部的桌面插件，负责把 7 大 Agent 的对话窗、行内词级 Diff 改写、多 Profile 与定时任务嵌进笔记界面；obsidian-skills 则是给 Agent 学习的语法与工具技能集（Markdown、Bases、JSON Canvas、CLI）。把 obsidian-skills 装进本机 Agent 后，再在 Obsidian 内通过 Claudian 调用，体验最完整。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "装上 Claudian 就能直接用吗，还是必须先在本机装好 Claude Code 或 Codex？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必须先在本机安装并配置好至少一款受支持的编码 Agent（Claude Code、Codex、Antigravity CLI、DeepSeek Harness、Grok Build、OpenCode 或 Pi）及对应的订阅或 API 供应商。Claudian 本身不提供模型额度，也不内置第三方代理账号。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claudian 会收集我的笔记内容或遥测数据吗？数据会发往哪里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓 Privacy 说明明确声明无遥测（No telemetry）。Claudian 仅将你的输入、附加文件、图片与工具调用输出发往你选定的模型商（Anthropic、OpenAI、xAI、Google 或你在 OpenCode/Pi/DeepSeek Harness 中配置的供应商），此外仅在 Antigravity、Codex、DeepSeek、Grok 与 OpenCode 会话中启用一个仅限 127.0.0.1 的本机会话工具监听端口。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如果用源码编译安装，为什么文件夹名必须叫 realclaudian？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claudian 在 Obsidian 官方社区插件市场注册的插件 ID 是 realclaudian（见 manifest.json）。因此手动构建时应克隆到 <你的库>/.obsidian/plugins/realclaudian 目录，并使用 bun ci 与 bun run build 生成 main.js 后在设置中启用。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">YishenTu/claudian</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-purple">📓 Obsidian 官方社区插件 · 16.4K+ Stars</span>
+        <span class="pill pill-cyan">v2.3.66 · MIT License · 7 大编码 Agent</span>
+        <span class="pill pill-amber">英文原仓文档 · 仅桌面端</span>
+      </div>
+      <h1><span class="accent-text">Claudian</span> 中文深度指南：把 7 大编码 Agent 直接装进 Obsidian 知识库</h1>
+      <p class="hero-lead"><strong>YishenTu/claudian</strong>（Obsidian 社区插件 ID：<code>realclaudian</code>）是一款专门为重度知识管理与内容创作者打造的开源桌面插件。它直接把你的 Obsidian Vault 设为工作目录，在笔记界面内原生嵌入 <strong>Claude Code、Codex、Antigravity CLI、DeepSeek Harness、Grok Build、OpenCode、Pi</strong> 七款编码 Agent——无需切去终端，就能在正文里做词级 Diff 行内改写、开 <code>/side</code> 支线讨论、按日程跑自动整理任务，并在笔记中保存可交互图表组件。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 16.4K+（核验 16,413）· v2.3.66</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与形态</div>
+          <div class="metric-value">MIT · TypeScript / Obsidian 桌面插件</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">支持 Agent 后端</div>
+          <div class="metric-value is-cyan">7 款（含 Claude / Codex / DeepSeek）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行要求与文档</div>
+          <div class="metric-value">Obsidian v1.13.0+ · 英文原仓文档</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#agent-workbench" class="btn btn-primary">🧩 7 大 Agent 与 Vault 场景搭配器</a>
+        <a href="https://github.com/YishenTu/claudian" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://community.obsidian.md/plugins/realclaudian" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🔌 Obsidian 社区插件页 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#agent-workbench">Agent 与场景搭配器</a>
+      <a href="#features">核心能力与三大布局</a>
+      <a href="#install">社区安装与 Bun 源码构建</a>
+      <a href="#compare">与 obsidian-skills 分工对比</a>
+      <a href="#privacy">零遥测隐私与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="agent-workbench">
+      <h2>🧩 7 大 Agent 后端与 Vault 工作流搭配器</h2>
+      <p class="section-intro">Claudian 允许在同一个 Obsidian 库中随时切换多套 Profile 与 Agent 后端。选择你本机使用的编码 Agent 和知识库任务场景，查看数据流向、本地通信机制、推荐界面布局与可直接复制的库内交互指令：</p>
+
+      <div class="cld-label" id="cld-agent-label">1. 选择本机编码 Agent 后端（原仓核验 7 款）</div>
+      <div class="cld-agent-grid" id="cld-agent-grid" role="group" aria-labelledby="cld-agent-label">
+        <button type="button" class="cld-agent-btn" data-agent="claude" aria-pressed="true">
+          <span class="cld-agent-name">Claude Code</span>
+          <span class="cld-agent-sub">内置 Agent SDK</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="codex" aria-pressed="false">
+          <span class="cld-agent-name">Codex</span>
+          <span class="cld-agent-sub">OpenAI CLI</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="deepseek" aria-pressed="false">
+          <span class="cld-agent-name">DeepSeek Harness</span>
+          <span class="cld-agent-sub">国产主力方案</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="antigravity" aria-pressed="false">
+          <span class="cld-agent-name">Antigravity CLI</span>
+          <span class="cld-agent-sub">Google CLI</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="opencode" aria-pressed="false">
+          <span class="cld-agent-name">OpenCode</span>
+          <span class="cld-agent-sub">自定义模型商</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="grok" aria-pressed="false">
+          <span class="cld-agent-name">Grok Build</span>
+          <span class="cld-agent-sub">xAI CLI</span>
+        </button>
+        <button type="button" class="cld-agent-btn" data-agent="pi" aria-pressed="false">
+          <span class="cld-agent-name">Pi</span>
+          <span class="cld-agent-sub">轻量可配代理</span>
+        </button>
+      </div>
+
+      <div class="cld-label" id="cld-scene-label">2. 选择知识库与内容创作场景</div>
+      <div class="cld-scene-row" id="cld-scene-row" role="group" aria-labelledby="cld-scene-label">
+        <button type="button" class="cld-scene-btn" data-scene="inline" aria-pressed="true">✍️ 行内词级 Diff 改稿</button>
+        <button type="button" class="cld-scene-btn" data-scene="side" aria-pressed="false">💬 /side 支线核查资料</button>
+        <button type="button" class="cld-scene-btn" data-scene="project" aria-pressed="false">📁 Projects 专栏共享记忆</button>
+        <button type="button" class="cld-scene-btn" data-scene="schedule" aria-pressed="false">⏰ 定时整理日报/周报</button>
+        <button type="button" class="cld-scene-btn" data-scene="cross" aria-pressed="false">🔗 跨会话接力协同</button>
+        <button type="button" class="cld-scene-btn" data-scene="widget" aria-pressed="false">📊 笔记内嵌可交互组件</button>
+      </div>
+
+      <div class="cld-board" aria-live="polite">
+        <div class="cld-board-head">
+          <div class="cld-board-title" id="cld-board-title">Claude Code · 行内词级 Diff 改稿</div>
+          <span class="cld-layout-pill" id="cld-layout-pill">推荐布局：Zen 禅模式（底部紧凑输入框）</span>
+        </div>
+        <div class="cld-meta-grid">
+          <div class="cld-meta-item">
+            <div class="cld-meta-k">数据发送目的地（按原仓 Privacy 核验）</div>
+            <div class="cld-meta-v" id="cld-data-dest"></div>
+          </div>
+          <div class="cld-meta-item">
+            <div class="cld-meta-k">本地通信与会话桥接说明</div>
+            <div class="cld-meta-v" id="cld-bridge-note"></div>
+          </div>
+        </div>
+        <div class="cld-prompt-box">
+          <div class="cld-prompt-head">
+            <span id="cld-prompt-title">Obsidian 库内命令与引用写法示例</span>
+            <button type="button" class="copy-btn" data-copy-target="cld-prompt-pre">📋 复制</button>
+          </div>
+          <pre class="cld-pre" id="cld-prompt-pre"><code></code></pre>
+        </div>
+        <div class="cld-warn" id="cld-warn"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="features">
+      <h2>✨ 核心功能与三种沉浸式布局</h2>
+      <p class="section-intro">与普通把网页聊天框塞进侧边栏的插件不同，Claudian 针对长文档创作与个人知识库（PKM）做了深度工程设计：</p>
+
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>📐 三种布局按场景切换</h3>
+          <p>支持<strong>双栏模式</strong>（会话列表并排对话）、<strong>单栏多标签模式</strong>（省屏专注）与 <strong>Zen 禅模式</strong>（收起侧边栏，只在当前笔记底部留一条紧凑输入框与单行状态预览，按需展开）。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>✍️ 行内编辑与 <code>@</code> / <code>/</code> 快捷引用</h3>
+          <p>选中段落或定位光标直接触发 <strong>Inline Edit</strong>，提供<strong>词级 Diff 预览</strong>确认后再落盘；输入框内打 <code>/</code> 或 <code>$</code> 唤起命令与 Skills，打 <code>@</code> 引用笔记文件、文件夹、历史会话或 Profile。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>🧭 支线对话、多 Profile 与独立组件</h3>
+          <p>用 <code>/side</code> 或 <code>/btw</code> 临时核查细节而不污染主上下文；为“严审校对/深度长文/只读调研”建独立 <strong>Profiles</strong>（各带模型、思考力度、权限与系统指令）；对话里生成的图表、计算器等 <strong>Interactive Widgets</strong> 会在笔记内独立保存副本。</p>
+        </div>
+      </div>
+
+      <h3>进阶多步自动化能力（适合自媒体编辑部与个人第二大脑）</h3>
+      <ul class="prose-list">
+        <li><strong>Projects（项目空间）</strong>：把围绕同一选题或专栏的多个会话归组，共享统一工作环境与项目记忆，不再每次开新对话都重新解释写作规范。</li>
+        <li><strong>Scheduled Tasks（定时任务）</strong>：支持设定一次性或周期节律，在新建或持续会话中让 Agent 定时巡检剪藏目录、汇总周报或刷新待办索引。</li>
+        <li><strong>Cross-session Messaging（跨会话通信）</strong>：允许当前会话中的 Agent 读取、发消息甚至拉起另一个会话，把“调研会话”和“成稿会话”自然解耦。</li>
+        <li><strong>实验性 Plugin API</strong>：开放接口供其他 Obsidian 插件联动 Claudian 能力。</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装步骤（社区插件市场 / Bun 源码构建）</h2>
+      <p class="section-intro">安装前请先确认两项前置条件：① 桌面版 Obsidian <strong>v1.13.0+</strong>（Windows / macOS / Linux）；② 本机已装好至少 1 款支持的编码 Agent 并完成订阅登录或 API Key 配置。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Obsidian 官方社区插件市场（推荐）</h3>
+            <span class="pill pill-cyan">零编译 · 自动更新</span>
+          </div>
+          <p class="os-note">无需 Node 或 Bun 环境，直接在 Obsidian 内搜索安装并启用，随后通过左侧 Ribbon 图标或命令面板打开。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">桌面端 Obsidian 内操作路径</span>
+              <button type="button" class="copy-btn" data-copy-target="cld-install-gui">📋 复制</button>
+            </div>
+            <pre id="cld-install-gui"><code>1. 打开 Obsidian 桌面版（确保版本 >= 1.13.0）
+2. 进入 设置 (Settings) → 第三方插件 (Community plugins) → 浏览 (Browse)
+3. 搜索 "Claudian"（插件 ID: realclaudian，作者 Yishen Tu）
+4. 点击 安装 (Install) 并启用 (Enable)
+5. 通过左侧栏图标或 Ctrl/Cmd + P 命令面板打开 Claudian</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：从源码构建（需 Bun 1.4+ / Node 24）</h3>
+            <span class="pill pill-purple">开发者 / 尝鲜版</span>
+          </div>
+          <p class="os-note">注意目标目录名必须为 <code>realclaudian</code>（与 <code>manifest.json</code> 中的插件 ID 保持一致）。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell / macOS / Linux 构建命令</span>
+              <button type="button" class="copy-btn" data-copy-target="cld-install-src">📋 复制</button>
+            </div>
+            <pre id="cld-install-src"><code># 进入你的知识库插件目录（Windows 示例，macOS/Linux 换成对应路径）
+cd "D:\MyVault\.obsidian\plugins"
+
+git clone https://github.com/YishenTu/claudian.git realclaudian
+cd realclaudian
+bun ci
+bun run build
+# 构建完成后在 Obsidian 设置 → 第三方插件中刷新并启用 Claudian</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="compare">
+      <h2>⚖️ Claudian vs <code>obsidian-skills</code>：怎么搭配不重复？</h2>
+      <p class="section-intro">中文 Obsidian 用户常把这两个高星仓库混为一谈，实际上它们分别负责“工作台入口”和“格式规范教材”，组合使用效率最高：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th><code>YishenTu/claudian</code>（本页）</th>
+              <th><a href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer"><code>obsidianmd/obsidian-skills</code></a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>项目性质</strong></td>
+              <td>社区开源 Obsidian 桌面插件（<code>realclaudian</code>，MIT）</td>
+              <td>Obsidian 官方维护的 7 大 Agent Skills 技能集（MIT）</td>
+            </tr>
+            <tr>
+              <td><strong>解决的核心问题</strong></td>
+              <td>让你<strong>不离开 Obsidian 界面</strong>就能运行 7 大 Agent，提供行内词级 Diff、Zen 禅模式、定时任务与独立图表组件。</td>
+              <td>教会 Agent 写出规范的 Obsidian 双链 Markdown、Bases 数据库、JSON Canvas 白板以及调用 Obsidian CLI。</td>
+            </tr>
+            <tr>
+              <td><strong>推荐组合方式</strong></td>
+              <td colspan="2">先在本机 Claude Code / Codex 里安装 <code>obsidian-skills</code>，再在 Obsidian 桌面端装 <code>Claudian</code>；调用时即可用 <code>/</code> 或 <code>$</code> 触发规范技能，并在当前笔记上用词级 Diff 审核改动。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="privacy">
+      <h2>🛡️ 零遥测声明、英文文档现状与安全边界</h2>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">📖 文档语言现状与中文上手提示</div>
+        <p>原仓主 README 与 6 篇进阶手册（<code>docs/profiles.md</code>、<code>projects.md</code>、<code>scheduled-tasks.md</code>、<code>cross-session-messaging.md</code>、<code>plugin-api.md</code>、<code>troubleshooting.md</code>）目前均为<strong>纯英文</strong>。虽然插件内可以完全用中文和 Agent 对话，但查阅高级排障或编写复杂 Profile 规则时，可配合本仓原创的 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 将相关说明与技能提示词整理为中文工作规范。</p>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 知识库接入编码 Agent 前必须评估的 4 条边界</div>
+        <ul class="prose-list">
+          <li><strong>零遥测 ≠ 不出网</strong>：Claudian 本身不收集遥测，但你的提问、<code>@</code> 引用的笔记、附带图片与工具输出都会发往你所选的模型服务商（Anthropic / OpenAI / xAI / Google / 自定义 API）。涉及密码、证件、未公开商业合同或私密日记的目录，建议通过权限模式与忽略规则隔离。</li>
+          <li><strong>Vault 成为完整工作目录（含命令执行权限）</strong>：编码 Agent 可以读写整个知识库文件并运行终端命令。启用多步任务、跨会话调用或 <strong>Scheduled Tasks</strong> 前，务必用 Git 或 Obsidian Sync / 定期快照给 Vault 做好版本备份，并在 Profile 中明确权限模式。</li>
+          <li><strong>本地 <code>127.0.0.1</code> 监听说明</strong>：使用 Antigravity、Codex、DeepSeek Harness、Grok Build 或 OpenCode 时，Claudian 会启动一个仅绑定 <code>127.0.0.1</code> 的本地监听服务用于会话工具桥接，不对外网开放。</li>
+          <li><strong>版本与生命周期注意</strong>：原仓特别提示 <strong>Grok Build 1.x 支持将于 2027 年 3 月 6 日结束</strong>，使用 Grok 后端请直接迁移至统一发行版；此外插件标记 <code>isDesktopOnly: true</code>，移动端 Obsidian 无法安装。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：可以在 Claudian 里用国内模型（如 DeepSeek、Kimi、GLM）来整理中文笔记吗？</h3>
+          <p>可以。最直接的方式是后端选 <strong>DeepSeek Harness</strong>、<strong>OpenCode</strong> 或 <strong>Pi</strong>，或者配合 <a href="/p/cc-switch/" target="_blank" rel="noopener noreferrer"><code>CC Switch</code></a> 把 Claude Code / Codex 的底层供应商切到国内兼容 API 或本地模型，Claudian 会沿用本机 Agent 的环境变量与供应商配置。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>/side</code> 和 <code>/btw</code> 支线对话适合什么场景？</h3>
+          <p>当你正在主会话里打磨一篇长文、突然想顺手查一条历史笔记里的出处或核实一个概念时，用 <code>/side</code> 或 <code>/btw</code> 开一条支线提问，不会把无关检索结果塞进主会话上下文，既省 Token 又防止主任务跑偏。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：在笔记里插入的可交互 Widget（图表/计算器）删掉聊天记录后会丢吗？</h3>
+          <p>不会。原仓 README 明确说明：每个笔记都会保存自己独立的 Widget 副本，与原对话会话相互解耦，后续随时可以在笔记中继续查看和调整。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：Windows 上安装后提示找不到 <code>claude</code> 或 <code>codex</code> 命令怎么办？</h3>
+          <p>请先在普通终端运行 <code>where claude</code> / <code>where codex</code> 确认可执行文件位于系统 PATH 中，再重启 Obsidian 使新版环境变量生效；如使用 WSL 或非标准安装路径，可在插件设置中核对可执行路径并查阅原仓 <code>docs/troubleshooting.md</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：想让 Agent 每天早上自动整理我的 Obsidian 收件箱，有什么安全建议？</h3>
+          <p>先为定时任务建一个专用 <strong>Profile</strong>，将操作范围约束在 <code>Inbox/</code> 与 <code>Daily/</code> 目录并要求只追加不删除原笔记；开启 Scheduled Tasks 前给知识库接好 Git 自动提交，方便任何时候一键回滚。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 Obsidian 与知识创作生态相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧩 Obsidian 官方技能 · 55.4K+ ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>与 Claudian 绝配：教会 Agent 规范读写双链 Markdown、Bases 数据库、JSON Canvas 与 Obsidian CLI。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/cc-switch/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎛️ 20 工具供应商管家 · 164.6K+ ⭐</span>
+            <h3>farion1231/cc-switch</h3>
+            <p>集中切换 Claude Code、Codex、DeepSeek Harness 与 OpenCode 供应商并同步 MCP，为 Claudian 提供稳定后端底座。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 技能与文档汉化</span>
+            <h3>skill-translator</h3>
+            <p>将英文 Skills 与插件 Profile 指令无损本地化为中文知识库工作流，附带注入安全预检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>YishenTu/claudian</code> 公开仓库的 <code>README.md</code>、<code>manifest.json</code> 与 <code>package.json</code>（核验版本 <code>2.3.66</code>）整理。项目版权归原作者 <strong>Yishen Tu（@YishenTu）</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码与英文进阶文档请访问 <a href="https://github.com/YishenTu/claudian" target="_blank" rel="noopener noreferrer">github.com/YishenTu/claudian ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>📣 探索更多平台运营与知识协作 Skills</h2>
+        <p>涵盖 Obsidian 生态、多工具管理、全网舆情监控与公众号/小红书内容工作流。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/platform/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回平台运营专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = { agent: 'claude', scene: 'inline' };
+
+  var agents = {
+    claude: {
+      name: 'Claude Code',
+      dest: '默认发往 Anthropic（Claude）；若通过环境变量或 CC Switch 配置了兼容端点，则发往对应自定义供应商。',
+      bridge: '插件已集成 @anthropic-ai/claude-agent-sdk，直接与本机 Claude Code 环境协作，不依赖额外的 127.0.0.1 桥接监听。',
+      warn: '在 Vault 中运行命令或批量改写前，请检查 Profile 中的权限模式，建议对重要笔记目录保持 Git 快照。'
+    },
+    codex: {
+      name: 'Codex',
+      dest: '发往 OpenAI（Codex 订阅或 API 供应商），具体目的地受本机 Codex 供应商配置与环境变量控制。',
+      bridge: 'Claudian 会启动一个仅限 127.0.0.1 的本机监听端口用于 Codex 会话工具通信，不暴露外部网络。',
+      warn: '在 Codex 环境中调用技能常使用 $ 前缀（Claudian 输入框同时支持 / 与 $ 唤起命令和技能）。'
+    },
+    deepseek: {
+      name: 'DeepSeek Harness',
+      dest: '发往你在 DeepSeek Harness 中配置的模型提供商与对应接口地址。',
+      bridge: '会话工具通过仅绑定 127.0.0.1 的本机监听服务与 Obsidian 交互，无任何第三方遥测。',
+      warn: '适合中文长文归纳与低成本知识库批处理；启用定时任务前请确认当前目录的读写权限边界。'
+    },
+    antigravity: {
+      name: 'Antigravity CLI',
+      dest: '发往 Google（Antigravity）或你在对应工具设置中指定的端点。',
+      bridge: '通过 127.0.0.1 本机监听服务桥接会话工具，请确保本机已安装并登录 Antigravity CLI。',
+      warn: '涉及跨会话消息或定时任务时，请先用小型测试文件夹验证改写范围。'
+    },
+    opencode: {
+      name: 'OpenCode',
+      dest: '发往你在 OpenCode 配置中选定的任意模型提供商（可对接国内外 API 或自建兼容网关）。',
+      bridge: '通过仅限 127.0.0.1 的本地监听端口完成会话工具调用，零遥测。',
+      warn: '若切换多套国产模型，建议配合 Claudian Profiles 为不同模型保存独立的指令与思考力度。'
+    },
+    grok: {
+      name: 'Grok Build',
+      dest: '发往 xAI（Grok）及对应配置的 API 端点。',
+      bridge: '通过仅限 127.0.0.1 的本地监听端口桥接会话工具，不向外发送遥测数据。',
+      warn: '生命周期提醒：原仓明确说明 Grok Build 1.x 支持将于 2027 年 3 月 6 日结束，请改用 Grok Build 统一发行版。'
+    },
+    pi: {
+      name: 'Pi',
+      dest: '发往你在 Pi 中配置的模型服务商，支持按供应商设置灵活定向。',
+      bridge: '与本机 Pi 环境直连协作，同时可挂载你配置的 MCP 服务端点。',
+      warn: '切换不同知识库 Profile 时，可单独指定 Pi 的模型、权限模式与指令文件。'
+    }
+  };
+
+  var scenes = {
+    inline: {
+      name: '行内词级 Diff 改稿',
+      layout: '推荐布局：Zen 禅模式（底部紧凑输入框，不挡正文）',
+      promptTitle: '选中段落后在 Inline Edit 输入（确认词级 Diff 后落盘）',
+      prompt: '保留原文技术事实与 [[双链]] 语法，将选中段落改写为更紧凑的中文专栏表达，\n删除空泛过渡句，不要改动代码块与表格结构。'
+    },
+    side: {
+      name: '/side 支线核查资料',
+      layout: '推荐布局：单栏多标签模式（主线与支线互不干扰）',
+      promptTitle: '在主对话进行中临时查证（不污染主会话上下文）',
+      prompt: '/side 帮我在 @Research/ 目录检索过去 30 天提到的所有 MCP 性能数据，\n只列出原笔记文件名和对应数字，不要修改任何文件。\n# 也可使用别名 /btw 快速发起支线提问'
+    },
+    project: {
+      name: 'Projects 专栏共享记忆',
+      layout: '推荐布局：双栏模式（会话列表 + 对话区并排）',
+      promptTitle: '在指定 Project 内复用统一写作规范与资料库',
+      prompt: '参考 @Templates/专栏写作规范.md 和本项目共享记忆，\n基于 @Inbox/本周素材.md 拟定 3 个差异化选题角度，\n每个角度注明拟引用的库内笔记双链与缺失数据项。'
+    },
+    schedule: {
+      name: '定时整理日报 / 周报',
+      layout: '推荐布局：双栏模式（便于回看定时会话记录）',
+      promptTitle: '配置 Scheduled Task 的安全只读/追加型指令模板',
+      prompt: '扫描 @Daily/ 最近 7 天日记，提炼“已完成 / 待跟进 / 新想法”三栏摘要，\n写入 @Weekly/本周复盘草稿.md（若文件已存在则追加到末尾）。\n严禁删除或修改 @Daily/ 下的原始笔记。'
+    },
+    cross: {
+      name: '跨会话接力协同',
+      layout: '推荐布局：双栏模式（直观观察多会话流转）',
+      promptTitle: '引用另一会话结论继续产出（Cross-session messaging）',
+      prompt: '读取 @session:竞品调研会话 的最终结论，\n对照 @Notes/产品路线图.md 整理出一份面向中文团队的一页纸行动清单，\n并用 @profile:严谨审校 检查是否存在未经核验的断言。'
+    },
+    widget: {
+      name: '笔记内嵌可交互组件',
+      layout: '推荐布局：单栏或双栏（组件可独立存回当前笔记）',
+      promptTitle: '生成可存回笔记独立保存的交互式图表/计算器',
+      prompt: '基于 @Finance/自媒体渠道投入.md 中的月度数据，\n生成一个可交互组件（支持拖动滑块试算不同更新频率下的时间投入与产出比），\n确认效果后将其副本独立嵌入当前笔记末尾。'
+    }
+  };
+
+  var titleEl = document.getElementById('cld-board-title');
+  var layoutEl = document.getElementById('cld-layout-pill');
+  var destEl = document.getElementById('cld-data-dest');
+  var bridgeEl = document.getElementById('cld-bridge-note');
+  var promptTitleEl = document.getElementById('cld-prompt-title');
+  var promptPreEl = document.getElementById('cld-prompt-pre');
+  var warnEl = document.getElementById('cld-warn');
+
+  function render() {
+    document.querySelectorAll('#cld-agent-grid .cld-agent-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-agent') === state.agent ? 'true' : 'false');
+    });
+    document.querySelectorAll('#cld-scene-row .cld-scene-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-scene') === state.scene ? 'true' : 'false');
+    });
+
+    var ag = agents[state.agent];
+    var sc = scenes[state.scene];
+
+    titleEl.textContent = ag.name + ' · ' + sc.name;
+    layoutEl.textContent = sc.layout;
+    destEl.textContent = ag.dest;
+    bridgeEl.textContent = ag.bridge;
+    promptTitleEl.textContent = sc.promptTitle;
+
+    var code = document.createElement('code');
+    code.textContent = sc.prompt;
+    promptPreEl.replaceChildren(code);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '当前后端边界提醒：';
+    var txt = document.createTextNode(ag.warn);
+    warnEl.replaceChildren(strong, txt);
+  }
+
+  document.querySelectorAll('#cld-agent-grid .cld-agent-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.agent = btn.getAttribute('data-agent');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#cld-scene-row .cld-scene-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.scene = btn.getAttribute('data-scene');
+      render();
+    });
+  });
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+    }
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultText = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = (target.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+        if (btn._t) clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultText;
+        }, 2000);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

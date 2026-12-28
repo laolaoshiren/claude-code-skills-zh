@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Research Skills 中文深度指南：62K+ Stars 人机协作论文四阶段门禁与引用核验 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="Imbad0202/academic-research-skills（v3.24.7，62K+ Stars，CC BY-NC 4.0 非商用许可）中文深度指南：拆解 5 大核心 Skill 与 35 种模式、研究→撰写→评审→修订四阶段流水线、双道学术诚信门禁、魔鬼代言人复审、PyYAML 安全升级与研究者责任红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/Imbad0202/academic-research-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/academic-research-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Academic Research Skills 中文深度指南：5 大科研技能与双道学术诚信门禁">
+<meta property="og:description" content="62K+ Stars 人机协作学术研究套件（CC BY-NC 4.0）：覆盖文献检索、系统综述初筛、论文起草、魔鬼代言人评审与双道完整性核查，诚实揭示 AI 无法验证的边界。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/academic-research-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Imbad0202/academic-research-skills 学术研究与双道门禁中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Academic Research Skills 中文深度指南：四阶段科研门禁与引用核验">
+<meta name="twitter:description" content="v3.24.7 含 5 大技能与 35 种模式：交互式论文四阶段门禁切换器、费用估算、CC BY-NC 4.0 许可边界与 PyYAML 安全提示。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：牛津深院蓝 + 学术勋章金 + 门禁翡翠绿 */
+  :root {
+    --accent: #2563eb;
+    --accent2: #60a5fa;
+    --cyan: #38bdf8;
+    --gold: #f59e0b;
+    --gate-green: #10b981;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #0284c7);
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(96, 165, 250, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 85% 24%, rgba(245, 158, 11, 0.12) 0%, transparent 48%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #93c5fd, #38bdf8 55%, #fcd34d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* 交互小工具：四阶段与双道门禁切换器 */
+  .ars-controls-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+    letter-spacing: 0.02em;
+  }
+  .ars-pipeline-track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ars-node-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(10, 13, 24, 0.84);
+    color: var(--text2);
+    border-radius: 12px;
+    padding: 10px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ars-node-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+  .ars-node-btn.is-gate {
+    border-style: dashed;
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.06);
+  }
+  .ars-node-btn[aria-pressed="true"] {
+    background: rgba(37, 99, 235, 0.22);
+    border-style: solid;
+    border-color: #60a5fa;
+    color: #eff6ff;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .ars-node-btn.is-gate[aria-pressed="true"] {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: #fbbf24;
+    color: #fef3c7;
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.36);
+  }
+  .ars-node-tag {
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .ars-node-btn.is-gate .ars-node-tag {
+    color: #fbbf24;
+  }
+  .ars-node-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .ars-env-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ars-env-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 13, 24, 0.8);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ars-env-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .ars-env-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .ars-stage-panel {
+    background: rgba(8, 11, 20, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .ars-panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ars-badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ars-skill-pill {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #bfdbfe;
+    background: rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ars-gate-pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ars-stage-summary {
+    font-size: 0.91rem;
+    color: var(--text2);
+    margin-bottom: 14px;
+  }
+  .ars-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ars-box {
+    background: #060812;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  .ars-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(37, 99, 235, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .ars-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #dbeafe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .ars-checklist {
+    list-style: none;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+  .ars-checklist li {
+    position: relative;
+    padding-left: 18px;
+    line-height: 1.55;
+  }
+  .ars-checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #34d399;
+    font-weight: 800;
+  }
+  .ars-limit-bar {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 118, 117, 0.08);
+    border: 1px solid rgba(255, 118, 117, 0.36);
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .ars-limit-bar strong {
+    color: var(--red);
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  .license-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    margin-bottom: 1.25rem;
+    font-size: 0.88rem;
+    color: #fef3c7;
+  }
+  .license-banner strong {
+    color: #fbbf24;
+  }
+  @media (max-width: 920px) {
+    .ars-pipeline-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ars-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .ars-pipeline-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ars-node-btn,
+    .ars-env-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Academic Research Skills (Imbad0202/academic-research-skills)",
+  "softwareVersion": "v3.24.7",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://claude-skills.bt199.com/p/academic-research-skills/",
+  "codeRepository": "https://github.com/Imbad0202/academic-research-skills",
+  "description": "面向 Claude Code 的人机协作学术研究与论文流水线套件（v3.24.7，CC BY-NC 4.0 非商用许可）：包含 Deep Research、Academic Paper、Academic Paper Reviewer、SR-Screener 与 Academic Pipeline 5 大核心技能、35 种模式及双道强制学术诚信核查门禁。",
+  "author": {
+    "@type": "Person",
+    "name": "Cheng-I Wu (吳政宜)",
+    "url": "https://github.com/Imbad0202"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "学术科研",
+      "item": "https://claude-skills.bt199.com/c/academic/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Imbad0202/academic-research-skills",
+      "item": "https://claude-skills.bt199.com/p/academic-research-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Academic Research Skills 通过了两次学术诚信门禁，就代表论文参考文献 100% 没问题吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。原仓明确说明：ARS 不能证明实验真正发生过、原始数据真实或研究可复现；其规则本质上是提示词指令，部分核查依赖抽样或未经校准的 AI 判断。作者公开的 2026 年 3 月早期运行示例在三轮核查后，独立审计仍发现 68 条参考文献中有 21 条存在问题。所有引文、数据与论证的最终学术诚信责任必须由研究者本人逐条核实承担。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CC BY-NC 4.0 许可对企业研发部门、付费论文辅导或商用产品有什么限制？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CC BY-NC 4.0（署名-非商业性使用 4.0 国际许可）仅允许在注明原作者 Cheng-I Wu 与原仓库地址的前提下，用于非商业性的共享与改编。商业机构将其封装为付费服务、商业咨询产品或收费课程分发不符合该许可条款，需要另行取得作者授权。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "在 claude.ai 或 Claude Desktop 网页/桌面端安装，和 Claude Code CLI 有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在付费版 claude.ai 或 Claude Desktop 中可通过插件市场安装并在普通对话里调用这 5 个 Skill，但原仓明确提示：自动安全防护（hooks）和 plugin agents 在普通对话中不会运行；需要完整门禁、Python 自动引用核查、文件写入范围限制以及 Pandoc/LaTeX 导出时，应使用 Claude Code（CLI / VS Code / JetBrains）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "v3.24.7 为什么特别提醒 Python 用户手动升级 PyYAML？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓 v3.24.7 更新日志专门发出安全提示：PyYAML 6.0.5 之前版本存在安全漏洞（CVE-2026-142207），更新 ARS 插件并不会同步更新本机 PyYAML，脚本也不会自动警告旧版本。凡是使用修订模式、非快速文献筛选或自动核查等 Python 能力的用户，须在 Python 3.10+ 环境手动执行 python3 -m pip install --upgrade \"PyYAML>=6.0.5\"。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持简体中文论文起草吗？大概需要多少 API 费用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓已提供官方简体中文 README.zh-CN.md 与繁体中文 README.zh-TW.md。Academic Paper 原生支持以繁体中文、英文或双语起草并默认撰写双语摘要；简体中文研究者可直接用简体中文在 /ars-plan 引导规划，并明确要求正文使用简体中文及目标期刊体例。费用方面，按 2026 年 12 月标价估算，一篇 15,000 英文词论文跑完完整流程约需 US$2.80–$7（未计入缓存折扣，实际可能更高）。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🌐 英文技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">Imbad0202/academic-research-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-cyan">🔬 5 大技能 · 35 种模式 · v3.24.7</span>
+        <span class="pill pill-amber">⚖️ CC BY-NC 4.0（仅限非商用）</span>
+        <span class="pill pill-green">🇨🇳 官方简/繁中文 README</span>
+      </div>
+      <h1><span class="accent-text">Academic Research Skills</span> 中文深度指南：人机协作论文四阶段与双道门禁</h1>
+      <p class="hero-lead">由 <strong>Cheng-I Wu（吳政宜）</strong> 维护的 <strong>Imbad0202/academic-research-skills</strong>（简称 ARS，Zenodo DOI <code>10.5281/zenodo.20696614</code>），把「AI 是副驾驶而非机长」写成可执行约束：用 <strong>5 个 Claude Code Skill（35 种模式）</strong>串联深度文献调研、系统综述双人初筛、论文起草、魔鬼代言人模拟评审与多轮修订，在评审前与定稿前各设一道<strong>不可跳过的学术诚信核查门禁</strong>，且不帮用户掩盖 AI 使用。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 62K+（核验 62,032）· v3.24.7</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可边界</div>
+          <div class="metric-value">CC BY-NC 4.0（署名·非商用）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心架构</div>
+          <div class="metric-value is-cyan">5 Skills · 35 Modes · 双诚信门禁</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">支持宿主与格式</div>
+          <div class="metric-value">Claude Code 插件 · APA7 / IEEE 等 5 体例</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#gate-studio" class="btn btn-primary">🧭 论文四阶段门禁切换器</a>
+        <a href="https://github.com/Imbad0202/academic-research-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/Imbad0202/academic-research-skills/blob/main/README.zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方简体中文文档 ↗</a>
+      </div>
+    </header>
+
+    <div class="license-banner" role="note">
+      <div><strong>许可与诚信先读：</strong>本项目采用 <strong>CC BY-NC 4.0</strong>（非商用许可，分享改编须署名原作者）；ARS 从不执行实验、也不替你掩盖 AI 参与，一切引文真实性与学术责任归研究者本人。</div>
+    </div>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#gate-studio">四阶段门禁切换器</a>
+      <a href="#skills-matrix">5 大核心 Skill 拆解</a>
+      <a href="#install">安装、可选依赖与安全升级</a>
+      <a href="#boundaries">ARS 无法保证的 4 条红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="gate-studio">
+      <h2>🧭 论文研究四阶段与双道门禁切换器</h2>
+      <p class="section-intro">ARS 的完整管线是 <code>研究 → 撰写 → 学术诚信核查 → 评审 → 修订 → 复审 → 再修订 → 最终诚信核查 → 定稿</code>。点击下方任意阶段或门禁节点，并切换你的运行模式，查看对应的触发指令、强制人工放行清单与该环节的能力边界：</p>
+
+      <div class="ars-controls-label" id="ars-stage-label">1. 选择研究阶段或强制核查门禁（实线为执行阶段，虚线琥珀色为强制门禁）</div>
+      <div class="ars-pipeline-track" id="ars-track" role="group" aria-labelledby="ars-stage-label">
+        <button type="button" class="ars-node-btn" data-node="research" aria-pressed="true">
+          <span class="ars-node-tag">STAGE 01</span>
+          <span class="ars-node-title">深度研究与初筛</span>
+        </button>
+        <button type="button" class="ars-node-btn" data-node="write" aria-pressed="false">
+          <span class="ars-node-tag">STAGE 02</span>
+          <span class="ars-node-title">规划与章节撰写</span>
+        </button>
+        <button type="button" class="ars-node-btn is-gate" data-node="gate1" aria-pressed="false">
+          <span class="ars-node-tag">GATE 01</span>
+          <span class="ars-node-title">评审前诚信门禁</span>
+        </button>
+        <button type="button" class="ars-node-btn" data-node="review" aria-pressed="false">
+          <span class="ars-node-tag">STAGE 03</span>
+          <span class="ars-node-title">模拟审稿与反驳</span>
+        </button>
+        <button type="button" class="ars-node-btn" data-node="revise" aria-pressed="false">
+          <span class="ars-node-tag">STAGE 04</span>
+          <span class="ars-node-title">审稿修订与复审</span>
+        </button>
+        <button type="button" class="ars-node-btn is-gate" data-node="gate2" aria-pressed="false">
+          <span class="ars-node-tag">GATE 02</span>
+          <span class="ars-node-title">定稿前最终门禁</span>
+        </button>
+      </div>
+
+      <div class="ars-controls-label" id="ars-env-label">2. 切换运行环境 / 审计强度</div>
+      <div class="ars-env-row" id="ars-env-row" role="group" aria-labelledby="ars-env-label">
+        <button type="button" class="ars-env-btn" data-env="cc-standard" aria-pressed="true">Claude Code 插件标准模式（推荐）</button>
+        <button type="button" class="ars-env-btn" data-env="cc-strict" aria-pressed="false">开启 ARS_CLAIM_AUDIT=1 严格主张审计</button>
+        <button type="button" class="ars-env-btn" data-env="chat-only" aria-pressed="false">claude.ai / Claude Desktop 对话模式</button>
+        <button type="button" class="ars-env-btn" data-env="codex" aria-pressed="false">Codex CLI 独立适配版</button>
+      </div>
+
+      <div class="ars-stage-panel" aria-live="polite">
+        <div class="ars-panel-top">
+          <div class="ars-badge-group">
+            <span class="ars-skill-pill" id="ars-skill-pill">Deep Research v2.12.1 + SR-Screener v1.0.0</span>
+            <span class="ars-gate-pill" id="ars-gate-pill">人工确认点：研究问题与纳排标准签字</span>
+          </div>
+        </div>
+        <p class="ars-stage-summary" id="ars-summary"></p>
+
+        <div class="ars-two-col">
+          <div class="ars-box">
+            <div class="ars-box-head">
+              <span id="ars-cmd-title">本阶段推荐指令与启动命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="ars-cmd-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="ars-pre" id="ars-cmd-pre"><code></code></pre>
+          </div>
+          <div class="ars-box">
+            <div class="ars-box-head">
+              <span>研究者必须亲自把关的核验项</span>
+            </div>
+            <ul class="ars-checklist" id="ars-checklist"></ul>
+          </div>
+        </div>
+
+        <div class="ars-limit-bar" id="ars-limit-bar"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="skills-matrix">
+      <h2>🧩 5 大核心 Skill 与 35 种模式全景拆解</h2>
+      <p class="section-intro">相比早期版本，核验中的 <code>v3.24.7</code> 已将系统综述文献筛选独立为第 5 个核心 Skill（<code>sr-screener</code>），既可按需单调，也可交给 <code>academic-pipeline</code> 全程串联：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Academic Research Skills v3.24.7 五大核心技能版本、模式数量与关键能力对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">Skill 名称与版本</th>
+              <th scope="col">模式数</th>
+              <th scope="col">核心职责与独特机制</th>
+              <th scope="col">典型调用示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>deep-research</code><br><strong>v2.12.1</strong></td>
+              <td>8 种</td>
+              <td>文献检索与来源核查，含文献综述、系统综述、苏格拉底引导选题与引用前事实评估；v3.24.5 起首次源核对要求标题一致且第一作者姓氏匹配，支持最多 4 项前提核查。</td>
+              <td>“引导我研究 X 主题” / “引用前评估这篇文献”</td>
+            </tr>
+            <tr>
+              <td><code>academic-paper</code><br><strong>v3.3.1</strong></td>
+              <td>11 种</td>
+              <td>章节规划（<code>/ars-plan</code>）、起草、审稿意见修订（<code>/ars-revision</code>）、引用核查与格式导出；支持 APA 7（默认）、Chicago、MLA、IEEE、Vancouver 五种体例，输出 Markdown、DOCX（Pandoc）、LaTeX 与 PDF（tectonic）。</td>
+              <td><code>/ars-plan</code> / “根据审稿意见修改初稿”</td>
+            </tr>
+            <tr>
+              <td><code>academic-paper-reviewer</code><br><strong>v1.11.1</strong></td>
+              <td>6 种</td>
+              <td>模拟同行评审：<code>Journal-Fit Reviewer</code> + 3 位动态审稿人 + <strong>魔鬼代言人（Devil's Advocate）</strong>。后者被设定为没有证据绝不让步；完整评审会核查审稿人推荐文献是否存在，并支持可选撤稿 DOI 检索（发送到 OpenAlex 与 Crossref，须先确认）。</td>
+              <td><code>/ars-reviewer</code> / “评审这篇论文”</td>
+            </tr>
+            <tr>
+              <td><code>sr-screener</code><br><strong>v1.0.0</strong></td>
+              <td>8 种</td>
+              <td>依据纳入/排除标准执行系统综述文献初筛。完整模式由两位 AI 审查者分别独立判断每条记录，遇分歧默认由第三位审查者裁决；快速模式仅用一位审查者，支持导入 Zotero / Obsidian / Covidence。</td>
+              <td>“把我的研究计划转成筛选方案”</td>
+            </tr>
+            <tr>
+              <td><code>academic-pipeline</code><br><strong>v3.24.7</strong></td>
+              <td>全流程编排</td>
+              <td>按序串联研究、撰写、评审前诚信核查、评审、修订、复审、定稿前最终核查与可选过程摘要，每个阶段强制暂停等待研究者拍板并记录决策，适合完整长论文治理。</td>
+              <td>“我想写一篇完整的研究论文”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🧪 涉及实证实验时的停靠点设计</div>
+        <p>ARS <strong>从不执行实验</strong>。如果你的论文包含湿实验、问卷调研或代码基准测试，正确做法是在「Stage 01 深度研究」结束后暂停管线，自行完成实验或接入作者配套的 <a href="https://github.com/Imbad0202/experiment-agent" target="_blank" rel="noopener noreferrer">Experiment Agent ↗</a>，把真实实验记录与数据带回后再进入「Stage 02 论文撰写」。ARS 只核对正文主张与你汇报的数据是否自洽，无法验证实验真实性。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装配置、可选工具链与 PyYAML 安全提醒</h2>
+      <p class="section-intro">只要输出 Markdown 初稿，安装好较新版 Claude Code 并登录即可运行；若需导出 Word / PDF、使用审稿修订模式、双人系统综述筛选与自动化安全防护 hooks，需补齐对应的本地工具链：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code 官方插件安装（推荐）</h3>
+            <span class="pill pill-cyan">含 Hooks 与 Plugin Agents</span>
+          </div>
+          <p class="os-note">在 Claude Code（CLI / VS Code / JetBrains）会话内输入以下两条命令，随后输入 <code>/ars-plan</code> 启动引导规划：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code 会话命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="ars-install-cc">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="ars-install-cc"><code>/plugin marketplace add Imbad0202/academic-research-skills
+/plugin install academic-research-skills
+
+# 安装完成后启动交互式论文规划：
+/ars-plan</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>必做安全检查：Python 环境升级 PyYAML</h3>
+            <span class="pill pill-amber">CVE-2026-142207</span>
+          </div>
+          <p class="os-note">v3.24.7 明确提示：升级插件不会自动更新本机 PyYAML，旧版存在已知安全漏洞。凡启用 Python 辅助脚本（修订/筛选/自动核查）前，务必手动升级（需 Python 3.10+）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows / macOS / Linux 终端</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="ars-pyyaml">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="ars-pyyaml"><code># Python 3.10+ 升级 PyYAML 至安全版本
+python3 -m pip install --upgrade "PyYAML>=6.0.5"
+# Windows 若默认命令为 python，请改为：
+# python -m pip install --upgrade "PyYAML>=6.0.5"
+
+# （可选）开启更严格的主张-引文逐条核查门禁：
+# macOS / Linux: export ARS_CLAIM_AUDIT=1
+# PowerShell:    $env:ARS_CLAIM_AUDIT = "1"</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>不同平台与导出格式支持矩阵</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">运行环境 / 导出目标</th>
+              <th scope="col">安装或依赖要求</th>
+              <th scope="col">能力差异与注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code (CLI / IDE)</strong></td>
+              <td>内置插件市场安装</td>
+              <td><strong>完整体验</strong>：支持自动 hooks、文件写范围限制、plugin agents 与本地格式导出。</td>
+            </tr>
+            <tr>
+              <td><strong>claude.ai / Claude Desktop</strong></td>
+              <td>付费方案账号插件市场</td>
+              <td>普通对话可调用 5 个技能，但<strong>自动安全防护（hooks）与 plugin agents 均不运行</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Codex CLI</strong></td>
+              <td>另装独立仓库 <a href="https://github.com/Imbad0202/academic-research-skills-codex" target="_blank" rel="noopener noreferrer">academic-research-skills-codex ↗</a></td>
+              <td>专为 Codex 适配的独立分支仓库，而非直接克隆本仓。</td>
+            </tr>
+            <tr>
+              <td><strong>Word (.docx) / PDF 导出</strong></td>
+              <td>Pandoc（DOCX）；<code>tectonic</code> 等 LaTeX 引擎 + 字体（PDF）</td>
+              <td>纯 Markdown 无需这些组件；中文 PDF 导出需确保本机已装好对应 CJK 字体。</td>
+            </tr>
+            <tr>
+              <td><strong>第三方移植版（DeepSeek 等）</strong></td>
+              <td>见原仓 <code>THIRD_PARTY.md</code></td>
+              <td>原作者明确声明<strong>未背书亦未审计第三方移植代码</strong>，DeepSeek 移植版不含自动安全防护。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛑 学术诚信红线与 ARS 无法告诉你的 4 件事</h2>
+      <p class="section-intro">在学术场景里，过度信任任何自动化核查都可能引发撤稿或学术不端指控。原作者在 README 中极度坦诚地写明了以下局限，使用前务必逐条内化：</p>
+
+      <div class="callout callout-red">
+        <div class="callout-title">⚠️ 学术诚信与核查盲区（不可由 AI 代责）</div>
+        <ul class="prose-list">
+          <li><strong>不能证明研究真实发生</strong>：ARS 无法验证实验步骤是否真的做过、原始数据是否篡改、结论是否可复现——一份在文稿内部前后自洽的虚构研究同样可能通过自动核查。</li>
+          <li><strong>真实审计仍有漏网引文</strong>：作者公开的 2026 年 3 月早期演示论文即使经历了三轮诚信核查，事后独立审计仍在 68 条最终参考文献里检出 21 条问题；v3.24.5 新增的前提核查也可能在无支撑时给出误导摘要，<strong>每一条引用与关键数字必须人工核对原文</strong>。</li>
+          <li><strong>模拟评审处于 <code>NOT_CALIBRATED</code> 状态</strong>：AI 审稿人可能误读公式、遗漏领域常识或与作者共享盲区，切勿把模拟审稿结果当成期刊录用预测；采纳任何修改建议（包括审稿人推荐文献是否切题）前须人工判断。</li>
+          <li><strong>禁止用于规避 AI 检测或隐瞒披露</strong>：ARS 不提供「降 AIGC 查重掩盖」功能，反而支持依据目标期刊/会议政策起草规范的 AI 使用声明；投稿前请核对目标期刊（如 Nature、IEEE、高校学位办）对生成式 AI 辅助的披露规范。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚖️ 费用预期、数据流向与 CC BY-NC 4.0 非商用边界</div>
+        <ul class="prose-list">
+          <li><strong>成本参考</strong>：原仓按 2026 年 12 月标价估算，一篇 15,000 英文词论文完整跑完管线约耗 <strong>US$2.80–$7</strong>（不含缓存折扣，复杂修订可能更高）。建议先拿单个技能（如 <code>deep-research</code> 或 <code>academic-paper-reviewer</code>）试水，确认风格后再开全管线。</li>
+          <li><strong>外部数据发送</strong>：引用检索会查询公开学术数据库；可选的撤稿核查会把你确认过的 DOI 列表发往 OpenAlex 与 Crossref；可选跨模型核查仅在你主动配置并同意后执行。</li>
+          <li><strong>CC BY-NC 4.0 非商用限制</strong>：高校师生个人科研与非营利学术改编只需署名原作者与仓库链接即可免费使用；但商业机构将其打包售卖、嵌入商用 SaaS 或收费论文服务均超出许可范围。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我和本专题里的 <code>codex-claude-academic-skills</code>、<code>Deep-Research-skills</code> 怎么选？</h3>
+          <p>三者定位清晰互补：需要<strong>端到端论文全生命周期门禁、模拟同行评审（含魔鬼代言人）与系统综述双人初筛</strong>，首选本页的 <code>academic-research-skills</code>；需要<strong>简体中文优先的 Word/答辩 PPT 排版与 MATLAB/Python 科研绘图工具箱</strong>，搭配 <a href="/p/codex-claude-academic-skills/" target="_blank" rel="noopener noreferrer"><code>codex-claude-academic-skills</code></a>；若只需要轻量级、MIT 许可的<strong>中英双语结构化大纲与并行网页调研</strong>，选 <a href="/p/deep-research-skills/" target="_blank" rel="noopener noreferrer"><code>Deep-Research-skills</code></a> 上手更快。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么默认关闭 <code>ARS_CLAIM_AUDIT=1</code> 主张逐条审计？</h3>
+          <p>因为主张-引文逐条比对会显著增加 Token 消耗（超过 100 条引用时默认抽样），且其 AI 评判模块尚未经过系统校准；开启后一旦某项主张被判缺乏支撑，流程会强制阻断最终文件生成。建议定稿前有意识地开启复查，同时由作者人工复核被拦截的条目，不要机械照单全删。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：从 Zotero、Obsidian 或 Covidence 重新导入文献库时要注意什么？</h3>
+          <p>v3.24.7 修复了 Zotero、Obsidian 与 Covidence 导入逻辑，但原仓明确提醒：<strong>重新导入时部分引用键（citation key）可能发生变化</strong>。如果你已有依赖旧 citation key 的 Markdown / LaTeX 草稿，导入后务必全局核对一次正文引用标签。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：跑长流程时觉得过程输出太啰嗦，或想把部分英文子技能提示转成简体中文习惯怎么办？</h3>
+          <p>日常单步排查和快速核对引用格式时，可配合本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 压减过程废话（正式起草论文正文时务必关闭极简模式）；如需参考或本地化英文 Skill 指令结构，可用 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 先做结构对账与安全预检（改编分发仍须遵守 CC BY-NC 4.0 署名与非商用条款）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 学术科研生态关联推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/book-to-skill/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📚 书本蒸馏 · 41.1K+ ⭐</span>
+            <h3>virgiliojr94/book-to-skill</h3>
+            <p>把专业方法论专著、教科书或论文资料簇蒸馏为按章按需加载的 Skill，给 ARS 写作前补齐扎实的领域方法底座。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/codex-claude-academic-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🇨🇳 中文科研三件套 · 6.9K+ ⭐</span>
+            <h3>codex-claude-academic-skills</h3>
+            <p>MIT 许可、原生中文优先，补齐 ARS 未覆盖的学术 Word 报告、开题/答辩 PPT 模板克隆与 MATLAB/Python 绘图。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧠 文献笔记库 · 60K+ ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>搭配 ARS 的 Obsidian 文献导入能力，用官方 Canvas / Bases 技能长期沉淀你的文献卡片与研究脉络。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与非商用许可声明：</strong>本页基于 <code>Imbad0202/academic-research-skills</code>（<code>v3.24.7</code>）官方英文/简体中文 README、<code>.claude-plugin/plugin.json</code> 与 LICENSE 原文整理。项目版权归原作者 <strong>Cheng-I Wu（吳政宜）</strong> 所有，采用 <strong>CC BY-NC 4.0（署名-非商业性使用 4.0 国际许可）</strong>，完整源码与风险登记表请访问 <a href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener noreferrer">github.com/Imbad0202/academic-research-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🔬 浏览全部 16 项学术科研精选技能</h2>
+        <p>覆盖文献检索、中英文论文排版、200+ 期刊投稿规范、科研绘图与书籍知识蒸馏，附学术诚信与许可提示。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/academic/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回学术科研专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">英文技能汉化</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    node: 'research',
+    env: 'cc-standard'
+  };
+
+  var nodes = {
+    research: {
+      skill: 'Deep Research v2.12.1 + SR-Screener v1.0.0',
+      gate: '阶段 1 暂停点：研究者拍板研究问题与纳排标准',
+      summary: '通过苏格拉底引导聚焦研究问题、检索公开学术库并核查来源；做系统综述时可用 SR-Screener 双 AI 审查者独立筛选文献，遇分歧由第三审查者裁决。',
+      cmdTitle: '阶段 1：启动深度调研 / 系统综述初筛',
+      cmds: {
+        'cc-standard': '# 用自然中文触发 Deep Research（8 种模式）\n引导我研究 [你的研究主题]，采用 APA 7 体例并先梳理近 5 年关键实证文献\n\n# 引用前单篇核验\n引用前评估这篇文献：[论文标题 / DOI]\n\n# 系统综述初筛（SR-Screener，需 Python 支持完整双审模式）\n把我的研究计划转成筛选方案，按纳入/排除标准逐条评估',
+        'cc-strict': '# 启用严格主张审计环境变量后再进 Claude Code：\nexport ARS_CLAIM_AUDIT=1\n\n# 启动调研并要求对关键论断执行前提核查（v3.24.5 最多 4 项前提）\n引导我研究 [你的研究主题]，并对核心假设做前提核查与一手来源交叉核对',
+        'chat-only': '# claude.ai / Claude Desktop 付费版（需先从账号插件市场安装）\n请使用 Deep Research 技能的苏格拉底模式，帮我界定 [研究主题] 的核心研究问题。\n# 注意：网页/桌面普通对话不运行 Python 脚本与自动安全 hooks。',
+        'codex': '# Codex CLI 请先安装独立适配仓库：\n# https://github.com/Imbad0202/academic-research-skills-codex\n使用 deep-research 技能梳理 [研究主题] 的系统综述检索策略与纳入标准'
+      },
+      checks: [
+        '确认研究问题与方法论由你本人界定，而非直接套用 AI 给出的首个宽泛题目。',
+        '若涉及实证实验或数据采集，在本阶段结束后暂停，自行或用 Experiment Agent 完成真实实验后再进入写作。',
+        '复核 SR-Screener 的纳入/排除结果与 Zotero/Covidence 导入后的 citation key，禁止未复核直接汇报筛选数字。'
+      ],
+      limit: 'Deep Research 的首次源匹配仅核对标题与第一作者姓氏，且前提核查可能遗漏复杂主张的子前提；系统综述筛选结果仅作辅助，正式 PRISMA 数量必须由研究团队复核。'
+    },
+    write: {
+      skill: 'Academic Paper v3.3.1（11 种模式）',
+      gate: '阶段 2 暂停点：大纲确认 → 逐章起草（简体/繁体/英文）',
+      summary: '运行 /ars-plan 开启交互式章节蓝图规划，可提供本人历史文稿让其学习行文风格；支持 APA 7 / Chicago / MLA / IEEE / Vancouver 与 Markdown / DOCX / LaTeX / PDF 导出。',
+      cmdTitle: '阶段 2：大纲规划与分章起草指令',
+      cmds: {
+        'cc-standard': '# 推荐先用显式命令规划章节结构\n/ars-plan\n\n# 描述论文背景、语言（如简体中文或中英双语）与目标引用格式\n我正在写一篇关于 [主题] 的研究论文，采用 IEEE 引用格式，正文使用简体中文并附中英文双语摘要；以下是我已完成的真实实验数据：...',
+        'cc-strict': '# 开启 ARS_CLAIM_AUDIT=1 后再起草，确保定稿前逐条比对主张与引文\nexport ARS_CLAIM_AUDIT=1\n/ars-plan\n\n# 要求标注需人工回填的实证细节，禁止补造统计量或未读文献',
+        'chat-only': '# 在 claude.ai / Claude Desktop 中显式点名技能\n请调用 Academic Paper 的 plan 模式，帮我规划 [主题] 的论文章节。\n# 提示：纯对话环境仅产出 Markdown，DOCX/PDF 需导出后本地用 Pandoc/LaTeX 转换。',
+        'codex': '# Codex 适配版中显式指明技能与真实数据文件\n调用 academic-paper 的规划与起草流程，读取 ./results/metrics.csv 撰写方法与实验章节，使用简体中文与 APA 7 格式'
+      },
+      checks: [
+        '提供真实实验日志、样本量与统计口径，严禁让 AI 替你“补全”尚未测得的数据。',
+        '若目标期刊或学位办使用简体中文，显式指定简体中文体例（原仓默认支持繁体中文/英文/双语）。',
+        '需要 Word 或 PDF 时提前确认本机已安装 Pandoc、tectonic 等 LaTeX 引擎与中文字体。'
+      ],
+      limit: 'ARS 不会替你隐藏 AI 参与痕迹，反而会标出读起来像机器生成的句子并可按期刊政策起草 AI 使用声明；“本文认为”之后的学术立场必须由作者本人负责。'
+    },
+    gate1: {
+      skill: 'Mandatory Gate 1 · 评审前学术诚信核查（不可跳过）',
+      gate: '强制门禁：未通过必须由研究者决定处置并留痕记录',
+      summary: '在把草稿送进模拟同行评审之前强制触发：检查参考文献是否存在、正文数据与图表/表格是否前后一致、方法描述与结果是否对应。规则禁止静默跳过。',
+      cmdTitle: '门禁 1：触发评审前引用与一致性自检',
+      cmds: {
+        'cc-standard': '# 全管线会自动停在此门禁；单独使用时显式要求核查\n对当前论文草稿执行评审前学术诚信与引用核查：核对每条引文存在性、正文与图表数字一致性，列出未通过项等我决策',
+        'cc-strict': '# 开启严格主张审计（超过 100 条引用时默认抽样，未支撑主张会阻断最终文件）\nexport ARS_CLAIM_AUDIT=1\n# 确认 Python 环境 PyYAML 已升至 >=6.0.5（防范 CVE-2026-142207）\npython3 -m pip install --upgrade "PyYAML>=6.0.5"',
+        'chat-only': '# 网页/桌面端无自动 hooks 拦截，需手动显式要求输出核查清单\n请逐条核对本稿参考文献与正文中所有数字、表格及图注是否一致，并标出你无法验证的条目',
+        'codex': '# 在 Codex 适配版中运行评审前一致性检查\n先不要进入审稿阶段，执行评审前引用存在性与方法-结果一致性检查并生成核查报告'
+      },
+      checks: [
+        '核对核查报告中每一条标黄/未通过记录，自己决定补证、删改或标注局限，切勿强行放行。',
+        '对核心结论支撑文献亲自打开原文 PDF 核对页码、年份与论断，不以工具绿灯代替阅读。',
+        '若运行 Python 核查脚本，先确认 PyYAML >= 6.0.5。'
+      ],
+      limit: '这是本工具最重要的边界：自洽的虚构实验同样能通过门禁！且早期示范论文在三轮核查后仍被独立审计检出 21/68 条引用问题，门禁只是降噪网而非零失误担保。'
+    },
+    review: {
+      skill: 'Academic Paper Reviewer v1.11.1（6 种模式）',
+      gate: '阶段 3 暂停点：逐条评估审稿意见，过滤 AI 误判',
+      summary: '由 Journal-Fit Reviewer + 3 位动态审查者 + 魔鬼代言人（Devil’s Advocate）联合挑刺；完整评审会联网核查其中两位审稿人推荐文献是否存在，并支持可选 DOI 撤稿检查。',
+      cmdTitle: '阶段 3：启动多角色模拟同行评审',
+      cmds: {
+        'cc-standard': '# 使用显式命令防止误触发其他技能\n/ars-reviewer\n\n# 指定目标期刊定位以强化 Journal-Fit 评估\n请按 [目标期刊/顶会名称] 的录用标准评审当前文稿，保留魔鬼代言人的反驳意见，并在执行撤稿 DOI 核查前先向我展示列表',
+        'cc-strict': '# 若配置了跨模型核查（v3.24.6 起 Google 侧暂行推荐 Gemini 4 Neon，旧配置 Argon 会退化为单模型）\n/ars-reviewer\n# 先确认是否同意向 OpenAlex / Crossref 发送 DOI 列表做撤稿检索',
+        'chat-only': '# 网页/桌面普通对话模式\n请使用 Academic Paper Reviewer 模拟期刊匹配审稿人、3 位领域审稿人与魔鬼代言人对以下稿件进行批评评审，并标注每条意见对应的原文段落',
+        'codex': '# Codex 适配版模拟审稿\n调用 academic-paper-reviewer 对 ./draft.md 执行模拟同行评审，重点排查论证跳跃与方法局限'
+      },
+      checks: [
+        '逐条核实审稿意见是否真正对应你的稿件内容——AI 审稿人可能误读公式或忽略你在附录里的说明。',
+        '对审稿人推荐补充的文献，亲自确认“存在”且“切题”（系统不校验推荐文献是否切题）。',
+        '撤稿核查会向 OpenAlex 与 Crossref 发送你确认后的 DOI 列表，涉密未公开数据切勿外发。'
+      ],
+      limit: '原仓明确标注当前实时评审处于 NOT_CALIBRATED 状态：绝不能把 AI 给出的“小修/大修/拒稿”解读为真实期刊的录用概率预测。'
+    },
+    revise: {
+      skill: 'Academic Paper v3.3.1（修订模式）+ 复审回路',
+      gate: '阶段 4 暂停点：审稿人逐条核对修订是否真已落稿',
+      summary: '导入真实期刊或模拟审稿意见进入 /ars-revision；修订完成后复审模块会逐条对照审稿关注点，核查你在回复信里声称的修改是否真的写进了稿件正文。',
+      cmdTitle: '阶段 4：审稿意见修订与逐条复审',
+      cmds: {
+        'cc-standard': '# 修订模式需要本机 Python 环境，使用显式命令启动\n/ars-revision\n\n# 附上真实审稿意见文件或粘贴内容\n请根据 ./reviews/reviewer_comments.md 逐条起草回复策略并列出拟改动位置，待我确认后再修改正文',
+        'cc-strict': '# 注意 v3.24.5 规则：仅 full 模式在其自身修订轮次改动引用时会自动重查引用\n# 若你在对话中手动临时改动了引用，务必额外触发一次全稿引用重查\n/ars-revision',
+        'chat-only': '# 网页/桌面端不运行 Python 修订脚本，建议改用逐条对照模式\n请根据以下审稿意见生成逐条修改清单（审稿人原话 / 我的立场 / 原文定位 / 修改建议），先不要直接改写整篇文稿',
+        'codex': '# Codex 适配版修订\n根据 ./reviews/comments.md 启动修订与复审检查，确认每一条回复信承诺都已落入正文 diff'
+      },
+      checks: [
+        '核对每一条修订确实提升了科学严谨性，而非为了迎合审稿人随意删改不利实验结果。',
+        '如果在对话里手动追加或删改了参考文献，须手动补跑一次引用核查（full 模式外不自动重查）。',
+        '确认文件写入范围防护（Python hooks）仅允许改动稿件工作目录，不触碰原始实验数据文件。'
+      ],
+      limit: '修订模式与自动文件写范围防护高度依赖本地 Python 工具链；在无 hooks 的纯对话端运行时，需人工 diff 对照每一处文字修改，防止无意改写原实验数值。'
+    },
+    gate2: {
+      skill: 'Mandatory Gate 2 · 定稿前最终学术诚信门禁 + 交付',
+      gate: '最终放行门禁：通过后才允许导出最终 DOCX / LaTeX / PDF',
+      summary: '全流程最后一道不可跳过闸门：复查全部修订后的引文、图表编号、统计数值与 AI 使用披露声明；通过后导出最终格式，并可选生成过程摘要留档。',
+      cmdTitle: '门禁 2：最终完整性核查与多格式导出',
+      cmds: {
+        'cc-standard': '# 执行定稿前最终诚信核查并起草 AI 使用披露声明\n执行最终学术诚信门禁核查；全部确认后导出 APA 7 格式的 Markdown 与 DOCX（Pandoc），并按目标期刊政策起草 AI 使用披露声明与过程摘要',
+        'cc-strict': '# 当 ARS_CLAIM_AUDIT=1 开启时，任何被判定缺乏来源支撑的主张都会阻断最终文件生成\nexport ARS_CLAIM_AUDIT=1\n# 核查全部拦截项、人工核实后再次生成最终稿与过程摘要',
+        'chat-only': '# 纯对话端定稿自检\n请输出最终发布前核对表（引文完备性、图表一致性、局限披露、目标期刊 AI 使用声明模板），由我本地用 Pandoc/LaTeX 排版定稿',
+        'codex': '# Codex 适配版定稿核查\n运行最终完整性门禁检查，输出缺失证据项与可复查的引文列表，确认无阻塞后整理最终提交文件'
+      },
+      checks: [
+        '逐条抽检/全检最终参考文献列表（作者、年份、标题、卷期页码与 DOI），确保零虚构条目。',
+        '按投稿期刊或高校学位办要求附带如实的 AI 使用披露声明，严禁隐瞒或将 AI 列为不合规署名作者。',
+        '若对外分享基于 ARS 改编的流程或提示词，确认满足 CC BY-NC 4.0 的署名与非商业使用要求。'
+      ],
+      limit: '最终投稿文件由研究者署名并承担全部法律与学术责任。任何门禁通过报告都不构成期刊合规背书或无误保证。'
+    }
+  };
+
+  var skillPill = document.getElementById('ars-skill-pill');
+  var gatePill = document.getElementById('ars-gate-pill');
+  var summaryEl = document.getElementById('ars-summary');
+  var cmdTitleEl = document.getElementById('ars-cmd-title');
+  var cmdPreEl = document.getElementById('ars-cmd-pre');
+  var checklistEl = document.getElementById('ars-checklist');
+  var limitBarEl = document.getElementById('ars-limit-bar');
+
+  function render() {
+    var item = nodes[state.node];
+    document.querySelectorAll('#ars-track .ars-node-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-node') === state.node ? 'true' : 'false');
+    });
+    document.querySelectorAll('#ars-env-row .ars-env-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-env') === state.env ? 'true' : 'false');
+    });
+
+    skillPill.textContent = item.skill;
+    gatePill.textContent = item.gate;
+    summaryEl.textContent = item.summary;
+    cmdTitleEl.textContent = item.cmdTitle;
+
+    var codeNode = document.createElement('code');
+    codeNode.textContent = item.cmds[state.env];
+    cmdPreEl.replaceChildren(codeNode);
+
+    var checkItems = item.checks.map(function (line) {
+      var li = document.createElement('li');
+      li.textContent = line;
+      return li;
+    });
+    checklistEl.replaceChildren.apply(checklistEl, checkItems);
+
+    var warnStrong = document.createElement('strong');
+    warnStrong.textContent = '本节点能力边界：';
+    var warnText = document.createTextNode(item.limit);
+    limitBarEl.replaceChildren(warnStrong, warnText);
+  }
+
+  document.querySelectorAll('#ars-track .ars-node-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.node = btn.getAttribute('data-node');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#ars-env-row .ars-env-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.env = btn.getAttribute('data-env');
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

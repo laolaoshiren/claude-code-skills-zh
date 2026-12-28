@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XiaohongshuSkills 中文深度指南：3.7K+ Stars Python CDP 小红书发布、检索与合规风控边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="white0dew/XiaohongshuSkills（3.7K+ Stars，MIT 许可，SKILL 名 RedBookSkills）中文深度指南：拆解 Chrome CDP 图文/视频发布、多账号隔离、内容检索评论与数据看板导出 CSV，内置合规风控自检清单与严格参数顺序命令生成器，详述账号限流封号风险边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/white0dew/XiaohongshuSkills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/xiaohongshu-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="XiaohongshuSkills 中文深度指南：Python CDP 小红书自动化技能与风控自检">
+<meta property="og:description" content="3.7K+ Stars 原生中文 MIT 开源 Skill：支持图文/视频预览发布、多账号 Cookie 隔离、搜索下拉词、评论回复与数据表 CSV 导出；务必遵守测试号与低频人工复核红线。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/xiaohongshu-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="white0dew/XiaohongshuSkills 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XiaohongshuSkills 中文深度指南：CDP 命令生成器与小红书风控红线">
+<meta name="twitter:description" content="内置合规风控自检清单与防参数报错 CDP 命令生成器，深度对比 xiaohongshu-mcp 帮中文运营者按需选型。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：绯红朱砂 + 琥珀警戒金（自媒体合规风控工作台风格） */
+  :root {
+    --accent: #e11d48;
+    --accent2: #fb7185;
+    --cyan: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #be123c, #ea580c);
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(234, 88, 12, 0.46);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #be123c, #ea580c);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fda4af, #fcd34d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.15) 0%, transparent 50%);
+  }
+  .xhs-risk-banner {
+    margin: 0 0 1.4rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 14px;
+    background: rgba(225, 29, 72, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.55);
+  }
+  .xhs-risk-banner h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fda4af;
+    margin: 0 0 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .xhs-risk-banner p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .xhs-gate-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 14px;
+  }
+  .xhs-gate-col {
+    background: rgba(9, 10, 16, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .xhs-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .xhs-col-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #ffe4e6;
+  }
+  .xhs-score-pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    background: rgba(225, 29, 72, 0.16);
+    color: #fda4af;
+  }
+  .xhs-score-pill.is-ready {
+    border-color: rgba(0, 184, 148, 0.5);
+    background: rgba(0, 184, 148, 0.16);
+    color: #55efc4;
+  }
+  .xhs-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .xhs-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(20, 20, 32, 0.72);
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .xhs-check-item input {
+    margin-top: 3px;
+    accent-color: #f59e0b;
+    flex-shrink: 0;
+  }
+  .xhs-check-item.is-checked {
+    border-color: rgba(0, 184, 148, 0.42);
+    color: var(--text);
+  }
+  .xhs-gate-status {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #fcd34d;
+    line-height: 1.55;
+  }
+  .xhs-sub-label {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 10px 0 6px;
+  }
+  .xhs-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .xhs-btn {
+    border: 1px solid var(--border);
+    background: rgba(14, 15, 24, 0.85);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .xhs-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .xhs-btn[aria-pressed="true"] {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: #fb7185;
+    color: #ffe4e6;
+  }
+  .xhs-btn.is-env[aria-pressed="true"] {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .xhs-cmd-card {
+    margin-top: 12px;
+    background: #06070d;
+    border: 1px solid rgba(245, 158, 11, 0.34);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .xhs-cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(225, 29, 72, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .xhs-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #fef3c7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .xhs-cmd-note {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+  .xhs-cmd-note strong {
+    color: #fbbf24;
+  }
+  @media (max-width: 860px) {
+    .xhs-gate-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "XiaohongshuSkills (white0dew/XiaohongshuSkills)",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows (Primary Tested), WSL / Remote CDP",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/xiaohongshu-skills/",
+  "codeRepository": "https://github.com/white0dew/XiaohongshuSkills",
+  "description": "基于 Python 3.10+ 与 Chrome DevTools Protocol (CDP) 的小红书自动化 Skill（SKILL.md 名 RedBookSkills，MIT 许可），支持图文/视频预览与发布、多账号 Chrome Profile 隔离、首页与关键词检索、评论回复、点赞收藏与创作者数据表 CSV 导出；仅供合规学习与低频测试，存在平台风控限流风险。",
+  "author": {
+    "@type": "Person",
+    "name": "white0dew",
+    "url": "https://github.com/white0dew"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "平台运营与自媒体",
+      "item": "https://claude-skills.bt199.com/c/platform/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "white0dew/XiaohongshuSkills",
+      "item": "https://claude-skills.bt199.com/p/xiaohongshu-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "使用 XiaohongshuSkills 自动化发布或互动，会不会被小红书限流或封号？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "存在明确风险。原仓 README 与 SKILL.md 顶部均醒目警示：使用小红书浏览器自动化存在被平台风控、限流、弹出验证码甚至封禁账号的风险。务必仅先在独立测试号上验证，严格控制频率，优先使用 --preview 预览并经人工复核后再发布，严禁用于批量刷量、垃圾评论或违反平台规则的操作。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么运行 cdp_publish.py 时经常报 unrecognized arguments 错误？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是 argparse 参数顺序要求导致的：所有全局参数（--host、--port、--headless、--account、--timing-jitter、--reuse-existing-tab）必须写在子命令之前，子命令专属参数（如 --keyword、--sort-by、--note-type）必须写在子命令之后。例如 python scripts/cdp_publish.py --reuse-existing-tab search-feeds --keyword \"春招\"。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "已经登录了创作者中心，为什么执行 search-feeds 或点赞评论时仍提示未登录？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "小红书存在两套独立的网页登录态：publish_pipeline.py 发布和 content-data 数据表校验的是创作者中心登录态，而 list-feeds、search-feeds、get-feed-detail、评论回复、点赞收藏与通知抓取校验的是 xiaohongshu.com 主站登录态。此外登录状态默认本地缓存 12 小时（仅缓存已登录状态），两处都需在专用 Chrome Profile 中完成扫码登录。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "publish_pipeline.py 会直接把笔记发出去吗？怎么改成只填充不自动发布？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会。publish_pipeline.py 默认自动点击发布按钮（--auto-publish 现为默认行为）。为防止误发未核验内容，务必在命令中显式加上 --preview 参数，让脚本只填充标题、正文与媒体文件并停留在发布页等待人工核对。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "XiaohongshuSkills 和 xpzouying/xiaohongshu-mcp 该怎么选？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者技术路线不同：xiaohongshu-mcp（Go 编译，Apache-2.0）提供常驻 HTTP MCP 服务与 13 个标准 MCP 工具，适合 macOS/Linux/Docker 跨平台 MCP 客户端；XiaohongshuSkills（Python + Chrome CDP，MIT）以原生中文 SKILL.md + 脚本形态运行，无需常驻 MCP 服务，额外提供多账号 Chrome Profile 隔离、content-data 导出 CSV、评论和@通知抓取、Base64 登录二维码与 WSL/远程 CDP 路径透传，目前原仓明确说明仅在 Windows 上实测。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">📣 平台运营</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">white0dew/XiaohongshuSkills</span>
+    </nav>
+
+    <div class="xhs-risk-banner" role="alert">
+      <h2>🚨 账号风控、真实登录态与平台合规重要警示（使用前必读）</h2>
+      <p><strong>使用本 Skill 操控真实浏览器进行小红书自动发布、评论、点赞收藏或批量检索，存在明确的平台风控、限流、验证弹窗甚至封号风险。</strong>同时脚本依赖本机 Chrome Profile 中保存的真实小红书 Cookie（一旦泄露等同泄露账号登录态）。请务必：① 仅在<strong>专用测试号</strong>上先小流量验证，不要直接拿主力高权重商业号做无人值守批跑；② 发布前显式加 <code>--preview</code> 并经人工复核内容与合规性；③ 严格遵守小红书社区规范与平台服务协议，不用于刷量、批量骚扰、违规引流或超频抓取。</p>
+    </div>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 原生简体中文 SKILL.md · 3.7K+ Stars</span>
+        <span class="pill pill-amber">MIT License · Python 3.10+ · Chrome CDP</span>
+        <span class="pill pill-cyan">Windows 实测 · 兼容 WSL / 远程 CDP</span>
+      </div>
+      <h1><span class="accent-text">XiaohongshuSkills</span> 中文深度指南：Python CDP 自动化、多账号隔离与风控防坑</h1>
+      <p class="hero-lead"><strong>white0dew/XiaohongshuSkills</strong>（仓库内 Skill 名称 <code>RedBookSkills</code>，灵感源自 <code>Angiin/Post-to-xhs</code>）是一套专为 Claude Code、Codex、OpenClaw 等 Agent 打造的 Python + Chrome DevTools Protocol（CDP）小红书自动化技能包。无需部署常驻 MCP 后台，直接通过 <code>publish_pipeline.py</code> 与 <code>cdp_publish.py</code> 覆盖图文/视频发布、多账号隔离、首页与搜索抓取、评论回复、通知拉取与创作者数据表 CSV 导出。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 许可</div>
+          <div class="metric-value is-star">⭐ 3.7K+（核验 3,717）· MIT</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">技术实现</div>
+          <div class="metric-value">Python 3.10+ · Chrome CDP (9222)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">系统实测现状</div>
+          <div class="metric-value is-cyan">Windows 实测（支持 WSL / 远程 CDP）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心差异化能力</div>
+          <div class="metric-value">多账号隔离 · <code>--preview</code> · 数据 CSV</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#compliance-builder" class="btn btn-primary">🛡️ 合规风控自检 + CDP 命令生成器</a>
+        <a href="https://github.com/white0dew/XiaohongshuSkills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="/p/xiaohongshu-mcp/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">⚖️ 对比 xiaohongshu-mcp ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#compliance-builder">风控自检与命令生成器</a>
+      <a href="#scripts">脚本架构与规则明细</a>
+      <a href="#compare">vs xiaohongshu-mcp 选型</a>
+      <a href="#install">安装与 WSL/DOM 排障</a>
+      <a href="#boundaries">合规风控红线清单</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="compliance-builder">
+      <h2>🛡️ 合规风控自检清单 + 防报错 CDP 命令生成器</h2>
+      <p class="section-intro">先勾选左侧 5 项风控与格式前置核验，再在右侧挑选任务与运行环境；生成器会自动按原仓要求的<strong>“全局参数在子命令前、子命令参数在后”</strong>严格排序，避免 <code>unrecognized arguments</code> 报错与无意触发自动发布：</p>
+
+      <div class="xhs-gate-wrap">
+        <div class="xhs-gate-col">
+          <div class="xhs-col-head">
+            <div class="xhs-col-title">步骤 1：运行前风控与内容自检</div>
+            <span class="xhs-score-pill" id="xhs-score-pill">0 / 5 待核对</span>
+          </div>
+          <div class="xhs-check-list" id="xhs-check-list">
+            <label class="xhs-check-item">
+              <input type="checkbox" data-chk="test-account">
+              <span>已使用<strong>专用测试号</strong>（通过 <code>add-account</code> 隔离独立 Profile），未直接在主力商业号试跑。</span>
+            </label>
+            <label class="xhs-check-item">
+              <input type="checkbox" data-chk="title-len">
+              <span>标题与正文已人工复核：标题折算长度 <strong>≤ 38</strong>（中文及中文标点计 2，英文数字计 1），图文与视频未混传。</span>
+            </label>
+            <label class="xhs-check-item">
+              <input type="checkbox" data-chk="preview-flag">
+              <span>知悉 <code>publish_pipeline.py</code> <strong>默认自动点击发布</strong>；首次发布已加 <code>--preview</code> 停留在发布页人工确认。</span>
+            </label>
+            <label class="xhs-check-item">
+              <input type="checkbox" data-chk="dual-login">
+              <span>已核对双登录态：发布/数据表走<strong>创作者中心</strong>，搜索/评论/点赞/通知走 <strong>xiaohongshu.com 主站</strong>。</span>
+            </label>
+            <label class="xhs-check-item">
+              <input type="checkbox" data-chk="rate-limit">
+              <span>确认低频操作、不批量刷评/刷赞/抢抓，且 Chrome Profile 本地 Cookie 目录严禁同步至公开网盘或仓库。</span>
+            </label>
+          </div>
+          <div class="xhs-gate-status" id="xhs-gate-status" aria-live="polite"></div>
+        </div>
+
+        <div class="xhs-gate-col">
+          <div class="xhs-col-head">
+            <div class="xhs-col-title">步骤 2：生成严格参数顺序的 CDP 命令</div>
+          </div>
+
+          <div class="xhs-sub-label" id="xhs-task-label">选择操作场景</div>
+          <div class="xhs-pill-row" id="xhs-task-row" role="group" aria-labelledby="xhs-task-label">
+            <button type="button" class="xhs-btn" data-task="check" aria-pressed="true">测浏览器与登录</button>
+            <button type="button" class="xhs-btn" data-task="preview-img" aria-pressed="false">图文预览发布 (--preview)</button>
+            <button type="button" class="xhs-btn" data-task="video" aria-pressed="false">视频发布</button>
+            <button type="button" class="xhs-btn" data-task="search" aria-pressed="false">关键词搜索 + 下拉词</button>
+            <button type="button" class="xhs-btn" data-task="detail" aria-pressed="false">笔记详情与评论抓取</button>
+            <button type="button" class="xhs-btn" data-task="comment" aria-pressed="false">评论 / 回复互动</button>
+            <button type="button" class="xhs-btn" data-task="data" aria-pressed="false">内容数据表导出 CSV</button>
+            <button type="button" class="xhs-btn" data-task="account" aria-pressed="false">多账号隔离登录</button>
+          </div>
+
+          <div class="xhs-sub-label" id="xhs-env-label">选择运行环境</div>
+          <div class="xhs-pill-row" id="xhs-env-row" role="group" aria-labelledby="xhs-env-label">
+            <button type="button" class="xhs-btn is-env" data-env="win" aria-pressed="true">本机 Windows Chrome (127.0.0.1:9222)</button>
+            <button type="button" class="xhs-btn is-env" data-env="wsl" aria-pressed="false">WSL / 远程 CDP (--host + UNC 透传)</button>
+            <button type="button" class="xhs-btn is-env" data-env="multi" aria-pressed="false">独立测试号 + 复用标签页 (--account)</button>
+          </div>
+
+          <div class="xhs-cmd-card">
+            <div class="xhs-cmd-head">
+              <span id="xhs-cmd-title">生成的规范命令（全局参数在前）</span>
+              <button type="button" class="copy-btn" data-copy-target="xhs-cmd-pre">📋 复制</button>
+            </div>
+            <pre class="xhs-pre" id="xhs-cmd-pre"><code></code></pre>
+          </div>
+          <div class="xhs-cmd-note" id="xhs-cmd-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="scripts">
+      <h2>🧩 核心脚本分工与技术规则核验</h2>
+      <p class="section-intro">原仓所有真实能力都落在 <code>SKILL.md</code> 与 <code>scripts/</code> 下的 7 个运行脚本中（不含隐藏闭源二进制），关键规则如下：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>脚本 / 规则</th>
+              <th>职责与真实子命令</th>
+              <th>必须注意的技术细节</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>scripts/chrome_launcher.py</code></td>
+              <td>启停专用测试 Chrome（默认有头、支持 <code>--headless</code> / <code>--restart</code> / <code>--kill</code>，监听 <code>127.0.0.1:9222</code>）。</td>
+              <td>当 <code>--host</code> 不是 <code>127.0.0.1</code> 或 <code>localhost</code> 时，远程模式会自动跳过本机 Chrome 启停逻辑。</td>
+            </tr>
+            <tr>
+              <td><code>scripts/publish_pipeline.py</code></td>
+              <td>一站式发布入口，支持 <code>--title-file</code> / <code>--content-file</code>、本地或远程图片（<code>--images</code> / <code>--image-urls</code>）及视频（<code>--video</code> / <code>--video-url</code>）。</td>
+              <td><strong>图片与视频二选一不可混用</strong>；图文无图不得发；正文最后一个非空行若全由 <code>#标签</code> 构成（建议 1–10 个），会逐个输入并等待 3 秒回车。</td>
+            </tr>
+            <tr>
+              <td><code>scripts/cdp_publish.py</code></td>
+              <td>底层 CDP 全功能入口：登录扫码与 Base64 二维码（<code>get-login-qrcode</code>）、多账号管理、分步 <code>fill</code>/<code>click-publish</code>、首页推荐（<code>list-feeds</code>）、检索（<code>search-feeds</code>）、详情（<code>get-feed-detail</code>）、评论回复（<code>post-comment-to-feed</code> / <code>respond-comment</code>）、点赞收藏、主页快照、通知（<code>get-notification-mentions</code>）及数据看板（<code>content-data</code>）。</td>
+              <td>支持连字符与下划线别名（如 <code>content-data</code> / <code>content_data</code>）；<code>search-feeds</code> 返回下拉推荐词 <code>recommended_keywords</code>，<strong>没有单独的 <code>--limit</code> 参数</strong>，截断需由调用方完成。</td>
+            </tr>
+            <tr>
+              <td><code>account_manager.py</code> / <code>feed_explorer.py</code> / <code>image_downloader.py</code> / <code>run_lock.py</code></td>
+              <td>多账号独立 Chrome Profile 管理、Feed 与评论抓取逻辑、带 Referer 的图片 URL 下载及防并发冲突运行锁。</td>
+              <td>Cookie 隔离保存在各自本地 Chrome Profile 目录；登录检测默认缓存 12 小时（仅缓存已登录状态），过期自动走网页重验。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="compare">
+      <h2>⚖️ <code>XiaohongshuSkills</code> vs <code>xiaohongshu-mcp</code> 怎么选？</h2>
+      <p class="section-intro">本站「平台运营与自媒体」专题同时收录了这两款高星小红书开源工具，它们定位有明显差异，按自身环境二选一即可，避免同一账号在两套工具里同时登录互踢：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th><code>white0dew/XiaohongshuSkills</code>（本页）</th>
+              <th><a href="/p/xiaohongshu-mcp/" target="_blank" rel="noopener noreferrer"><code>xpzouying/xiaohongshu-mcp</code></a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>形态与协议</strong></td>
+              <td>Python 脚本 + 原生中文 <code>SKILL.md</code>（MIT），按需命令行调用，无需常驻守护服务。</td>
+              <td>Go 编译的常驻 HTTP MCP Server（Apache-2.0），提供 13 个标准 MCP 工具与 Docker 镜像。</td>
+            </tr>
+            <tr>
+              <td><strong>系统兼容性</strong></td>
+              <td>原仓明确标注<strong>目前仅实测 Windows</strong>（支持 WSL / 远程 CDP 连接 Windows 上跑的 Chrome）。</td>
+              <td>提供 Windows / macOS / Linux 预编译二进制与 Docker，跨平台适配更完整。</td>
+            </tr>
+            <tr>
+              <td><strong>特色运营能力</strong></td>
+              <td>多账号 Profile 隔离、<code>--preview</code> 只填充不点发布、创作者 <code>content-data</code> 导出 CSV、<code>get-notification-mentions</code>、<code>respond-comment</code> 与 Base64 二维码导出。</td>
+              <td>原生接入任意 MCP 客户端（Claude Code / Cursor / VS Code / Gemini CLI），支持 <code>AUTH_TOKEN</code> 服务端鉴权。</td>
+            </tr>
+            <tr>
+              <td><strong>选型建议</strong></td>
+              <td>Windows 本机创作者、需要多测试号隔离、想先预览再点发布或导出数据看板 CSV 的用户。</td>
+              <td>macOS / Linux / 服务器 Docker 部署，或希望通过标准 MCP 协议统一管理多个客户端的用户。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装配置与 Windows / WSL / 网页改版排障</h2>
+      <p class="section-intro">环境要求：<strong>Python 3.10+</strong> 与 <strong>Google Chrome</strong>（原仓说明目前仅在 Windows 实测；控制端在 WSL 或 Linux 时可通过远程 CDP 指向 Windows 宿主机 Chrome）。</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>步骤 1：拉取仓库并装入 Skills 目录</h3>
+            <span class="pill pill-amber">Windows PowerShell</span>
+          </div>
+          <p class="os-note">原仓 README 建议将项目放到 <code>.claude/skills/post-to-xhs/</code>（含根目录 <code>SKILL.md</code> 与 <code>scripts/</code> 全部文件），支持 Claude Code、Codex、OpenCode 与 OpenClaw。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+ 安装依赖与部署</span>
+              <button type="button" class="copy-btn" data-copy-target="xhs-install-win">📋 复制</button>
+            </div>
+            <pre id="xhs-install-win"><code># 1. 克隆到项目级或全局 Skills 目录（勿只复制单个 SKILL.md）
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+git clone https://github.com/white0dew/XiaohongshuSkills.git "$HOME\.claude\skills\post-to-xhs"
+
+# 2. 进入目录安装 Python 依赖
+cd "$HOME\.claude\skills\post-to-xhs"
+pip install -r requirements.txt
+
+# 3. 首次有头启动并在测试号上扫码登录
+python scripts/cdp_publish.py login</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>常见报错速查：WSL 路径与 DOM 改版</h3>
+            <span class="pill pill-cyan">排障要点</span>
+          </div>
+          <p class="os-note">当小红书创作者中心前端改版，或 WSL 跨系统传图片路径时，按以下两项快速排查：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">WSL UNC 路径透传 &amp; DOM 选择器定位</span>
+              <button type="button" class="copy-btn" data-copy-target="xhs-troubleshoot">📋 复制</button>
+            </div>
+            <pre id="xhs-troubleshoot"><code># 1. WSL (Linux Bash) 控制端传 Windows/UNC 图片路径防 isfile() 误判：
+#    用单引号保留 UNC 双反斜杠，加 --skip-file-check（必要时叠加 --preserve-upload-paths）
+python scripts/publish_pipeline.py --host 10.0.0.12 --port 9222 --preview \
+  --title-file /abs/title.txt --content-file /abs/content.txt \
+  --images '\\wsl.localhost\Ubuntu\home\user\pic1.jpg' --skip-file-check
+
+# 2. 小红书发布页 DOM 改版导致点不到发布/上传按钮：
+#    优先检查 scripts/cdp_publish.py 中的 SELECTORS、
+#    多图上传等待、正文编辑器与发布按钮点击逻辑</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🔒 真实登录态、风控限流与合法使用边界</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">🚫 必须严守的 5 条账号安全与合规底线</div>
+        <ul class="prose-list">
+          <li><strong>绝不拿主力商业号直接试跑自动化</strong>：小红书风控对异常设备指纹、机械点击节奏与高频评论极其敏感。新装或更新脚本后，先用独立测试号低频跑通 <code>--preview</code>，观察是否出现滑块验证或限流信号。</li>
+          <li><strong>切忌全自动无人值守发布</strong>：Agent 生成的标题和正文可能触碰平台违禁词、夸张宣传或图片版权问题；务必在 <code>SKILL.md</code> 约定的「用户确认后执行」流程内操作，优先用 <code>--preview</code> 停在发布页人工检查封面、标签与文案。</li>
+          <li><strong>严防本地 Chrome Profile Cookie 泄露</strong>：本工具的登录态保存在本地 Chrome Profile 中，等同账号免密凭证。不要将其打包上传、同步到共享云盘，或在多人共用的不受信机器上保留登录态；远程 CDP 端口（默认 <code>9222</code>）切勿直接暴露到公网。</li>
+          <li><strong>禁止违规营销与超频采集</strong>：不得利用 <code>post-comment-to-feed</code>、<code>respond-comment</code>、<code>note-upvote</code> 或 <code>notes-from-profile</code> 批量发广告引流评论、刷互动数据或高频抓取非公开信息；一旦出现异常校验立即停止脚本并回归正常人工使用。</li>
+          <li><strong>避免同号多端并发登录</strong>：与网页端或其他小红书自动化工具同时登录同一账号极易触发异地/会话互踢，务必保持单会话、串行低频访问。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：正文里的话题标签（#标签）怎么写才能被小红书正确识别？</h3>
+          <p><code>publish_pipeline.py</code> 会检查正文“最后一个非空行”：如果该行全部由 <code>#标签</code> 组成（例如 <code>#AI工具 #效率笔记 #复盘</code>，建议 1–10 个），脚本会自动将其从正文剥离，并逐个输入每个标签、等待 3 秒后敲回车确认，避免变成无法点击的纯文本。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>search-feeds</code> 能直接传 <code>--limit 10</code> 只抓前 10 条吗？</h3>
+          <p>不能。原仓明确说明 <code>search-feeds</code> 当前不提供单独的 <code>--limit</code> 参数，它会返回当前页面可提取的完整集合（并附带搜索框下拉推荐词 <code>recommended_keywords</code>），如需前 N 条由上层 Agent 或调用脚本自行截断。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：在无桌面服务器或远程机器上怎么扫码登录？</h3>
+          <p>可调用 <code>python scripts/cdp_publish.py get-login-qrcode</code>，脚本会返回 <code>qrcode_base64</code> 与 <code>qrcode_data_url</code>，方便前端或管理页面直接展示二维码给运营人员手机扫码。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：怎么把笔记图片做得更像小红书风格，再交给本 Skill 预览填充？</h3>
+          <p>推荐把“内容制图”和“草稿预览填充”拆成两步：先用 <a href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer"><code>baoyu-skills</code></a> 的小红书图文卡片技能在本地生成清晰配图，再用 <code>XiaohongshuSkills</code> 的 <code>--preview</code> 模式把本地图片路径和文案填入发布页，人工最后把关点击发布。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q5：原仓提到的 <code>WB_PRV</code> 和 <code>WB_DFT</code> 图片类型有什么区别？</h3>
+          <p>在抓取 Feed 详情结果时，<code>WB_PRV</code> 是预览图（体积更轻、加载快，适合列表卡片），<code>WB_DFT</code> 是默认高清图（尺寸与画质更完整，适合研究详情封面与排版细节）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 自媒体内容与小红书生态相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/xiaohongshu-mcp/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🔌 Go 小红书 MCP · 17.3K+ ⭐</span>
+            <h3>xpzouying/xiaohongshu-mcp</h3>
+            <p>跨平台 Go 二进制与 Docker MCP Server，适合 macOS / Linux 用户通过标准 MCP 协议接入。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎨 小红书制图与排版 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>负责图文卡片、封面图、信息图与文章插图制作，不触碰账号登录态，与发布前预览流程无缝衔接。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/trend-radar/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📡 全网热点与舆情 · 64.9K+ ⭐</span>
+            <h3>sansan0/TrendRadar</h3>
+            <p>先用热榜、RSS 与定时联网搜索稳定发现行业选题，再结合小红书检索评估受众痛点。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>white0dew/XiaohongshuSkills</code> 官方中文 <code>README.md</code> 与 <code>SKILL.md</code> 整理，已剥离所有第三方友链与商业引流信息，仅保留客观技术说明与风险边界。项目版权归原作者 <strong>@white0dew</strong> 所有（灵感致谢 <code>Angiin/Post-to-xhs</code>），采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/white0dew/XiaohongshuSkills" target="_blank" rel="noopener noreferrer">github.com/white0dew/XiaohongshuSkills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>📣 浏览更多平台运营与自媒体合规精选</h2>
+        <p>覆盖公众号、小红书、飞书、全网舆情监控与 Obsidian 知识库实战工具。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/platform/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回平台运营专题</a>
+        <a href="/c/chinese/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🇨🇳 探索中文专属专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/platform/" target="_blank" rel="noopener noreferrer">平台运营与自媒体</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = { task: 'check', env: 'win' };
+
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll('#xhs-check-list input[type="checkbox"]'));
+  var scorePill = document.getElementById('xhs-score-pill');
+  var gateStatus = document.getElementById('xhs-gate-status');
+  var cmdTitleEl = document.getElementById('xhs-cmd-title');
+  var cmdPreEl = document.getElementById('xhs-cmd-pre');
+  var cmdNoteEl = document.getElementById('xhs-cmd-note');
+
+  function updateChecklist() {
+    var count = 0;
+    checkboxes.forEach(function (cb) {
+      var checked = cb.checked;
+      if (checked) count += 1;
+      cb.parentElement.classList.toggle('is-checked', checked);
+    });
+    scorePill.textContent = count + ' / 5 ' + (count === 5 ? '已核对' : '待核对');
+    scorePill.classList.toggle('is-ready', count === 5);
+    if (count === 5) {
+      gateStatus.textContent = '已完成全部 5 项合规与风控核对：请继续保持低频运行，遇到验证码或限流提示立即停止脚本并切回人工操作。';
+    } else {
+      gateStatus.textContent = '尚有 ' + (5 - count) + ' 项安全前提未勾选。强烈建议在执行任何写入或发布命令前，先确认测试号隔离与 --preview 人工复核。';
+    }
+  }
+
+  function globalPrefix(env) {
+    if (env === 'wsl') return '--host 10.0.0.12 --port 9222 ';
+    if (env === 'multi') return '--port 9223 --account test_acc --reuse-existing-tab ';
+    return '';
+  }
+
+  function buildCommand(task, env) {
+    var g = globalPrefix(env);
+    var isWsl = env === 'wsl';
+    var cont = isWsl ? ' \\\n  ' : ' ';
+    var imgPath = isWsl
+      ? "'\\\\wsl.localhost\\Ubuntu\\home\\user\\cover.jpg' --skip-file-check"
+      : '"D:\\xhs_drafts\\cover.jpg"';
+    var vidPath = isWsl
+      ? "'\\\\wsl.localhost\\Ubuntu\\home\\user\\clip.mp4' --skip-file-check"
+      : '"D:\\xhs_drafts\\clip.mp4"';
+    var titleFile = isWsl ? '/abs/path/title.txt' : '"D:\\xhs_drafts\\title.txt"';
+    var contentFile = isWsl ? '/abs/path/content.txt' : '"D:\\xhs_drafts\\content.txt"';
+
+    if (task === 'check') {
+      return {
+        title: '启动测试浏览器、核验登录与导出远程二维码（不发布）',
+        cmd: (isWsl ? '# 远程 CDP 模式不会自动启停远端 Chrome，请先在 Windows 宿主机开启调试端口\n' : '# 1. 有头启动专用测试 Chrome（默认 127.0.0.1:9222）\npython scripts/chrome_launcher.py\n\n') +
+          '# 2. 检查当前登录状态（缓存 12 小时）\npython scripts/cdp_publish.py ' + g + 'check-login\n\n' +
+          '# 3. 如需远程前端扫码，导出 Base64 登录二维码\npython scripts/cdp_publish.py ' + g + 'get-login-qrcode',
+        note: '仅测试浏览器或核验登录时不会触发发布动作；结束可运行 python scripts/chrome_launcher.py --kill。'
+      };
+    }
+    if (task === 'preview-img') {
+      return {
+        title: '图文预览填充（--preview 停在发布页人工确认）',
+        cmd: '# 先把标题（折算长度<=38）和正文写入文件，正文末行可放 1-10 个 #话题标签\n' +
+          'python scripts/publish_pipeline.py ' + g + '--preview' + cont +
+          '--title-file ' + titleFile + cont +
+          '--content-file ' + contentFile + cont +
+          '--images ' + imgPath,
+        note: '重要：publish_pipeline.py 默认会自动点击发布！保留 --preview 可确保只填充不点发布，人工核查后再决定是否发布。'
+      };
+    }
+    if (task === 'video') {
+      return {
+        title: '视频笔记预览填充（不可与图片参数混用）',
+        cmd: 'python scripts/publish_pipeline.py ' + g + '--preview' + cont +
+          '--title-file ' + titleFile + cont +
+          '--content-file ' + contentFile + cont +
+          '--video ' + vidPath,
+        note: '视频上传后需等待创作者中心转码处理完成；严禁同时传入 --images/--image-urls 与 --video/--video-url。'
+      };
+    }
+    if (task === 'search') {
+      return {
+        title: '按关键词搜索笔记（自动带回下拉推荐词）',
+        cmd: '# 全局参数必须在子命令 search-feeds 之前，筛选参数在其后\n' +
+          'python scripts/cdp_publish.py ' + g + 'search-feeds --keyword "效率工具" --sort-by 最新 --note-type 图文',
+        note: '校验的是 xiaohongshu.com 主站登录态；返回含 recommended_keywords 下拉词，但无单独 --limit 参数，条数截断需由调用方完成。'
+      };
+    }
+    if (task === 'detail') {
+      return {
+        title: '抓取指定笔记详情与评论（需先从搜索获取 id 与 xsec_token）',
+        cmd: 'python scripts/cdp_publish.py ' + g + 'get-feed-detail' + cont +
+          '--feed-id YOUR_FEED_ID' + cont +
+          '--xsec-token YOUR_XSEC_TOKEN' + cont +
+          '--load-all-comments --limit 20 --scroll-speed normal',
+        note: '校验主站登录态；低频按需抽样研究竞品痛点，勿对大量笔记循环高频抓取以防触发风控。'
+      };
+    }
+    if (task === 'comment') {
+      return {
+        title: '发表一级评论或定向回复（高风控敏感操作）',
+        cmd: '# 一级评论（建议使用 --content-file 传多行文案并先人工审阅）\n' +
+          'python scripts/cdp_publish.py ' + g + 'post-comment-to-feed' + cont +
+          '--feed-id YOUR_FEED_ID --xsec-token YOUR_XSEC_TOKEN --content "人工审定后的真实交流内容"\n\n' +
+          '# 回复指定评论（可按 comment_id / comment_author / comment_snippet 定位）\n' +
+          'python scripts/cdp_publish.py ' + g + 'respond-comment' + cont +
+          '--feed-id YOUR_FEED_ID --xsec-token YOUR_XSEC_TOKEN --comment-id COMMENT_ID --content "感谢反馈"',
+        note: '评论/点赞/收藏是风控最敏感区域，严禁批量群发引流或营销话术；每次互动前应确认上下文相关性。'
+      };
+    }
+    if (task === 'data') {
+      return {
+        title: '抓取创作者中心「笔记基础信息」并导出 CSV',
+        cmd: 'python scripts/cdp_publish.py ' + g + 'content-data --csv-file ' + (isWsl ? '/abs/path/content_data.csv' : '"D:\\xhs_drafts\\content_data.csv"'),
+        note: '校验的是创作者中心登录态，抓取 statistics/data-analysis 页面指标（曝光、观看、封面点击率、点赞、评论、收藏、涨粉等）。'
+      };
+    }
+    return {
+      title: '创建并登录隔离的测试账号 Profile',
+      cmd: '# 1. 新增独立账号槽位（Cookie 物理隔离）\n' +
+        'python scripts/cdp_publish.py add-account test_acc --alias "测试号"\n\n' +
+        '# 2. 列出账号并使用独立端口扫码登录\n' +
+        'python scripts/cdp_publish.py list-accounts\n' +
+        'python scripts/cdp_publish.py --port 9223 --account test_acc login',
+      note: '不同账号分配独立本地 Chrome Profile 与调试端口，避免多号串 Cookie 或互相挤下线。'
+    };
+  }
+
+  function renderCmd() {
+    document.querySelectorAll('#xhs-task-row .xhs-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-task') === state.task ? 'true' : 'false');
+    });
+    document.querySelectorAll('#xhs-env-row .xhs-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-env') === state.env ? 'true' : 'false');
+    });
+
+    var res = buildCommand(state.task, state.env);
+    cmdTitleEl.textContent = res.title;
+
+    var code = document.createElement('code');
+    code.textContent = res.cmd;
+    cmdPreEl.replaceChildren(code);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '参数与风控要点：';
+    var txt = document.createTextNode(res.note);
+    cmdNoteEl.replaceChildren(strong, txt);
+  }
+
+  checkboxes.forEach(function (cb) {
+    cb.addEventListener('change', updateChecklist);
+  });
+
+  document.querySelectorAll('#xhs-task-row .xhs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.task = btn.getAttribute('data-task');
+      renderCmd();
+    });
+  });
+
+  document.querySelectorAll('#xhs-env-row .xhs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.env = btn.getAttribute('data-env');
+      renderCmd();
+    });
+  });
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+    }
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultText = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = (target.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+        if (btn._t) clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultText;
+        }, 2000);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  updateChecklist();
+  renderCmd();
+})();
+</script>
+</body>
+</html>

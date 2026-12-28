@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oh-my-claudecode (OMC) 中文深度指南：41.4K+ Stars Teams-first 多模型编排与命令生成器 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="41.4K+ Stars Claude Code 多智能体编排套件 Yeachan-Heo/oh-my-claudecode（v5.30.1，MIT）中文深度指南：拆解 /team 五阶段流水线与 omc team tmux 多模型分屏 Worker、19 个专职代理、npm 包名 oh-my-claude-sisyphus 与 Windows psmux/Node 22+ 避坑、omc lookout 跑前风控与并发成本控制。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/Yeachan-Heo/oh-my-claudecode">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/oh-my-claudecode/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="oh-my-claudecode (OMC) 中文深度指南：Teams-first 多模型编排与风控清单">
+<meta property="og:description" content="41.4K+ Stars（v5.30.1，MIT）：19 个专职子代理 + 196 项内置技能，支持会话内 /team 与 tmux 多模型（Codex / Antigravity / Cursor / Grok）并发，内置团队模式命令生成器。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/oh-my-claudecode/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Yeachan-Heo/oh-my-claudecode 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="oh-my-claudecode (OMC) 中文深度指南：团队模式命令生成与并发避坑">
+<meta name="twitter:description" content="理清 /team 与 omc team 差异、Windows psmux 与 Node 22–26 要求、单主循环铁律与 5 小时限流控制。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：熔岩赤橙 + 琥珀微光 + 指令紫 */
+  :root {
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --cyan: #a855f7;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ea580c, #9333ea);
+    box-shadow: 0 4px 18px rgba(249, 115, 22, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(168, 85, 247, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #ea580c, #9333ea);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(249, 115, 22, 0.21) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(168, 85, 247, 0.16) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .omc-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 13px 0 7px;
+  }
+  .omc-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .omc-btn {
+    border: 1px solid var(--border);
+    background: rgba(14, 10, 18, 0.82);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .omc-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .omc-btn[aria-pressed="true"] {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+  .omc-sub-btn {
+    border: 1px solid var(--border);
+    background: rgba(14, 10, 18, 0.78);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .omc-sub-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .omc-sub-btn[aria-pressed="true"] {
+    background: rgba(168, 85, 247, 0.22);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+  .omc-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .omc-task-input {
+    width: 100%;
+    background: rgba(10, 9, 16, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 0.86rem;
+    font-family: inherit;
+  }
+  .omc-task-input:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+  }
+  .omc-panel {
+    margin-top: 16px;
+    background: rgba(10, 8, 16, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .omc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .omc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .omc-badge-mode {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #ffedd5;
+    background: rgba(249, 115, 22, 0.2);
+    border: 1px solid rgba(251, 146, 60, 0.48);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .omc-badge-cost {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 184, 148, 0.42);
+    background: rgba(0, 184, 148, 0.14);
+    color: #a7f3d0;
+  }
+  .omc-badge-cost.is-mid {
+    border-color: rgba(253, 203, 110, 0.48);
+    background: rgba(253, 203, 110, 0.14);
+    color: #fde68a;
+  }
+  .omc-badge-cost.is-high {
+    border-color: rgba(255, 118, 117, 0.55);
+    background: rgba(255, 118, 117, 0.15);
+    color: #fecaca;
+  }
+  .omc-summary {
+    font-size: 0.88rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .omc-code-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .omc-subblock {
+    background: #07060d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .omc-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(249, 115, 22, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .omc-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #ffedd5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .omc-guard-note {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    color: var(--text2);
+    background: rgba(168, 85, 247, 0.1);
+    border: 1px solid rgba(192, 132, 252, 0.36);
+  }
+  .omc-guard-note strong {
+    color: #e9d5ff;
+  }
+  .agent-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .agent-pill {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(251, 146, 60, 0.3);
+    color: #fed7aa;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 820px) {
+    .omc-controls-grid,
+    .omc-code-split {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .omc-btn,
+    .omc-sub-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "oh-my-claudecode (OMC / oh-my-claude-sisyphus)",
+  "softwareVersion": "v5.30.1",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/oh-my-claudecode/",
+  "codeRepository": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+  "description": "面向 Claude Code 的 Teams-first 多智能体编排系统（MIT 主许可，v5.30.1）：提供 19 个专职子代理、196 项内置技能、会话内 /team 五阶段流水线、终端 tmux 多模型 Worker（Codex/Antigravity/Cursor/Grok/Claude）、omc lookout 跑前高危扫描与 HUD 状态监控。",
+  "author": {
+    "@type": "Person",
+    "name": "Yeachan Heo",
+    "url": "https://github.com/Yeachan-Heo"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent",
+      "item": "https://claude-skills.bt199.com/c/agent/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Yeachan-Heo/oh-my-claudecode",
+      "item": "https://claude-skills.bt199.com/p/oh-my-claudecode/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么 npm 安装 oh-my-claudecode 时包名是 oh-my-claude-sisyphus？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库、插件与斜杠命令统一品牌为 oh-my-claudecode，但发布的 npm 包名沿用 oh-my-claude-sisyphus（执行 npm i -g oh-my-claude-sisyphus@latest 后会同时注册 oh-my-claudecode 和简写 omc 命令）。如果走 Claude Code 插件市场安装，务必逐行分别输入 /plugin marketplace add 与 /plugin install，一次粘贴两行会失败。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "/team 和 omc team 有什么区别？老教程里的 swarm 关键词还能用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "老版本 swarm 关键词与兼容别名已从 v4.1.7 起彻底移除。现在分为两个显式执行面：会话内 /team（需在 ~/.claude/settings.json 开启 CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1）运行 Claude Code 原生五阶段流水线（team-plan→team-prd→team-exec→team-verify→team-fix）；而终端 omc team 在 tmux 分屏拉起真实 CLI Worker（支持 claude / codex / antigravity / gemini / grok / cursor），用完自动销毁。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 用户用 omc team 必须装 WSL2 吗？Node 版本有什么硬坑？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不必强求 WSL2。原仓明确推荐 Windows 用户通过 winget install psmux 安装原生兼容 tmux 的 psmux（支持 76 条 tmux 命令），也可在 WSL2 内装 tmux。更关键的硬坑是 Node.js 版本：Windows 上拉起子进程 Worker 必须使用 Node 22–26，避免 Node 20 的 libuv 1.46 从当前工作目录解析裸命令名引发异常（#4746）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把 Claude Code 原生 /goal 和 OMC 的 /execute、/team 同时开在同一个会话里吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "绝对不要。原仓专门强调单个会话只允许存在唯一一个主循环控制权：/goal、Execute、Team、Verify 叠加会导致控制权互相抢占。如果需要保存可审计目标和证据但不想启动新循环，应改用 Artifact-only Ultragoal；且 /goal 评估器不会自行执行测试，必须把真实测试输出与 Diff 展示到对话中。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": ".omc/ 目录里哪些文件可以提交 Git？Jev 和 OpenClaw 会默认往外传数据吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": ".omc/ 默认写入会话日志、Prompt、计划与本机路径，应保留在 .gitignore 中，仅 .omc/skills/** 适合提交团队共享。数据外发方面，Jev 判断点默认关闭（off，零外发），未设 OMC_JEV 或 OMC_JEV_PROFILE 时即使有 Key 也不会发请求；OpenClaw 仅在显式配置 OMC_OPENCLAW=1 且处于 Git 仓库内时才转发 6 类 Hook 事件。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">🤖 AI Agent</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/p/superpowers/" target="_blank" rel="noopener noreferrer">🧭 工作流对比</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">Yeachan-Heo/oh-my-claudecode</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">⚡ 41.4K+ Stars · v5.30.1 · MIT</span>
+        <span class="pill pill-purple">19 专职代理 · 196 内置技能 · Teams-first</span>
+        <span class="pill pill-green">支持 tmux 多模型 + Windows 原生 psmux</span>
+      </div>
+      <h1><span class="accent-text">oh-my-claudecode (OMC)</span> 中文深度指南：团队模式编排与并发成本控制</h1>
+      <p class="hero-lead"><strong>Yeachan-Heo/oh-my-claudecode</strong> 是面向 Claude Code 的 <strong>Teams-first 多智能体编排套件</strong>（npm 包名 <code>oh-my-claude-sisyphus</code>）。它把多代理协作收敛为清晰的「会话内 <code>/team</code> 五阶段流水线」与「终端 <code>omc team</code> tmux 多模型分屏 Worker（支持 Codex / Antigravity / Cursor / Grok / Claude）」，配套 19 个专职子代理、跑前高危扫描 <code>omc lookout</code>、实时 HUD 状态栏与 <code>/skillify</code> 经验沉淀。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 41.4K+（核验 41,451）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">版本与许可</div>
+          <div class="metric-value">v5.30.1 · MIT（含第三方 NOTICE）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心资产</div>
+          <div class="metric-value is-cyan">19 专职代理 · 196 内置技能</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">平台与运行时</div>
+          <div class="metric-value">Node 22–26（Win）· jq · git · tmux</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#omc-builder" class="btn btn-primary">⚡ 打开团队模式命令生成器</a>
+        <a href="https://github.com/Yeachan-Heo/oh-my-claudecode" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.zh.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🇨🇳 查看原仓简版中文说明 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#two-surfaces">终端 CLI vs 会话内技能</a>
+      <a href="#omc-builder">团队模式命令生成器</a>
+      <a href="#agents">19 个专职子代理与技能沉淀</a>
+      <a href="#install-pitfalls">安装、升级与 Windows 避坑</a>
+      <a href="#safety">并发成本、主循环与安全红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="two-surfaces">
+      <h2>🧭 先分清两个执行面：终端 CLI (<code>omc</code>) vs 会话内斜杠技能 (<code>/</code>)</h2>
+      <p class="section-intro">新手最常把 OMC 的终端命令和 Claude Code 会话内命令搞混（比如在终端去敲不存在的 <code>omc autopilot</code>）。记住下表即可彻底理清边界（同时注意旧版 <code>swarm</code> 关键词已从 v4.1.7 移除，Codex/Gemini 旧 MCP 亦于 v4.4.0 移除）：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">oh-my-claudecode 终端 CLI 与会话内斜杠技能执行面对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">能力场景</th>
+              <th scope="col">终端 Shell CLI（需 npm 安装）</th>
+              <th scope="col">Claude Code 会话内技能</th>
+              <th scope="col">关键技术差异与 CI 适用性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>团队并行编排</strong></td>
+              <td><code>omc team 2:codex "任务"</code></td>
+              <td><code>/team 3:executor "任务"</code></td>
+              <td><strong>不同运行时</strong>：<code>omc team</code> 拉起 tmux 分屏 CLI Worker；<code>/team</code> 跑会话内 <code>team-plan→prd→exec→verify→fix</code> 五阶段流水线。</td>
+            </tr>
+            <tr>
+              <td><strong>跨模型顾问评审</strong></td>
+              <td><code>omc ask codex "审这个补丁"</code></td>
+              <td><code>/ask antigravity "审 UI"</code></td>
+              <td>支持 <code>claude / codex / gemini / antigravity / grok / cursor / muse</code>，结果统一落盘 <code>.omc/artifacts/ask/</code>。</td>
+            </tr>
+            <tr>
+              <td><strong>跑前高危风控扫描</strong></td>
+              <td><code>omc lookout scan --brief "..." --strict</code></td>
+              <td>—</td>
+              <td>仅终端可用：无副作用只读扫描任务书与工作区危险信号（<code>--strict</code> 检出高危退出码为 1），适合无人值守跑前检查与 CI。</td>
+            </tr>
+            <tr>
+              <td><strong>自主 / 持久 / 访谈</strong></td>
+              <td>—（无对应 CLI 子命令）</td>
+              <td><code>/autopilot</code> · <code>/execute</code> · <code>/ralph</code> · <code>/deep-interview</code></td>
+              <td>仅在活跃 Claude Code 会话内运行，<strong>切勿在无头 CI 流水线中依赖这些交互斜杠命令</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>有界自研循环</strong></td>
+              <td><code>omc autoresearch</code>（已强弃用）</td>
+              <td><code>/deep-interview --autoresearch</code> + <code>/oh-my-claudecode:autoresearch</code></td>
+              <td>由深度访谈生成目标与评测器，再交由带显式时间上限的状态化技能迭代。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="omc-builder">
+      <h2>⚡ OMC 团队模式与多模型编排命令生成器</h2>
+      <p class="section-intro">选择你的编排模式、Worker 角色/外部模型、并发数量与操作系统，实时生成精确可复制的执行命令、前置环境配置，以及按并发数联动的 Token 成本与 5 小时限流预警：</p>
+
+      <div class="omc-label" id="omc-mode-label">1. 选择编排模式</div>
+      <div class="omc-row" id="omc-mode-row" role="group" aria-labelledby="omc-mode-label">
+        <button type="button" class="omc-btn" data-mode="in-team" aria-pressed="true">/team 会话内五阶段团队</button>
+        <button type="button" class="omc-btn" data-mode="cli-team" aria-pressed="false">omc team tmux 多模型分屏</button>
+        <button type="button" class="omc-btn" data-mode="ask" aria-pressed="false">/ask 跨模型顾问评审</button>
+        <button type="button" class="omc-btn" data-mode="interview" aria-pressed="false">/deep-interview 苏格拉底访谈</button>
+        <button type="button" class="omc-btn" data-mode="autopilot" aria-pressed="false">/autopilot 单主控全流程</button>
+        <button type="button" class="omc-btn" data-mode="ralph" aria-pressed="false">/execute &amp; /ralph 持久闭环</button>
+      </div>
+
+      <div class="omc-controls-grid">
+        <div>
+          <div class="omc-label" id="omc-worker-label">2. 选择 Worker 角色或外部 CLI 模型</div>
+          <div class="omc-row" id="omc-worker-row" role="group" aria-labelledby="omc-worker-label"></div>
+        </div>
+        <div>
+          <div class="omc-label" id="omc-count-label">3. 并发 Worker 数量（影响成本与限流）</div>
+          <div class="omc-row" id="omc-count-row" role="group" aria-labelledby="omc-count-label">
+            <button type="button" class="omc-sub-btn" data-count="1" aria-pressed="false">1 Worker</button>
+            <button type="button" class="omc-sub-btn" data-count="2" aria-pressed="true">2 Workers（推荐）</button>
+            <button type="button" class="omc-sub-btn" data-count="3" aria-pressed="false">3 Workers</button>
+            <button type="button" class="omc-sub-btn" data-count="4" aria-pressed="false">4 Workers</button>
+            <button type="button" class="omc-sub-btn" data-count="5" aria-pressed="false">5 Workers（高耗）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="omc-controls-grid">
+        <div>
+          <div class="omc-label" id="omc-os-label">4. 运行环境（生成对应前置依赖）</div>
+          <div class="omc-row" id="omc-os-row" role="group" aria-labelledby="omc-os-label">
+            <button type="button" class="omc-sub-btn" data-os="win-psmux" aria-pressed="true">Windows (原生 psmux)</button>
+            <button type="button" class="omc-sub-btn" data-os="win-wsl" aria-pressed="false">Windows (WSL2)</button>
+            <button type="button" class="omc-sub-btn" data-os="macos" aria-pressed="false">macOS</button>
+            <button type="button" class="omc-sub-btn" data-os="linux" aria-pressed="false">Ubuntu / Linux</button>
+          </div>
+        </div>
+        <div>
+          <div class="omc-label" id="omc-opt-label">5. 安全预检与刹停命令开关</div>
+          <div class="omc-row" id="omc-opt-row" role="group" aria-labelledby="omc-opt-label">
+            <button type="button" class="omc-sub-btn" data-opt="lookout" aria-pressed="true">🛡️ 附带 lookout 跑前风控</button>
+            <button type="button" class="omc-sub-btn" data-opt="stopCmd" aria-pressed="true">🛑 附带刹停与摩擦体检</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="omc-label"><label for="omc-task-input">6. 自定义任务描述（即时写入命令）</label></div>
+      <input id="omc-task-input" class="omc-task-input" type="text" value="审查认证模块的越权风险并补齐单元测试">
+
+      <div class="omc-panel" aria-live="polite">
+        <div class="omc-head">
+          <div class="omc-badges">
+            <span class="omc-badge-mode" id="omc-badge-mode">/team · 2:executor</span>
+            <span class="omc-badge-cost" id="omc-badge-cost">并发成本：中等（推荐 2–3 路起步）</span>
+          </div>
+        </div>
+        <p class="omc-summary" id="omc-summary"></p>
+
+        <div class="omc-code-split">
+          <div class="omc-subblock">
+            <div class="omc-subhead">
+              <span id="omc-main-title">主执行与风控刹停命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="omc-main-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="omc-pre" id="omc-main-pre"><code></code></pre>
+          </div>
+          <div class="omc-subblock">
+            <div class="omc-subhead">
+              <span id="omc-prep-title">前置环境与配置</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="omc-prep-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="omc-pre" id="omc-prep-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="omc-guard-note" id="omc-guard-note"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="agents">
+      <h2>🧑‍💻 19 个专职子代理分工与 <code>/skillify</code> 经验沉淀</h2>
+      <p class="section-intro">核验自仓库 <code>agents/</code> 目录，OMC 内置 19 个职责边界清晰的专职子代理，并通过智能路由把简单检索/整理发往 Haiku、高复杂度推演发往 Opus（官方实测可节省 30%–50% Token）：</p>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>📐 规划、架构与挑战者（4）</h3>
+          <p>写代码前先拆解需求、质疑脆弱假设并审定边界。</p>
+          <div class="agent-tags">
+            <span class="agent-pill">analyst</span>
+            <span class="agent-pill">planner</span>
+            <span class="agent-pill">architect</span>
+            <span class="agent-pill">critic</span>
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>🛠️ 编码、设计与版本控制（4）</h3>
+          <p>负责代码实现、界面交互打磨、化繁为简重构与 Git 历史治理。</p>
+          <div class="agent-tags">
+            <span class="agent-pill">executor</span>
+            <span class="agent-pill">designer</span>
+            <span class="agent-pill">code-simplifier</span>
+            <span class="agent-pill">git-master</span>
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>🔬 探索、排障、测试与实验（6）</h3>
+          <p>覆盖代码库快速勘探、根因追踪、测试工程与科学实验验证。</p>
+          <div class="agent-tags">
+            <span class="agent-pill">explore</span>
+            <span class="agent-pill">debugger</span>
+            <span class="agent-pill">tracer</span>
+            <span class="agent-pill">test-engineer</span>
+            <span class="agent-pill">qa-tester</span>
+            <span class="agent-pill">scientist</span>
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>✅ 审查、安全、验收与文档（5）</h3>
+          <p>把关代码质量、安全漏洞、交付证据校验与技术文档同步。</p>
+          <div class="agent-tags">
+            <span class="agent-pill">code-reviewer</span>
+            <span class="agent-pill">security-reviewer</span>
+            <span class="agent-pill">verifier</span>
+            <span class="agent-pill">document-specialist</span>
+            <span class="agent-pill">writer</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>可提交团队共享的项目技能沉淀（<code>.omc/skills/</code>）</h3>
+      <p>排完一个棘手 Bug 后运行 <code>/skillify</code>（或 <code>/skill list | add | search</code>），OMC 会按质量门将其提炼为带 <code>triggers</code> 的 Markdown 技能写入 <code>.omc/skills/</code>（项目级，优先级高于用户级 <code>~/.omc/skills/</code>，且兼容直接读取工作区里的 <code>.claude/skills/</code> 与 <code>.agents/skills/</code>）。注意在 Git worktree 里新建的技能若未提交，删除 worktree 时会随之丢失。</p>
+    </section>
+
+    <section class="section-card" id="install-pitfalls">
+      <h2>📦 安装、升级与 Windows 专项避坑</h2>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code 插件市场（推荐）</h3>
+            <span class="pill pill-amber">必须逐行输入</span>
+          </div>
+          <p class="os-note">前置依赖：Claude Code CLI、<code>jq</code>（<code>/omc-setup</code> 必需）与 Git 仓库（或多仓根目录放 <code>.omc-workspace</code> 标记）。<strong>切勿把前两行一起粘贴</strong>，原仓注明合并粘贴会直接失败。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code 会话内逐行输入</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="omc-inst-plugin">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="omc-inst-plugin"><code># 第 1 条（单独回车）
+/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
+
+# 第 2 条（单独回车）
+/plugin install oh-my-claudecode
+
+# 第 3 条：初始化配置（更新后同样需先 /plugin marketplace update omc 再跑）
+/omc-setup</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：npm 全局 CLI（解锁 <code>omc team</code>）</h3>
+            <span class="pill pill-purple">包名 oh-my-claude-sisyphus</span>
+          </div>
+          <p class="os-note">安装过程若出现 <code>deprecated prebuild-install@7.1.3</code> 警告属于正常现象，不代表失败。若同时用 <code>--plugin-dir</code> 调试，请加 <code>--plugin-dir-mode</code> 或导出 <code>OMC_PLUGIN_ROOT</code> 防止技能重复。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">终端安装、更新与故障自检</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="omc-inst-npm">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="omc-inst-npm"><code># Windows 请务必使用 Node.js 22–26（勿用 Node 20）
+npm i -g oh-my-claude-sisyphus@latest
+omc setup
+
+# Windows 原生 tmux（无需 WSL2）：
+winget install psmux
+
+# 升级后若遇到缓存异常，在会话内运行：
+# /omc-doctor</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="safety">
+      <h2>🛡️ 并发 Token 成本、主循环冲突与高危权限红线</h2>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">💸 并发成本与 5 小时订阅限流控制</div>
+        <ul class="prose-list">
+          <li><strong>控制并行 Worker 数量</strong>：虽然 <code>omc team</code> 的 Worker 用完即销毁无空闲开销，但同时开 4–5 个并行终端分屏会成倍消耗订阅的 5 小时滚动额度。常规重构与审查控制在 <strong>2–3 个 Worker</strong> 以内性价比最高。</li>
+          <li><strong>开启可观测与限流保护</strong>：用 <code>/oh-my-claudecode:hud setup</code> 配置 <code>focused</code> 实时 HUD 状态栏；用 <code>omc session friction report --since 24h</code>（不打印原始 Prompt）定位上下文膨胀源；多会话并发接近限流时，可在 tmux 下用 <code>omc wait --start</code> 等待重置自动续跑，或按需评估仓库自带的 <code>tools/five-hour-guard</code>。</li>
+          <li><strong>单会话唯一主循环铁律</strong>：切勿把 Claude Code 原生 <code>/goal</code>、<code>/execute</code>、<code>/team</code> 和 Verify 循环叠在一起互相抢控制权；且 <code>/goal</code> 评估器不会自行跑测试，必须把实测输出和 Diff 显式展示到对话里。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 高危权限确认与隐私外发红线</div>
+        <ul class="prose-list">
+          <li><strong>无人值守前先跑 <code>omc lookout scan --strict</code></strong>：在把大任务交给 <code>/autopilot</code> 或多 Worker 之前，先用只读预检扫描任务说明与工作区高危信号；外部审查 Worker（如 Cursor <code>critic</code> / <code>security-reviewer</code>）输出结构化判决后，<strong>最终合并与放行批准仍应由主会话人工拍板</strong>。</li>
+          <li><strong>严防把 <code>.omc/</code> 敏感状态误推仓库</strong>：除 <code>.omc/skills/**</code> 外，<code>.omc/</code> 下保存有会话日志、Prompt 文本与本机路径，必须保持在 <code>.gitignore</code> 中。非 Git 目录会自动把状态收口到 <code>~/.omc/</code>，且拒绝写入 <code>~/.ssh</code>、<code>~/Downloads</code> 等敏感目录。</li>
+          <li><strong>外部模型迁移与零外发默认策略</strong>：原仓注明 Google 正以 Antigravity CLI（<code>agy</code>）接替 Gemini CLI，新工作流优先用 <code>omc team N:antigravity</code>；此外 Jev 判断点默认 <code>off</code> 零外发，OpenClaw 回调也只在显式设置 <code>OMC_OPENCLAW=1</code> 且处于 Git 目录内才启用。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：如果觉得 OMC 还是有点重，还有更轻的替代路线吗？</h3>
+          <p>原作者自己在 README 顶部非常坦诚地给出两条分流建议：纯 Codex CLI 用户直接看同作者的 <code>oh-my-codex</code>；觉得 OMC 偏重但喜欢核心体验的开发者可以看其新项目 <code>gajae-code</code>。而在站内对比里，如果你只想要强纪律的规划+TDD 流程而不需要多模型分屏，可先试试 <a href="/p/superpowers/" target="_blank" rel="noopener noreferrer"><code>superpowers</code></a>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：多个独立 Git 仓库放在同一父目录下，怎么共享一份 OMC 状态？</h3>
+          <p>在父目录放一个标记文件即可：<code>echo '{"id":"my-workspace"}' &gt; .omc-workspace</code>，子仓库内启动的会话就会共享父级 <code>.omc/</code> 状态根；如果使用 Git worktree 且希望删 worktree 后保留状态，可设置环境变量 <code>OMC_STATE_DIR</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：想让 <code>/autopilot</code> 执行阶段自动调用 Cursor Worker 怎么配置？</h3>
+          <p>在本机装好并登录 <code>cursor-agent</code> 后，在 <code>.claude/omc.jsonc</code> 中设置 <code>"autopilot": { "execution": "team", "team": { "agentTypes": ["cursor"] } }</code>；可用 <code>cursor-agent --list-models</code> 查看模型 ID 并通过 <code>OMC_EXTERNAL_MODELS_DEFAULT_CURSOR_MODEL</code> 固定模型。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：遇到 Agent 在 <code>/ralph</code> 或 <code>/team</code> 模式下反复循环停不下来怎么紧急刹停？</h3>
+          <p>在 Claude Code 会话内直接输入触发词 <code>stopomc</code> 或 <code>cancelomc</code>（也可以调用 <code>/cancel</code> 技能）立刻终止活跃模式；如果是终端拉起的 tmux Worker，则在终端执行 <code>omc team status &lt;name&gt;</code> 和 <code>omc team shutdown &lt;name&gt;</code> 清理全部子面板。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 AI Agent 生态相关深度指南</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/superpowers/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧭 纪律研发框架 · 热门必读</span>
+            <h3>obra/superpowers</h3>
+            <p>OMC 官方 README 明确致敬的灵感来源之一：主打头脑风暴→计划→TDD→代码评审的严谨单/子代理开发纪律。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/everything-claude-code/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧰 实战配置大全 · 热门必读</span>
+            <h3>affaan-m/everything-claude-code</h3>
+            <p>同样是 OMC 致敬对象，聚焦 Claude Code 实战配置、Hook、Token 优化与生产安全清单。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/browser-use/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🌐 原生 CDP 浏览器控制 · 124.5K+ ⭐</span>
+            <h3>browser-use/browser-use</h3>
+            <p>配合 OMC 的 <code>qa-tester</code> / <code>verifier</code> 环节，让编码代理通过原生 CDP 真正打开浏览器做端到端验收。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>Yeachan-Heo/oh-my-claudecode</code>（v5.30.1）官方 README、<code>package.json</code>、<code>.claude-plugin/plugin.json</code> 与 <code>agents/</code> 目录核验整理。项目版权归 <strong>Yeachan Heo 及社区贡献者</strong> 所有，主许可为 <strong>MIT License</strong>（仓库内同时附带第三方组件的 <code>NOTICE</code> 与 <code>LICENSES/Apache-2.0.txt</code>）；完整源码与更新说明请访问 <a href="https://github.com/Yeachan-Heo/oh-my-claudecode" target="_blank" rel="noopener noreferrer">github.com/Yeachan-Heo/oh-my-claudecode ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🤖 继续探索 AI Agent 精选专题</h2>
+        <p>对比 50+ 个多智能体编排、持久记忆、浏览器控制与技能安全工具，选出最适合团队节奏的组合。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/agent/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回 AI Agent 专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 浏览热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/agent/" target="_blank" rel="noopener noreferrer">AI Agent 专题</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/p/superpowers/" target="_blank" rel="noopener noreferrer">Superpowers</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var MODES = {
+    'in-team': {
+      title: '/team（会话内五阶段团队）',
+      surface: 'Claude Code 会话内',
+      usesCount: true,
+      workers: ['executor', 'code-reviewer', 'security-reviewer', 'architect', 'debugger', 'test-engineer'],
+      summary: '运行 Claude Code 原生分阶段流水线（team-plan → team-prd → team-exec → team-verify → team-fix），所有子代理共享任务列表，适合同仓协同改动与评审。',
+      guard: '需先在 ~/.claude/settings.json 开启 CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1；单会话只保留这一个主循环，勿再叠加 /goal 或 /execute。'
+    },
+    'cli-team': {
+      title: 'omc team（终端 tmux 多模型分屏）',
+      surface: '终端 Shell（需 tmux / psmux）',
+      usesCount: true,
+      workers: ['codex', 'antigravity', 'claude', 'cursor', 'grok', 'gemini'],
+      summary: '在 tmux 分屏拉起真实外部 CLI Worker 进程（按需启动、完成后自动销毁，零空闲开销），支持跨模型并行审查、设计与实现。',
+      guard: 'v4.4.0 已移除旧 Codex/Gemini MCP，统一走 CLI Worker；Windows 必须使用 Node.js 22–26（避开 Node 20 的 libuv #4746 问题）并安装 psmux 或 WSL2 tmux。'
+    },
+    'ask': {
+      title: '/ask & omc ask（跨模型顾问评审）',
+      surface: '会话内 / 终端双端可用',
+      usesCount: false,
+      workers: ['codex', 'antigravity', 'cursor', 'grok', 'claude', 'gemini'],
+      summary: '向本机已登录的其他模型 CLI 发起只读顾问评审，并把结构化 Markdown 结论自动落盘到 .omc/artifacts/ask/，由 Claude 综合裁决。',
+      guard: '支持同时跑 /ask codex + /ask antigravity 做“后端架构 + UI 体验”三模型交叉审校；终审与代码修改决策留在主会话。'
+    },
+    'interview': {
+      title: '/deep-interview（苏格拉底式需求澄清）',
+      surface: 'Claude Code 会话内',
+      usesCount: false,
+      workers: ['standard', 'autoresearch'],
+      summary: '写任何代码之前，通过苏格拉底式追问暴露隐藏假设并按加权维度量化需求清晰度；加 --autoresearch 可生成有界自研任务与评测器。',
+      guard: '需求模糊时先跑深度访谈，能大幅避免后续多 Agent 朝错误方向空烧 Token。'
+    },
+    'autopilot': {
+      title: '/autopilot（单主控端到端开发）',
+      surface: 'Claude Code 会话内',
+      usesCount: false,
+      workers: ['default', 'cursor-team'],
+      summary: '端到端自主规划、编码与验证，仪式感最低；也可在 .claude/omc.jsonc 中配置把执行阶段路由给 Cursor Worker。',
+      guard: '无人值守执行大范围修改前，建议先跑 omc lookout scan --strict，并确保工作区在干净的 Git 分支上便于随时回滚。'
+    },
+    'ralph': {
+      title: '/execute & /ralph（持久化验证闭环）',
+      surface: 'Claude Code 会话内',
+      usesCount: false,
+      workers: ['execute', 'ralph', 'ralplan'],
+      summary: '面向“必须跑通全部测试与构建、杜绝改一半就宣称完成”的重构或修复任务；/ralplan 则用于迭代打磨共识计划。',
+      guard: '持久循环在遇到顽固环境报错时容易多轮重试消耗额度，请配合 HUD 监控并在必要时输入 stopomc 及时刹停。'
+    }
+  };
+
+  var WORKER_LABELS = {
+    executor: 'executor（编码执行）',
+    'code-reviewer': 'code-reviewer（代码评审）',
+    'security-reviewer': 'security-reviewer（安全审计）',
+    architect: 'architect（架构设计）',
+    debugger: 'debugger（根因排障）',
+    'test-engineer': 'test-engineer（测试工程）',
+    codex: 'codex（Codex CLI）',
+    antigravity: 'antigravity（agy CLI）',
+    claude: 'claude（Claude CLI）',
+    cursor: 'cursor（cursor-agent）',
+    grok: 'grok（Grok Build）',
+    gemini: 'gemini（Gemini 企业/Key）',
+    standard: '标准需求澄清',
+    autoresearch: '--autoresearch 自研评测',
+    'default': '默认 Claude 单主控',
+    'cursor-team': 'omc.jsonc 路由 Cursor',
+    execute: '/execute 计划到验收',
+    ralph: '/ralph 死磕持久化',
+    ralplan: '/ralplan 迭代共识规划'
+  };
+
+  var state = {
+    mode: 'in-team',
+    worker: 'executor',
+    count: 2,
+    os: 'win-psmux',
+    lookout: true,
+    stopCmd: true,
+    task: '审查认证模块的越权风险并补齐单元测试'
+  };
+
+  var workerRowEl = document.getElementById('omc-worker-row');
+  var taskInputEl = document.getElementById('omc-task-input');
+  var badgeModeEl = document.getElementById('omc-badge-mode');
+  var badgeCostEl = document.getElementById('omc-badge-cost');
+  var summaryEl = document.getElementById('omc-summary');
+  var mainTitleEl = document.getElementById('omc-main-title');
+  var mainPreEl = document.getElementById('omc-main-pre');
+  var prepTitleEl = document.getElementById('omc-prep-title');
+  var prepPreEl = document.getElementById('omc-prep-pre');
+  var guardNoteEl = document.getElementById('omc-guard-note');
+
+  function cleanTask() {
+    var t = (state.task || '').replace(/[\r\n"]+/g, ' ').trim();
+    return t || '审查认证模块的越权风险并补齐单元测试';
+  }
+
+  function buildMainCmd() {
+    var m = MODES[state.mode];
+    var t = cleanTask();
+    var lines = [];
+
+    if (state.lookout) {
+      lines.push('# 1. 跑前只读高危风控预检（终端执行；--strict 检出高危退出码 1）');
+      lines.push('omc lookout scan --brief "' + t + '" --strict');
+      lines.push('');
+    }
+
+    lines.push('# 2. 启动编排（运行面：' + m.surface + '）');
+    if (state.mode === 'in-team') {
+      mainTitleEl.textContent = '会话内 /team 启动与风控命令';
+      lines.push('/team ' + state.count + ':' + state.worker + ' "' + t + '"');
+    } else if (state.mode === 'cli-team') {
+      mainTitleEl.textContent = '终端 omc team（tmux 多模型 Worker）命令';
+      lines.push('omc team ' + state.count + ':' + state.worker + ' "' + t + '"');
+      lines.push('omc team status <team-name>');
+    } else if (state.mode === 'ask') {
+      mainTitleEl.textContent = '跨模型顾问评审命令（会话内 + 终端等效）';
+      lines.push('# Claude Code 会话内：');
+      lines.push('/ask ' + state.worker + ' "' + t + '"');
+      lines.push('# 或终端 CLI（可写入 CI / 脚本，落盘 .omc/artifacts/ask/）：');
+      lines.push('omc ask ' + state.worker + ' --agent-prompt critic --prompt "' + t + '"');
+    } else if (state.mode === 'interview') {
+      mainTitleEl.textContent = '深度需求澄清命令（Claude Code 会话内）';
+      if (state.worker === 'autoresearch') {
+        lines.push('/deep-interview --autoresearch ' + t);
+        lines.push('# 生成目标与评测器后再启动有界状态循环：');
+        lines.push('/oh-my-claudecode:autoresearch');
+      } else {
+        lines.push('/deep-interview "' + t + '"');
+      }
+    } else if (state.mode === 'autopilot') {
+      mainTitleEl.textContent = 'Autopilot 自主开发命令（Claude Code 会话内）';
+      lines.push('/autopilot "' + t + '"');
+    } else {
+      mainTitleEl.textContent = '持久化执行 / 迭代规划命令（Claude Code 会话内）';
+      lines.push('/' + state.worker + ' "' + t + '"');
+    }
+
+    if (state.stopCmd) {
+      lines.push('');
+      lines.push('# 3. 紧急刹停与上下文摩擦体检');
+      if (state.mode === 'cli-team') {
+        lines.push('omc team shutdown <team-name>');
+      } else {
+        lines.push('# 会话内直接输入：stopomc   （或 cancelomc）');
+      }
+      lines.push('omc session friction report --since 24h');
+    }
+    return lines.join('\n');
+  }
+
+  function buildPrepCmd() {
+    var lines = [];
+    if (state.mode === 'in-team') {
+      prepTitleEl.textContent = '~/.claude/settings.json 团队开关（必需）';
+      lines.push('// 写入 ~/.claude/settings.json 启用原生 Agent Teams：');
+      lines.push(JSON.stringify({
+        env: {
+          CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS: '1'
+        }
+      }, null, 2));
+      lines.push('');
+      lines.push('# 开启精简实时 HUD 状态栏：');
+      lines.push('# /oh-my-claudecode:hud setup  → preset: "focused"');
+      return lines.join('\n');
+    }
+
+    if (state.mode === 'autopilot' && state.worker === 'cursor-team') {
+      prepTitleEl.textContent = '.claude/omc.jsonc（路由 Cursor 执行器）';
+      lines.push('// 需本机已安装并登录 cursor-agent：');
+      lines.push(JSON.stringify({
+        autopilot: {
+          execution: 'team',
+          team: { agentTypes: ['cursor'] }
+        }
+      }, null, 2));
+      lines.push('');
+      lines.push('# 查看可用 Cursor 模型 ID：');
+      lines.push('cursor-agent --list-models');
+      return lines.join('\n');
+    }
+
+    prepTitleEl.textContent = '当前操作系统前置环境安装';
+    if (state.os === 'win-psmux') {
+      lines.push('# Windows 原生环境（无需 WSL2）：');
+      lines.push('# 1. 确认 Node.js 为 22–26（避开 Node 20 libuv #4746）');
+      lines.push('node -v');
+      lines.push('# 2. 安装原生 tmux 兼容层 psmux 与 jq：');
+      lines.push('winget install psmux');
+      lines.push('winget install jqlang.jq');
+      lines.push('# 3. 安装 OMC CLI（注意 npm 包名）：');
+      lines.push('npm i -g oh-my-claude-sisyphus@latest');
+    } else if (state.os === 'win-wsl') {
+      lines.push('# Windows WSL2 (Ubuntu) 环境：');
+      lines.push('sudo apt update && sudo apt install -y tmux jq');
+      lines.push('npm i -g oh-my-claude-sisyphus@latest');
+      lines.push('omc setup');
+    } else if (state.os === 'macos') {
+      lines.push('# macOS 环境：');
+      lines.push('brew install tmux jq');
+      lines.push('npm i -g oh-my-claude-sisyphus@latest');
+      lines.push('omc setup');
+    } else {
+      lines.push('# Ubuntu / Debian Linux 环境：');
+      lines.push('sudo apt install -y tmux jq');
+      lines.push('npm i -g oh-my-claude-sisyphus@latest');
+      lines.push('omc setup');
+    }
+    if (state.mode === 'cli-team') {
+      lines.push('# 限流自动续跑守护（可选）：omc wait --start');
+    }
+    return lines.join('\n');
+  }
+
+  function renderWorkers() {
+    var m = MODES[state.mode];
+    if (m.workers.indexOf(state.worker) === -1) {
+      state.worker = m.workers[0];
+    }
+    var frag = document.createDocumentFragment();
+    m.workers.forEach(function (w) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'omc-sub-btn';
+      btn.setAttribute('aria-pressed', state.worker === w ? 'true' : 'false');
+      btn.textContent = WORKER_LABELS[w] || w;
+      btn.addEventListener('click', function () {
+        state.worker = w;
+        render();
+      });
+      frag.appendChild(btn);
+    });
+    workerRowEl.replaceChildren(frag);
+  }
+
+  function render() {
+    var m = MODES[state.mode];
+    renderWorkers();
+
+    document.querySelectorAll('#omc-mode-row .omc-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+    document.querySelectorAll('#omc-count-row .omc-sub-btn').forEach(function (btn) {
+      var val = parseInt(btn.getAttribute('data-count'), 10);
+      btn.setAttribute('aria-pressed', val === state.count ? 'true' : 'false');
+      btn.disabled = !m.usesCount;
+      btn.style.opacity = m.usesCount ? '1' : '0.45';
+    });
+    document.querySelectorAll('#omc-os-row .omc-sub-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-os') === state.os ? 'true' : 'false');
+    });
+    document.querySelectorAll('#omc-opt-row .omc-sub-btn').forEach(function (btn) {
+      var opt = btn.getAttribute('data-opt');
+      btn.setAttribute('aria-pressed', state[opt] ? 'true' : 'false');
+    });
+
+    badgeModeEl.textContent = m.title + (m.usesCount ? (' · ' + state.count + ':' + state.worker) : (' · ' + state.worker));
+
+    if (!m.usesCount) {
+      badgeCostEl.className = 'omc-badge-cost';
+      badgeCostEl.textContent = state.mode === 'ralph' ? '成本提示：持久循环视失败轮次波动，记得盯 HUD' : '成本提示：单路 / 顾问调用，额度占用可控';
+    } else if (state.count <= 2) {
+      badgeCostEl.className = 'omc-badge-cost';
+      badgeCostEl.textContent = '并行成本：可控（1–2 路最稳妥）';
+    } else if (state.count === 3) {
+      badgeCostEl.className = 'omc-badge-cost is-mid';
+      badgeCostEl.textContent = '并行成本：中等（3 路并发注意 5 小时滚动额度）';
+    } else {
+      badgeCostEl.className = 'omc-badge-cost is-high';
+      badgeCostEl.textContent = '并行成本：高耗预警（' + state.count + ' 路并发易触及限流，建议拆批或配 HUD）';
+    }
+
+    summaryEl.textContent = m.summary;
+
+    var mainCode = document.createElement('code');
+    mainCode.textContent = buildMainCmd();
+    mainPreEl.replaceChildren(mainCode);
+
+    var prepCode = document.createElement('code');
+    prepCode.textContent = buildPrepCmd();
+    prepPreEl.replaceChildren(prepCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '边界与避坑：';
+    var noteText = document.createTextNode(m.guard);
+    guardNoteEl.replaceChildren(strong, noteText);
+  }
+
+  document.querySelectorAll('#omc-mode-row .omc-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      render();
+    });
+  });
+  document.querySelectorAll('#omc-count-row .omc-sub-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.count = parseInt(btn.getAttribute('data-count'), 10) || 2;
+      render();
+    });
+  });
+  document.querySelectorAll('#omc-os-row .omc-sub-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.os = btn.getAttribute('data-os');
+      render();
+    });
+  });
+  document.querySelectorAll('#omc-opt-row .omc-sub-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var opt = btn.getAttribute('data-opt');
+      state[opt] = !state[opt];
+      render();
+    });
+  });
+  taskInputEl.addEventListener('input', function (e) {
+    state.task = e.target.value;
+    render();
+  });
+
+  var timers = new WeakMap();
+  var lastAnn = '';
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动复制';
+      if (msg === lastAnn) msg += '\u00A0';
+      lastAnn = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

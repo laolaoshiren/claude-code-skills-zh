@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI UX Pro Max 中文深度指南：174.6K+ Stars 80 种风格、194 条行业推理规则与设计系统生成器 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="174.6K+ Stars 开源前端设计智能技能 nextlevelbuilder/ui-ux-pro-max-skill（v2.15.0，MIT）中文深度指南：拆解 194 条行业推理规则、80 种可检索 UI 风格、74 组字体配色、22+ 技术栈指南、MASTER.md 分层持久化、中文 IME 回车防误触规范与 26 平台 CLI 安装。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/ui-ux-pro-max/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="UI UX Pro Max 中文深度指南：194 条行业规则与离线 BM25 设计系统引擎">
+<meta property="og:description" content="174.6K+ Stars MIT 开源 UI/UX 设计技能（v2.15.0）：用纯标准库 Python BM25 离线生成配色、字体、布局与 W3C Design Tokens，内置 22+ 技术栈与 CJK 输入法规范。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/ui-ux-pro-max/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="nextlevelbuilder/ui-ux-pro-max-skill 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UI UX Pro Max 中文深度指南：80 种风格与 194 条行业推理规则">
+<meta name="twitter:description" content="支持 Claude Code / Cursor / Codex / Trae / Qoder / Kimi / ZCode 等 26 平台，一行 ui-ux-pro-max-cli 即装。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：设计工作室玫红 + 暖橘珊瑚（Atelier Rose & Coral） */
+  :root {
+    --accent: #ec4899;
+    --accent2: #f472b6;
+    --cyan: #fb923c;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #f472b6, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #be185d, #ea580c);
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(236, 72, 153, 0.34);
+  }
+  .btn-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 26px rgba(251, 146, 60, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #be185d, #ea580c);
+    color: #ffffff;
+  }
+  .nav-star:hover {
+    color: #ffffff;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(236, 72, 153, 0.2) 0%, transparent 60%),
+      radial-gradient(ellipse at 84% 26%, rgba(251, 146, 60, 0.14) 0%, transparent 50%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .uupm-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 8px;
+  }
+  .uupm-label:first-of-type {
+    margin-top: 0;
+  }
+  .uupm-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .uupm-chip {
+    border: 1px solid var(--border);
+    background: rgba(12, 10, 18, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .uupm-chip:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .uupm-chip[aria-pressed="true"] {
+    background: rgba(236, 72, 153, 0.2);
+    border-color: #f472b6;
+    color: #fce7f3;
+  }
+  .uupm-chip.is-alt[aria-pressed="true"] {
+    background: rgba(251, 146, 60, 0.2);
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+  .uupm-stage {
+    margin-top: 16px;
+    background: rgba(10, 8, 15, 0.86);
+    border: 1px solid rgba(244, 114, 182, 0.32);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .uupm-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .uupm-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #fbcfe8;
+  }
+  .uupm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .uupm-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(251, 146, 60, 0.14);
+    border: 1px solid rgba(251, 146, 60, 0.36);
+    color: #fed7aa;
+  }
+  .uupm-brief-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .uupm-brief-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .uupm-brief-k {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .uupm-brief-v {
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+  .uupm-swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .uupm-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-block;
+  }
+  .uupm-cmd-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .uupm-codebox {
+    background: #07060c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .uupm-codehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(236, 72, 153, 0.11);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .uupm-pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.66;
+    color: #fdf2f8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .uupm-brief-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .uupm-chip,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill)",
+  "softwareVersion": "v2.15.0",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/ui-ux-pro-max/",
+  "codeRepository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "description": "开源跨平台 UI/UX 设计智能技能与离线 BM25 检索引擎：覆盖 80 种可检索界面风格（51 项活跃）、194 条行业推理规则与配色、74 组字体搭配、141 条 UX 规范（含中文 IME 回车防误触）、25 种图表与 22+ 主流技术栈，支持持久化 MASTER.md 与 W3C/CSS Design Tokens 导出。",
+  "author": {
+    "@type": "Organization",
+    "name": "NextLevelBuilder",
+    "url": "https://github.com/nextlevelbuilder"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "开发效率",
+      "item": "https://claude-skills.bt199.com/c/dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UI UX Pro Max",
+      "item": "https://claude-skills.bt199.com/p/ui-ux-pro-max/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "UI UX Pro Max 的检索脚本会联网调用 API 或消耗额外费用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。开源 Basic 版（MIT 许可）内置完整的 CSV 设计知识库与纯 Python 3 标准库 BM25 推理脚本，运行时不安装第三方依赖，也不发起任何网络请求。用户只需本机装有 Python 3.x，即可完全离线生成设计系统、preview.html 静态预览以及 W3C DTCG / CSS Tokens。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它和 pbakaus/impeccable 都是顶流前端设计技能，该怎么选或怎么配合？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者分工非常清晰且高度互补：UI UX Pro Max 强在「开工前定蓝图」——输入行业与产品类型，离线输出完整配色、字体、布局模式、反模式清单、MASTER.md 与 tokens.css；impeccable 强在「写完后做精修与硬门禁」——用 24 条设计动词局部调优，并通过 62 条无 LLM 确定性规则拦截紫蓝渐变和低对比度。新项目可先用 UI UX Pro Max 立好设计基线，再用 impeccable 做持续验收。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么命令行安装一定要用 ui-ux-pro-max-cli，而不能装 uipro-cli？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓明确提示，npm 包名已统一为 ui-ux-pro-max-cli（安装后提供的 CLI 命令仍叫 uipro）；早期的 uipro-cli 包已经过时，不包含新版模板与设计数据资产，请勿继续使用。另外不要直接把整个 GitHub 仓库 ZIP 上传到 Claude.ai 网页端，因为仓库文件总数超过 200 个会触发上传上限。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中文项目使用时，内置的 Google Fonts 字体组合和交互规范需要怎么适配？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库本身提供简体中文 README（README.zh.md），其 141 条 UX 指南也专门收录了面向中日韩输入法的 IME-safe Enter 规则（通过 e.isComposing 与 keyCode === 229 防止拼音选词回车误触发提交）。不过内置 74 组字体组合和 1,934 项字体库以 Google Fonts 拉丁字体为主，面向国内用户的 Web 项目建议在生成的 MASTER.md 中显式补充思源黑体/苹方/微软雅黑回退字体栈，并避免直连海外 Google Fonts CDN。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">UI UX Pro Max</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 174.6K+ Stars · v2.15.0</span>
+        <span class="pill pill-green">MIT License · 内置简体中文 README</span>
+        <span class="pill pill-cyan">🎨 纯 Python 标准库离线 BM25 引擎</span>
+      </div>
+      <h1><span class="accent-text">UI UX Pro Max</span> 中文深度指南：194 条行业推理规则与设计系统生成器</h1>
+      <p class="hero-lead"><strong>nextlevelbuilder/ui-ux-pro-max-skill</strong> 是目前 GitHub 星标数最高的 AI 前端设计智能技能之一（核验 <strong>174,647 Stars</strong>）。它不靠堆砌泛泛的审美提示词，而是把 <strong>80 种可检索风格、194 条行业推理规则与配色方案、74 组字体组合、141 条 UX 指南、25 种图表</strong> 与 <strong>22+ 技术栈规范</strong> 沉淀为本地结构化数据库，让 Agent 写代码前先离线跑出一份可持久化、可导出 CSS/W3C Tokens 的完整设计系统。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 174.6K+ · v2.15.0</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可 / 语言</div>
+          <div class="metric-value">MIT · Python 3.x + CLI</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心设计资产</div>
+          <div class="metric-value is-cyan">80 风格 · 194 规则 · 141 UX</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">覆盖平台（26 个）</div>
+          <div class="metric-value">Claude / Cursor / Trae / Qoder / Kimi</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#design-workbench" class="btn btn-primary">🎛️ 设计系统与安装命令工作台</a>
+        <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.zh.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🇨🇳 官方简体中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#architecture">核心工作原理与资产规模</a>
+      <a href="#design-workbench">设计系统命令工作台</a>
+      <a href="#persist">MASTER.md 分层持久化</a>
+      <a href="#install">安装路径与国内客户端</a>
+      <a href="#zh-adapt">中文开发与 IME 适配要点</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="architecture">
+      <h2>🧠 为什么它比「写一段好审美 Prompt」稳定得多？</h2>
+      <p class="section-intro">纯提示词约束容易在长会话里被模型遗忘，且不同行业混用同一套样式。UI UX Pro Max 的 v2 架构把「设计决策」拆成一次确定性的本地五路并行 BM25 检索：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>离线推理流水线（零依赖 · 零联网）</h3>
+          <ul class="prose-list">
+            <li><strong>五路并行查询</strong>：一次请求同时匹配 194 类产品模型、80 种 UI 风格（其中 51 项活跃、29 项按需补充、9 项已废弃重定向）、194 套行业配色、34 套落地页模式与 74 组字体搭配。</li>
+            <li><strong>行业反模式硬过滤</strong>：为金融、医疗、SaaS、电商、消费服务等细分行业内置 <strong>Anti-Patterns</strong>（例如银行/金融页面明确禁用「AI 紫粉渐变」）。</li>
+            <li><strong>版本感知的技术栈指南</strong>：覆盖 Web（React / Next.js / shadcn/ui / Vue / Nuxt / Svelte / Astro / Angular / Laravel / Three.js）、移动端（SwiftUI / Jetpack Compose / React Native / Flutter）与桌面端（JavaFX / WPF / WinUI 3 / Avalonia / Uno / UWP，最新元数据另含 PySide6/Qt）。查旧版如 <code>Next.js 15</code> 或 <code>Svelte 4</code> 时不会混入新版语法。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>数据规模与可审计来源</h3>
+          <ul class="prose-list">
+            <li><strong>字体与图标清单</strong>：内置 1,934 项带许可证核验的 Google Fonts 目录，以及 105 条精选图标规范与 1,512 项上游 Phosphor 图标清单校验。</li>
+            <li><strong>紧凑界面与弹性排版</strong>：141 条 UX 规则覆盖窄屏缩放防裁切、Chip/Badge 溢出折叠、动画打断状态一致性、Web 地图合规署名与表单错误清理。</li>
+            <li><strong>RTL 多语言支持</strong>：所有风格与产品行均标注 <code>rtl_level</code>（<code>full</code> / <code>partial</code> / <code>caveats</code>），出海面向中东/阿拉伯语项目时可直接 <code>--rtl=full</code> 过滤。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🔍 与 pbakaus/impeccable 如何选型与配合？</div>
+        <p><strong>UI UX Pro Max</strong> 是「开工前的建筑设计院」——在写第一行组件前，用 194 条行业规则把配色、字体、布局结构、Token 文件与 <code>MASTER.md</code> 一次性落盘；<a href="/p/impeccable/" target="_blank" rel="noopener noreferrer"><strong>impeccable</strong></a> 则是「写完后的视觉质检与精修台」——用 24 条精确动词做局部精修，并用 62 条确定性规则拦下 AI 模板病。新项目先用 UI UX Pro Max 定基线，再用 impeccable 做持续质检，效果最稳。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="design-workbench">
+      <h2>🎛️ 设计系统检索与安装命令工作台</h2>
+      <p class="section-intro">按你的行业类型、目标技术栈、输出产物和 AI 客户端，一键拼出基于原仓 <code>v2.15.0</code> 真实参数的 <code>uipro</code> 安装命令与 <code>search.py</code> 离线检索命令：</p>
+
+      <div class="uupm-label" id="uupm-industry-label">1. 选择行业场景（对应 194 条行业推理规则示例）</div>
+      <div class="uupm-row" id="uupm-industry-row" role="group" aria-labelledby="uupm-industry-label">
+        <button type="button" class="uupm-chip" data-industry="saas" aria-pressed="true">📊 B2B SaaS 控制台</button>
+        <button type="button" class="uupm-chip" data-industry="fintech" aria-pressed="false">🏦 金融科技 / 账单</button>
+        <button type="button" class="uupm-chip" data-industry="wellness" aria-pressed="false">🌿 美容疗愈 / 生活服务</button>
+        <button type="button" class="uupm-chip" data-industry="health" aria-pressed="false">🏥 医疗健康 / 诊所</button>
+        <button type="button" class="uupm-chip" data-industry="ecommerce" aria-pressed="false">🛍️ 电商消费 / 品牌馆</button>
+        <button type="button" class="uupm-chip" data-industry="ai" aria-pressed="false">🤖 AI 工具 / 开发者 IDE</button>
+      </div>
+
+      <div class="uupm-label" id="uupm-stack-label">2. 选择技术栈指南（<code>--stack</code>）</div>
+      <div class="uupm-row" id="uupm-stack-row" role="group" aria-labelledby="uupm-stack-label">
+        <button type="button" class="uupm-chip is-alt" data-stack="html-tailwind" aria-pressed="true">html-tailwind</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="react" aria-pressed="false">react</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="nextjs" aria-pressed="false">nextjs</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="shadcn" aria-pressed="false">shadcn</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="vue" aria-pressed="false">vue</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="swiftui" aria-pressed="false">swiftui</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="flutter" aria-pressed="false">flutter</button>
+        <button type="button" class="uupm-chip is-alt" data-stack="javafx" aria-pressed="false">javafx</button>
+      </div>
+
+      <div class="uupm-label" id="uupm-client-label">3. 选择客户端与系统终端</div>
+      <div class="uupm-row" id="uupm-client-row" role="group" aria-labelledby="uupm-client-label">
+        <button type="button" class="uupm-chip" data-client="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="uupm-chip" data-client="cursor" aria-pressed="false">Cursor</button>
+        <button type="button" class="uupm-chip" data-client="codex" aria-pressed="false">Codex CLI</button>
+        <button type="button" class="uupm-chip" data-client="trae" aria-pressed="false">Trae</button>
+        <button type="button" class="uupm-chip" data-client="qoder" aria-pressed="false">Qoder</button>
+        <button type="button" class="uupm-chip" data-client="kimi" aria-pressed="false">Kimi Code</button>
+        <button type="button" class="uupm-chip" data-client="zcode" aria-pressed="false">ZCode</button>
+        <button type="button" class="uupm-chip" data-client="universal" aria-pressed="false">Universal (.agents)</button>
+      </div>
+
+      <div class="uupm-label" id="uupm-opt-label">4. 输出产物与环境开关（可多选）</div>
+      <div class="uupm-row" id="uupm-opt-row" role="group" aria-labelledby="uupm-opt-label">
+        <button type="button" class="uupm-chip is-alt" data-opt="persist" aria-pressed="true">💾 持久化 MASTER.md（--persist）</button>
+        <button type="button" class="uupm-chip is-alt" data-opt="preview" aria-pressed="true">🖼️ 生成静态 preview.html（--preview）</button>
+        <button type="button" class="uupm-chip is-alt" data-opt="tokensCss" aria-pressed="false">🎨 导出 CSS 变量（--tokens css）</button>
+        <button type="button" class="uupm-chip is-alt" data-opt="tokensDtcg" aria-pressed="false">📐 导出 W3C JSON（--tokens dtcg）</button>
+        <button type="button" class="uupm-chip is-alt" data-opt="win" aria-pressed="false">🪟 Windows PowerShell（使用 python）</button>
+      </div>
+
+      <div class="uupm-stage" aria-live="polite">
+        <div class="uupm-meta">
+          <span class="uupm-title" id="uupm-title">B2B SaaS 控制台 · Claude Code</span>
+          <div class="uupm-tags" id="uupm-tags"></div>
+        </div>
+
+        <div class="uupm-brief-grid">
+          <div class="uupm-brief-card">
+            <div class="uupm-brief-k">推荐视觉方向与结构</div>
+            <div class="uupm-brief-v" id="uupm-style"></div>
+            <div class="uupm-swatch-row" id="uupm-swatches" aria-label="示意色板"></div>
+          </div>
+          <div class="uupm-brief-card">
+            <div class="uupm-brief-k">重点拦截的行业反模式</div>
+            <div class="uupm-brief-v" id="uupm-anti"></div>
+          </div>
+          <div class="uupm-brief-card">
+            <div class="uupm-brief-k">中文工程适配提醒</div>
+            <div class="uupm-brief-v" id="uupm-cn-tip"></div>
+          </div>
+        </div>
+
+        <div class="uupm-cmd-stack">
+          <div class="uupm-codebox">
+            <div class="uupm-codehead">
+              <span id="uupm-install-caption">步骤 1：CLI 安装命令（使用新版 ui-ux-pro-max-cli）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="uupm-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="uupm-pre" id="uupm-install-pre"><code></code></pre>
+          </div>
+          <div class="uupm-codebox">
+            <div class="uupm-codehead">
+              <span>步骤 2：直接运行离线 BM25 设计系统检索 + 技术栈规范查询</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="uupm-search-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="uupm-pre" id="uupm-search-pre"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="persist">
+      <h2>🗂️ MASTER.md + 页面覆写：跨会话不漂移的分层设计记忆</h2>
+      <p class="section-intro">多页面开发最怕今天写的首页和明天写的设置页风格割裂。用 <code>--persist</code> 可把生成的设计系统沉淀到仓库目录，后续会话只需按优先级读取：</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-title">持久化目录结构与页面级覆写（--persist / --page / --preview / --tokens）</span>
+          <button type="button" class="copy-btn" data-copy-target="uupm-tree">📋 复制</button>
+        </div>
+        <pre id="uupm-tree"><code>design-system/
+└── myapp/                  # 按 -p "MyApp" 生成项目 slug 目录
+    ├── MASTER.md           # 全局唯一真相源（配色、字体、间距、组件、反模式）
+    ├── preview.html        # 离线静态 HTML 预览（搭配 --preview 生成）
+    ├── tokens.json         # W3C Design Tokens JSON（搭配 --tokens dtcg 生成）
+    ├── tokens.css          # :root CSS 变量（搭配 --tokens css 生成）
+    └── pages/
+        └── dashboard.md    # 仅记录该页相对 MASTER.md 的差异覆写（--page "dashboard"）</code></pre>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>已有旧项目换肤：先审计硬编码，再逐批替换 Token</h3>
+            <p>原仓明确提醒：检索结果只提供设计指导，不会自动重构整套代码。改造存量项目时，应先让 Agent 扫描 <code>bg-blue-600</code>、<code>text-[#1e293b]</code> 等硬编码色值，映射到现有语义 Token（<code>background</code> / <code>surface</code> / <code>foreground</code> / <code>primary</code> / <code>border</code> / <code>ring</code>），再分批次逐组件替换并校验亮暗模式对比度。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>输出字段被截断？加 <code>--json</code> 取完整数据</h3>
+            <p>面向人类阅读的终端输出会对超长字段在 300 字符处做截断；当 Agent 或脚本需要完整规则正文时，在 <code>search.py</code> 命令末尾追加 <code>--json</code> 即可获取无截断的完整结构化结果。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 3 种安装方式与 26 平台支持速查</h2>
+      <p class="section-intro">开源版本体只需 <strong>Python 3.x</strong>（仅用标准库）。CLI 安装器支持一次为 26 个主流与国产客户端生成专属目录，也支持 Claude Code 插件市场与 GitHub CLI 直接拉取：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code 插件市场 / GitHub CLI</h3>
+            <span class="pill pill-cyan">零全局 npm 依赖</span>
+          </div>
+          <p class="os-note">Claude Code 2.1+ 会话内可直接通过内置插件市场安装；其他兼容客户端也支持 <code>.agents/plugins/marketplace.json</code> 或 <code>gh skill install</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code / gh CLI</span>
+              <button type="button" class="copy-btn" data-copy-target="uupm-mkt">📋 复制</button>
+            </div>
+            <pre id="uupm-mkt"><code># 在 Claude Code 会话中输入
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+# 或使用 GitHub CLI 安装到当前项目
+gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：官方 CLI（支持 26 个客户端）</h3>
+            <span class="pill pill-purple">支持 --dry-run / --global</span>
+          </div>
+          <p class="os-note">务必使用新包 <code>ui-ux-pro-max-cli</code>（勿装已停更的旧包 <code>uipro-cli</code>）。不想全局安装也可用 <code>npx ui-ux-pro-max-cli init --ai claude</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">全局安装与常用维护命令</span>
+              <button type="button" class="copy-btn" data-copy-target="uupm-cli">📋 复制</button>
+            </div>
+            <pre id="uupm-cli"><code>npm install -g ui-ux-pro-max-cli
+uipro init --ai claude --dry-run   # 预演安装路径，不写入磁盘
+uipro init --ai claude             # 项目级安装
+uipro init --ai claude --global    # 全局安装至 ~/.claude/skills/
+uipro update                       # 从已装 CLI 刷新技能模板
+uipro uninstall --ai claude        # 卸载指定平台技能</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>国产与常见 AI 工具接入提示</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">UI UX Pro Max 常见及国产 AI 客户端参数与目录对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">AI 客户端</th>
+              <th scope="col"><code>--ai</code> 参数</th>
+              <th scope="col">安装目录与触发机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code / Cursor / Windsurf</strong></td>
+              <td><code>claude</code> · <code>cursor</code> · <code>windsurf</code></td>
+              <td>自然语言描述 UI 需求自动触发（全局位于 <code>~/.claude/skills/</code>、<code>~/.cursor/skills/</code> 等）</td>
+            </tr>
+            <tr>
+              <td><strong>Trae</strong></td>
+              <td><code>trae</code></td>
+              <td>安装后需切换至 <strong>SOLO 模式</strong> 才会自动按 UI/UX 意图激活</td>
+            </tr>
+            <tr>
+              <td><strong>Qoder / ZCode / Kimi Code / MiniMax Code / CodeBuddy</strong></td>
+              <td><code>qoder</code> · <code>zcode</code> · <code>kimi</code> · <code>minimax</code> · <code>codebuddy</code></td>
+              <td>CLI 内置模板生成各自目录（如 <code>.zcode/skills/</code>、<code>~/.kimi-code/skills/</code>、<code>~/.minimax/skills/</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>Codex / Antigravity / OpenClaw / Universal</strong></td>
+              <td><code>codex</code> · <code>antigravity</code> · <code>openclaw</code> · <code>universal</code></td>
+              <td>遵循开放 Agent Skills 标准，写入 <code>.agents/skills/</code>（全局 <code>~/.agents/skills/</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>Kiro / Roo Code / KiloCode</strong></td>
+              <td><code>kiro</code> · <code>roocode</code> · <code>kilocode</code></td>
+              <td>工作流斜杠模式：对话中显式使用 <code>/ui-ux-pro-max 你的需求</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="zh-adapt">
+      <h2>🇨🇳 中文开发适配、开源边界与排障避坑</h2>
+
+      <div class="callout callout-green">
+        <div class="callout-title">⌨️ 亮点细节：原生收录中日韩输入法 IME-safe Enter 规范</div>
+        <p>原仓 <code>docs/ime-composition.md</code> 与 141 条 UX 指南中，专门针对中文/日文/韩文输入法在自定义「回车发送 / 回车搜索」时容易把拼音选词确认误当成提交的问题，给出了经 Safari/Chrome 边界验证的处理规范：先在 <code>keydown</code> 里拦截未修饰 <code>Enter</code> 并 <code>e.preventDefault()</code>，再检查 <code>e.isComposing || e.keyCode === 229</code>（兼容 Safari 在 <code>compositionend</code> 后仍派发 <code>229</code> 的事件顺序回归），且不依赖 <code>compositionend</code> 自动提交。</p>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 中文项目与 Windows 使用必须注意的 5 件事</div>
+        <ul class="prose-list">
+          <li><strong>字体回退与国内网络</strong>：74 组字体搭配与 1,934 项字体目录以 Google Fonts 英文/拉丁字体为主。国内生产站点在生成 <code>MASTER.md</code> 后，务必补充中文字体回退栈（如 <code>"PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif</code>），并将字体文件自托管或改为国内镜像，避免直连 <code>fonts.googleapis.com</code> 导致首屏卡顿。</li>
+          <li><strong>Windows 下的 Python 命令名</strong>：README 示例均写 <code>python3</code>，而 Windows 默认安装的 Python 可执行文件常为 <code>python</code>（或通过 <code>py -3</code> 调用）；Windows PowerShell 5.1 设置环境变量时需使用 <code>$env:CLAUDE_CODE_MAX_OUTPUT_TOKENS = "64000"</code>，勿直接复制 Bash 的 <code>export</code>。</li>
+          <li><strong>不要把完整仓库 ZIP 传到 Claude.ai</strong>：GitHub 仓库包含源码、CLI 资产、测试与多语言文档，文件总数超过 Claude.ai 网页端 200 文件的上传上限；请用 Claude Code 插件市场或 <code>uipro init</code>。</li>
+          <li><strong>开源 Basic 版与商业 Premium 版的区别</strong>：本 GitHub 仓库为完整 MIT 开源的 Basic 版，包含全部 80 风格、194 行业规则、22+ 技术栈与本地离线 CLI，可免费用于个人与商业项目；作者官网另行提供的 Premium 属于付费品牌视觉资产（Logo/VI/Banner/AI 生图）扩展，日常研发开发完全无需付费升级。</li>
+          <li><strong>Claude Code 单次输出超限提示</strong>：遇到 <code>response exceeded the ... output token maximum</code> 并非本技能 Bug，优先让 Claude 分模块逐文件写入；确需调大上限可在启动前调高 <code>CLAUDE_CODE_MAX_OUTPUT_TOKENS</code>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：提示词用中文提问能触发检索吗？</h3>
+          <p>可以。Agent 会先理解你的中文需求，再把行业关键词与风格意图转译为标准英文检索词交给本地 <code>search.py</code> 跑 BM25 匹配。如果手动在终端调用 <code>search.py</code>，直接传入英文行业关键词（如 <code>"fintech dashboard"</code>、<code>"beauty spa wellness"</code>）命中率最高。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么 <code>uipro update</code> 或 <code>uipro uninstall</code> 提示 <code>unknown command</code>？</h3>
+          <p>说明本机安装的是旧版 CLI（或曾装过过期的 <code>uipro-cli</code>）。请运行 <code>npm install -g ui-ux-pro-max-cli@latest</code> 升级到最新版后再重试。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Claude 插件市场安装曾报错 <code>Zip file contains a symbolic link</code> 怎么办？</h3>
+          <p>这是 <code>v2.5.1</code> 之前版本中仓库内部符号链接引发的已知问题，新版已修复；若本地缓存仍触发，直接改用 <code>npx ui-ux-pro-max-cli init --ai claude</code> 即可绕过。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：想顺手把里面的英文规则提示汉化成团队中文规范怎么办？</h3>
+          <p>可搭配本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 做无损汉化与 Windows 兼容预检，保持原有 <code>search.py</code> 参数和 YAML 键名完全不变。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 开发效率生态相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/impeccable/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎨 反 AI 味精修 · 117.2K+ ⭐</span>
+            <h3>pbakaus/impeccable</h3>
+            <p>用 24 条设计动词和 62 条无大模型确定性规则做写后精修与 CI 质检，与 UI UX Pro Max 组成前后闭环。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/vercel-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📦 跨客户端包管理 · 45.5K+ ⭐</span>
+            <h3>vercel-labs/skills</h3>
+            <p>用统一 <code>npx skills</code> 命令行和 <code>skills-lock.json</code> 跨 78 个 AI 客户端同步与版本锁定团队技能。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 技能汉化体检</span>
+            <h3>skill-translator</h3>
+            <p>把高星英文 <code>SKILL.md</code> 转为中英双语触发版，同时自动排查 Windows 终端命令兼容性。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于 <code>nextlevelbuilder/ui-ux-pro-max-skill</code>（<code>v2.15.0</code>）公开文档与源码结构整理的中文工程指南。原仓库开源部分采用 <strong>MIT License</strong>，版权归原作者 <strong>NextLevelBuilder</strong> 所有，完整代码请访问 <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">github.com/nextlevelbuilder/ui-ux-pro-max-skill ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 探索更多开发效率精选 Skills</h2>
+        <p>站内「开发效率」专题持续维护代码审查、前端设计、上下文压缩与规格驱动开发的高星中文指南。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/dev/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览开发效率专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    industry: 'saas',
+    stack: 'html-tailwind',
+    client: 'claude',
+    persist: true,
+    preview: true,
+    tokensCss: false,
+    tokensDtcg: false,
+    win: false
+  };
+
+  var industries = {
+    saas: {
+      name: 'B2B SaaS 控制台',
+      query: 'SaaS dashboard analytics',
+      project: 'CloudConsole',
+      page: 'dashboard',
+      stackQuery: 'responsive layout table density',
+      style: '偏重信息密度、清晰侧栏层级、高可读表格与 Bento/Minimalism 网格结构；搭配 25 种图表规范选用折线/柱状/热力图。',
+      anti: '避免纯装饰大面积霓虹发光、无业务语义的卡片多层嵌套，以及低对比度灰色辅助字。',
+      cnTip: '中文 B 端表格列名较短但筛选芯片多，建议结合 141 条 UX 指南中的 compact label / +n 折叠规范防窄屏折行。',
+      swatches: ['#0F172A', '#2563EB', '#38BDF8', '#F8FAFC']
+    },
+    fintech: {
+      name: '金融科技 / 账单',
+      query: 'fintech banking dashboard',
+      project: 'FinLedger',
+      page: 'billing',
+      stackQuery: 'form validation error summary',
+      style: '强调稳重可信、等宽数字对齐（tabular-nums）、严格 4.5:1 对比度与清晰状态色（成功/警告/风险不单靠颜色表达）。',
+      anti: '行业规则明确拦截「AI 紫粉渐变」、刺眼霓虹色与轻浮弹性动画，确保资金与账单数据严肃克制。',
+      cnTip: '人民币金额与千分位表头建议锁定等宽字体，表单校验结合未保存提醒与明确错误汇总提示。',
+      swatches: ['#0B132B', '#059669', '#D97706', '#F1F5F9']
+    },
+    wellness: {
+      name: '美容疗愈 / 生活服务',
+      query: 'beauty spa wellness',
+      project: 'Serenity Spa',
+      page: 'booking',
+      stackQuery: 'accessible focus states motion',
+      style: 'README 经典示例：Hero-Centric + 信任背书结构，Soft UI Evolution 柔光层次与暖白/柔和粉绿金配色。',
+      anti: '避免高饱和霓虹、生硬急促转场动画、纯黑重暗黑模式以及千篇一律的 AI 紫粉渐变。',
+      cnTip: '原示例采用 Cormorant Garamond / Montserrat；中文品牌落地页建议在 MASTER.md 替换为思源宋体 + 苹方/思源黑体搭配。',
+      swatches: ['#FFF5F5', '#E8B4B8', '#A8D5BA', '#D4AF37']
+    },
+    health: {
+      name: '医疗健康 / 诊所',
+      query: 'medical clinic healthcare portal',
+      project: 'MediCarePortal',
+      page: 'appointment',
+      stackQuery: 'accessible label form validation',
+      style: '优先大字号可读性、高对比度浅色底板、清晰的预约/用药时间轴与键盘无障碍焦点环。',
+      anti: '避免低对比度浅灰正文、仅靠红绿色区分紧急告警、以及遮挡表单的悬浮动效。',
+      cnTip: '适老化与移动端就诊预约场景多，务必开启 prefers-reduced-motion 检查并确保 375px 窄屏下按钮热区不裁切。',
+      swatches: ['#F8FAFC', '#0284C7', '#0D9488', '#1E293B']
+    },
+    ecommerce: {
+      name: '电商消费 / 品牌馆',
+      query: 'ecommerce storefront product catalog',
+      project: 'BrandStore',
+      page: 'checkout',
+      stackQuery: 'chip badge overflow nowrap',
+      style: '突出商品主图留白、首屏明确 CTA、价格与规格选择标签（Chip）及简洁结算漏斗。',
+      anti: '避免多处高饱和促销标签互相抢焦点、Emoji 充当正式图标（应改用 SVG 图标库如 Lucide/Phosphor）。',
+      cnTip: '中文 SKU 规格芯片长短不一，建议按规则使用可换行 Chip 组或可操作 +n 展开器，避免截断关键参数。',
+      swatches: ['#18181B', '#E11D48', '#F59E0B', '#FAFAFA']
+    },
+    ai: {
+      name: 'AI 工具 / 开发者 IDE',
+      query: 'developer tool AI chatbot workspace',
+      project: 'DevStudio',
+      page: 'workspace',
+      stackQuery: 'keyboard shortcut focus dialog',
+      style: '注重代码块可读性、命令面板快捷键、流式输出稳定防抖动与极简工作区边界。',
+      anti: '避免满屏紫蓝赛博渐变与无意义打字机延迟，不要在输入框用原生回车直接截胡中文选词。',
+      cnTip: '对话与搜索框务必应用仓库内置的 IME-safe Enter 规范（e.isComposing || e.keyCode === 229），防止拼音回车误发。',
+      swatches: ['#09090B', '#6366F1', '#14B8A6', '#E4E4E7']
+    }
+  };
+
+  var clients = {
+    claude: { label: 'Claude Code', dir: '.claude/skills/ui-ux-pro-max', note: '自动激活，也可改用 /plugin marketplace add 安装' },
+    cursor: { label: 'Cursor', dir: '.cursor/skills/ui-ux-pro-max', note: '自然语言描述 UI/UX 需求自动激活' },
+    codex: { label: 'Codex CLI', dir: '.agents/skills/ui-ux-pro-max', note: '使用通用 .agents/skills/ 标准目录' },
+    trae: { label: 'Trae', dir: '.trae/skills/ui-ux-pro-max', note: '安装后需切换到 SOLO 模式触发' },
+    qoder: { label: 'Qoder', dir: '.qoder/skills/ui-ux-pro-max', note: 'CLI 自动生成 Qoder 专属技能目录' },
+    kimi: { label: 'Kimi Code', dir: '.kimi-code/skills/ui-ux-pro-max', note: '支持 --global 写入 ~/.kimi-code/skills/' },
+    zcode: { label: 'ZCode', dir: '.zcode/skills/ui-ux-pro-max', note: '支持 --global 写入 ~/.zcode/skills/' },
+    universal: { label: 'Universal (.agents)', dir: '.agents/skills/ui-ux-pro-max', note: '兼容 OpenClaw / Antigravity 等开放标准客户端' }
+  };
+
+  var titleEl = document.getElementById('uupm-title');
+  var tagsEl = document.getElementById('uupm-tags');
+  var styleEl = document.getElementById('uupm-style');
+  var swatchesEl = document.getElementById('uupm-swatches');
+  var antiEl = document.getElementById('uupm-anti');
+  var cnTipEl = document.getElementById('uupm-cn-tip');
+  var installCaptionEl = document.getElementById('uupm-install-caption');
+  var installPreEl = document.getElementById('uupm-install-pre');
+  var searchPreEl = document.getElementById('uupm-search-pre');
+
+  function render() {
+    var ind = industries[state.industry];
+    var cli = clients[state.client];
+
+    document.querySelectorAll('#uupm-industry-row .uupm-chip').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-industry') === state.industry ? 'true' : 'false');
+    });
+    document.querySelectorAll('#uupm-stack-row .uupm-chip').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-stack') === state.stack ? 'true' : 'false');
+    });
+    document.querySelectorAll('#uupm-client-row .uupm-chip').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-client') === state.client ? 'true' : 'false');
+    });
+    document.querySelectorAll('#uupm-opt-row .uupm-chip').forEach(function (btn) {
+      var k = btn.getAttribute('data-opt');
+      btn.setAttribute('aria-pressed', state[k] ? 'true' : 'false');
+    });
+
+    titleEl.textContent = ind.name + ' · ' + cli.label;
+
+    var tagTexts = ['--stack ' + state.stack, '--ai ' + state.client];
+    if (state.persist) tagTexts.push('MASTER.md');
+    if (state.preview) tagTexts.push('preview.html');
+    if (state.tokensCss) tagTexts.push('tokens.css');
+    if (state.tokensDtcg) tagTexts.push('tokens.json');
+    var tagNodes = tagTexts.map(function (t) {
+      var sp = document.createElement('span');
+      sp.className = 'uupm-tag';
+      sp.textContent = t;
+      return sp;
+    });
+    tagsEl.replaceChildren.apply(tagsEl, tagNodes);
+
+    styleEl.textContent = ind.style;
+    var swNodes = ind.swatches.map(function (hex) {
+      var box = document.createElement('span');
+      box.className = 'uupm-swatch';
+      box.style.backgroundColor = hex;
+      box.title = hex;
+      return box;
+    });
+    swatchesEl.replaceChildren.apply(swatchesEl, swNodes);
+
+    antiEl.textContent = ind.anti;
+    cnTipEl.textContent = ind.cnTip + '（' + cli.note + '）';
+
+    installCaptionEl.textContent = '步骤 1：CLI 安装命令（' + cli.label + '，使用新版 ui-ux-pro-max-cli）';
+    var installLines = [
+      '# 方式 A：免全局安装直接初始化（推荐先跑 --dry-run 预演）',
+      'npx ui-ux-pro-max-cli init --ai ' + state.client,
+      '',
+      '# 方式 B：全局安装后按需初始化或写入全局目录',
+      'npm install -g ui-ux-pro-max-cli',
+      'uipro init --ai ' + state.client + ' --global'
+    ];
+    var installCode = document.createElement('code');
+    installCode.textContent = installLines.join('\n');
+    installPreEl.replaceChildren(installCode);
+
+    var pyBin = state.win ? 'python' : 'python3';
+    var scriptPath = state.win
+      ? (cli.dir + '/scripts/search.py').replace(/\//g, '\\')
+      : (cli.dir + '/scripts/search.py');
+
+    var dsCmd = pyBin + ' ' + scriptPath + ' "' + ind.query + '" --design-system';
+    if (state.persist) dsCmd += ' --persist';
+    if (state.preview) dsCmd += ' --preview';
+    if (state.tokensCss) dsCmd += ' --tokens css';
+    else if (state.tokensDtcg) dsCmd += ' --tokens dtcg';
+    dsCmd += ' -p "' + ind.project + '"';
+
+    var searchLines = [
+      '# 1. 生成该行业的完整设计系统' + (state.persist ? '并写入 design-system/ 目录' : ''),
+      dsCmd
+    ];
+    if (state.tokensCss && state.tokensDtcg) {
+      searchLines.push(
+        '# 如需同时导出 W3C DTCG JSON，单独再跑一次 --tokens dtcg：',
+        pyBin + ' ' + scriptPath + ' "' + ind.query + '" --design-system' + (state.persist ? ' --persist' : '') + ' --tokens dtcg -p "' + ind.project + '"'
+      );
+    }
+    if (state.persist) {
+      searchLines.push(
+        '',
+        '# 2. 为关键子页面生成差异覆写文件（design-system/.../pages/' + ind.page + '.md）',
+        pyBin + ' ' + scriptPath + ' "' + ind.query + '" --design-system --persist -p "' + ind.project + '" --page "' + ind.page + '"'
+      );
+    }
+    searchLines.push(
+      '',
+      '# 3. 按当前技术栈查询具体组件规范（追加 --json 获取无 300 字符截断的完整正文）',
+      pyBin + ' ' + scriptPath + ' "' + ind.stackQuery + '" --stack ' + state.stack + ' --json'
+    );
+
+    var searchCode = document.createElement('code');
+    searchCode.textContent = searchLines.join('\n');
+    searchPreEl.replaceChildren(searchCode);
+  }
+
+  document.querySelectorAll('#uupm-industry-row .uupm-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.industry = btn.getAttribute('data-industry');
+      render();
+    });
+  });
+  document.querySelectorAll('#uupm-stack-row .uupm-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.stack = btn.getAttribute('data-stack');
+      render();
+    });
+  });
+  document.querySelectorAll('#uupm-client-row .uupm-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.client = btn.getAttribute('data-client');
+      render();
+    });
+  });
+  document.querySelectorAll('#uupm-opt-row .uupm-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-opt');
+      state[k] = !state[k];
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copy-status') ? btn.nextElementSibling : null;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(btn, true);
+        }).catch(function () {
+          showFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

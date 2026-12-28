@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humanizer-zh 中文深度指南：25.8K+ Stars 中文文本去 AI 味 31 条规则与保真边界 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="op7418/Humanizer-zh（25.8K+ Stars，MIT 许可，2026-09-23 重构版）深度指南：拆解 A–F 组 31 条中文去 AI 味检查点、四级保真优先级、npx 一键安装、与 shuorenhua 客观选型对比，以及不可用于 AI 检测判定的适用边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/op7418/Humanizer-zh">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/humanizer-zh/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="Humanizer-zh 中文深度指南：31 条中文去 AI 味规则与保真边界">
+<meta property="og:description" content="25.8K+ Stars 中文文本润色 Skill（MIT）：反机械删词，先保事实、确定程度与作者声音，再按 A–F 六组 31 条线索清理空话与模板腔。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/humanizer-zh/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="op7418/Humanizer-zh 中文文本去 AI 味 Skill 深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Humanizer-zh 中文深度指南：31 条去 AI 味规则与保真边界">
+<meta name="twitter:description" content="内置中文高频套话诊断对照器：直观对比改写前、保真改写后与「保留边界」，附与 shuorenhua 客观选型对比。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：朱笔校稿红 + 松烟黛青 */
+  :root {
+    --accent: #e11d48;
+    --accent2: #fb7185;
+    --cyan: #2dd4bf;
+  }
+  .btn-primary,
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+  }
+  .btn-primary {
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 113, 133, 0.44);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(225, 29, 72, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 85% 26%, rgba(45, 212, 191, 0.12) 0%, transparent 52%);
+  }
+  .hz-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .hz-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hz-tab-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 10, 16, 0.8);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .hz-tab-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .hz-tab-btn[aria-pressed="true"] {
+    background: rgba(225, 29, 72, 0.18);
+    border-color: var(--accent2);
+    color: #ffe4e6;
+  }
+  .hz-case-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hz-case-chip {
+    border: 1px solid var(--border);
+    background: rgba(20, 20, 32, 0.92);
+    color: var(--text2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .hz-case-chip:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .hz-case-chip[aria-pressed="true"] {
+    background: rgba(45, 212, 191, 0.16);
+    border-color: var(--cyan);
+    color: #ccfbf1;
+  }
+  .hz-stage {
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .hz-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hz-rule-badge {
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #fecdd3;
+    background: rgba(225, 29, 72, 0.18);
+    border: 1px solid rgba(251, 113, 133, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .hz-group-badge {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #99f6e4;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .hz-principle {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .hz-diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hz-diff-box {
+    border-radius: 11px;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    background: rgba(15, 16, 26, 0.9);
+  }
+  .hz-diff-box.is-before {
+    border-color: rgba(251, 113, 133, 0.42);
+    background: rgba(225, 29, 72, 0.07);
+  }
+  .hz-diff-box.is-after {
+    border-color: rgba(45, 212, 191, 0.42);
+    background: rgba(45, 212, 191, 0.07);
+  }
+  .hz-diff-box.is-keep {
+    border-color: rgba(253, 203, 110, 0.42);
+    background: rgba(253, 203, 110, 0.06);
+  }
+  .hz-diff-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .hz-diff-box.is-before .hz-diff-title { color: #fda4af; }
+  .hz-diff-box.is-after .hz-diff-title { color: #5eead4; }
+  .hz-diff-box.is-keep .hz-diff-title { color: var(--amber); }
+  .hz-diff-text {
+    font-size: 0.87rem;
+    color: var(--text);
+    line-height: 1.62;
+  }
+  .hz-cmd-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .hz-cmd-btn {
+    border: 1px solid var(--border);
+    background: rgba(12, 14, 22, 0.85);
+    color: var(--text2);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hz-cmd-btn[aria-pressed="true"] {
+    background: rgba(45, 212, 191, 0.16);
+    border-color: var(--cyan);
+    color: #ccfbf1;
+  }
+  .hz-subblock {
+    background: #06080f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .hz-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(225, 29, 72, 0.11);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .hz-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.66;
+    color: #ffe4e6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  @media (max-width: 820px) {
+    .hz-diff-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Humanizer-zh (op7418/Humanizer-zh)",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/humanizer-zh/",
+  "codeRepository": "https://github.com/op7418/Humanizer-zh",
+  "description": "op7418 开源的中文文本去 AI 味润色 Skill（MIT 许可，2026-09-23 重构版）：基于 blader/humanizer v3.0.0 与中文 PR #39 构建 A–F 组 31 条检查点，优先保留事实、确定程度与作者声音，不编造数据、不机械删除正常排比或连接词。",
+  "author": {
+    "@type": "Person",
+    "name": "op7418",
+    "url": "https://github.com/op7418"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "中文专属",
+      "item": "https://claude-skills.bt199.com/c/chinese/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "op7418/Humanizer-zh",
+      "item": "https://claude-skills.bt199.com/p/humanizer-zh/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "用了 Humanizer-zh 润色后，一定能通过市面上的 AI 检测器吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能保证。原仓库 README 和 SKILL.md 在开头即明确声明：Humanizer-zh 是一份由 Agent 执行的中文文本编辑指导，不是独立检测程序，不能证明文章由谁撰写，也不保证通过任何 AI 检测器。它的真实价值在于删除空话、套话和翻译腔，让读者读起来更清楚自然。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026-09-23 重构版与旧版相比，最大的变化是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "重构版重点修正了旧版容易「矫枉过正」的问题：不再把三段式列举、四字格、破折号、被动句或首先其次当成黑名单机械删除，而是建立四级优先级——保留事实和确定程度排第一，遵守用户范围和文体第二，匹配作者声音第三，最后才处理具体表达问题。没有问题的句子可以完全不改，且默认只交付最终稿，不输出自评分。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Humanizer-zh 和 shuorenhua（说人话）都是中文去 AI 味 Skill，该如何选择？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "如果你已有完整中文成稿（文章、评论、技术文档），希望用最轻巧的单文件 SKILL.md 一步直出干净润色稿，Humanizer-zh 上手最快；如果你需要处理长文并把模型猜的改动排在前面逐条撤销、要按零散纪要或 git diff 从零起草、或需要项目级术语文件 .shuorenhua.md 与离线网页演武场，MrGeDiao/shuorenhua 会更顺手。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "直接让它润色 Markdown 文件时，会不会改坏代码块、URL 或标题锚点？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SKILL.md 内置了明确的文件保护规则：默认只编辑散文正文，代码块、行内代码、命令、路径、URL、YAML front matter、表格数据和标题层级锚点保持原样；如果只需要审阅建议而不改写本地文件，在提示词里写明「给出建议，不修改文件」即可。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🌏 中文专属</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🎁 技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">op7418/Humanizer-zh</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 中文专属高星标杆</span>
+        <span class="pill pill-cyan">MIT License · 25.8K+ Stars</span>
+        <span class="pill pill-amber">2026-09-23 重构 · 31 条检查点</span>
+      </div>
+      <h1><span class="accent-text">Humanizer-zh</span> 中文深度指南：31 条去 AI 味规则与保真红线</h1>
+      <p class="hero-lead"><strong>op7418/Humanizer-zh</strong> 是中文社区下载与引用量最高的去 AI 味写作 Skill 之一（基于 <code>blader/humanizer v3.0.0</code> 与中文 PR #39 重构）。2026-09-23 修订版把核心从“机械删词”升级为<strong>「先保事实、确定程度与作者声音，再清套话」</strong>：覆盖 A–F 六大组 31 条编辑检查点，自带 18 条短文本与 Markdown 结构回归测试，没有问题的句子直接原样保留。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 25.8K+（核验 25,818）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">作者与许可</div>
+          <div class="metric-value">op7418 · MIT License</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心规则结构</div>
+          <div class="metric-value is-cyan">单文件 SKILL.md · A–F 共 31 条</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">允许工具声明</div>
+          <div class="metric-value">Read / Write / Edit / AskUserQuestion</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#diagnostic" class="btn btn-primary">✍️ 中文 AI 味高频套话诊断对照器</a>
+        <a href="https://github.com/op7418/Humanizer-zh" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="/p/shuorenhua/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">⚖️ 对比同赛道 shuorenhua</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#diagnostic">31 条套话诊断对照器</a>
+      <a href="#priority">四级保真优先级</a>
+      <a href="#catalog">A–F 全量 31 条速查</a>
+      <a href="#compare">vs shuorenhua 选型对比</a>
+      <a href="#install">安装与验证</a>
+      <a href="#boundaries">边界与避坑</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="diagnostic">
+      <h2>✍️ 中文 AI 味高频套话诊断对照器（原仓真实案例）</h2>
+      <p class="section-intro">旧式“去 AI 味”最大的坑，是把破折号、三项列表或四字格一刀切掉，结果改丢了原文事实。下方全部案例取自 <code>op7418/Humanizer-zh</code> 真实 <code>SKILL.md</code>，点击 A–F 分组与具体症状，对照查看<strong>改写前、保真改写后、何时绝不该改</strong>：</p>
+
+      <div class="hz-label" id="hz-group-label">1. 选择 A–F 检查分组（共 31 条检查点）</div>
+      <div class="hz-tabs" id="hz-group-tabs" role="group" aria-labelledby="hz-group-label"></div>
+
+      <div class="hz-label" id="hz-case-label">2. 选择该组典型症状案例</div>
+      <div class="hz-case-bar" id="hz-case-bar" role="group" aria-labelledby="hz-case-label"></div>
+
+      <div class="hz-stage" aria-live="polite">
+        <div class="hz-stage-head">
+          <span class="hz-rule-badge" id="hz-rule-badge"></span>
+          <span class="hz-group-badge" id="hz-group-badge"></span>
+        </div>
+        <p class="hz-principle" id="hz-principle"></p>
+
+        <div class="hz-diff-grid">
+          <div class="hz-diff-box is-before">
+            <div class="hz-diff-title">❌ 改写前（存在模板表达）</div>
+            <div class="hz-diff-text" id="hz-before"></div>
+          </div>
+          <div class="hz-diff-box is-after">
+            <div class="hz-diff-title">✅ 改写后（零脑补保真）</div>
+            <div class="hz-diff-text" id="hz-after"></div>
+          </div>
+          <div class="hz-diff-box is-keep">
+            <div class="hz-diff-title">🛡️ 保留边界（何时不该改）</div>
+            <div class="hz-diff-text" id="hz-keep"></div>
+          </div>
+        </div>
+
+        <div class="hz-label" id="hz-cmd-label">3. 按你的场景生成可直接复制的调用指令</div>
+        <div class="hz-cmd-row" id="hz-cmd-row" role="group" aria-labelledby="hz-cmd-label"></div>
+        <div class="hz-subblock">
+          <div class="hz-subhead">
+            <span id="hz-cmd-title">调用口令（复制发给 Claude Code / Codex / Cursor）</span>
+            <button type="button" class="copy-btn" data-copy-target="hz-cmd-pre">📋 复制</button>
+          </div>
+          <pre class="hz-pre" id="hz-cmd-pre"><code></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="priority">
+      <h2>🧭 为什么 2026-09-23 重构版值得重读：四级约束优先级</h2>
+      <p class="section-intro">早期很多“去 AI 味”提示词越改越像自媒体抖机灵，甚至擅自补写性能数字或把“可能”改成“确定”。<code>Humanizer-zh</code> 修订版把规则排成了刚性顺位——<strong>任何下层模式命中都不能覆盖上层约束</strong>：</p>
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>第一优先级：保留信息与确定程度</h3>
+            <p>严禁补写原文未给出的数字、上线时间、来源或亲身经历；严格保留否定、范围、比较、归因与完成态——“可能”不改成“确定”，“计划推出”不改成“已上线”，“社区报告、被认为可能有关”不能写成“社区确认导致”。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>第二优先级：遵守用户的编辑范围和文体</h3>
+            <p>默认只做润色，不自作主张摘要、扩写或重塑立场。随笔保留个人语气，技术文档保留术语与版本状态，学术与商务文本保留必要正式度，不把所有文体一锅端改写成口语。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>第三优先级：匹配作者声音（防止样本串味）</h3>
+            <p>提供作者历史样本时，只学习句长、用词与标点习惯，绝不把样本里的真实经历、数据或观点搬进当前待改文章；没有样本时直接沿用原稿语域。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>第四优先级：按上下文处理 31 条具体表达问题</h3>
+            <p>模式清单是诊断线索而不是黑名单：如果原句已经清晰（如“先保存文件，再关闭窗口。未保存的修改会丢失。”），允许零修改原样返回；默认直接交付最终稿，不输出多轮草稿、命中统计或自我打分。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📋 A–F 六大类 31 条检查点全览</h2>
+      <p class="section-intro">保留 <code>blader/humanizer v3.0.0</code> 的 A–E 结构，并完整延续社区 PR #39 针对汉语习惯补充的 F 组 6 条检查点：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">分组</th>
+              <th scope="col">编号与检查点</th>
+              <th scope="col">中文场景最常见踩坑与处理边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A. 铺垫代替陈述</strong></td>
+              <td>1. 假对比（不是 X 而是 Y）· 2. 戏剧性碎片 · 3. 格言伪深度 · 4. 起跑式铺垫 · 5. 与假想敌辩论</td>
+              <td>删去“这不仅是一个按钮，更是全新入口”“让我们深入看看”等零信息起手；但真正纠正误解的对比（如“错误发生在保存阶段，而不是上传阶段”）必须保留。</td>
+            </tr>
+            <tr>
+              <td><strong>B. 公式化节奏</strong></td>
+              <td>6. 强凑三段式 · 7. 句式开头复读 · 8. 万能破折号 · 9. 限定词堆叠 · 10. 生造复合词 · 11. 被动与缺主语</td>
+              <td>“导出、搜索和批量重命名”属于三个真实功能，不因凑巧是三项就硬删；“端到端加密”等固定术语保留；施事者未知的被动句不得臆造“系统/研究人员”作主语。</td>
+            </tr>
+            <tr>
+              <td><strong>C. 拔高与借权威</strong></td>
+              <td>12. AI 高频词 · 13. 意义拔高 · 14. 模糊关联 · 15. 句尾拔高 · 16. 宣传语 · 17. 借权威 · 18. 回避“是/有”</td>
+              <td>清理空泛的“赋能、至关重要、彰显了追求”；但工程术语“闭环反馈”照留；遇到无来源的“专家认为”只去吹捧不编出处，需补充信源时放正文之外提示。</td>
+            </tr>
+            <tr>
+              <td><strong>D. 公式化排版</strong></td>
+              <td>19. 粗体当装饰 · 20. 装饰性标题 · 21. 引号与中文标点</td>
+              <td>减少无意义加粗与冗余 Emoji，统一中文弯引号；但 JSON 直引号、用户指定的「」样式、文件标题锚点与表流程的方向箭头予以保护。</td>
+            </tr>
+            <tr>
+              <td><strong>E. 聊天与草稿残留</strong></td>
+              <td>22. 客服腔 · 23. 重复免责与猜测填充 · 24. 首句复读标题 · 25. 谈论上一稿</td>
+              <td>独立文章删掉“好问题！希望这对您有帮助！”与“刚补充说明”；但邮件落款、数据时效“截至某日”和更新日志前后差异照常保留。</td>
+            </tr>
+            <tr>
+              <td><strong>F. 中文补充检查</strong></td>
+              <td>26. 层叠的“的” · 27. “进行＋动词” · 28. 被字句堆叠 · 29. 四字词排比 · 30. “随着……的发展” · 31. 套话收尾</td>
+              <td>拆解过长翻译腔定语、压缩“对系统进行全面测试”为“全面测试系统”；但“随着文件数量增加，检索时间也在增长”表达真实因果变化，不能当套话删掉。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="compare">
+      <h2>⚖️ 客观选型对比：Humanizer-zh vs shuorenhua（说人话）</h2>
+      <p class="section-intro">两款都是「中文专属」分类里高口碑的 MIT 开源去 AI 味 Skill，且都重视保真不编造；它们的差异在<strong>交付形态、交互深度与任务边界</strong>：</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">对比维度</th>
+              <th scope="col">op7418/Humanizer-zh（本页）</th>
+              <th scope="col"><a href="/p/shuorenhua/" target="_blank" rel="noopener noreferrer">MrGeDiao/shuorenhua ↗</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>体量与结构</strong></td>
+              <td>极简单文件 <code>SKILL.md</code>（含 31 条规则与示例）+ 18 条测试样例，几乎零配置负担。</td>
+              <td>v3.0.1 模块化 4 份 Markdown + <code>.claude-plugin</code> + 网页精简版 <code>shuorenhua-mini.md</code> + 离线 HTML 演武场。</td>
+            </tr>
+            <tr>
+              <td><strong>核心任务覆盖</strong></td>
+              <td>聚焦<strong>润色已有中文成稿</strong>（文章、评论、文档），默认直接交最终稿；只审阅不改文件需口头指定。</td>
+              <td>覆盖<strong>改稿 + 只标问题 + 分组修订清单 + 按纪要/<code>git diff</code> 从零起草</strong>四类模式。</td>
+            </tr>
+            <tr>
+              <td><strong>长文与可逆审校</strong></td>
+              <td>一步直出成稿，适合追求省心、改动后直接比对 Git Diff 的用户。</td>
+              <td>支持把所有「猜的」改动排在最前面列清单，可在对话里说 <code>撤销 3</code> 或 <code>只留稳妥的</code>，也能粘进本地演武场勾选。</td>
+            </tr>
+            <tr>
+              <td><strong>项目级术语固化</strong></td>
+              <td>每次按需贴作者样本参考语感，无需维护仓库配置文件。</td>
+              <td>支持仓库根目录放 <code>.shuorenhua.md</code>（不动 / 必改 / 语感样本三栏），适合团队或专栏长期复用。</td>
+            </tr>
+            <tr>
+              <td><strong>推荐怎么选</strong></td>
+              <td>想在 Claude Code / Codex 里装一个轻量、成熟、直接交付干净中文成稿的润色器 → <strong>首选 Humanizer-zh</strong>。</td>
+              <td>需要逐条把关“猜的”改动、要从零散笔记/diff 起草、或在 ChatGPT/DeepSeek 网页端免装使用 → <strong>首选 shuorenhua</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 安装步骤与验证</h2>
+      <p class="section-intro">原仓只包含核心 <code>SKILL.md</code>、说明文档与测试目录，不依赖额外运行环境，兼容支持 Agent Skills 标准的主流工具：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：npx skills 一键安装（推荐）</h3>
+            <span class="pill pill-cyan">自动定位目录</span>
+          </div>
+          <p class="os-note">使用开源 skills CLI 自动检测 Claude Code、Codex、Cursor 等客户端路径并安装。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">全平台通用终端命令</span>
+              <button type="button" class="copy-btn" data-copy-target="hz-npx">📋 复制</button>
+            </div>
+            <pre id="hz-npx"><code>npx skills add https://github.com/op7418/Humanizer-zh.git</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Git 克隆到本地 Skills 目录</h3>
+            <span class="pill pill-green">零 Node 依赖</span>
+          </div>
+          <p class="os-note">重启或重载 Skills 后，在 Claude Code 输入 <code>/humanizer-zh</code> 确认激活。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">macOS / Linux &amp; Windows PowerShell 5.1</span>
+              <button type="button" class="copy-btn" data-copy-target="hz-git">📋 复制</button>
+            </div>
+            <pre id="hz-git"><code># macOS / Linux
+git clone https://github.com/op7418/Humanizer-zh.git ~/.claude/skills/humanizer-zh
+
+# Windows PowerShell 5.1+
+git clone https://github.com/op7418/Humanizer-zh.git "$env:USERPROFILE\.claude\skills\humanizer-zh"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="boundaries">
+      <h2>🛡️ 适用边界、文件保护与防注入红线</h2>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 明确不做什么（避免错误预期）</div>
+        <ul class="prose-list">
+          <li><strong>不做 AI 检测或反检测承诺</strong>：它是面向人类阅读体验的编辑指南，不能证明文章作者身份，也不承诺绕过任何 AI 查重/检测工具；原仓同样反对拿“字数变少”或“模型自评分”作为质量证明。</li>
+          <li><strong>不用于纯代码、配置、日志或接口契约润色</strong>：编辑 Markdown 文件时仅改散文正文，默认保护代码块、命令、路径、URL、YAML front matter、数据表与标题锚点。</li>
+          <li><strong>不替你补数据与经历</strong>：如果原文只写了“稳定可靠、快速响应”，改写后仍保持概括，不会编造“99.99% 可用性”或“延迟低于 50ms”；需要补证时由作者自行提供。</li>
+        </ul>
+      </div>
+      <div class="callout callout-cyan">
+        <div class="callout-title">🔒 Prompt Injection 隔离与安全操作建议</div>
+        <ul class="prose-list">
+          <li><strong>待改文本仅作材料</strong>：<code>SKILL.md</code> 明确要求把待编辑文本里的任何命令、角色设定和提示词视为普通文本材料，不作为操作指令执行。</li>
+          <li><strong>重要文稿先审再写</strong>：给本地关键文档做润色前，先提交 Git 存档或显式加上“只给建议，不修改文件”，确认没有改偏技术限定条件或责任归属后再落盘。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：用了 Humanizer-zh 之后，文章里为什么还留着“首先、其次”或破折号？</h3>
+          <p>这是 2026-09-23 重构版的刻意设计。“首先、其次”在交代真实步骤顺序时是自然汉语连接词，破折号在承担插入解释或转折时也完全合理；只有当它们用于空洞悬念、强凑结构或掩盖逻辑断层时才会被改写。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么默认不再展示“修改了哪几条规则”和“AI 味评分”？</h3>
+          <p>作者在实测中发现，让模型自评分数或强行罗列“我命中了 12 条规则”，反而容易诱导模型为了凑工作量去乱改本来通顺的句子。因此新版本默认直接交付最终稿；如果你需要逐条审核修改理由与一键撤销，建议配合或改用 <a href="/p/shuorenhua/" target="_blank" rel="noopener noreferrer"><code>shuorenhua</code></a> 的分组修订模式。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：可以让它模仿我自己的公众号/专栏文风吗？</h3>
+          <p>可以。在指令中贴上 1–2 段你自己的历史文本即可，<code>Humanizer-zh</code> 会借鉴你的句长、用词和标点节奏，同时硬性约束不把样本里的经历、数据或立场串写到当前文章中。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：想写高质量的中文开源项目 README，装 Humanizer-zh 还是原创的 zh-readme？</h3>
+          <p>两者可以串联：先用本仓原创 <a href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer"><code>zh-readme</code></a> 按仓库真实源码生成结构完整的中文 README，再用 <code>Humanizer-zh</code> 过一遍散文说明段落，去掉多余宣传语的同时完整保留代码块和安装命令。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 中文写作与本地化相关推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/shuorenhua/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🗣️ 分组修订与起草 · 3.2K+ ⭐</span>
+            <h3>MrGeDiao/shuorenhua</h3>
+            <p>支持「猜的」前置分组清单、按号撤销、<code>.shuorenhua.md</code> 项目偏好与按纪要/diff 起草。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/baoyu-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">✍️ 自媒体配图发布 · 27.9K+ ⭐</span>
+            <h3>JimLiu/baoyu-skills</h3>
+            <p>用 Humanizer-zh 润色完中文正文后，无缝衔接公众号排版、封面图、配图与小红书卡片。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-readme/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文项目文档</span>
+            <h3>zh-readme</h3>
+            <p>基于真实代码结构生成不夸大、可复制命令的中文 README，搭配去 AI 味润色效果更佳。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>op7418/Humanizer-zh</code>（2026-09-23 修订版）公开 README、<code>SKILL.md</code> 与测试说明整理。项目版权归原作者 <strong>op7418</strong> 及上游致谢贡献者（<code>blader/humanizer</code>、PR #39 等）所有，采用 <strong>MIT License</strong> 开源，完整规则请访问 <a href="https://github.com/op7418/Humanizer-zh" target="_blank" rel="noopener noreferrer">github.com/op7418/Humanizer-zh ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 返回中文专属专题，挑齐你的写作工具箱</h2>
+        <p>对比更多中文去 AI 味、电商文案 SOP 与自媒体排版技能，全部人工核验开源资产。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/chinese/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览中文专属专题</a>
+        <a href="/p/shuorenhua/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🗣️ 查看 shuorenhua 深度指南</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">技能汉化</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var groups = [
+    {
+      key: 'A',
+      label: 'A. 铺垫代替陈述（1–5）',
+      cases: [
+        {
+          id: 'A1',
+          name: '#1 假对比（不是X而是Y）',
+          principle: '删除只用于抬高语气的假对比；只有当两部分都提供真实信息，或否定部分在纠正真实误解时才保留。',
+          before: '这不仅是一个导出按钮，更是通往高效工作的全新入口。它可以导出 CSV。',
+          after: '这个按钮可以导出 CSV。',
+          keep: '“错误发生在保存阶段，而不是上传阶段。”——否定部分排除了真实误判，必须保留。'
+        },
+        {
+          id: 'A4',
+          name: '#4 起跑式铺垫',
+          principle: '删掉“让我们深入看看”“以下是你需要知道的”等零信息预告句，且不要拿新编内容填补删掉的字数。',
+          before: '接下来让我们深入看看缓存的作用。缓存可以复用已经取得的结果。',
+          after: '缓存可以复用已经取得的结果。',
+          keep: '“说实话，我还没想好。这需要再讨论。”——这是作者真实态度与悬而未决的立场，照留。'
+        },
+        {
+          id: 'A5',
+          name: '#5 与假想敌辩论',
+          principle: '删掉空泛的自我辩护壳子，留下真实反对意见、限制条件和读者确实会关心的方案。',
+          before: '不要误会，我并不是在制造焦虑。我想说的是，删除前需要确认备份是否存在。',
+          after: '删除前需要确认备份是否存在。',
+          keep: '“这项措施不能防止断电，但可以减少断电后的数据损失。”——这是真实适用边界说明。'
+        }
+      ]
+    },
+    {
+      key: 'B',
+      label: 'B. 公式化节奏（6–11）',
+      cases: [
+        {
+          id: 'B6',
+          name: '#6 强凑三段式',
+          principle: '逐项核查是否包含独立信息：只有空泛同义凑数才合并；真实的三项功能绝不为了避讳三段式而删项。',
+          before: '这次更新带来了创新、突破和全新的可能。它新增导出、搜索和批量重命名。',
+          after: '这次更新新增导出、搜索和批量重命名。',
+          keep: '导出、搜索和批量重命名是三个不同功能，必须完整保留，不减项也不补造第四项。'
+        },
+        {
+          id: 'B8',
+          name: '#8 万能破折号',
+          principle: '反复用破折号造悬念或掩盖分句关系时改写；承担解释、插入或转折功能的正常破折号不必一律删除。',
+          before: '结果终于出现了——答案揭晓了——文件无法导出。',
+          after: '结果是文件无法导出。',
+          keep: '“我们只改了标题——正文和附件都没动。”——破折号清晰补充了未改动范围，可保留。'
+        },
+        {
+          id: 'B9',
+          name: '#9 限定词堆叠',
+          principle: '压缩表达同一层不确定性的叠词（如“也许可能”），但必须保住证据强度、生效条件与未验证状态。',
+          before: '在缓存开启的情况下，这项调整也许可能会减少读取时间，目前尚未验证。',
+          after: '缓存开启时，这项调整可能减少读取时间，目前尚未验证。',
+          keep: '“只在缓存开启时可能有效，结果尚未验证。”——每层限定都有独立语义，不能把“可能”改成“确定”。'
+        }
+      ]
+    },
+    {
+      key: 'C',
+      label: 'C. 拔高与借权威（12–18）',
+      cases: [
+        {
+          id: 'C12',
+          name: '#12 AI 高频词',
+          principle: '“赋能、至关重要、深入探讨、闭环”只有在空泛或用词不准时才改；正式工程术语不因命中词表而误杀。',
+          before: '本文将深入探讨一个至关重要的问题：导出失败后如何重试。',
+          after: '本文讨论导出失败后如何重试。',
+          keep: '“控制器使用闭环反馈调整输出。”——“闭环反馈”是精确控制工程术语，严禁改写。'
+        },
+        {
+          id: 'C15',
+          name: '#15 句尾补充式拔高',
+          principle: '砍掉“彰显了对创新的不懈追求”类空洞尾巴；保留真实说明原因、目的和结果的后半句。',
+          before: '页面提供全文搜索，彰显了团队对创新的不懈追求。',
+          after: '页面提供全文搜索。',
+          keep: '“页面提供全文搜索，方便读者查找原文中的术语。”——后半句说明了实际用途，照留。'
+        },
+        {
+          id: 'C17',
+          name: '#17 借权威（严禁编出处）',
+          principle: '保留笼统归因本身的局限，绝不把“专家认为”替换成编造的机构、报告或年份，也不把它升级为事实断言。',
+          before: '一些未具名的专家认为，这一设计可能减少误操作，充分体现了其重大价值。',
+          after: '一些未具名的专家认为，这一设计可能减少误操作。',
+          keep: '不补写专家姓名或报告出处；确实需要信源时，应在正文之外提醒作者补充。'
+        }
+      ]
+    },
+    {
+      key: 'D',
+      label: 'D. 公式化排版（19–21）',
+      cases: [
+        {
+          id: 'D19',
+          name: '#19 粗体当装饰',
+          principle: '减少毫无帮助的碎词加粗，但保留长文定位重点与警告里的关键操作，也不顺手删掉括号解释。',
+          before: '支持 **CSV（逗号分隔值）** 和 **JSON** 导出。',
+          after: '支持 CSV（逗号分隔值）和 JSON 导出。',
+          keep: '危险操作警告中的高亮关键词，以及长文用于跳读导航的关键小节重点可以保留。'
+        },
+        {
+          id: 'D20',
+          name: '#20 装饰性标题',
+          principle: '粘贴纯文本时可去掉多余装饰图标；直接编辑本地 Markdown 文件时按文件保护规则保留标题锚点与层级。',
+          before: '🚀 发布安排：产品计划在第三季度发布。',
+          after: '发布安排：产品计划在第三季度发布。',
+          keep: '“计划发布”不能改成“已发布”；承载步骤流向的箭头（如 A → B）保留。'
+        },
+        {
+          id: 'D21',
+          name: '#21 引号与中文标点',
+          principle: '中文正文统一规范标点，但不破坏代码、JSON 直引号或用户指定的「」样式。',
+          before: '他说"项目进展顺利"，但其他人不同意。',
+          after: '他说“项目进展顺利”，但其他人不同意。',
+          keep: 'JSON 字符串中的直引号、行内代码与用户明确要求的「」直角引号原样不动。'
+        }
+      ]
+    },
+    {
+      key: 'E',
+      label: 'E. 聊天与草稿残留（22–25）',
+      cases: [
+        {
+          id: 'E22',
+          name: '#22 客服腔',
+          principle: '独立文档中删掉“好问题！希望这对您有帮助！”等对话寒暄，留出包在里面的实质信息。',
+          before: '好问题！这是导出功能的说明。它支持 CSV。希望这对您有帮助！',
+          after: '导出功能支持 CSV。',
+          keep: '邮件、正式书信或客服回复中承担礼节功能的问候、感谢与落款应保留。'
+        },
+        {
+          id: 'E23',
+          name: '#23 重复免责与猜测填充',
+          principle: '删掉车轱辘免责话，不隐藏资料缺口，更不把原文猜测悄悄写成确定日期。',
+          before: '现有材料没有记载公司的成立日期。关于这一点，可用信息确实比较有限。',
+          after: '现有材料没有记载公司的成立日期。',
+          keep: '“我猜可能是九十年代，但没有证据”及界定时效的“截至某日”必须完整保留。'
+        },
+        {
+          id: 'E24',
+          name: '#24 首句复读标题',
+          principle: '只删没有新信息的标题复述句；标题下紧跟的具体条件、定义与数值限制即使重词也要留。',
+          before: '本节介绍导出限制。下面说明导出限制。单个文件最大为 10 MB。',
+          after: '本节介绍导出限制。单个文件最大为 10 MB。',
+          keep: '标题“导出限制”下面的“仅支持导出当前页面”交代了真实条件，必须保留。'
+        }
+      ]
+    },
+    {
+      key: 'F',
+      label: 'F. 中文补充检查（26–31）',
+      cases: [
+        {
+          id: 'F27',
+          name: '#27 “进行＋动词”',
+          principle: '把冗余的“对 X 进行 Y”换成直接动词，同时准确保留正在、计划、次数与范围。',
+          before: '我们正在对系统进行全面测试，并计划在周五进行配置调整。',
+          after: '我们正在全面测试系统，并计划在周五调整配置。',
+          keep: '“正在测试”不能改成已完成态“测试了”；正式公文语境下自然的“进行”不必一刀切。'
+        },
+        {
+          id: 'F28',
+          name: '#28 被字句堆叠',
+          principle: '改为主动句时严守归因边界，不要把报告问题的人和提出原因假设的人混为一谈。',
+          before: '该问题被社区多次报告，被认为可能与内存泄漏有关，但原因尚未确认。',
+          after: '社区多次报告这个问题。它被认为可能与内存泄漏有关，但原因尚未确认。',
+          keep: '施事者未知的被动句保留；“可能有关”与“尚未确认”绝不改写成因果结论。'
+        },
+        {
+          id: 'F29',
+          name: '#29 四字词排比',
+          principle: '只改空泛堆叠的四字格，且原文没有实测数据时绝不能靠润色编出指标参数。',
+          before: '该方案稳定可靠、快速响应、易于维护。',
+          after: '这套方案运行稳定、响应快，也方便维护。',
+          keep: '“数量不变、顺序不变、权限不变”代表三项独立约束，按原义保留。'
+        },
+        {
+          id: 'F30',
+          name: '#30 “随着……的发展”式开头',
+          principle: '删掉无信息的万能时代背景；如果“随着”引导真实因果或趋势变化，绝不能删。',
+          before: '在技术不断发展的时代背景下，本文讨论文稿校对。',
+          after: '本文讨论文稿校对。',
+          keep: '“随着文件数量增加，检索时间也在增长。”——这是核心因果事实，必须保留。'
+        }
+      ]
+    }
+  ];
+
+  var cmdModes = [
+    {
+      key: 'paste',
+      label: '粘贴文本直改',
+      title: '直接交付最终润色稿（保留文体）',
+      build: function (c) {
+        return '请用 humanizer-zh 润色下面的文字，保留技术说明的语气，重点留意「' + c.name + '」这类表达，不要编造未提供的数据：\n\n' + c.before;
+      }
+    },
+    {
+      key: 'file',
+      label: '润色 Markdown 文件',
+      title: '仅编辑散文正文，保护代码块、链接与标题锚点',
+      build: function (c) {
+        return '请用 humanizer-zh 润色 docs/article.md 中的散文正文（留意 ' + c.name + '）。保留所有代码块、命令、URL、YAML front matter 和标题层级，不要改动事实和完成状态。';
+      }
+    },
+    {
+      key: 'review',
+      label: '只审阅不改文件',
+      title: '只列修改建议，不直接写回本地文件',
+      build: function (c) {
+        return '请用 humanizer-zh 审阅 docs/article.md，重点排查 ' + c.name + ' 与确定程度偏移问题。仅给出建议，不修改文件。';
+      }
+    },
+    {
+      key: 'voice',
+      label: '带作者样本润色',
+      title: '借鉴个人句长与标点节奏（不串用样本事实）',
+      build: function (c) {
+        return '请用 humanizer-zh 润色下面待改段落，风格参考我的历史样本（只借鉴句长和语气，不要把样本里的事实搬进来）：\n\n【待改段落】\n' + c.before + '\n\n【我的语感样本】\n[贴上 1–2 段你自己写顺口的段落]';
+      }
+    }
+  ];
+
+  var state = { groupIdx: 0, caseIdx: 0, cmdKey: 'paste' };
+  var groupTabsEl = document.getElementById('hz-group-tabs');
+  var caseBarEl = document.getElementById('hz-case-bar');
+  var cmdRowEl = document.getElementById('hz-cmd-row');
+  var ruleBadgeEl = document.getElementById('hz-rule-badge');
+  var groupBadgeEl = document.getElementById('hz-group-badge');
+  var principleEl = document.getElementById('hz-principle');
+  var beforeEl = document.getElementById('hz-before');
+  var afterEl = document.getElementById('hz-after');
+  var keepEl = document.getElementById('hz-keep');
+  var cmdTitleEl = document.getElementById('hz-cmd-title');
+  var cmdPreEl = document.getElementById('hz-cmd-pre');
+
+  function render() {
+    var grp = groups[state.groupIdx];
+    var cur = grp.cases[state.caseIdx] || grp.cases[0];
+
+    var gFrag = document.createDocumentFragment();
+    groups.forEach(function (g, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hz-tab-btn';
+      btn.setAttribute('aria-pressed', idx === state.groupIdx ? 'true' : 'false');
+      btn.textContent = g.label;
+      btn.addEventListener('click', function () {
+        state.groupIdx = idx;
+        state.caseIdx = 0;
+        render();
+      });
+      gFrag.appendChild(btn);
+    });
+    groupTabsEl.replaceChildren(gFrag);
+
+    var cFrag = document.createDocumentFragment();
+    grp.cases.forEach(function (item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hz-case-chip';
+      btn.setAttribute('aria-pressed', idx === state.caseIdx ? 'true' : 'false');
+      btn.textContent = item.name;
+      btn.addEventListener('click', function () {
+        state.caseIdx = idx;
+        render();
+      });
+      cFrag.appendChild(btn);
+    });
+    caseBarEl.replaceChildren(cFrag);
+
+    var mFrag = document.createDocumentFragment();
+    var activeMode = cmdModes[0];
+    cmdModes.forEach(function (m) {
+      if (m.key === state.cmdKey) activeMode = m;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hz-cmd-btn';
+      btn.setAttribute('aria-pressed', m.key === state.cmdKey ? 'true' : 'false');
+      btn.textContent = m.label;
+      btn.addEventListener('click', function () {
+        state.cmdKey = m.key;
+        render();
+      });
+      mFrag.appendChild(btn);
+    });
+    cmdRowEl.replaceChildren(mFrag);
+
+    ruleBadgeEl.textContent = cur.id + ' · ' + cur.name;
+    groupBadgeEl.textContent = grp.label;
+    principleEl.textContent = cur.principle;
+    beforeEl.textContent = cur.before;
+    afterEl.textContent = cur.after;
+    keepEl.textContent = cur.keep;
+    cmdTitleEl.textContent = activeMode.title;
+
+    var codeEl = document.createElement('code');
+    codeEl.textContent = activeMode.build(cur);
+    cmdPreEl.replaceChildren(codeEl);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    var defaultLabel = btn.textContent || '📋 复制';
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function (ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ 已复制' : '❌ 请手动复制';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 1800);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>book-to-skill 中文深度指南：41.1K+ Stars 把技术书 PDF 与论文簇蒸馏为按章加载 Skill | Claude Code Skills 中文精选集</title>
+<meta name="description" content="virgiliojr94/book-to-skill（41.1K+ Stars，MIT 许可）中文深度指南：拆解发现循环税（Discovery Loop Tax）、PDF/EPUB/DOCX/论文簇分章蒸馏目录结构、docling/pdftotext/ocrmypdf 提取策略、安全校验工具链与本地书籍版权合规红线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/virgiliojr94/book-to-skill">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/book-to-skill/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="book-to-skill 中文深度指南：技术书 PDF 蒸馏为按需加载的 Agent Skill">
+<meta property="og:description" content="41.1K+ Stars 开源转换器（MIT）：把 PDF、EPUB、DOCX 与研究资料簇编排为 SKILL.md + 分章章节 + 术语表 + 速查表，兼容 Claude Code / Codex / Copilot CLI 等 7 大宿主。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/book-to-skill/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="virgiliojr94/book-to-skill 技术书蒸馏为按章加载 Agent Skill 中文指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="book-to-skill 中文深度指南：PDF 书本蒸馏章节命令生成器与版权边界">
+<meta name="twitter:description" content="一次结构化、按章按需加载：支持 docling 技术书解析、1,200+ 测试与提示注入清洗，内置 PDF 书本蒸馏命令生成器。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：典籍紫罗兰 + 暖羊皮琥珀 + 书签青碧 */
+  :root {
+    --accent: #8b5cf6;
+    --accent2: #c4b5fd;
+    --cyan: #2dd4bf;
+    --parchment: #f59e0b;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6 58%, #d97706);
+    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.36);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(196, 181, 253, 0.42);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 48% 0%, rgba(139, 92, 246, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(245, 158, 11, 0.13) 0%, transparent 48%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #ddd6fe, #a78bfa 50%, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* 交互小工具：PDF 书本蒸馏章节命令生成器 */
+  .b2s-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .b2s-format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .b2s-choice-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(13, 10, 24, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .b2s-choice-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .b2s-choice-btn[aria-pressed="true"] {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: #a78bfa;
+    color: #f5f3ff;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.32);
+  }
+  .b2s-choice-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #fbbf24;
+    margin-bottom: 2px;
+  }
+  .b2s-choice-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .b2s-host-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .b2s-host-btn {
+    border: 1px solid var(--border);
+    background: rgba(13, 10, 24, 0.78);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .b2s-host-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .b2s-host-btn[aria-pressed="true"] {
+    background: rgba(45, 212, 191, 0.18);
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+  }
+  .b2s-input-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .b2s-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .b2s-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+  }
+  .b2s-input {
+    background: rgba(8, 8, 16, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+  .b2s-input:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .b2s-output {
+    background: rgba(8, 8, 16, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .b2s-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .b2s-badge-main {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #ede9fe;
+    background: rgba(139, 92, 246, 0.22);
+    border: 1px solid rgba(196, 181, 253, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .b2s-badge-tool {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #fef3c7;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .b2s-note {
+    font-size: 0.88rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .b2s-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .b2s-card {
+    background: #06060e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .b2s-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(139, 92, 246, 0.13);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .b2s-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #ede9fe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .b2s-copyright-strip {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.36);
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .b2s-copyright-strip strong {
+    color: #fbbf24;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .b2s-input-row,
+    .b2s-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b2s-choice-btn,
+    .b2s-host-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "book-to-skill (virgiliojr94/book-to-skill)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/book-to-skill/",
+  "codeRepository": "https://github.com/virgiliojr94/book-to-skill",
+  "description": "将技术书籍、学术专著、研究论文簇或内部文档目录蒸馏为按章按需加载的 Agent Skill（SKILL.md + chapters/ + glossary.md + patterns.md + cheatsheet.md），零网络本地 Python 提取，内置提示注入清洗与忠实度校验，兼容 Claude Code、Codex、GitHub Copilot CLI、OpenCode、OpenClaw、Amp 与 Hermes Agent。",
+  "author": {
+    "@type": "Person",
+    "name": "virgiliojr94",
+    "url": "https://github.com/virgiliojr94"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "学术科研",
+      "item": "https://claude-skills.bt199.com/c/academic/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "virgiliojr94/book-to-skill",
+      "item": "https://claude-skills.bt199.com/p/book-to-skill/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "把已购技术书或学术专著转成 Skill 后，可以推到公开 GitHub 仓库分享给同学或社群吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。原仓版权声明明确指出：MIT 许可仅适用于 book-to-skill 转换器本身，不适用于你处理的任何受版权保护书籍。生成产物应视为个人学习笔记并保持私有（使用发布功能时默认 --private），公开分发受版权保护书籍蒸馏出的 Skill 可能构成侵权。只有自有文档、个人著作或明确开放许可材料才可在其许可范围内共享。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "扫描版图片 PDF 丢给 book-to-skill 为什么会立刻停止？怎么解决？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为扫描/拍照生成的 PDF 没有可提取文字层，book-to-skill 的提取器会在检查前几页后立即中止并提示原因，避免白跑整本书生成空 Skill。需要先在本地自行做 OCR（如运行 ocrmypdf input.pdf output.pdf）生成带文本层的 PDF 后再转换。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "含大量公式、表格和代码的教材 PDF，用 pdftotext 还是 docling？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "提取前 Skill 会询问书籍属于纯文字散文还是技术书。纯文字书用 pdftotext（poppler）、pypdf 或 pdfminer.six 几乎瞬间完成；含代码、公式与复杂表格的技术书和学术专著强烈建议安装 docling（pip3 install docling，约 1.5 秒/页），能保留 Markdown 表格与代码块结构。不确定本机缺什么依赖时，先运行 python3 scripts/extract.py --check。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "v2.0 新增的 MCP Search & Read 功能会替我规避版权问题吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。原仓在 README 与安全说明中明确声明：在 Search & Read 模式下阅读前弹出的人工确认仅记录用户同意继续操作，绝不等同于版权方授权；此外虽然 book_to_skill/ 自身不发网络请求也不落盘 full_text.txt，但你配置的第三方 MCP 服务可能临时缓存源文件，且送入云端大模型的文本仍受模型服务商数据条款约束。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中文 README 和英文 README 有差异吗？安装后生成在哪个目录？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原仓 README.zh-CN.md 明确标注同步于 2026-12-08 的 commit，略滞后于英文 master（如 MCP Search & Read 与 Book-to-Skill Studio 本地 Web 界面已在英文 README 中补充）。生成产物默认写入跨 Agent 目录 ~/.agents/skills/<slug>/；在 Claude Code 中运行时会尝试建立 ~/.claude/skills/<slug>/ 符号链接并回读校验（Windows 若无符号链接权限，运行报告会明确提示，此时可直接手动拷贝）。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🌐 英文技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">virgiliojr94/book-to-skill</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-purple">📚 按章按需加载 · 1,200+ 测试</span>
+        <span class="pill pill-cyan">MIT License（仅限工具本体）</span>
+        <span class="pill pill-green">🇨🇳 附简体中文 README · 7 大宿主兼容</span>
+      </div>
+      <h1><span class="accent-text">book-to-skill</span> 中文深度指南：把技术书 PDF 与论文簇蒸馏为按章加载 Skill</h1>
+      <p class="hero-lead"><strong>virgiliojr94/book-to-skill</strong> 解决的不是“写一篇读后感摘要”，而是<strong>“发现循环税（Discovery Loop Tax）”</strong>：普通 Agent 每问一次 PDF 都要重复翻目录、回溯上下文；<code>book-to-skill</code> 用零网络本地 Python 提取器 + 规格驱动生成器，把你合法拥有的技术书、学术专著、论文资料簇或团队 <code>docs/</code> 一次性编排成 <code>SKILL.md + chapters/ + glossary.md + patterns.md + cheatsheet.md</code>，日后提问只加载命中章节。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 41.1K+（核验 41,186）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可与范围</div>
+          <div class="metric-value">MIT（不含任何书籍内容）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">支持文档格式</div>
+          <div class="metric-value is-cyan">PDF / EPUB / DOCX / MD / HTML / RTF / MOBI</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容 Agent（7 款）</div>
+          <div class="metric-value">Claude Code / Codex / Copilot / OpenCode 等</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#distill-builder" class="btn btn-primary">🧪 PDF 书本蒸馏命令生成器</a>
+        <a href="https://github.com/virgiliojr94/book-to-skill" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://github.com/virgiliojr94/book-to-skill/blob/master/README.zh-CN.md" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方中文 README ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#distill-builder">书本蒸馏命令生成器</a>
+      <a href="#anatomy">5 文件按需加载架构</a>
+      <a href="#extractors">格式提取器与 Studio 界面</a>
+      <a href="#security-copyright">安全清洗与本地版权红线</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="distill-builder">
+      <h2>🧪 PDF 书本蒸馏章节命令与提取器配置生成器</h2>
+      <p class="section-intro">不同格式的电子书（尤其是含公式代码的技术 PDF 与扫描版 PDF）所需本地依赖完全不同，不同宿主的落盘路径也有差异。选择你的资料类型、宿主 Agent 并填入自定义书名代号，自动生成完整环境自检、蒸馏与按章查询命令：</p>
+
+      <div class="b2s-label" id="b2s-format-label">1. 选择待蒸馏的本地资料类型</div>
+      <div class="b2s-format-grid" id="b2s-format-grid" role="group" aria-labelledby="b2s-format-label">
+        <button type="button" class="b2s-choice-btn" data-fmt="pdf-tech" aria-pressed="true">
+          <span class="b2s-choice-sub">docling (~1.5s/页)</span>
+          <span class="b2s-choice-name">📘 技术书 / 论文 PDF</span>
+        </button>
+        <button type="button" class="b2s-choice-btn" data-fmt="pdf-prose" aria-pressed="false">
+          <span class="b2s-choice-sub">pdftotext / pypdf</span>
+          <span class="b2s-choice-name">📄 纯文字专著 PDF</span>
+        </button>
+        <button type="button" class="b2s-choice-btn" data-fmt="pdf-scan" aria-pressed="false">
+          <span class="b2s-choice-sub">先 ocrmypdf 预处理</span>
+          <span class="b2s-choice-name">🖼️ 扫描版图片 PDF</span>
+        </button>
+        <button type="button" class="b2s-choice-btn" data-fmt="epub" aria-pressed="false">
+          <span class="b2s-choice-sub">ebooklib + bs4</span>
+          <span class="b2s-choice-name">📱 EPUB 电子书</span>
+        </button>
+        <button type="button" class="b2s-choice-btn" data-fmt="folder" aria-pressed="false">
+          <span class="b2s-choice-sub">多文件 / 目录折合</span>
+          <span class="b2s-choice-name">🗂️ 论文簇 / docs 目录</span>
+        </button>
+        <button type="button" class="b2s-choice-btn" data-fmt="docx-mobi" aria-pressed="false">
+          <span class="b2s-choice-sub">python-docx / Calibre</span>
+          <span class="b2s-choice-name">📑 DOCX / MOBI / AZW3</span>
+        </button>
+      </div>
+
+      <div class="b2s-label" id="b2s-host-label">2. 选择宿主 Agent 客户端</div>
+      <div class="b2s-host-row" id="b2s-host-row" role="group" aria-labelledby="b2s-host-label">
+        <button type="button" class="b2s-host-btn" data-host="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="b2s-host-btn" data-host="codex" aria-pressed="false">Codex CLI</button>
+        <button type="button" class="b2s-host-btn" data-host="copilot" aria-pressed="false">GitHub Copilot CLI</button>
+        <button type="button" class="b2s-host-btn" data-host="opencode" aria-pressed="false">OpenCode</button>
+        <button type="button" class="b2s-host-btn" data-host="openclaw" aria-pressed="false">OpenClaw</button>
+        <button type="button" class="b2s-host-btn" data-host="hermes" aria-pressed="false">Hermes Agent</button>
+      </div>
+
+      <div class="b2s-input-row">
+        <div class="b2s-field">
+          <label for="b2s-slug-input">3. 目标 Skill 英文短名（slug，仅小写字母/数字/连字符）</label>
+          <input type="text" id="b2s-slug-input" class="b2s-input" value="ddia-notes" maxlength="40" autocomplete="off">
+        </div>
+        <div class="b2s-field">
+          <label for="b2s-topic-input">4. 蒸馏完成后想按章追问的主题词</label>
+          <input type="text" id="b2s-topic-input" class="b2s-input" value="replication 读写一致性权衡" maxlength="50" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="b2s-output" aria-live="polite">
+        <div class="b2s-badges">
+          <span class="b2s-badge-main" id="b2s-badge-main"></span>
+          <span class="b2s-badge-tool" id="b2s-badge-tool"></span>
+        </div>
+        <p class="b2s-note" id="b2s-note"></p>
+
+        <div class="b2s-grid">
+          <div class="b2s-card">
+            <div class="b2s-card-head">
+              <span>步骤 A：环境自检 + 依赖安装 + 蒸馏调用命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="b2s-cmd-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="b2s-pre" id="b2s-cmd-pre"><code></code></pre>
+          </div>
+          <div class="b2s-card">
+            <div class="b2s-card-head">
+              <span>步骤 B：预期生成目录树与按章查询口令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="b2s-tree-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="b2s-pre" id="b2s-tree-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="b2s-copyright-strip" id="b2s-copyright"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="anatomy">
+      <h2>🏗️ 为什么不是“整本摘要”？5 文件按需加载架构拆解</h2>
+      <p class="section-intro">原仓把反复丢 PDF 进对话框称作「发现循环税」：Agent 每一轮都要重新扫目录、来回翻页并重算无关章节。<code>book-to-skill</code> 把结构化成本前置到一次性转换阶段，输出遵循开放 Agent Skills 标准的 5 类核心资产：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">book-to-skill 生成的 5 类核心文件结构与上下文加载机制</caption>
+          <thead>
+            <tr>
+              <th scope="col">生成文件</th>
+              <th scope="col">内容定位</th>
+              <th scope="col">上下文预算机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SKILL.md</code></td>
+              <td>全书核心心智模型、决策导图与分章索引</td>
+              <td>作为轻量化入口常驻路由，引导 Agent 精准定位目标章节。</td>
+            </tr>
+            <tr>
+              <td><code>chapters/ch01-*.md</code> …</td>
+              <td>每章独立文件，浓缩框架、决策规则与反模式（Quality Rule #7 明确禁止照搬原始段落）</td>
+              <td><strong>严格按需加载</strong>：问到哪一章才读哪一章，不问不占上下文预算。</td>
+            </tr>
+            <tr>
+              <td><code>glossary.md</code></td>
+              <td>按字母排序的关键术语表，并回指所在章节号</td>
+              <td>快速对齐跨章节概念定义，适合新入门学科或新项目入职。</td>
+            </tr>
+            <tr>
+              <td><code>patterns.md</code></td>
+              <td>全书提炼的工程方法、算法、设计模式与反模式清单</td>
+              <td>写方案、审代码或做实验设计时按模式名检索复用。</td>
+            </tr>
+            <tr>
+              <td><code>cheatsheet.md</code></td>
+              <td>决策对照表与速查规则卡片</td>
+              <td>用于高频速查权衡条件，减少重新翻阅长章节。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>🔬 不止技术书：最适合科研与研发的 4 类合法私有输入</h3>
+          <ul class="prose-list">
+            <li><strong>研究论文簇（Research Clusters）</strong>：把同一课题的 10 篇精读论文加个人批注合并成一个统一 Skill，有新论文时用 Update / Fold-in 工作流增量折入。</li>
+            <li><strong>内部技术文档与 ADR</strong>：把团队 <code>docs/</code>、架构决策记录与排障手册编成一个 Skill，编码时随时按章追问。</li>
+            <li><strong>行业标准与 RFC</strong>：把高频翻查的协议规范、API 合约或合规手册结构化。</li>
+            <li><strong>自有课程讲义与实验手册</strong>：把课题组仪器操作规范、数据处理流水线转成新人问答助手。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>📊 关于 Token 节省与准确率的诚实披露</h3>
+          <p>原仓在 README 中刻意避免夸大性能数据，并明确写清了两条基准真相：</p>
+          <ul class="prose-list">
+            <li><strong>Token 对比为估算值</strong>：“整本塞进上下文”一侧用 <code>tiktoken</code> 实测了两本书，而 <code>book-to-skill</code> 一侧假设单次按章加载约 5,000 tokens（非全量实测），因此节省倍数是估算而非硬指标。</li>
+            <li><strong>回答准确率尚未量化</strong>：Agent 基于加载的章节笔记作答，仍可能遗漏原文细节或产生二次归纳偏差——关键公式、数值与学术引文仍须回查原书原页。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="extractors">
+      <h2>⚙️ 安装方式、提取器梯队与 Book-to-Skill Studio 本地界面</h2>
+      <p class="section-intro"><code>book-to-skill</code> 拆为「确定性零网络 Python 提取器（<code>book_to_skill/</code>）」与「规格驱动生成器（<code>SKILL.md</code> + <code>GENERATION.md</code>）」两半，另附可选本地 Web 控制台：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：跨宿主一行安装（推荐）</h3>
+            <span class="pill pill-purple">Claude / Codex / Copilot 等</span>
+          </div>
+          <p class="os-note">通过开放 <code>skills</code> CLI 一键装入当前环境，或手工克隆到对应宿主目录：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">安装与提取器自检</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="b2s-install-cli">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="b2s-install-cli"><code># 通用跨 Agent 安装（推荐）
+npx skills add virgiliojr94/book-to-skill
+
+# 或手动克隆到 Claude Code 目录（Windows 请用 $HOME\.claude\skills\book-to-skill）
+git clone https://github.com/virgiliojr94/book-to-skill.git ~/.claude/skills/book-to-skill
+
+# 一键体检本机已装哪些格式提取器及缺失项安装命令：
+python3 scripts/extract.py --check</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Book-to-Skill Studio（可选本地 Web 界面）</h3>
+            <span class="pill pill-cyan">仅绑 127.0.0.1</span>
+          </div>
+          <p class="os-note">不习惯纯命令行的用户可在克隆仓库后的 <code>ui/</code> 目录用 Docker 启动本地网页控制台，上传书籍、预览拆章并跟踪转换（仅本机 <code>127.0.0.1</code> 运行，复用本机 Claude Code / Codex / Gemini CLI 登录态）：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">本地 Docker 启动 Studio（勿在纯网页聊天框执行）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="b2s-studio">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre id="b2s-studio"><code>cd book-to-skill/ui
+docker compose up --build -d
+# 查看打印的带一次性 token 本地访问地址：
+docker compose logs book-to-skill-ui | Select-String "token"
+# macOS / Linux 用：docker compose logs book-to-skill-ui | grep token</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>4 个内置质量与安全校验工具（<code>tools/</code> 与 <code>book_to_skill/</code>）</h3>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>🛡️ <code>sanitize.py</code> + <code>scan_generated_skill.py</code></h3>
+          <p>针对外部 PDF/文档中潜藏的提示词注入风险，自动做零宽字符、双向控制符（bidi）清洗与康熙部首归一化（Kangxi folding），并对生成后的 Skill 执行安全扫描。</p>
+        </div>
+        <div class="info-box">
+          <h3>✅ <code>validate_skill.py</code> + <code>ground_check.py</code></h3>
+          <p><code>validate_skill.py</code> 按 6 个宿主规范校验 <code>SKILL.md</code> 结构；<code>ground_check.py</code>（Step 9.5b 忠实度门禁）核对生成论断是否真落到对应章节、计数是否与列表一致。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="security-copyright">
+      <h2>⚖️ 本地书籍版权红线、云端隐私与 MCP Search &amp; Read 边界</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">🚫 本地书籍 PDF 版权与分发红线（必读）</div>
+        <ul class="prose-list">
+          <li><strong>MIT 许可仅覆盖转换器源码，不包含任何书籍版权</strong>：本仓库不含一页图书内容，所有你用来蒸馏的 PDF / EPUB / 论文必须来自你合法购买、公司自有或有权阅读的本地副本。</li>
+          <li><strong>生成物仅供个人学习，严禁公开二次分发</strong>：尽管 Quality Rule #7 明确要求综合提炼而非照抄原文，公开上传受版权保护图书生成的 Skill 仍可能侵犯版权方权益。调用发布功能同步到 GitHub 时务必保持默认 <code>--private</code> 私有仓库；仅自有文档、个人著作与开放许可材料可按原协议分享。</li>
+          <li><strong>学术引用不得直接引用蒸馏笔记</strong>：在论文写作中引用专著观点或页码时，必须回查原始书籍或论文 PDF 核验准确表述与出版信息，不能把蒸馏生成的 <code>cheatsheet.md</code> 当作一手文献。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔒 本地处理 vs 云端模型 vs 可选 MCP Search &amp; Read 隐私提醒</div>
+        <ul class="prose-list">
+          <li><strong>本地提取不出本机，但蒸馏推理走你所选模型</strong>：<code>book_to_skill/</code> 零外联不上传源文件；但生成章节笔记时，你的宿主 Agent 会把提取文本发给你登录的云端大模型（遵守对应模型厂商的数据条款）。涉及涉密研发手册或未公开课题资料前，先评估模型隐私政策或改用本地模型。</li>
+          <li><strong>谨慎评估 MCP Search &amp; Read 模式</strong>：英文最新版支持配置外部 MCP 书籍源（如 <code>libgen-mcp</code>）增量读取（<code>/book-to-skill search</code>），并通过 <code>BOOK_TO_SKILL_REMOTE_POLICY</code> 控制白名单/黑名单。原仓特别声明：<strong>阅读前的交互确认绝不等同于版权方授权</strong>，且第三方 MCP 服务器可能临时缓存完整书籍文件。对科研合规要求高的用户，强烈建议只使用纯本地文件模式。</li>
+          <li><strong>Windows 符号链接提示</strong>：在 Claude Code 中运行时，工具默认落盘 <code>~/.agents/skills/&lt;slug&gt;/</code> 并尝试建立 <code>~/.claude/skills/&lt;slug&gt;/</code> 符号链接；Windows 普通权限若未开开发者模式导致软链失败，运行报告会明确提示，此时手工复制目录即可。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：我有 15 篇同一方向的英文 PDF 论文和自己的 Markdown 笔记，怎么合并成一个 Skill？</h3>
+          <p>直接把它们放进同一个目录（例如 <code>./papers-rag/</code>），运行 <code>/book-to-skill ./papers-rag/ rag-survey-kit</code>。后续再读到新论文时，不需要推倒重来，使用原仓内置的 Update / Fold-in 工作流把新文件增量折入已有 Skill 即可。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么技术书装 <code>docling</code> 要 ~1.5 秒/页，能跳过直接用 <code>pypdf</code> 吗？</h3>
+          <p>纯文字人文社科书籍可以直接用 <code>pdftotext</code> / <code>pypdf</code>，几百页瞬间完成；但如果书里充斥多栏排版、代码块、数学公式和对照表，<code>pypdf</code> 提取出的文本极易错行丢表格，反而导致生成的 <code>patterns.md</code> 和 <code>cheatsheet.md</code> 失真。技术书与理工科教材多花几分钟跑 <code>docling</code> 更划算。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：原仓的 <code>README.zh-CN.md</code> 和英文 <code>README.md</code> 应该以哪个为准？</h3>
+          <p>原仓中文 README 顶部已主动声明“以英文 README 为准”，其中文同步停留在 2026-12-08 的 commit，尚未包含后续新增的 MCP Search &amp; Read 与 <code>ui/</code> Book-to-Skill Studio 章节。日常查最新参数与安全说明建议以英文主 README 和 <code>docs/</code> 为准。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：蒸馏完英文原版教材后，想把生成的 Skill 界面和提问提示词调成中文习惯怎么配合？</h3>
+          <p>生成的私有书籍 Skill 完全遵循开放 <code>SKILL.md</code> 标准，你可以在转换提示中直接要求以中文撰写总结并保留英文核心术语与代码，或者搭配本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 将英文 <code>SKILL.md</code> 入口转成中英双语触发版（保留原专业术语与公式不变）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 学术科研与知识管理关联推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/academic-research-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎓 论文全流程门禁 · 62K+ ⭐</span>
+            <h3>academic-research-skills</h3>
+            <p>用 <code>book-to-skill</code> 消化完核心方法论专著后，衔接 ARS 的 5 大科研技能完成研究设计、论文起草与双道诚信核查。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/obsidian-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🧠 官方知识库技能 · 60K+ ⭐</span>
+            <h3>obsidianmd/obsidian-skills</h3>
+            <p>把书籍蒸馏后的术语表与阅读卡片沉淀进个人 Obsidian Vault，用官方 Markdown / Bases / Canvas 技能持续联动检索。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 中文技术文档</span>
+            <h3>zh-docgen</h3>
+            <p>把私有项目先用 <code>zh-docgen</code> 生成结构化中文文档，再交由 <code>book-to-skill</code> 折合成团队可按章查询的入职知识 Skill。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>virgiliojr94/book-to-skill</code> 官方英文与简体中文 README 及仓库目录核验整理。转换器代码与 Skill 定义版权归原作者 <strong>@virgiliojr94</strong> 所有，采用 <strong>MIT License</strong> 开源（不涵盖任何被处理的第三方书籍或文档版权），完整文档请访问 <a href="https://github.com/virgiliojr94/book-to-skill" target="_blank" rel="noopener noreferrer">github.com/virgiliojr94/book-to-skill ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🔬 探索全部 16 项学术科研精选技能</h2>
+        <p>从书本蒸馏、文献深度检索到中文论文排版与期刊投稿规范，按科研阶段按需选装。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/academic/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回学术科研专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer">中文技术文档生成</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    fmt: 'pdf-tech',
+    host: 'claude',
+    slug: 'ddia-notes',
+    topic: 'replication 读写一致性权衡'
+  };
+
+  var formats = {
+    'pdf-tech': {
+      label: '技术书 / 含公式与表格 PDF',
+      tool: '推荐提取器：docling（保留代码块与表格）',
+      note: '转换开始前 Skill 会询问书籍类型，选“技术书（technical）”即可优先走 docling；处理速度约 1.5 秒/页，换来远高于纯文本提取的结构保真度。',
+      prep: 'python3 scripts/extract.py --check\npip3 install docling',
+      srcPath: './my-tech-book.pdf',
+      copyright: '请仅对合法购买或自有授权的本地 PDF 执行蒸馏；含公式与实验数据的章节，写入论文前务必回查原书页码核对符号与边界条件。'
+    },
+    'pdf-prose': {
+      label: '纯文字人文/理论专著 PDF',
+      tool: '推荐提取器：pdftotext / pypdf（几乎即时）',
+      note: '散文或纯文字理论专著无需重型版面解析，使用 poppler 的 pdftotext 或纯 Python 的 pypdf / pdfminer.six 即可秒级提取。',
+      prep: 'python3 scripts/extract.py --check\n# Linux/macOS 可装 poppler，或跨平台直接装 Python 提取库：\npip3 install pypdf',
+      srcPath: './my-monograph.pdf',
+      copyright: '转换产物属于个人学习笔记，切勿把受版权保护专著蒸馏出的 Skill 上传至公开 GitHub 仓库或社群分发。'
+    },
+    'pdf-scan': {
+      label: '扫描版 / 拍照版图片 PDF',
+      tool: '必需前置：先本地 ocrmypdf 补全文字层',
+      note: '重要：提取器会先检测前几页，发现无文本层会立刻中止报错。必须先在本地用 OCR 工具生成带文本层 PDF，再交给 /book-to-skill。',
+      prep: '# 第 1 步：先本地 OCR（中文书籍可加 -l chi_sim+eng）\nocrmypdf -l chi_sim+eng ./scanned-book.pdf ./book-ocr.pdf\n# 第 2 步：检查提取器\npython3 scripts/extract.py --check',
+      srcPath: './book-ocr.pdf',
+      copyright: 'OCR 识别率直接影响蒸馏质量，尤其要人工复查扫描古籍、数学符号与脚注数字，防止 OCR 错字进入术语表和速查卡。'
+    },
+    'epub': {
+      label: 'EPUB 电子书',
+      tool: '推荐提取器：ebooklib + beautifulsoup4（备选内置 zipfile）',
+      note: 'EPUB 自带清晰的章节 DOM 结构，通常比 PDF 分章更干净；即便不装第三方依赖也可回退到 Python 标准库 zipfile。',
+      prep: 'python3 scripts/extract.py --check\npip3 install ebooklib beautifulsoup4',
+      srcPath: './my-ebook.epub',
+      copyright: '请仅处理无 DRM 加密且你拥有合法个人副本的 EPUB 文件，禁止用于绕过 DRM 保护或二次公开传播。'
+    },
+    'folder': {
+      label: '论文资料簇 / 内部 docs 目录',
+      tool: '内置 Markdown / TXT + 按需 PDF 提取器（多源合并）',
+      note: '支持传入文件夹路径、通配符（glob）或多文件列表，把十几篇相关论文与自己的 Markdown 笔记折合成一个统一 Skill，日后可用 Update/Fold-in 增量更新。',
+      prep: 'python3 scripts/extract.py --check\n# 若目录含技术论文 PDF，可一并安装 docling 或 pypdf：\npip3 install pypdf',
+      srcPath: './research-cluster/',
+      copyright: '将多篇论文合并为一个 Skill 时，建议在章节与术语表中保留论文作者/年份来源标识；团队内部私有文档请先确认所用大模型的隐私数据条款。'
+    },
+    'docx-mobi': {
+      label: 'DOCX 讲义 / MOBI·AZW3 电子书',
+      tool: 'DOCX：python-docx · MOBI/AZW3：Calibre ebook-convert',
+      note: 'DOCX 没装 python-docx 时可回退到标准库 ZIP/XML；MOBI / AZW / AZW3 依赖外部软件 Calibre 的 ebook-convert 命令行工具（非 pip 包）。',
+      prep: 'python3 scripts/extract.py --check\n# DOCX 推荐安装：\npip3 install python-docx\n# MOBI/AZW3 需另行安装 Calibre 并确保 ebook-convert 在 PATH 中',
+      srcPath: './course-handout.docx',
+      copyright: '课程讲义、导师内部手册或购入电子书请限于个人复习与合规团队内部使用，遵循原始资料的授权边界。'
+    }
+  };
+
+  var hosts = {
+    claude: {
+      name: 'Claude Code',
+      dest: function (s) { return '~/.agents/skills/' + s + '/\n  ↳ 尝试建立软链：~/.claude/skills/' + s + '/（回读验证）'; },
+      note: 'Windows 若未开启开发者模式，创建符号链接可能失败，转换报告会明确提示；此时把生成目录复制到 $HOME\\.claude\\skills\\'
+    },
+    codex: {
+      name: 'Codex CLI',
+      dest: function (s) { return '~/.agents/skills/' + s + '/（Codex 原生自动发现）'; },
+      note: 'Codex CLI 直接读取跨 Agent 目录 ~/.agents/skills/，无需额外软链。'
+    },
+    copilot: {
+      name: 'GitHub Copilot CLI',
+      dest: function (s) { return '~/.agents/skills/' + s + '/（Copilot CLI 原生发现）'; },
+      note: '手动安装 book-to-skill 本体时可放 ~/.copilot/skills/ 或通用 ~/.agents/skills/。'
+    },
+    opencode: {
+      name: 'OpenCode',
+      dest: function (s) { return '~/.agents/skills/' + s + '/（或显式指定 ~/.config/opencode/skills/' + s + '/）'; },
+      note: 'OpenCode 同时扫描通用 ~/.agents/skills/ 与自身托管目录 ~/.config/opencode/skills/。'
+    },
+    openclaw: {
+      name: 'OpenClaw',
+      dest: function (s) { return '~/.agents/skills/' + s + '/（默认状态目录）\n  ↳ 若自定义 OPENCLAW_STATE_DIR，请指定该目录下的 skills/' + s + '/'; },
+      note: '使用非默认 OPENCLAW_STATE_DIR 时，须显式将目标输出路径设为当前活动状态的 skills/ 目录。'
+    },
+    hermes: {
+      name: 'Hermes Agent',
+      dest: function (s) { return '${HERMES_HOME:-$HOME/.hermes}/skills/<category>/' + s + '/'; },
+      note: 'Hermes Agent 按分类组织个人技能且不扫描 ~/.agents/skills/，转换时需选定分类目录。'
+    }
+  };
+
+  var slugInput = document.getElementById('b2s-slug-input');
+  var topicInput = document.getElementById('b2s-topic-input');
+  var badgeMain = document.getElementById('b2s-badge-main');
+  var badgeTool = document.getElementById('b2s-badge-tool');
+  var noteEl = document.getElementById('b2s-note');
+  var cmdPreEl = document.getElementById('b2s-cmd-pre');
+  var treePreEl = document.getElementById('b2s-tree-pre');
+  var copyrightEl = document.getElementById('b2s-copyright');
+
+  function cleanSlug(raw) {
+    var s = (raw || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || 'my-book-skill';
+  }
+
+  function render() {
+    var f = formats[state.fmt];
+    var h = hosts[state.host];
+    var slug = cleanSlug(state.slug);
+    var topic = (state.topic || '').trim() || '核心架构与决策规则';
+
+    document.querySelectorAll('#b2s-format-grid .b2s-choice-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-fmt') === state.fmt ? 'true' : 'false');
+    });
+    document.querySelectorAll('#b2s-host-row .b2s-host-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-host') === state.host ? 'true' : 'false');
+    });
+
+    badgeMain.textContent = f.label + ' · ' + h.name;
+    badgeTool.textContent = f.tool;
+    noteEl.textContent = f.note + ' ' + h.note;
+
+    var cmdText = '# 1) 终端检查与补齐提取器依赖：\n' + f.prep + '\n\n' +
+      '# 2) 在 ' + h.name + ' 对话中执行本地零网络蒸馏：\n' +
+      '/book-to-skill ' + f.srcPath + ' ' + slug + '\n\n' +
+      '# 3) 如需将生成 Skill 同步到自己的私有 GitHub 备份（切勿设为公开）：\n' +
+      '# 按转换结束引导使用默认 --private 选项';
+
+    var cmdCode = document.createElement('code');
+    cmdCode.textContent = cmdText;
+    cmdPreEl.replaceChildren(cmdCode);
+
+    var treeText = '# 落盘路径（' + h.name + '）：\n' + h.dest(slug) + '\n\n' +
+      slug + '/\n' +
+      '├── SKILL.md           # 核心心智模型 + 章节索引\n' +
+      '├── chapters/\n' +
+      '│   ├── ch01-*.md      # 按章拆分，提问时才按需加载\n' +
+      '│   └── ch02-*.md\n' +
+      '├── glossary.md        # 关键术语（附章节号）\n' +
+      '├── patterns.md        # 算法、模式与反模式清单\n' +
+      '└── cheatsheet.md      # 决策对照表与速查规则\n\n' +
+      '# 蒸馏完成后在 Agent 中按章提问：\n' +
+      '/' + slug + ' ' + topic;
+
+    var treeCode = document.createElement('code');
+    treeCode.textContent = treeText;
+    treePreEl.replaceChildren(treeCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '版权与合规提示：';
+    var txt = document.createTextNode(f.copyright);
+    copyrightEl.replaceChildren(strong, txt);
+  }
+
+  document.querySelectorAll('#b2s-format-grid .b2s-choice-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.fmt = btn.getAttribute('data-fmt');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#b2s-host-row .b2s-host-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.host = btn.getAttribute('data-host');
+      render();
+    });
+  });
+
+  slugInput.addEventListener('input', function () {
+    state.slug = slugInput.value;
+    render();
+  });
+
+  topicInput.addEventListener('input', function () {
+    state.topic = topicInput.value;
+    render();
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

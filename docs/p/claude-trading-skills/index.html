@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-trading-skills 中文深度指南：11.3K+ Stars 美股投研、风控与 94 项量化研究框架 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="tradermonty/claude-trading-skills（11.3K+ Stars，MIT 许可）中文深度指南：拆解 94 个美股投研与量化策略研究 Skills、4 大主题插件包、零付费 API 五件套起步路径、防过拟合 7 步回测审计流程及严格金融合规免责边界。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/tradermonty/claude-trading-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/claude-trading-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="claude-trading-skills 中文深度指南：94 项美股投研与量化策略研究框架">
+<meta property="og:description" content="11.3K+ Stars MIT 开源交易研究技能集：市场广度、股息复盘、VCP/CANSLIM 筛选思路、防过拟合回测审计与人类决策门禁。仅供研究学习，不构成投资建议。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/claude-trading-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="tradermonty/claude-trading-skills 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="claude-trading-skills 中文深度指南：94 项量化研究与风控工作流">
+<meta name="twitter:description" content="内置量化研究模块选择器与合规免责检查台，零付费 API 五件套即可离线演练；不自动下单、不构成投资建议。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：量化终端翡翠绿 + 冷钢天青 */
+  :root {
+    --accent: #10b981;
+    --accent2: #34d399;
+    --cyan: #38bdf8;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #031510;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover {
+    color: #031510;
+    box-shadow: 0 8px 26px rgba(52, 211, 153, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #031510;
+  }
+  .nav-star:hover {
+    color: #031510;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.19) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 50%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #6ee7b7, #10b981 55%, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .compliance-banner {
+    background: rgba(255, 118, 117, 0.1);
+    border: 1px solid rgba(255, 118, 117, 0.52);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #fecaca;
+    line-height: 1.68;
+  }
+  .compliance-banner strong {
+    color: #ff7675;
+  }
+  .cts-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 8px;
+  }
+  .cts-pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cts-pack-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(8, 12, 16, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cts-pack-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .cts-pack-btn[aria-pressed="true"] {
+    background: rgba(16, 185, 129, 0.17);
+    border-color: #34d399;
+    color: #ecfdf5;
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.32);
+  }
+  .cts-pack-code {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    color: #38bdf8;
+    margin-bottom: 2px;
+  }
+  .cts-pack-name {
+    display: block;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cts-panel {
+    background: rgba(6, 10, 14, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .cts-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cts-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cts-badge {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .cts-api-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(253, 203, 110, 0.14);
+    border: 1px solid rgba(253, 203, 110, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .cts-summary {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 11px;
+  }
+  .cts-skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .cts-skill-chip {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #d1fae5;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .cts-code-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cts-subblock {
+    background: #04070b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cts-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .cts-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: #d1fae5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .cts-gate-box {
+    background: rgba(10, 11, 18, 0.82);
+    border: 1px solid rgba(255, 118, 117, 0.36);
+    border-radius: 14px;
+    padding: 15px 18px;
+  }
+  .cts-gate-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .cts-gate-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #fca5a5;
+  }
+  .cts-gate-meter {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(253, 203, 110, 0.45);
+    background: rgba(253, 203, 110, 0.12);
+    color: #fde68a;
+  }
+  .cts-gate-meter.is-ready {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.18);
+    color: #a7f3d0;
+  }
+  .cts-check-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .cts-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 0.84rem;
+    color: var(--text2);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .cts-check-item:hover {
+    border-color: var(--accent2);
+  }
+  .cts-check-item.is-checked {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--text);
+  }
+  .cts-check-item input {
+    margin-top: 3px;
+    accent-color: #10b981;
+    flex-shrink: 0;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .cts-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Claude Trading Skills (tradermonty/claude-trading-skills)",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/claude-trading-skills/",
+  "codeRepository": "https://github.com/tradermonty/claude-trading-skills",
+  "description": "面向个人投资者与量化研究者的开源 Claude Code / Codex 投研技能套件（MIT，94 个 Skills、15 条工作流、4 大主题插件包），覆盖市场状态评估、股息复盘、波段筛选、仓位纪律与防过拟合量化回测审计。仅供研究学习，不构成投资建议或实盘交易指令。",
+  "author": {
+    "@type": "Person",
+    "name": "tradermonty",
+    "url": "https://github.com/tradermonty"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "金融 / 商业",
+      "item": "https://claude-skills.bt199.com/c/finance/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "tradermonty/claude-trading-skills",
+      "item": "https://claude-skills.bt199.com/p/claude-trading-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "claude-trading-skills 会自动连接券商下实盘订单，或者直接给出买卖信号吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会，项目明确禁止此类用途。原仓声明其定位为教育、研究与交易流程改进工具，不是信号服务、不是盈利承诺、也不内置券商自动下单功能。所有研究、筛选、仓位与审计 Skill 都保留人工决策门禁，且 Alpaca MCP 属于用户自选配置的第三方组件，原仓不捆绑 .mcp.json。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "没有付费 FMP、FINVIZ Elite 或 Alpaca 订阅，还能用这套工具吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。原仓专门设计了“零付费 API 五件套起步路径”：market-breadth-analyzer（公开 CSV）、uptrend-analyzer（公开 CSV）、position-sizer（纯本地计算）、trader-memory-core（本地 YAML 复盘日志）和 signal-postmortem（事后归因），外加一个可离线运行的虚构数据风险复盘 Demo（需 Python 3.11.5–3.13 与 uv）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "仓库是英文和日文文档，主要针对美股市场，中文用户怎么高效上手？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仓库主文档为英文和日文，且多数筛选器与税务说明面向美股（含日本居住者美股税务参考）。中文用户可以先用其通用的风控、仓位计算、交易日志和量化回测审计方法论（如 strategy-research-journal、lookahead-bias-tester、trading-strategy-auditor），在 Claude Code 对话中要求输出简体中文报告，或配合本仓原创 skill-translator 把常用子技能本地汉化。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "在 Claude 网页版直接上传 GitHub 下载的整仓 ZIP 可以用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不行。官方明确提醒 GitHub 的 Code > Download ZIP 不是合法的技能包。Claude Web App 用户应前往 Releases 下载单个预构建的 .skill 文件并核对同版本的 SHA256SUMS，再在 Customize > Skills 中逐个上传；Claude Code / Codex 用户则推荐通过插件市场安装 4 大主题插件包之一。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">💰 金融商业</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">🇨🇳 中文专属</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融 / 商业</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">tradermonty/claude-trading-skills</span>
+    </nav>
+
+    <div class="compliance-banner" role="note" aria-label="金融合规与免责声明">
+      <strong>🚨 金融合规与研究边界声明：</strong>本页介绍的 <code>tradermonty/claude-trading-skills</code> 及所有筛选、回测、仓位与市场状态模块，<strong>仅供研究学习与数据排查参考，不构成任何投资建议或实盘交易指令，不承诺收益，关键财务数据须以交易所正式公告为准</strong>。历史回测不代表未来表现，严禁将无风控隔离的实盘资金或自动下单权限交给 AI Agent。
+    </div>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">💰 金融商业 · 11.3K+ Stars</span>
+        <span class="pill pill-cyan">MIT License · 94 项 Skills · 15 条工作流</span>
+        <span class="pill pill-amber">英/日文档 · 美股投研与量化审计</span>
+      </div>
+      <h1><span class="accent-text">claude-trading-skills</span> 中文深度指南：94 项投研风控与防过拟合量化研究框架</h1>
+      <p class="hero-lead"><strong>tradermonty/claude-trading-skills</strong> 是一套面向个人投资者与策略研究者的开源 Agent Skills 工程仓库（MIT 许可，含 <strong>94 个独立 Skill</strong>、<strong>94 个预打包 <code>.skill</code></strong>、<strong>15 份 YAML 工作流</strong>与 <strong>4 大主题插件包</strong>）。它的核心目标不是让 AI 代客买卖，而是建立「先评估市场风险与仓位纪律，再做候选研究与交易复盘，最后用防过拟合审计检验假设」的透明流程。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 许可</div>
+          <div class="metric-value is-star">⭐ 11.3K+（核验 11,359）· MIT</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">核心资产规模</div>
+          <div class="metric-value is-cyan">94 Skills · 4 插件包 · 6 Skillsets</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">文档语言与市场</div>
+          <div class="metric-value">英文 / 日文（无中文 README · 主攻美股）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Python 环境支持</div>
+          <div class="metric-value">根项目 3.11–3.13（单技能 3.9+）</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#quant-workbench" class="btn btn-primary">🎛️ 量化研究模块与免责检查台</a>
+        <a href="https://github.com/tradermonty/claude-trading-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://tradermonty.github.io/claude-trading-skills/" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">📖 官方英文文档站 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#quant-workbench">研究模块与免责检查台</a>
+      <a href="#two-pillars">两大支柱与 7 步量化审计</a>
+      <a href="#catalog">4 大插件包与 8 领域速览</a>
+      <a href="#install">多端安装与 API 实情</a>
+      <a href="#compliance">金融合规与安全边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="quant-workbench">
+      <h2>🎛️ 量化研究模块与免责检查台</h2>
+      <p class="section-intro">94 个技能切忌一口气全装。先在上方按研究目标与数据源条件挑选对应模块/插件包，再在下方完成 5 项合规与风控前置核验：</p>
+
+      <div class="cts-label" id="cts-pack-label">1. 选择研究目标 / 插件主题包（对照原仓 <code>marketplace.json</code> 与 <code>workflows/</code>）</div>
+      <div class="cts-pack-grid" id="cts-pack-grid" role="group" aria-labelledby="cts-pack-label">
+        <button type="button" class="cts-pack-btn" data-pack="starter" aria-pressed="true">
+          <span class="cts-pack-code">No-API 5-Skill Starter</span>
+          <span class="cts-pack-name">🆓 零付费 API 五件套</span>
+        </button>
+        <button type="button" class="cts-pack-btn" data-pack="analysis" aria-pressed="false">
+          <span class="cts-pack-code">trading-skills-analysis (24)</span>
+          <span class="cts-pack-name">📊 市场状态与广度分析</span>
+        </button>
+        <button type="button" class="cts-pack-btn" data-pack="screeners" aria-pressed="false">
+          <span class="cts-pack-code">trading-skills-screeners (21)</span>
+          <span class="cts-pack-name">🔎 波段与股息筛选器</span>
+        </button>
+        <button type="button" class="cts-pack-btn" data-pack="backtesting" aria-pressed="false">
+          <span class="cts-pack-code">trading-skills-backtesting (24)</span>
+          <span class="cts-pack-name">🧪 量化回测与防过拟合审计</span>
+        </button>
+        <button type="button" class="cts-pack-btn" data-pack="portfolio" aria-pressed="false">
+          <span class="cts-pack-code">trading-skills-portfolio (25)</span>
+          <span class="cts-pack-name">💼 组合风控与交易记忆库</span>
+        </button>
+      </div>
+
+      <div class="cts-panel" aria-live="polite">
+        <div class="cts-panel-head">
+          <div class="cts-badge-row">
+            <span class="cts-badge" id="cts-badge">No-API 5-Skill Starter · 零付费订阅起步</span>
+            <span class="cts-api-badge" id="cts-api">数据前置：公开 CSV + 本地 YAML</span>
+          </div>
+        </div>
+        <p class="cts-summary" id="cts-summary"></p>
+        <div class="cts-skill-chips" id="cts-chips"></div>
+
+        <div class="cts-code-grid">
+          <div class="cts-subblock">
+            <div class="cts-subhead">
+              <span id="cts-install-title">Claude Code / Codex 安装命令</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cts-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cts-pre" id="cts-install-pre"><code></code></pre>
+          </div>
+          <div class="cts-subblock">
+            <div class="cts-subhead">
+              <span>对应工作流与数据边界提示</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cts-wf-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cts-pre" id="cts-wf-pre"><code></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cts-gate-box">
+        <div class="cts-gate-head">
+          <span class="cts-gate-title">🛡️ 使用前 5 项研究合规与风控自检（人工逐项确认）</span>
+          <span class="cts-gate-meter" id="cts-gate-meter" aria-live="polite">已完成 0 / 5 项前置核验</span>
+        </div>
+        <div class="cts-check-list" id="cts-check-list">
+          <label class="cts-check-item">
+            <input type="checkbox" class="cts-check-input">
+            <span>明确仅用于方法论学习、历史研究与流程复盘，不把 AI 结论视为投资建议或收益承诺。</span>
+          </label>
+          <label class="cts-check-item">
+            <input type="checkbox" class="cts-check-input">
+            <span>严禁开启自动实盘下单；任何券商或行情 API Key 均遵循最小权限，绝不提交到 Git。</span>
+          </label>
+          <label class="cts-check-item">
+            <input type="checkbox" class="cts-check-input">
+            <span>关键财报数字、除权分红与公司公告，均以 SEC EDGAR / 交易所正式公告复核为准。</span>
+          </label>
+          <label class="cts-check-item">
+            <input type="checkbox" class="cts-check-input">
+            <span>做量化策略验证前，先开 <code>strategy-research-journal</code> 记录假设与留出集，防范数据窥探与前视偏差。</span>
+          </label>
+          <label class="cts-check-item">
+            <input type="checkbox" class="cts-check-input">
+            <span>通过 Releases 下载 <code>.skill</code> 时核对 <code>SHA256SUMS</code>，初次演练优先用离线虚构数据 Demo。</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="two-pillars">
+      <h2>🏛️ 两大支柱与 7 步防过拟合量化研究流水线</h2>
+      <p class="section-intro">原仓把零散交易思路收束为两大工程支柱，并把“记录失败的试错次数”放在与回测同等重要的位置：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>支柱一：核心 + 卫星个人投研纪律</h3>
+          <ul class="prose-list">
+            <li><strong>先看环境再谈机会</strong>：<code>market-regime-daily</code> 用市场广度、上涨趋势占比与 <code>exposure-coach</code> 给出敞口上限参考，而非直接推票。</li>
+            <li><strong>核心组合 + 纪律门禁</strong>：长期 ETF / 股息（如 Kanchi 股息 5 步 SOP 与 T1–T6 强制复查触发）打底，波段只在 <code>drawdown-circuit-breaker</code> 与 <code>pre-trade-discipline-gate</code> 放行时研究。</li>
+            <li><strong>闭环交易记忆</strong>：每笔已平仓记录沉淀进本地 YAML（<code>trader-memory-core</code>），月度用 <code>signal-postmortem</code> 与 <code>trade-performance-coach</code> 检讨执行偏差。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>支柱二：7 步量化研究与审计（实验/Beta 阶段）</h3>
+          <ul class="prose-list">
+            <li><strong>1–3 步建档与质检</strong>：<code>strategy-research-journal</code>（只追加日志，先声明假设与留出集）→ <code>quant-method-selector</code>（选统计与基线）→ <code>data-quality-checker</code>（核查时点面板数据）。</li>
+            <li><strong>4–5 步挖掘与含成本回测</strong>：<code>cross-sectional-edge-miner</code> / <code>event-edge-miner</code> 检验证据 → <code>manifoldbt-backtester</code>（需额外 <code>pip install manifoldbt</code>，含手续费与滑点）+ <code>backtest-expert</code> 评分。</li>
+            <li><strong>6–7 步独立审计与归档</strong>：<code>trading-strategy-auditor</code> 绑定日期净值序列复算指标（绝不授权实盘），配合 <code>lookahead-bias-tester</code> 排查前视偏差，最终回写研究日志记录采纳或淘汰理由。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="catalog">
+      <h2>📋 4 大插件主题包与 8 大核心能力领域</h2>
+      <p class="section-intro">原仓以 <code>skills-index.yaml</code> 作为 94 个技能的权威索引，并在 <code>.agents/plugins/marketplace.json</code> 中拆为 4 个自包含主题插件包（均含真实脚本拷贝，无符号链接）：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">claude-trading-skills 4 大插件包与覆盖领域一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">主题插件包</th>
+              <th scope="col">包含技能数与覆盖域</th>
+              <th scope="col">代表技能与典型输入</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>trading-skills-analysis</code></td>
+              <td><strong>24 项</strong>：市场状态、广度、宏观、新闻与图表分析</td>
+              <td><code>market-breadth-analyzer</code>（公开 CSV）、<code>uptrend-analyzer</code>、<code>exposure-coach</code>、<code>macro-regime-detector</code>（yfinance）、<code>ibd-distribution-day-monitor</code>（FMP）、<code>us-market-bubble-detector</code>、<code>technical-analyst</code>（图表截图）、<code>crypto-regime-analyzer</code>（无 Key 公开行情）。</td>
+            </tr>
+            <tr>
+              <td><code>trading-skills-screeners</code></td>
+              <td><strong>21 项</strong>：波段候选、股息筛选、财报漂移与主题发现</td>
+              <td><code>vcp-screener</code>、<code>canslim-screener</code>、<code>finviz-screener</code>、<code>us-undervalued-growth-screener</code>（SEC EDGAR + IR + FMP）、<code>value-dividend-screener</code>、<code>dividend-growth-pullback-screener</code>、<code>pead-screener</code>、<code>pair-trade-screener</code>。</td>
+            </tr>
+            <tr>
+              <td><code>trading-skills-backtesting</code></td>
+              <td><strong>24 项</strong>：回测专家、因子研究、前视偏差与策略审计</td>
+              <td><code>strategy-research-journal</code>、<code>backtest-expert</code>、<code>manifoldbt-backtester</code>、<code>trading-strategy-auditor</code>、<code>lookahead-bias-tester</code>、<code>blind-backtest-replication</code>、<code>strategy-ablation-analyzer</code>、<code>execution-feasibility-analyzer</code>、<code>forward-test-designer</code>。</td>
+            </tr>
+            <tr>
+              <td><code>trading-skills-portfolio</code></td>
+              <td><strong>25 项</strong>：仓位计算、回撤熔断、股息运维与复盘记忆</td>
+              <td><code>position-sizer</code>、<code>futures-position-sizer</code>、<code>drawdown-circuit-breaker</code>、<code>pre-trade-discipline-gate</code>、<code>trader-memory-core</code>、<code>signal-postmortem</code>、<code>portfolio-manager</code>（可选第三方 Alpaca MCP）、<code>kanchi-dividend-sop</code>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>📦 多端安装路径与数据源/API 实情</h2>
+      <p class="section-intro">根据你的宿主工具选择对应路径。注意 Windows / macOS / Linux 共享环境官方支持 <strong>Python 3.11–3.13</strong>（独立打包技能最低 Python 3.9）：</p>
+
+      <div class="os-grid">
+        <div class="os-card is-featured">
+          <div class="os-card-head">
+            <h3>方式 1：Claude Code / Codex 插件市场</h3>
+            <span class="pill pill-green">按 4 大主题包按需装</span>
+          </div>
+          <p class="os-note">将 <code>trading-skills-analysis</code> 替换为 <code>screeners</code> / <code>backtesting</code> / <code>portfolio</code> 即可安装其他包；技能依赖的 Python 包仍需另行安装。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Claude Code &amp; Codex CLI</span>
+              <button type="button" class="copy-btn" data-copy-target="cts-cmd-mkt">📋 复制</button>
+            </div>
+            <pre id="cts-cmd-mkt"><code># Claude Code
+claude plugin marketplace add tradermonty/claude-trading-skills
+claude plugin install trading-skills-analysis@claude-trading-skills
+
+# Codex CLI
+codex plugin marketplace add tradermonty/claude-trading-skills
+codex plugin add trading-skills-analysis@claude-trading-skills</code></pre>
+          </div>
+        </div>
+
+        <div class="os-card">
+          <div class="os-card-head">
+            <h3>方式 2：Windows PowerShell 单装五件套</h3>
+            <span class="pill pill-cyan">零付费 API 起步</span>
+          </div>
+          <p class="os-note">只把零付费 API 五件套拷贝到 <code>$HOME\.claude\skills\</code>，最小化上下文负担；Claude 网页版则从 Releases 单独下载 <code>.skill</code> 并核验 <code>SHA256SUMS</code>。</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">Windows PowerShell 5.1+</span>
+              <button type="button" class="copy-btn" data-copy-target="cts-cmd-win">📋 复制</button>
+            </div>
+            <pre id="cts-cmd-win"><code>git clone --depth 1 https://github.com/tradermonty/claude-trading-skills.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+$starter = @('market-breadth-analyzer','uptrend-analyzer','position-sizer','trader-memory-core','signal-postmortem')
+foreach ($s in $starter) { Copy-Item -Recurse -Force ".\claude-trading-skills\skills\$s" "$HOME\.claude\skills\" }</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>可选外部数据源与账号费用实情（核验自官方 README）</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">外部集成</th>
+              <th scope="col">是否必需</th>
+              <th scope="col">限制与成本说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>公开 CSV / 本地文件</strong></td>
+              <td>基础五件套必需</td>
+              <td>无需付费订阅与 API Key，但仍需联网拉取公开 CSV 或自行提供图表截图/本地 EOD Parquet。</td>
+            </tr>
+            <tr>
+              <td><strong>Financial Modeling Prep (FMP)</strong></td>
+              <td>筛选/日历类常用</td>
+              <td>免费档每日 250 次请求，但官方明确提示：筛选器、经济日历、13F 机构持仓及部分行情接口需付费档。</td>
+            </tr>
+            <tr>
+              <td><strong>FINVIZ Elite</strong></td>
+              <td>股息预筛可选</td>
+              <td>付费订阅服务（官方 README 注记 $39.50/月 或 $299.50/年，以官网最新资费为准），用于加速预筛。</td>
+            </tr>
+            <tr>
+              <td><strong>Alpaca MCP Server</strong></td>
+              <td>组合分析可选</td>
+              <td>第三方 MCP，<strong>本仓不捆绑 <code>.mcp.json</code></strong>；支持免费模拟盘（<code>ALPACA_PAPER="true"</code>），切勿盲开实盘。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="compliance">
+      <h2>⚠️ 金融合规红线、中文本地化与工程注意</h2>
+
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 核心合规边界（重复提醒）</div>
+        <ul class="prose-list">
+          <li><strong>仅供研究学习与数据排查参考，不构成任何投资建议或实盘交易指令，不承诺收益，关键财务数据须以交易所正式公告为准</strong>。</li>
+          <li><strong>回测与研究技能处于实验/Beta 演进中</strong>：诸如 <code>cross-sectional-edge-miner</code>、<code>manifoldbt-backtester</code>、<code>trading-strategy-auditor</code> 在官方目录标为 <code>experimental</code> 或 <code>beta</code>，存在脚本依赖与接口变更风险，务必阅读对应 <code>SKILL.md</code> 与 <code>CHANGELOG.md</code>。</li>
+          <li><strong>税务技能具强地域性</strong>：仓库内的 <code>japan-trader-tax-guide</code> 与 <code>kanchi-dividend-us-tax-accounting</code> 面向日本/美股税务场景，<strong>不适用于中国内地税务申报</strong>，相关税务问题须咨询持牌专业机构。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🇨🇳 中文用户适配与安全建议</div>
+        <ul class="prose-list">
+          <li><strong>无中文 README 的应对</strong>：全套提示词与参考文档为英文（少量附日文），建议先用本仓原创 <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer"><code>skill-translator</code></a> 做单技能汉化，或在对话开头约定“分析结论与风险提示请用简体中文输出，保留英文金融指标原文”。</li>
+          <li><strong>插件缓存下的仓库工具路径</strong>：若以插件方式安装并调用 <code>trader-memory-core</code> 启动器或工作流校验脚本，需将环境变量 <code>CLAUDE_TRADING_SKILLS_REPO</code> 指向完整本地克隆目录。</li>
+          <li><strong>Claude 账号门槛</strong>：Claude Web Skills 与 Claude Code 账户权限各自独立（Claude.ai Free 档不含 Claude Code），安装前请先核对官方最新权限说明。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：看 A 股公司财报排雷，用这个还是 <a href="/p/financial-report-minesweeper/" target="_blank" rel="noopener noreferrer"><code>financial-report-minesweeper</code></a>？</h3>
+          <p>看 A 股年报财务造假疑点直接用 <a href="/p/financial-report-minesweeper/" target="_blank" rel="noopener noreferrer"><code>financial-report-minesweeper</code></a>（基于 Tushare Pro + A 股年报 PDF + 唐朝 7 层 30 条规则）；<code>claude-trading-skills</code> 主攻美股市场广度、波段/股息体系以及跨市场通用的仓位管理、交易复盘和防过拟合量化研究方法论。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：<code>data-quality-checker</code> 能在中文或日文投研笔记里查数据一致性吗？</h3>
+          <p>可以离线本地运行且无需 API Key。原仓说明它检查 5 类常见问题：价格量级矛盾（如 ETF 与期货位数混淆）、标的代码写法不统一、日期与星期几不匹配（支持英文和日文）、配置权重加总错误以及单位混用，以告警模式供人工复核。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：量化流水线里的 <code>manifoldbt-backtester</code> 为什么需要额外安装？</h3>
+          <p><code>manifoldbt-backtester</code> 调用的是 Rust 编写的 <code>manifoldbt</code> 引擎，用于对本地 OHLCV CSV/Parquet 执行单标的做多规则（SMA/EMA/RSI，含手续费与滑点）回测，运行前需手动 <code>pip install manifoldbt</code>；另外它输出的 JSON 仅含汇总指标，若要跑 <code>trading-strategy-auditor</code> 标准审计，还需提供带日期的净值或净收益序列与基准对比序列。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：94 个技能里怎么知道哪条工作流最适合自己？</h3>
+          <p>可以先只装 <code>trading-skills-navigator</code>，用自然语言描述你的时间预算（如每天 15 分钟还是每周复盘）、有没有 FMP 等数据订阅以及关注方向，它会从 6 套 <code>skillsets/</code> 和 15 条 <code>workflows/</code> 中推荐最小起步路径。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 相关金融投研与配套技能推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/financial-report-minesweeper/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🚨 A 股财报排雷 · 461 ⭐</span>
+            <h3>financial-report-minesweeper</h3>
+            <p>唐朝《手把手教你读财报》7 层 30 条规则 + Tushare Pro 与年报 PDF 双数据源排查 A 股财务疑点。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 英文技能汉化</span>
+            <h3>skill-translator</h3>
+            <p>把 <code>claude-trading-skills</code> 中高频使用的英文子技能转为中文语境，并在安装前做安全预检。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+        <a class="related-card" href="/p/wondelai-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📚 商业决策方法论 · 4.4K+ ⭐</span>
+            <h3>wondelai/skills</h3>
+            <p>从投资研究转向商业基本面与产品护城河分析时，调用经典商业战略与定价书框架辅助拆解公司。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>tradermonty/claude-trading-skills</code> 公开 README、<code>skills-index.yaml</code> 与 <code>.claude-plugin/marketplace.json</code> 核验整理。项目版权归原作者 <strong>tradermonty</strong> 所有，采用 <strong>MIT License</strong>（按“现状”提供，不附带任何明示或暗示担保），完整源码、免责声明与安全政策请访问 <a href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener noreferrer">github.com/tradermonty/claude-trading-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>💰 探索金融 / 商业专题全部精选</h2>
+        <p>站内金融商业专题覆盖 A 股财报排雷、对抗验证行业研究、商业诊断与量化学习框架，均严格标注合规边界。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/finance/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回金融商业专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/finance/" target="_blank" rel="noopener noreferrer">金融商业</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/c/chinese/" target="_blank" rel="noopener noreferrer">中文专属</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/docs/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">收录与维护规范</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = { pack: 'starter' };
+
+  var packs = {
+    starter: {
+      badge: 'No-API 5-Skill Starter · 零付费订阅起步',
+      api: '数据前置：公开 CSV + 本地 YAML（免付费 API）',
+      summary: '官方推荐的无订阅起步组合：不买 FMP、FINVIZ 或 Alpaca，就能跑通“市场广度评估 → 仓位风险测算 → 交易日志记录 → 事后复盘归因”闭环。',
+      skills: ['market-breadth-analyzer', 'uptrend-analyzer', 'position-sizer', 'trader-memory-core', 'signal-postmortem'],
+      installTitle: '手动只复制 5 个入门技能（PowerShell / Shell 通用思路）',
+      installCmd: '# macOS / Linux：\ngit clone --depth 1 https://github.com/tradermonty/claude-trading-skills.git\nmkdir -p ~/.claude/skills\nfor s in market-breadth-analyzer uptrend-analyzer position-sizer trader-memory-core signal-postmortem; do\n  cp -r "claude-trading-skills/skills/$s" ~/.claude/skills/\ndone',
+      wfCmd: '# 推荐搭配的 YAML 工作流与离线演练：\nworkflows/market-regime-daily.yaml\nworkflows/trade-memory-loop.yaml\n# 离线虚构数据 Demo 见 docs/en/offline-quickstart.md\n# 注意：免付费 API 仍需下载公开 CSV 或提供本地文件'
+    },
+    analysis: {
+      badge: 'trading-skills-analysis · 24 个市场与图表技能',
+      api: '数据前置：公开 CSV / 图表截图 / WebSearch（部分需 FMP）',
+      summary: '用于每日 15 分钟检查市场广度、上涨趋势参与度、板块轮动、宏观周期与潜在顶部信号，最终由 exposure-coach 汇总敞口参考给人类决策。',
+      skills: ['market-breadth-analyzer', 'uptrend-analyzer', 'exposure-coach', 'macro-regime-detector', 'ibd-distribution-day-monitor', 'market-top-detector', 'technical-analyst', 'us-market-bubble-detector'],
+      installTitle: 'Claude Code / Codex 插件安装',
+      installCmd: '# Claude Code\nclaude plugin marketplace add tradermonty/claude-trading-skills\nclaude plugin install trading-skills-analysis@claude-trading-skills\n\n# Codex CLI\ncodex plugin marketplace add tradermonty/claude-trading-skills\ncodex plugin add trading-skills-analysis@claude-trading-skills',
+      wfCmd: '# 关联工作流：\nworkflows/market-regime-daily.yaml\n# 边界：exposure-coach 输出敞口参考供人工审阅，\n# 不构成买卖建议或实盘下单指令。'
+    },
+    screeners: {
+      badge: 'trading-skills-screeners · 21 个候选筛选技能',
+      api: '数据前置：多需 FMP（部分需付费档）/ FINVIZ / SEC EDGAR',
+      summary: '覆盖 VCP、CANSLIM、Stockbee 动量爆发、财报后漂移（PEAD）、价值股息回撤与低估成长等多流派美股候选研究筛选，输出待人工验证清单。',
+      skills: ['vcp-screener', 'canslim-screener', 'finviz-screener', 'value-dividend-screener', 'dividend-growth-pullback-screener', 'pead-screener', 'us-undervalued-growth-screener', 'pair-trade-screener'],
+      installTitle: 'Claude Code / Codex 插件安装',
+      installCmd: '# Claude Code\nclaude plugin marketplace add tradermonty/claude-trading-skills\nclaude plugin install trading-skills-screeners@claude-trading-skills\n\n# 配置行情 API 环境变量（按具体技能需求）：\n# export FMP_API_KEY="your_key_here"',
+      wfCmd: '# 关联工作流：\nworkflows/swing-opportunity-daily.yaml\nworkflows/earnings-weekly.yaml\n# 提醒：FMP 免费 250 次/日不含部分筛选与 13F 端点；\n# 筛选清单不等于买入信号，须人工核验财报公告。'
+    },
+    backtesting: {
+      badge: 'trading-skills-backtesting · 24 个量化与审计技能',
+      api: '数据前置：本地日线 EOD Parquet / CSV + 可选 manifoldbt',
+      summary: '面向系统化策略研究：从只追加的研究日志出发，执行数据质量校验、因子检验、含手续费/滑点回测、前视偏差测试、消融实验与独立审计。',
+      skills: ['strategy-research-journal', 'quant-method-selector', 'data-quality-checker', 'cross-sectional-edge-miner', 'manifoldbt-backtester', 'backtest-expert', 'lookahead-bias-tester', 'trading-strategy-auditor'],
+      installTitle: 'Claude Code / Codex 插件安装 + 回测引擎依赖',
+      installCmd: '# Claude Code\nclaude plugin marketplace add tradermonty/claude-trading-skills\nclaude plugin install trading-skills-backtesting@claude-trading-skills\n\n# 若需运行 manifoldbt-backtester（Rust 回测引擎）：\npip install manifoldbt',
+      wfCmd: '# 关联工作流：\nworkflows/strategy-research-pipeline.yaml\n# 重要状态：多数新量化技能为 experimental / beta，\n# trading-strategy-auditor 仅输出研究结论，永不授权实盘。'
+    },
+    portfolio: {
+      badge: 'trading-skills-portfolio · 25 个风控、组合与记忆技能',
+      api: '数据前置：本地 YAML / CSV（Alpaca MCP 为第三方可选）',
+      summary: '聚焦仓位与期货合约规模测算、账户回撤熔断、交易前纪律门禁、股息组合定期复查与跨周期交易记忆复盘，并捆绑 edge-candidate-agent。',
+      skills: ['position-sizer', 'drawdown-circuit-breaker', 'pre-trade-discipline-gate', 'exit-manager', 'trader-memory-core', 'weekly-performance-digest', 'kanchi-dividend-sop', 'portfolio-manager'],
+      installTitle: 'Claude Code / Codex 插件安装',
+      installCmd: '# Claude Code\nclaude plugin marketplace add tradermonty/claude-trading-skills\nclaude plugin install trading-skills-portfolio@claude-trading-skills\n\n# 使用 trader-memory 启动器时需指向本地完整仓库：\n# $env:CLAUDE_TRADING_SKILLS_REPO = "D:\\path\\to\\claude-trading-skills"',
+      wfCmd: '# 关联工作流：\nworkflows/core-portfolio-weekly.yaml\nworkflows/monthly-performance-review.yaml\n# 安全提醒：Alpaca MCP 需用户自行配置且建议仅用模拟盘；\n# 仓位与退出规则均不向券商提交订单。'
+    }
+  };
+
+  var badgeEl = document.getElementById('cts-badge');
+  var apiEl = document.getElementById('cts-api');
+  var summaryEl = document.getElementById('cts-summary');
+  var chipsEl = document.getElementById('cts-chips');
+  var installTitleEl = document.getElementById('cts-install-title');
+  var installPreEl = document.getElementById('cts-install-pre');
+  var wfPreEl = document.getElementById('cts-wf-pre');
+
+  function renderPack() {
+    var p = packs[state.pack];
+    document.querySelectorAll('#cts-pack-grid .cts-pack-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-pack') === state.pack ? 'true' : 'false');
+    });
+    badgeEl.textContent = p.badge;
+    apiEl.textContent = p.api;
+    summaryEl.textContent = p.summary;
+    installTitleEl.textContent = p.installTitle;
+
+    var frag = document.createDocumentFragment();
+    p.skills.forEach(function (name) {
+      var chip = document.createElement('span');
+      chip.className = 'cts-skill-chip';
+      chip.textContent = name;
+      frag.appendChild(chip);
+    });
+    chipsEl.replaceChildren(frag);
+
+    var c1 = document.createElement('code');
+    c1.textContent = p.installCmd;
+    installPreEl.replaceChildren(c1);
+
+    var c2 = document.createElement('code');
+    c2.textContent = p.wfCmd;
+    wfPreEl.replaceChildren(c2);
+  }
+
+  document.querySelectorAll('#cts-pack-grid .cts-pack-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.pack = btn.getAttribute('data-pack');
+      renderPack();
+    });
+  });
+
+  var meterEl = document.getElementById('cts-gate-meter');
+  var checkInputs = Array.prototype.slice.call(document.querySelectorAll('#cts-check-list .cts-check-input'));
+
+  function updateGate() {
+    var done = 0;
+    checkInputs.forEach(function (input) {
+      var label = input.parentElement;
+      if (input.checked) done += 1;
+      if (label) label.classList.toggle('is-checked', input.checked);
+    });
+    var ready = done === checkInputs.length;
+    meterEl.classList.toggle('is-ready', ready);
+    meterEl.textContent = ready
+      ? '✅ 已完成全部 ' + done + ' / ' + checkInputs.length + ' 项研究合规核验'
+      : '已完成 ' + done + ' / ' + checkInputs.length + ' 项前置核验';
+  }
+
+  checkInputs.forEach(function (input) {
+    input.addEventListener('change', updateGate);
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl && statusEl.classList.contains('copy-status')) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl && statusEl.classList.contains('copy-status')) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  renderPack();
+  updateGate();
+})();
+</script>
+</body>
+</html>

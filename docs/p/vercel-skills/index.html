@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vercel-labs/skills（npx skills）中文深度指南：45.5K+ Stars 跨 78 个 AI 客户端的开放技能包管理器 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="Vercel Labs 开源的 vercel-labs/skills（v1.12.2，45.5K+ Stars，MIT）中文深度指南：全面拆解 npx skills add / use / sync / install / check / config 命令、skills-lock.json v2 SHA-256 锁文件、CI 冻结校验、Trae CN / Qoder CN / Qwen / Kimi 跨工具同步与 Windows 无符号链接适配。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/vercel-labs/skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/vercel-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="vercel-labs/skills（npx skills）中文深度指南：跨 78 个客户端的技能包管理器">
+<meta property="og:description" content="45.5K+ Stars MIT 开源 CLI（v1.12.2）：一行命令跨 Claude Code / Codex / Cursor / Trae CN / Qoder CN 同步 SKILL.md，提供锁文件哈希与 Git 提交年龄安全策略。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/vercel-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="vercel-labs/skills npx skills 中文深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="vercel-labs/skills 中文深度指南：npx skills 跨客户端命令器与锁文件安全">
+<meta name="twitter:description" content="支持 78 个 AI 编程工具与 skills-lock.json v2 SHA-256 锁文件，附国产工具目录与 Windows --copy 避坑指南。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制配色：Vercel 几何极简白银 + 钴蓝电光（Monochrome Cobalt） */
+  :root {
+    --accent: #3b82f6;
+    --accent2: #93c5fd;
+    --cyan: #38bdf8;
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #f8fafc 12%, #60a5fa 65%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.36);
+  }
+  .btn-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.45);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+  }
+  .nav-star:hover {
+    color: #ffffff;
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 85% 25%, rgba(226, 232, 240, 0.1) 0%, transparent 48%);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .vs-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 14px 0 7px;
+  }
+  .vs-label:first-of-type {
+    margin-top: 0;
+  }
+  .vs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vs-btn {
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 20, 0.84);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .vs-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .vs-btn[aria-pressed="true"] {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: #60a5fa;
+    color: #eff6ff;
+  }
+  .vs-btn.is-cn[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .vs-input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .vs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .vs-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text3);
+  }
+  .vs-input {
+    width: 100%;
+    background: rgba(8, 10, 18, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  .vs-input:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+  }
+  .vs-output {
+    margin-top: 16px;
+    background: rgba(8, 10, 18, 0.9);
+    border: 1px solid rgba(96, 165, 250, 0.34);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .vs-output-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .vs-output-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #dbeafe;
+  }
+  .vs-output-desc {
+    font-size: 0.86rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .vs-code-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .vs-codebox {
+    background: #05070e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .vs-codehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(59, 130, 246, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .vs-pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.66;
+    color: #e0f2fe;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .vs-path-list {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vs-path-pill {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    color: var(--text2);
+  }
+  .vs-path-pill strong {
+    color: #bfdbfe;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 820px) {
+    .vs-input-grid,
+    .vs-code-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vs-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "vercel-labs/skills (npx skills)",
+  "softwareVersion": "v1.12.2",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/vercel-skills/",
+  "codeRepository": "https://github.com/vercel-labs/skills",
+  "description": "Vercel Labs 开源的 Agent Skills 跨客户端命令行与包管理工具（MIT，Node.js >= 22.20），支持 78 个 AI 编程客户端、skills-lock.json v2 SHA-256 锁文件、npm 依赖内嵌技能自动同步（skills sync）、免安装试用（skills use）与 Git 提交签名年龄安全策略。",
+  "author": {
+    "@type": "Organization",
+    "name": "Vercel Labs",
+    "url": "https://github.com/vercel-labs"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "开发效率",
+      "item": "https://claude-skills.bt199.com/c/dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "vercel-labs/skills",
+      "item": "https://claude-skills.bt199.com/p/vercel-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "运行 npx skills 需要什么版本的 Node.js？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "根据 v1.12.2 的 package.json engines 字段与 README 说明，要求 Node.js >= 22.20.0。如果本机仍是 Node 18 或 Node 20 LTS，建议用 nvm / fnm / volta 切换到 Node 22.20+ 再执行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 下用 npx skills add 报符号链接（symlink）权限错误怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "skills 默认先将技能装入 .agents/skills/ 再通过符号链接映射到各客户端目录。在未开启「开发者模式」的 Windows 机器上，创建符号链接可能因权限不足失败。只需在命令末尾加上 --copy，或者运行 npx skills config set mode copy 把默认安装模式改为独立复制即可。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持国内常用的 Trae 中国版、Qoder 中国版、Qwen Code、Kimi Code 和通义灵码吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全部原生支持。原仓 docs/agents.md 已收录 78 个客户端 ID，包含 trae-cn（项目 .trae/skills/、全局 ~/.trae-cn/skills/）、qoder-cn、qwen-code、kimi-code-cli、minimax-code、codebuddy、lingma、zcode、codearts-agent、astrbot 与 neovate 等国产工具。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "npx skills 的匿名遥测会上传我的私有仓库代码吗？如何彻底关闭？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会上传代码，且官方文档声明仅对 GitHub 确认为公开（public）的仓库上报匿名仓库/技能标识并发起 skills.sh 安全审计请求；私有仓库、GitLab、Azure Repos 与本地路径均不上报。若希望完全禁用遥测与外部审计查询，设置环境变量 DISABLE_TELEMETRY=1 或 DO_NOT_TRACK=1 即可。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">💻 开发效率</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">vercel-labs/skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-amber">🏆 45.5K+ Stars · v1.12.2</span>
+        <span class="pill pill-green">MIT License · Node.js >= 22.20</span>
+        <span class="pill pill-cyan">📦 78 个 AI 客户端统一包管理器</span>
+      </div>
+      <h1><span class="accent-text">vercel-labs/skills</span> 中文深度指南：<code>npx skills</code> 跨客户端同步与锁文件治理</h1>
+      <p class="hero-lead">由 <strong>Vercel Labs</strong> 开源并驱动开放技能目录 <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh ↗</a> 的官方 CLI（核验 <strong>45,517 Stars</strong>）。如果说 <code>SKILL.md</code> 是跨工具的技能格式规范，<code>npx skills</code> 就是把这套规范落地成「类似 npm / pnpm 体验」的工程包管理器：一条命令同时装进 <strong>78 个 AI 编码客户端</strong>，并用 <code>skills-lock.json</code> 做确定性 SHA-256 锁定、CI 冻结校验与 Git 供应链冷静期防线。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars / 版本</div>
+          <div class="metric-value is-star">⭐ 45.5K+ · v1.12.2</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">运行环境与许可</div>
+          <div class="metric-value">Node.js >= 22.20 · MIT</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容客户端</div>
+          <div class="metric-value is-cyan">78 个（含国产 10+ 工具）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">工程治理特性</div>
+          <div class="metric-value">v2 锁哈希 · sync · 签名冷静期</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#cmd-builder" class="btn btn-primary">⚡ 打开 npx skills 命令生成器</a>
+        <a href="https://github.com/vercel-labs/skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="https://skills.sh" class="btn btn-cyan" target="_blank" rel="noopener noreferrer">🌐 浏览 skills.sh 目录 ↗</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#cmd-builder">跨客户端命令生成器</a>
+      <a href="#commands">12 个核心命令全景</a>
+      <a href="#lockfile">v2 锁文件与 npm 依赖同步</a>
+      <a href="#security">供应链安全与遥测边界</a>
+      <a href="#cn-agents">国产客户端路径速查</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="cmd-builder">
+      <h2>⚡ <code>npx skills</code> 跨客户端命令生成器（Bash + PowerShell 5.1）</h2>
+      <p class="section-intro">选择常用子命令、预设或自定义来源仓库，以及你要同步的一个或多个 AI 客户端，立即生成可直接复制的 macOS/Linux 与 Windows PowerShell 5.1 命令，并实时显示各工具对应的落盘目录：</p>
+
+      <div class="vs-label" id="vs-action-label">1. 选择核心操作</div>
+      <div class="vs-row" id="vs-action-row" role="group" aria-labelledby="vs-action-label">
+        <button type="button" class="vs-btn" data-action="add" aria-pressed="true">add 安装技能</button>
+        <button type="button" class="vs-btn" data-action="use" aria-pressed="false">use 免装试用</button>
+        <button type="button" class="vs-btn" data-action="sync" aria-pressed="false">sync 同步 npm 依赖</button>
+        <button type="button" class="vs-btn" data-action="install" aria-pressed="false">install 按锁还原</button>
+        <button type="button" class="vs-btn" data-action="check" aria-pressed="false">check 检查漂移</button>
+        <button type="button" class="vs-btn" data-action="update" aria-pressed="false">update 升级与清理</button>
+      </div>
+
+      <div class="vs-label" id="vs-preset-label">2. 快速填入示例来源（仅 add / use 生效，也可下方手改）</div>
+      <div class="vs-row" id="vs-preset-row" role="group" aria-labelledby="vs-preset-label">
+        <button type="button" class="vs-btn" data-preset="zh" aria-pressed="true">本仓原创：laolaoshiren/claude-code-skills-zh</button>
+        <button type="button" class="vs-btn" data-preset="vercel" aria-pressed="false">Vercel 官方：vercel-labs/agent-skills</button>
+        <button type="button" class="vs-btn" data-preset="anydoc" aria-pressed="false">文档转换：firecrawl/anydoc</button>
+      </div>
+
+      <div class="vs-input-grid" id="vs-inputs">
+        <div class="vs-field">
+          <label for="vs-source">来源（owner/repo、Git URL 或 ./本地目录）</label>
+          <input id="vs-source" class="vs-input" type="text" value="laolaoshiren/claude-code-skills-zh">
+        </div>
+        <div class="vs-field">
+          <label for="vs-skill">单个技能名或通配符（可留空，如 zh-concise-mode）</label>
+          <input id="vs-skill" class="vs-input" type="text" value="zh-concise-mode">
+        </div>
+        <div class="vs-field">
+          <label for="vs-rename">冲突改名 --rename（仅单技能 add 生效）</label>
+          <input id="vs-rename" class="vs-input" type="text" placeholder="例如 my-concise">
+        </div>
+      </div>
+
+      <div class="vs-label" id="vs-agents-label">3. 多选目标 AI 客户端（支持同时写入国际与国产工具）</div>
+      <div class="vs-row" id="vs-agents-row" role="group" aria-labelledby="vs-agents-label">
+        <button type="button" class="vs-btn" data-agent="claude-code" aria-pressed="true">Claude Code</button>
+        <button type="button" class="vs-btn" data-agent="codex" aria-pressed="true">Codex</button>
+        <button type="button" class="vs-btn" data-agent="cursor" aria-pressed="false">Cursor</button>
+        <button type="button" class="vs-btn" data-agent="gemini-cli" aria-pressed="false">Gemini CLI</button>
+        <button type="button" class="vs-btn" data-agent="github-copilot" aria-pressed="false">GitHub Copilot</button>
+        <button type="button" class="vs-btn" data-agent="opencode" aria-pressed="false">OpenCode</button>
+        <button type="button" class="vs-btn" data-agent="antigravity" aria-pressed="false">Antigravity</button>
+        <button type="button" class="vs-btn is-cn" data-agent="trae-cn" aria-pressed="false">Trae CN</button>
+        <button type="button" class="vs-btn is-cn" data-agent="qoder-cn" aria-pressed="false">Qoder CN</button>
+        <button type="button" class="vs-btn is-cn" data-agent="qwen-code" aria-pressed="false">Qwen Code</button>
+        <button type="button" class="vs-btn is-cn" data-agent="kimi-code-cli" aria-pressed="false">Kimi Code CLI</button>
+        <button type="button" class="vs-btn is-cn" data-agent="codebuddy" aria-pressed="false">CodeBuddy</button>
+        <button type="button" class="vs-btn is-cn" data-agent="lingma" aria-pressed="false">通义灵码 Lingma</button>
+        <button type="button" class="vs-btn is-cn" data-agent="zcode" aria-pressed="false">ZCode</button>
+      </div>
+
+      <div class="vs-label" id="vs-flags-label">4. 常用选项开关</div>
+      <div class="vs-row" id="vs-flags-row" role="group" aria-labelledby="vs-flags-label">
+        <button type="button" class="vs-btn" data-flag="global" aria-pressed="false">-g 全局安装</button>
+        <button type="button" class="vs-btn" data-flag="copy" aria-pressed="true">--copy 实文件复制（Windows 推荐）</button>
+        <button type="button" class="vs-btn" data-flag="yes" aria-pressed="true">-y 跳过交互确认</button>
+        <button type="button" class="vs-btn" data-flag="gitignore" aria-pressed="false">--gitignore 自动写入忽略</button>
+        <button type="button" class="vs-btn" data-flag="frozen" aria-pressed="false">--frozen-lockfile（CI 冻结）</button>
+        <button type="button" class="vs-btn" data-flag="dnt" aria-pressed="false">DO_NOT_TRACK=1 关闭遥测</button>
+      </div>
+
+      <div class="vs-output" aria-live="polite">
+        <div class="vs-output-head">
+          <span class="vs-output-title" id="vs-out-title">add 安装技能 · 项目级</span>
+        </div>
+        <p class="vs-output-desc" id="vs-out-desc"></p>
+
+        <div class="vs-code-pair">
+          <div class="vs-codebox">
+            <div class="vs-codehead">
+              <span>macOS / Linux / Git Bash</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="vs-bash-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="vs-pre" id="vs-bash-pre"><code></code></pre>
+          </div>
+          <div class="vs-codebox">
+            <div class="vs-codehead">
+              <span>Windows PowerShell 5.1+</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="vs-ps-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="vs-pre" id="vs-ps-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="vs-path-list" id="vs-path-list"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="commands">
+      <h2>🧭 12 个核心命令与真实工程用法</h2>
+      <p class="section-intro">除了最常用的 <code>add</code>，真正把团队工程体验拉开差距的是 <code>use</code>、<code>sync</code>、<code>install</code>、<code>check --json</code>、<code>migrate</code> 与 <code>config</code>：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">npx skills 核心子命令、别称与高频参数速查</caption>
+          <thead>
+            <tr>
+              <th scope="col">命令与别称</th>
+              <th scope="col">核心作用</th>
+              <th scope="col">高频工程参数 / 备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>skills add &lt;source&gt;</code><br>别称 <code>a</code></td>
+              <td>从 GitHub/GitLab/Azure Repos、Well-Known 域名、直链归档（.zip/.tgz）或本地目录安装技能。</td>
+              <td><code>--list</code> 预浏览、<code>--skill</code> 通配符、<code>--exclude</code> 排除、<code>--rename</code> 防重名、<code>--copy</code> 避免软链。</td>
+            </tr>
+            <tr>
+              <td><code>skills use &lt;src&gt;@&lt;skill&gt;</code></td>
+              <td>临时下载到临时目录执行一次，不污染仓库；不带 <code>--agent</code> 时输出 Prompt 到 stdout 供管道转发。</td>
+              <td>适合一次性试用陌生技能（如 <code>npx skills use org/repo@skill --agent claude-code</code>）。</td>
+            </tr>
+            <tr>
+              <td><code>skills sync</code></td>
+              <td>自动扫描 <code>node_modules</code> 与 <code>package.json</code> 的 <code>skills</code> 数组，把随 npm 包发布的技能链接到客户端目录。</td>
+              <td>可写入 <code>"prepare": "skills sync -y"</code>；自动维护 <code>.gitignore</code> 中的 <code># skills:start</code> 区块。</td>
+            </tr>
+            <tr>
+              <td><code>skills install</code><br>别称 <code>i</code></td>
+              <td>读取 <code>skills-lock.json</code> 精准按锁定 Git Commit SHA 还原全部项目技能，绝不弹窗。</td>
+              <td>CI 环境下默认启用 <code>--frozen-lockfile</code>，发现哈希不符或缺失直接退出码 <code>1</code>。</td>
+            </tr>
+            <tr>
+              <td><code>skills check</code></td>
+              <td>只读检测上游更新、缺失目录与本地未记录修改，不改动磁盘。</td>
+              <td><code>--json</code> 输出机器可读数组（<code>up_to_date</code> / <code>outdated</code> / <code>modified</code> / <code>missing</code>），便于 CI 巡检。</td>
+            </tr>
+            <tr>
+              <td><code>skills update</code></td>
+              <td>升级已装技能并回填/推进锁文件 Commit SHA。</td>
+              <td><code>--discover</code> 发现已跟踪源的新技能；<code>--prune</code> 清理上游已删且本地未改动的项目技能。</td>
+            </tr>
+            <tr>
+              <td><code>skills list</code> / <code>remove</code></td>
+              <td>查看已装技能状态（含 <code>modified</code>/<code>untracked</code>）或按来源/名称卸载。</td>
+              <td><code>remove --all</code> 仅删除锁文件纳管技能，不会误删你手写的未纳管技能目录。</td>
+            </tr>
+            <tr>
+              <td><code>skills migrate</code> / <code>init</code> / <code>find</code> / <code>config</code></td>
+              <td>从旧版单工具目录迁移至统一 <code>.agents/skills/</code>；生成 <code>SKILL.md</code> 脚手架；检索 <code>skills.sh</code>；管理局部/全局 YAML 配置。</td>
+              <td>配置优先级：<code>CLI flags &gt; Env vars &gt; ./skills.config.yaml &gt; ~/.config/skills/config.yaml &gt; Defaults</code>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="lockfile">
+      <h2>🔒 <code>skills-lock.json</code> v2 确定性哈希与 npm 依赖同步</h2>
+      <p class="section-intro">团队多人协作最头疼的是“同事装的是上周版本、CI 拉的是今天被改过的版本”。<code>skills</code> 用两套机制彻底解决可复现问题：</p>
+
+      <div class="grid-2">
+        <div class="info-box is-good">
+          <h3>v2 锁文件内容哈希规范</h3>
+          <ul class="prose-list">
+            <li><strong>跨平台一致的 SHA-256</strong>：忽略 <code>metadata.json</code>、<code>.git</code>、<code>__pycache__</code>，把文本文件 CRLF 统一归一为 LF，按原始 UTF-8 路径字节排序后拼接 <code>path\0byteLen\0content</code> 计算单一 SHA-256。</li>
+            <li><strong>双保险防漂移</strong>：同时记录 <code>commit</code> SHA 与 <code>computedHash</code>。运行 <code>skills install</code> 或 CI <code>--frozen-lockfile</code> 时按精确 Commit 拉取，上游强制更新也不会破坏团队构建。</li>
+            <li><strong>混排团队自研技能</strong>：外购技能用 <code>skills add &lt;repo&gt; --gitignore</code> 忽略安装副本，只提交团队自研技能、<code>.gitignore</code> 与 <code>skills-lock.json</code>，新人克隆后跑 <code>npx skills install</code> 一键复原。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>随 npm 包自动分发的 <code>skills sync</code></h3>
+          <p>如果你在维护内部组件库或 SDK，可以直接在 npm 包里附带 <code>SKILL.md</code> 或 <code>skills/&lt;name&gt;/SKILL.md</code>，或者在项目 <code>package.json</code> 中声明：</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">package.json 集成示例</span>
+              <button type="button" class="copy-btn" data-copy-target="vs-pkg-json">📋 复制</button>
+            </div>
+            <pre id="vs-pkg-json"><code>{
+  "scripts": {
+    "prepare": "skills sync -y"
+  },
+  "skills": [
+    "npm:agent-browser",
+    "vercel-labs/agent-skills@web-design-guidelines"
+  ]
+}</code></pre>
+          </div>
+          <p>冲突优先级清晰：手工 <code>skills add</code> 永不被覆盖；直接依赖优先于传递依赖；包内技能优先于远程 Git 声明。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="security">
+      <h2>🛡️ 供应链安全防线、私有仓鉴权与 Windows 适配</h2>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔐 4 项企业级安全与防投毒机制（原生内置）</div>
+        <ul class="prose-list">
+          <li><strong>Git 提交冷静期 + GitHub 签名核验</strong>：通过全局配置 <code>npx skills config set -g git.minimumAge 10080</code>（7 天 = 10080 分钟），默认同时要求 <code>git.verifiedOnly = true</code>，拦截刚提交未满冷静期或无 GitHub 签名校验的仓库版本（该项仅允许写入全局 <code>~/.config/skills/config.yaml</code>，项目本地配置无法覆盖）。</li>
+          <li><strong>同主机子模块保护</strong>：克隆仓库时仅初始化同域名子模块，遇到跨主机 <code>.gitmodules</code> 默认跳过并报 <code>SKILLS_SUBMODULE_OTHER_HOST</code>，防止恶意子模块套取你的 SSH 私钥或 Git 凭据。</li>
+          <li><strong>私有仓库零明文泄露</strong>：拉取私有 GitHub 仓时按 Git 凭据 → 已认证 <code>gh repo clone</code> → SSH 顺序尝试，文档明确说明<strong>绝不会执行 <code>gh auth token</code> 把令牌读入 Node.js 内存</strong>；带签名查询参数的直链 URL 也不会写入锁文件。</li>
+          <li><strong>遥测与安全审计开关</strong>：仅针对确认为公开（public）的 GitHub 仓库发送匿名使用统计与 <code>skills.sh</code> 安全审计查询；设置 <code>DO_NOT_TRACK=1</code> 或 <code>DISABLE_TELEMETRY=1</code> 可完全关闭。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🪟 Windows PowerShell 5.1 与国内环境排障清单</div>
+        <ul class="prose-list">
+          <li><strong>检查 Node 版本</strong>：先跑 <code>node -v</code>，务必满足 <code>v22.20.0+</code>（可用 <code>fnm</code> 或 <code>nvm-windows</code> 快速切换）。</li>
+          <li><strong>优先设为 copy 模式</strong>：Windows 常规账号建符号链接常报错，推荐一次性写入全局配置 <code>npx skills config set -g mode copy</code>，后续所有 <code>add</code> / <code>sync</code> / <code>install</code> 自动走独立复制。</li>
+          <li><strong>PowerShell 环境变量语法</strong>：不要在 PowerShell 5.1 里写 <code>DO_NOT_TRACK=1 npx skills ...</code>，应拆成两行 <code>$env:DO_NOT_TRACK = "1"</code> 再执行 <code>npx skills ...</code>。</li>
+          <li><strong>内网 / 代理访问</strong>：如企业环境需自定义镜像或 GitLab 自建域名，可配置 <code>GITLAB_TOKEN</code> / <code>CI_JOB_TOKEN</code> 与 <code>GITHUB_TOKEN</code>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="cn-agents">
+      <h2>🇨🇳 国产与主流客户端目录速查（摘自原仓 78 客户端矩阵）</h2>
+      <p class="section-intro">大量客户端已收敛到统一的 <code>.agents/skills/</code> 标准目录，但仍有部分国产 IDE 使用独立目录——下表经原仓 <code>docs/agents.md</code> 逐一核验：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">vercel-labs/skills 支持的国产与主流 AI 客户端目录对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">客户端</th>
+              <th scope="col"><code>-a / --agent</code> ID</th>
+              <th scope="col">项目级目录</th>
+              <th scope="col">全局目录</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td><code>claude-code</code></td>
+              <td><code>.claude/skills/</code></td>
+              <td><code>~/.claude/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>Codex / Cursor / Gemini CLI / Copilot / OpenCode</strong></td>
+              <td><code>codex</code> · <code>cursor</code> · <code>gemini-cli</code> · <code>github-copilot</code> · <code>opencode</code></td>
+              <td><code>.agents/skills/</code></td>
+              <td><code>~/.agents/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>Qoder / Qoder CN / Qwen Code / Kimi Code / MiniMax / ZCode</strong></td>
+              <td><code>qoder</code> · <code>qoder-cn</code> · <code>qwen-code</code> · <code>kimi-code-cli</code> · <code>minimax-code</code> · <code>zcode</code></td>
+              <td><code>.agents/skills/</code></td>
+              <td><code>~/.agents/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>Trae 中国版 / 国际版</strong></td>
+              <td><code>trae-cn</code> · <code>trae</code></td>
+              <td><code>.trae/skills/</code></td>
+              <td><code>~/.trae-cn/skills/</code> · <code>~/.trae/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>腾讯云 CodeBuddy</strong></td>
+              <td><code>codebuddy</code></td>
+              <td><code>.codebuddy/skills/</code></td>
+              <td><code>~/.codebuddy/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>阿里云通义灵码 Lingma</strong></td>
+              <td><code>lingma</code></td>
+              <td><code>.lingma/skills/</code></td>
+              <td><code>~/.lingma/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>华为 CodeArts Agent</strong></td>
+              <td><code>codearts-agent</code></td>
+              <td><code>.codeartsdoer/skills/</code></td>
+              <td><code>~/.codeartsdoer/skills/</code></td>
+            </tr>
+            <tr>
+              <td><strong>Antigravity / OpenClaw</strong></td>
+              <td><code>antigravity</code> · <code>openclaw</code></td>
+              <td><code>.agents/skills/</code></td>
+              <td><code>~/.gemini/config/skills/</code> · <code>~/.openclaw/skills/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：装完技能后客户端没识别到，怎么排查？</h3>
+          <p>先分别跑 <code>npx skills list -p -a claude-code</code> 和 <code>npx skills list -g -a claude-code</code>（替换成你的工具 ID），核对安装范围（项目级还是全局）以及 <code>SKILL.md</code> 的 YAML frontmatter 是否同时包含 <code>name</code> 与 <code>description</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：为什么有些仓库里标着 <code>internal: true</code> 的技能没显示出来？</h3>
+          <p><code>skills</code> 默认隐藏内部技能以防污染常规安装列表。确需查看或安装时，传入环境变量 <code>INSTALL_INTERNAL_SKILLS=1</code>（PowerShell 用 <code>$env:INSTALL_INTERNAL_SKILLS = "1"</code>）再运行 <code>--list</code> 即可。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：以前每个工具自己建了一堆目录，现在想统一迁移到 <code>.agents/skills/</code> 怎么弄？</h3>
+          <p>直接运行 <code>npx skills migrate --dry-run</code> 先预演计划，确认无误后跑 <code>npx skills migrate -y</code>（全局加 <code>-g</code>）。它会把锁文件记录的旧目录技能安全拷入统一目录并清理冗余软链，但不会擅自删除原始旧目录，留给你手工核验后清理。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：除了命令行，能在 Node.js 脚本里直接调用安装逻辑吗？</h3>
+          <p>可以。<code>skills</code> 暴露了完整的 ESM 库入口与 TypeScript 类型定义（<code>import { installSkills } from 'skills'</code>），适合在脚手架工具或企业内部 CLI 里做二次封装。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 推荐用 <code>npx skills</code> 直接安装的高价值技能</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/anydoc/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📄 Rust 文档转 Markdown · 24.1K+ ⭐</span>
+            <h3>firecrawl/anydoc</h3>
+            <p>一行 <code>npx skills add firecrawl/anydoc</code> 让任意 Agent 毫秒级读取 Word / PPT / Excel / PDF / EPUB。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/ui-ux-pro-max/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎨 设计系统智能 · 174.6K+ ⭐</span>
+            <h3>UI UX Pro Max</h3>
+            <p>194 条行业规则与 80 种 UI 风格，支持与多客户端工作流无缝搭配。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎁 本仓原创 · 汉化与安全预检</span>
+            <h3>skill-translator</h3>
+            <p>装完海外高星技能后，用它把英文 <code>SKILL.md</code> 转成中文触发版并顺手审计潜在命令风险。</p>
+          </div>
+          <span class="related-go">查看原创技能 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页为 <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">claude-code-skills-zh</a> 基于 <code>vercel-labs/skills</code>（<code>v1.12.2</code>）官方文档、命令参考与客户端矩阵整理的中文工程指南。项目版权归原作者 <strong>Vercel Labs</strong> 所有，采用 <strong>MIT License</strong> 开源，完整源码请访问 <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">github.com/vercel-labs/skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>⭐ 一行装齐本仓 24 个原创中文 Skills</h2>
+        <p>本仓库全部原创技能同样支持通过 <code>npx skills add laolaoshiren/claude-code-skills-zh --skill &lt;名称&gt;</code> 按需同步到 78 个客户端。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/dev/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 浏览开发效率专题</a>
+        <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⭐ 前往本仓 GitHub</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/dev/" target="_blank" rel="noopener noreferrer">开发效率</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    action: 'add',
+    source: 'laolaoshiren/claude-code-skills-zh',
+    skill: 'zh-concise-mode',
+    rename: '',
+    agents: ['claude-code', 'codex'],
+    global: false,
+    copy: true,
+    yes: true,
+    gitignore: false,
+    frozen: false,
+    dnt: false
+  };
+
+  var presets = {
+    zh: { source: 'laolaoshiren/claude-code-skills-zh', skill: 'zh-concise-mode' },
+    vercel: { source: 'vercel-labs/agent-skills', skill: 'web-design-guidelines' },
+    anydoc: { source: 'firecrawl/anydoc', skill: 'convert-documents-to-markdown' }
+  };
+
+  var agentMeta = {
+    'claude-code': { name: 'Claude Code', proj: '.claude/skills/', glob: '~/.claude/skills/' },
+    'codex': { name: 'Codex', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'cursor': { name: 'Cursor', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'gemini-cli': { name: 'Gemini CLI', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'github-copilot': { name: 'GitHub Copilot', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'opencode': { name: 'OpenCode', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'antigravity': { name: 'Antigravity', proj: '.agents/skills/', glob: '~/.gemini/config/skills/' },
+    'trae-cn': { name: 'Trae CN', proj: '.trae/skills/', glob: '~/.trae-cn/skills/' },
+    'qoder-cn': { name: 'Qoder CN', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'qwen-code': { name: 'Qwen Code', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'kimi-code-cli': { name: 'Kimi Code CLI', proj: '.agents/skills/', glob: '~/.agents/skills/' },
+    'codebuddy': { name: 'CodeBuddy', proj: '.codebuddy/skills/', glob: '~/.codebuddy/skills/' },
+    'lingma': { name: '通义灵码 Lingma', proj: '.lingma/skills/', glob: '~/.lingma/skills/' },
+    'zcode': { name: 'ZCode', proj: '.agents/skills/', glob: '~/.agents/skills/' }
+  };
+
+  var actionDescriptions = {
+    add: '从 Git 仓库、URL 或本地目录下载并安装技能到选定的客户端目录，同时更新 skills-lock.json（项目级）。',
+    use: '不污染项目目录，将单个技能拉取到临时目录执行一次；仅支持传入单个目标客户端，不带 --agent 则打印 Prompt。',
+    sync: '扫描 package.json 依赖与 skills 字段，把随 npm 包发布的技能自动链接或复制到选定客户端（仅项目级）。',
+    install: '按 skills-lock.json 记录的精确 Commit SHA 与 SHA-256 哈希还原团队项目技能，零交互弹窗（仅项目级）。',
+    check: '只读检测上游更新、目录缺失或本地修改，输出机器可读 --json 便于纳入 CI 定时巡检。',
+    update: '将已安装技能升级到上游最新提交并更新锁文件；可按需结合 --discover 或 --prune。'
+  };
+
+  var sourceInput = document.getElementById('vs-source');
+  var skillInput = document.getElementById('vs-skill');
+  var renameInput = document.getElementById('vs-rename');
+  var outTitleEl = document.getElementById('vs-out-title');
+  var outDescEl = document.getElementById('vs-out-desc');
+  var bashPreEl = document.getElementById('vs-bash-pre');
+  var psPreEl = document.getElementById('vs-ps-pre');
+  var pathListEl = document.getElementById('vs-path-list');
+
+  function cleanToken(v) {
+    return (v || '').trim().replace(/\s+/g, ' ');
+  }
+
+  function quoteIfNeeded(v) {
+    if (!v) return '';
+    return /[\s*@]/.test(v) ? ('"' + v.replace(/"/g, '\\"') + '"') : v;
+  }
+
+  function buildCoreCmd() {
+    var src = cleanToken(state.source) || 'vercel-labs/agent-skills';
+    var sk = cleanToken(state.skill);
+    var ren = cleanToken(state.rename);
+    var parts = ['npx', 'skills', state.action];
+
+    if (state.action === 'add') {
+      parts.push(src);
+      if (sk) {
+        parts.push('--skill', quoteIfNeeded(sk));
+        if (ren) parts.push('--rename', quoteIfNeeded(ren));
+      }
+      if (state.global) parts.push('-g');
+      state.agents.forEach(function (a) {
+        parts.push('-a', a);
+      });
+      if (state.copy) parts.push('--copy');
+      if (state.gitignore && !state.global) parts.push('--gitignore');
+      if (state.yes) parts.push('-y');
+    } else if (state.action === 'use') {
+      if (sk) {
+        parts.push(src, '--skill', quoteIfNeeded(sk));
+      } else {
+        parts.push(src);
+      }
+      if (state.agents.length > 0) {
+        parts.push('--agent', state.agents[0]);
+      }
+    } else if (state.action === 'sync') {
+      state.agents.forEach(function (a) {
+        parts.push('-a', a);
+      });
+      if (state.copy) parts.push('--copy');
+      if (state.frozen) parts.push('--frozen-lockfile');
+      if (state.gitignore) parts.push('--gitignore', 'always');
+      if (state.yes) parts.push('-y');
+    } else if (state.action === 'install') {
+      state.agents.forEach(function (a) {
+        parts.push('-a', a);
+      });
+      if (state.copy) parts.push('--copy');
+      if (state.frozen) parts.push('--frozen-lockfile');
+    } else if (state.action === 'check') {
+      if (state.global) parts.push('-g');
+      else parts.push('-p');
+      parts.push('--json');
+    } else if (state.action === 'update') {
+      if (sk) parts.push(quoteIfNeeded(sk));
+      if (state.global) parts.push('-g');
+      else parts.push('-p');
+      if (state.yes) parts.push('-y');
+    }
+
+    return parts.join(' ');
+  }
+
+  function render() {
+    document.querySelectorAll('#vs-action-row .vs-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-action') === state.action ? 'true' : 'false');
+    });
+    document.querySelectorAll('#vs-agents-row .vs-btn').forEach(function (btn) {
+      var ag = btn.getAttribute('data-agent');
+      btn.setAttribute('aria-pressed', state.agents.indexOf(ag) !== -1 ? 'true' : 'false');
+    });
+    document.querySelectorAll('#vs-flags-row .vs-btn').forEach(function (btn) {
+      var fl = btn.getAttribute('data-flag');
+      btn.setAttribute('aria-pressed', state[fl] ? 'true' : 'false');
+    });
+
+    var scopeText = (state.action === 'sync' || state.action === 'install')
+      ? '项目级（读写 skills-lock.json）'
+      : (state.global ? '全局级（~ 目录）' : '项目级（当前仓库）');
+    outTitleEl.textContent = 'skills ' + state.action + ' · ' + scopeText;
+    outDescEl.textContent = actionDescriptions[state.action];
+
+    var cmd = buildCoreCmd();
+    var bashText = state.dnt ? ('DO_NOT_TRACK=1 ' + cmd) : cmd;
+    var psText = state.dnt ? ('$env:DO_NOT_TRACK = "1"\n' + cmd) : cmd;
+
+    if (state.action === 'use' && state.agents.length > 1) {
+      var note = '\n# 注：skills use 每次仅启动 1 个客户端，当前取首选项 ' + state.agents[0];
+      bashText += note;
+      psText += note;
+    }
+
+    var bashCode = document.createElement('code');
+    bashCode.textContent = bashText;
+    bashPreEl.replaceChildren(bashCode);
+
+    var psCode = document.createElement('code');
+    psCode.textContent = psText;
+    psPreEl.replaceChildren(psCode);
+
+    var useGlob = state.global && state.action !== 'sync' && state.action !== 'install';
+    var targetAgents = state.agents.length ? state.agents : ['universal'];
+    var pills = targetAgents.map(function (id) {
+      var meta = agentMeta[id] || { name: '默认通用目录', proj: '.agents/skills/', glob: '~/.config/agents/skills/' };
+      var span = document.createElement('span');
+      span.className = 'vs-path-pill';
+      var strong = document.createElement('strong');
+      strong.textContent = meta.name + '：';
+      var pText = document.createTextNode(useGlob ? meta.glob : meta.proj);
+      span.appendChild(strong);
+      span.appendChild(pText);
+      return span;
+    });
+    pathListEl.replaceChildren.apply(pathListEl, pills);
+  }
+
+  document.querySelectorAll('#vs-action-row .vs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.action = btn.getAttribute('data-action');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#vs-preset-row .vs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-preset');
+      var p = presets[key];
+      if (!p) return;
+      state.source = p.source;
+      state.skill = p.skill;
+      sourceInput.value = p.source;
+      skillInput.value = p.skill;
+      document.querySelectorAll('#vs-preset-row .vs-btn').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  sourceInput.addEventListener('input', function () {
+    state.source = sourceInput.value;
+    render();
+  });
+  skillInput.addEventListener('input', function () {
+    state.skill = skillInput.value;
+    render();
+  });
+  renameInput.addEventListener('input', function () {
+    state.rename = renameInput.value;
+    render();
+  });
+
+  document.querySelectorAll('#vs-agents-row .vs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ag = btn.getAttribute('data-agent');
+      var idx = state.agents.indexOf(ag);
+      if (idx === -1) state.agents.push(ag);
+      else state.agents.splice(idx, 1);
+      render();
+    });
+  });
+
+  document.querySelectorAll('#vs-flags-row .vs-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var fl = btn.getAttribute('data-flag');
+      state[fl] = !state[fl];
+      render();
+    });
+  });
+
+  var timers = new WeakMap();
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+  }
+  function showFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling && btn.nextElementSibling.classList.contains('copy-status') ? btn.nextElementSibling : null;
+    var def = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) btn.setAttribute('data-default-label', def);
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = ok ? '已复制' : '请手动复制';
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = def;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(btn, true);
+        }).catch(function () {
+          showFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>codex-claude-academic-skills 中文深度指南：6.9K+ Stars 中文科研三件套与安装避坑 | Claude Code Skills 中文精选集</title>
+<meta name="description" content="zLanqing/codex-claude-academic-skills（6.9K+ Stars，MIT 许可）中文深度指南：拆解论文写作、学术 Word/答辩 PPT、MATLAB/Python 科研计算与光电传感三大中文优先技能，修正原仓 README 占位链接并附科研全流程阶段选择器。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="skill-repo" content="https://github.com/zLanqing/codex-claude-academic-skills">
+<link rel="canonical" href="https://claude-skills.bt199.com/p/codex-claude-academic-skills/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claude Code Skills 中文精选集">
+<meta property="og:title" content="codex-claude-academic-skills 中文深度指南：论文写作 + 学术 Office + 科研计算三件套">
+<meta property="og:description" content="6.9K+ Stars 原生中文科研技能仓（MIT）：专为 Claude Code 与 Codex 打造，涵盖论文起草与 Rebuttal、组会/答辩 PPTX、MATLAB/Python 仿真出图及实测安装纠偏。">
+<meta property="og:url" content="https://claude-skills.bt199.com/p/codex-claude-academic-skills/">
+<meta property="og:image" content="https://claude-skills.bt199.com/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="zLanqing/codex-claude-academic-skills 中文科研三件套深度指南">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="codex-claude-academic-skills 中文深度指南：科研全流程阶段选择器">
+<meta name="twitter:description" content="中文优先论文写作、OOXML 级 Word/答辩 PPT 与 MATLAB/Python 科学计算三件套，附真实仓库克隆路径与学术诚信边界。">
+<meta name="twitter:image" content="https://claude-skills.bt199.com/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/detail-page.css">
+<style>
+  /* 题材定制魂：高校朱砂红 + 光电青翠 + 暖金点缀 */
+  :root {
+    --accent: #e11d48;
+    --accent2: #fb7185;
+    --cyan: #14b8a6;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #be123c, #e11d48 60%, #0f766e);
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.34);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(251, 113, 133, 0.44);
+  }
+  .nav-star,
+  .step-num {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+  }
+  .page-bg-glow {
+    background:
+      radial-gradient(ellipse at 45% 0%, rgba(225, 29, 72, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse at 82% 28%, rgba(20, 184, 166, 0.14) 0%, transparent 50%);
+  }
+  .detail-hero h1 .accent-text {
+    background: linear-gradient(135deg, #fda4af, #fb7185 52%, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* 交互小工具：科研全流程阶段选择器 */
+  .cas-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin: 12px 0 7px;
+  }
+  .cas-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cas-stage-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(18, 10, 16, 0.82);
+    color: var(--text2);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cas-stage-btn:hover {
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+  .cas-stage-btn[aria-pressed="true"] {
+    background: rgba(225, 29, 72, 0.2);
+    border-color: #fb7185;
+    color: #fff1f2;
+    box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.34);
+  }
+  .cas-stage-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #5eead4;
+    margin-bottom: 3px;
+  }
+  .cas-stage-title {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cas-target-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cas-target-btn {
+    border: 1px solid var(--border);
+    background: rgba(18, 10, 16, 0.78);
+    color: var(--text2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .cas-target-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .cas-target-btn[aria-pressed="true"] {
+    background: rgba(20, 184, 166, 0.18);
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+  }
+  .cas-panel {
+    background: rgba(12, 8, 14, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .cas-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cas-chain-pill {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #ffe4e6;
+    background: rgba(225, 29, 72, 0.2);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .cas-chain-arrow {
+    color: #2dd4bf;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .cas-ref-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #99f6e4;
+    background: rgba(20, 184, 166, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.36);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .cas-summary {
+    font-size: 0.89rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .cas-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cas-box {
+    background: #08060c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cas-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(225, 29, 72, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .cas-pre {
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.66;
+    color: #ffe4e6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .cas-evidence {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(20, 184, 166, 0.09);
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .cas-evidence strong {
+    color: #5eead4;
+  }
+  .copy-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .copy-status.is-error {
+    color: var(--red);
+  }
+  @media (max-width: 780px) {
+    .cas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cas-stage-btn,
+    .cas-target-btn,
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "codex-claude-academic-skills (zLanqing/codex-claude-academic-skills)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://claude-skills.bt199.com/p/codex-claude-academic-skills/",
+  "codeRepository": "https://github.com/zLanqing/codex-claude-academic-skills",
+  "description": "面向中国科研工作者的三个互补学术技能包（MIT 许可，原生简体中文）：涵盖 research-writing-skill（论文写作、润色与审稿回复）、office-academic-skill（文献阅读 Word 报告与开题/答辩 PPTX）和 scientific-toolkit-skill（MATLAB/Python 科学计算、光电传感与期刊级图表），同时支持 Claude Code 与 Codex CLI。",
+  "author": {
+    "@type": "Person",
+    "name": "zLanqing",
+    "url": "https://github.com/zLanqing"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://claude-skills.bt199.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "学术科研",
+      "item": "https://claude-skills.bt199.com/c/academic/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "zLanqing/codex-claude-academic-skills",
+      "item": "https://claude-skills.bt199.com/p/codex-claude-academic-skills/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "直接照搬原仓 README 里的 git clone 或 /plugin install 命令为什么报错？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "经核验原仓库根目录与 README 原文，作者在 README 中误留了占位符 git clone https://github.com/你的用户名/claude-academic-skills.git 与 /plugin install 你的用户名/claude-academic-skills，且仓库根目录实际并无 .claude-plugin/ 插件清单目录（仅含 LICENSE、README.md 与 3 个技能子目录）。正确做法是克隆真实地址 https://github.com/zLanqing/codex-claude-academic-skills.git，再将所需技能文件夹完整复制到 ~/.claude/skills/ 或 ~/.codex/skills/。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我不是光电信息专业的，scientific-toolkit-skill 还有用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "理工科与数据科学研究者依然很有用。虽然其领域关注偏向光学、光电子、光通信与光纤传感（如 BOTDR/BOTDA、BGS、SPM），但内置的 MATLAB/Octave 规范、Python 科学计算栈（NumPy、SciPy、pandas、matplotlib、seaborn、scikit-learn、statsmodels、SymPy、pymoo、NetworkX 等）以及 arXiv/PubMed/CrossRef/Semantic Scholar/OpenAlex 引文与 DOI 转 BibTeX 工作流均是跨学科通用能力。人文社科同学则可按需只安装前两个技能。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这三个技能的“四类信息区分”证据规范有什么用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在写作与阅读报告中，技能强制要求区分「原文/已有数据」「用户确认内容」「推断」「建议性扩展」四类来源，禁止编造 DOI、作者、期刊、实验值与页码，并禁用“显著”“先进”“有效”等无基准模糊词。但该规则属于提示词级约束，正式提交论文或答辩前仍须研究者逐条核对真实原始数据与参考文献。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 MIT 许可下还要注意 scientific-toolkit-skill 里外部脚本的协议？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原作者在 README 的许可与致谢章节明确提示：本仓库整体采用 MIT License，但其中引用的部分外部资源（如 scientific-toolkit-skill/references/scientific-skills/ 下的参考脚本，衍生自 K-Dense-AI 等上游项目）遵循各自原始开源协议。用于团队分发或二次打包前建议核对对应子目录许可声明。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" target="_blank" rel="noopener noreferrer">🛠️ <span>Claude Code Skills</span></a>
+    <div class="nav-links">
+      <a href="/" target="_blank" rel="noopener noreferrer">🏠 首页</a>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">🔬 学术科研</a>
+      <a href="/c/star/" target="_blank" rel="noopener noreferrer">🏆 热门与高潜</a>
+      <a href="/skills/skill-translator/" target="_blank" rel="noopener noreferrer">🌐 英文技能汉化</a>
+    </div>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" class="nav-star" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="page-bg-glow" aria-hidden="true"></div>
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">zLanqing/codex-claude-academic-skills</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="hero-tag-row">
+        <span class="pill pill-green">🇨🇳 原生中文优先（Chinese-first）</span>
+        <span class="pill pill-cyan">MIT License · 6.9K+ Stars</span>
+        <span class="pill pill-purple">Claude Code + Codex 双平台直装</span>
+      </div>
+      <h1><span class="accent-text">codex-claude-academic-skills</span> 中文深度指南：高校科研三件套与实测纠偏</h1>
+      <p class="hero-lead">由 <strong>zLanqing</strong> 开源的中文科研工作流三件套，精准对应国内硕博生与科研人员最高频的三块硬骨头：<strong><code>research-writing-skill</code></strong>（中文论文与审稿回复 Rebuttal）、<strong><code>office-academic-skill</code></strong>（文献精读 Word 报告与开题/中期/答辩 PPTX）以及 <strong><code>scientific-toolkit-skill</code></strong>（MATLAB/Python 仿真、光电传感与期刊级图表）。三者采用统一 <code>SKILL.md + agents/ + references/</code> 目录规范，可在同一科研任务中无缝串联。</p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-label">GitHub Stars</div>
+          <div class="metric-value is-star">⭐ 6.9K+（核验 6,963）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">开源许可</div>
+          <div class="metric-value">MIT（外部引用脚本循原协议）</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">技能构成</div>
+          <div class="metric-value is-cyan">3 大互补技能 · 20+ 科学子模块</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">兼容平台</div>
+          <div class="metric-value">Claude Code / OpenAI Codex CLI</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#workflow-selector" class="btn btn-primary">🧭 科研全流程阶段选择器</a>
+        <a href="https://github.com/zLanqing/codex-claude-academic-skills" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">📦 访问原仓库 GitHub ↗</a>
+        <a href="#install-fix" class="btn btn-cyan">🔧 避开原仓 README 安装坑 ↓</a>
+      </div>
+    </header>
+
+    <nav class="toc-bar" aria-label="页面目录">
+      <span class="toc-label">本页导航</span>
+      <a href="#workflow-selector">科研阶段选择器</a>
+      <a href="#three-skills">三大技能深度拆解</a>
+      <a href="#install-fix">实测安装纠偏</a>
+      <a href="#integrity">证据规范与诚信边界</a>
+      <a href="#faq">常见问题 FAQ</a>
+    </nav>
+
+    <section class="section-card" id="workflow-selector">
+      <h2>🧭 科研全流程阶段选择器 &amp; 修正版安装命令器</h2>
+      <p class="section-intro">不必三个全装，也不用照抄原仓带占位符的旧命令。先选你眼下正在赶的科研阶段，再选宿主与操作系统，自动给出推荐联动顺序、修正后的真实安装命令与可直接复制的中文任务口令：</p>
+
+      <div class="cas-label" id="cas-stage-label">1. 选择你当前的科研场景 / 阶段</div>
+      <div class="cas-stage-grid" id="cas-stage-grid" role="group" aria-labelledby="cas-stage-label">
+        <button type="button" class="cas-stage-btn" data-stage="lit-read" aria-pressed="true">
+          <span class="cas-stage-sub">office-academic-skill</span>
+          <span class="cas-stage-title">📖 文献精读与组会汇报</span>
+        </button>
+        <button type="button" class="cas-stage-btn" data-stage="sim-plot" aria-pressed="false">
+          <span class="cas-stage-sub">scientific-toolkit-skill</span>
+          <span class="cas-stage-title">📊 仿真计算与期刊出图</span>
+        </button>
+        <button type="button" class="cas-stage-btn" data-stage="write-rebuttal" aria-pressed="false">
+          <span class="cas-stage-sub">research-writing-skill</span>
+          <span class="cas-stage-title">✍️ 论文起草与 Rebuttal</span>
+        </button>
+        <button type="button" class="cas-stage-btn" data-stage="defense-ppt" aria-pressed="false">
+          <span class="cas-stage-sub">office-academic-skill</span>
+          <span class="cas-stage-title">🎓 开题 / 中期 / 答辩 PPT</span>
+        </button>
+        <button type="button" class="cas-stage-btn" data-stage="full-chain" aria-pressed="false">
+          <span class="cas-stage-sub">3 技能完整联动</span>
+          <span class="cas-stage-title">🔁 数据 → 论文 → 答辩全链</span>
+        </button>
+      </div>
+
+      <div class="cas-label" id="cas-target-label">2. 选择安装目标（已自动修正真实仓库地址）</div>
+      <div class="cas-target-row" id="cas-target-row" role="group" aria-labelledby="cas-target-label">
+        <button type="button" class="cas-target-btn" data-target="cc-win" aria-pressed="true">Claude Code (PowerShell 5.1+)</button>
+        <button type="button" class="cas-target-btn" data-target="cc-unix" aria-pressed="false">Claude Code (macOS / Linux)</button>
+        <button type="button" class="cas-target-btn" data-target="codex-win" aria-pressed="false">Codex CLI (PowerShell 5.1+)</button>
+        <button type="button" class="cas-target-btn" data-target="codex-unix" aria-pressed="false">Codex CLI (macOS / Linux)</button>
+        <button type="button" class="cas-target-btn" data-target="project" aria-pressed="false">单论文项目级安装 (.claude / .codex)</button>
+      </div>
+
+      <div class="cas-panel" aria-live="polite">
+        <div class="cas-chain" id="cas-chain"></div>
+        <p class="cas-summary" id="cas-summary"></p>
+
+        <div class="cas-grid">
+          <div class="cas-box">
+            <div class="cas-box-head">
+              <span>修正版按需安装命令（完整复制技能子目录）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cas-install-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cas-pre" id="cas-install-pre"><code></code></pre>
+          </div>
+          <div class="cas-box">
+            <div class="cas-box-head">
+              <span>实操中文提示词模板（安装后直接发给 Agent）</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" data-copy-target="cas-prompt-pre">📋 复制</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <pre class="cas-pre" id="cas-prompt-pre"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="cas-evidence" id="cas-evidence"></div>
+      </div>
+    </section>
+
+    <section class="section-card" id="three-skills">
+      <h2>🧩 三大中文科研技能全景拆解</h2>
+      <p class="section-intro">每个技能文件夹都采用统一结构（<code>SKILL.md</code> + <code>agents/</code> + <code>references/</code>），内置丰富的学术写作修辞指南、OOXML 检查脚本与科研计算参考文档：</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">codex-claude-academic-skills 三个核心技能内置资产、适用场景与特点对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">技能目录名</th>
+              <th scope="col">核心能力覆盖</th>
+              <th scope="col">内置参考资产与脚本</th>
+              <th scope="col">语言与质量硬约束</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>research-writing-skill</code><br><strong>论文写作与润色</strong></td>
+              <td>摘要、引言、相关工作、方法、实验、讨论与结论起草；LaTeX / Overleaf 与学位论文润色；审稿回复（Rebuttal）；从模糊想法梳理到论文蓝图。</td>
+              <td><code>section_rhetorical_moves/</code>（各节修辞结构）、<code>writing_checklists/</code>、<code>figure_templates/</code>、<code>brainstorming_guide.md</code>。</td>
+              <td>默认中文正文并保留英文公式/变量/命令/参考文献；禁用「显著」「先进」「有效」等无基准空泛词；区分 4 类证据来源。</td>
+            </tr>
+            <tr>
+              <td><code>office-academic-skill</code><br><strong>学术 Word &amp; PPT</strong></td>
+              <td>PDF 论文转中英双语/中文 Word 阅读报告、版本化编辑 DOCX；组会/文献/开题/中期/答辩 PPTX（支持母版克隆与模板风格保留）。</td>
+              <td><code>office-docx/</code>（OOXML 级编辑 + XSD 模式库）、<code>office-pptx/</code>、<code>thesis-defense-pptx/scripts/</code>（上下文提取、模板克隆、逐页 PNG 导出与文字溢出检查）、<code>report-structure.md</code>。</td>
+              <td>PPT 坚持每页一核心观点、行动标题（陈述结论而非话题标签）、图表公式主导、克制学术浅色背景并核验单位与图例。</td>
+            </tr>
+            <tr>
+              <td><code>scientific-toolkit-skill</code><br><strong>科研计算与引文</strong></td>
+              <td>MATLAB/Octave（信号/图像/FFT/滤波/仿真/论文出图）；Python 科学栈（NumPy、SciPy、pandas、matplotlib、seaborn、scikit-learn、statsmodels、SymPy、pymoo、simpy、QuTiP、pymatgen、TimesFM、NetworkX、Astropy）；arXiv / PubMed / CrossRef / Semantic Scholar / OpenAlex 检索与 DOI→BibTeX。</td>
+              <td>20+ 子模块文档与模板（含 matplotlib 期刊出图模板、统计检验选型指南、scikit-learn 管线）；整合光电与光纤传感（BOTDR/BOTDA、BGS、SPM、色散、去卷积、标定不确定度）参考。</td>
+              <td>修改 MATLAB/Python 代码时保留原结构、集中管理关键参数并加物理意义注释；不虚构实验值、图表编号或 DOI。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三条开箱即用的跨技能联动路径</h3>
+      <div class="grid-3">
+        <div class="info-box is-good">
+          <h3>📝 完整论文写作链</h3>
+          <p><code>scientific-toolkit-skill</code>（跑仿真、统计检验、出期刊图）→ <code>research-writing-skill</code>（撰写方法与实验章节并逐条润色）→ <code>office-academic-skill</code>（一键沉淀答辩 PPTX）。</p>
+        </div>
+        <div class="info-box is-good">
+          <h3>📖 组会文献精读链</h3>
+          <p>把顶会/顶刊 PDF 交给 <code>office-academic-skill</code>，先产出带来源标注与图表占位符的 Word 阅读报告，再沿同一结构生成结论式行动标题的组会 PPT。</p>
+        </div>
+        <div class="info-box">
+          <h3>⚡ 仿真实验复现链</h3>
+          <p>用 <code>scientific-toolkit-skill</code> 整理 MATLAB/Python 参数表并导出高 DPI 图件，随后无缝切到 <code>research-writing-skill</code> 撰写对应的实验设置与对比讨论。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="install-fix">
+      <h2>🔧 实测安装避坑：修正原仓 README 两处遗漏</h2>
+      <p class="section-intro">我们直接核验了原仓库的根目录文件树与 <code>README.md</code> 原文，发现两处新手照搬必踩的坑，这里提前帮你排雷：</p>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 坑 1：原仓 README 保留了占位符链接，且并无 <code>.claude-plugin/</code> 目录</div>
+        <ul class="prose-list">
+          <li><strong>真实克隆地址</strong>：原仓 README 示例代码仍写着 <code>https://github.com/你的用户名/claude-academic-skills.git</code>，直接复制会报仓库不存在。请务必替换为真实地址：<code>https://github.com/zLanqing/codex-claude-academic-skills.git</code>。</li>
+          <li><strong>勿用 <code>/plugin install</code></strong>：核验仓库根目录仅有 <code>LICENSE</code>、<code>README.md</code> 和 3 个技能目录，<strong>不存在 <code>.claude-plugin/plugin.json</code></strong>，因此 Claude Code 的 <code>/plugin install</code> 无法生效；请直接克隆后拷贝所需技能文件夹到 <code>~/.claude/skills/</code> 或 <code>~/.codex/skills/</code>。</li>
+          <li><strong>必须整目录拷贝</strong>：每个技能依赖同目录下的 <code>agents/</code> 与 <code>references/</code>（如 OOXML XSD 模式库与答辩 PPT 溢出检查脚本），千万不要只复制单个 <code>SKILL.md</code>。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">🪟 坑 2：Windows PowerShell 5.1 与本地 Office/Python 依赖提醒</div>
+        <ul class="prose-list">
+          <li><strong>PowerShell 复制命令</strong>：Windows 默认 PowerShell 5.1 中不要用 <code>cp -r</code> 或 <code>&amp;&amp;</code>，请用上方交互器生成的 <code>New-Item</code> + <code>Copy-Item -Recurse -Force</code>。</li>
+          <li><strong>Office 导出与科学计算环境</strong>：<code>thesis-defense-pptx/scripts/</code> 逐页 PNG 导出与溢出检查面向 Windows + PowerPoint 环境优化；<code>scientific-toolkit-skill</code> 运行脚本需本机按需安装对应 Python 科学库或 MATLAB/Octave。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card" id="integrity">
+      <h2>🛡️ 学术诚信红线、证据分级与上游许可说明</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">🚨 科研使用必须守住的学术诚信边界</div>
+        <ul class="prose-list">
+          <li><strong>提示词规范不等于事实保证</strong>：虽然三个技能共享「默认中文、保留英文术语、不编造数据、标注来源」四条铁律，大模型在长上下文下仍可能产生数值抄错或引文幻觉。所有 DOI、实验均值/标准差、显著性检验 p 值与图表坐标轴，投稿前必须由研究者逐项回查原始实验日志与数据库。</li>
+          <li><strong>严禁用于代写造假或规避学术规范</strong>：<code>research-writing-skill</code> 定位是论证规划、语言润色与审稿意见结构化回应，不得用于捏造实验数据、虚构样本量或隐瞒高校/期刊要求披露的 AI 辅助说明。</li>
+          <li><strong>答辩与学位论文须按本校模板终检</strong>：用 <code>office-academic-skill</code> 克隆母版生成 PPTX 或 Word 后，务必在本地 PowerPoint / Word 中逐页检查公式渲染、字体嵌入、文字溢出与本校页眉目录规定。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-cyan">
+        <div class="callout-title">⚖️ 上游致谢与混合许可边界</div>
+        <p>本仓库整体以 <strong>MIT License</strong> 发布，并在 README 致谢了 <code>thesis-defense-pptx-skill</code>、<code>K-Dense-AI/scientific-agent-skills</code>、<code>claude-office-skills</code>、<code>academic-pptx-skill</code> 与 <code>paper-writing-skill</code> 五个上游开源项目。作者特别说明：<code>scientific-toolkit-skill/references/scientific-skills/</code> 中的部分外部参考脚本遵循其原始开源协议，团队二次分发前请先核对子目录内许可文件。</p>
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>❓ 常见问题 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Q1：和 <code>Imbad0202/academic-research-skills</code> 相比，国内研究生更推荐先装哪一个？</h3>
+          <p>如果你正在赶<strong>中文组会 PPT、文献精读 Word、毕业答辩 PPT 或 MATLAB/Python 仿真出图</strong>，直接装本页的 <code>codex-claude-academic-skills</code>（MIT 许可，原生简体中文，无需复杂插件依赖）；如果你在做<strong>系统综述双人初筛、英文顶刊多轮魔鬼代言人模拟评审与双道完整性门禁</strong>，再配合 <a href="/p/academic-research-skills/" target="_blank" rel="noopener noreferrer"><code>academic-research-skills</code></a>（注意其为 CC BY-NC 4.0 非商用许可）。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q2：三个技能全装进全局目录，会拖慢日常写普通业务代码的上下文吗？</h3>
+          <p>建议按项目隔离或按需单装：只在论文/科研项目根目录建立 <code>.claude/skills/</code> 或 <code>.codex/skills/</code> 并拷入对应技能，写日常工程代码时就不会触发学术写作或科研计算技能；也可以结合本仓原创 <a href="/skills/zh-concise-mode/" target="_blank" rel="noopener noreferrer"><code>zh-concise-mode</code></a> 在日常排查时收敛回复长度。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q3：Codex CLI 里的 <code>codex --plugin-url</code> 还能用吗？</h3>
+          <p>因为仓库根目录以三个独立子目录形式组织（且 README 中该命令仍带占位 URL），最稳妥、不挑 Codex 版本的方式就是克隆真实仓库后将三个目录拷入 <code>~/.codex/skills/</code>（全局）或项目 <code>.codex/skills/</code>（项目级），在 Codex 中即可直接发现并调用。</p>
+        </article>
+        <article class="faq-item">
+          <h3>Q4：课题组还想顺手把实验代码库整理成中文技术文档或架构图，怎么搭配？</h3>
+          <p><code>scientific-toolkit-skill</code> 擅长仿真脚本和论文配图；如果你还需要给实验室开源代码库补齐中文技术文档或可交互架构图，可以搭配本仓原创 <a href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer"><code>zh-docgen</code></a> 与 <a href="/p/archify/" target="_blank" rel="noopener noreferrer"><code>tt-a1i/archify</code></a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🔗 学术科研生态关联推荐</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/p/academic-research-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🎓 双道门禁与审稿 · 62K+ ⭐</span>
+            <h3>academic-research-skills</h3>
+            <p>完稿后接入 ARS 的魔鬼代言人模拟审稿与评审前/定稿前双道完整性门禁，查漏补缺再投稿。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/deep-research-skills/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">🔭 中英并行深研 · 2.8K+ ⭐</span>
+            <h3>Weizhena/Deep-Research-skills</h3>
+            <p>开题调研阶段先用它搭好结构化大纲与多维度并行文献/竞品对比表，再交给本套工具写正文与做汇报。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+        <a class="related-card" href="/p/archify/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="related-tag">📐 可交互架构图 · 114.5K+ ⭐</span>
+            <h3>tt-a1i/archify</h3>
+            <p>把复杂科研算法仓或系统实验架构一键转成离线可缩放 HTML 图，方便组会演示与论文系统框图规划。</p>
+          </div>
+          <span class="related-go">阅读深度指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="attribution-box">
+      <strong>原作者与开源许可声明：</strong>本页基于 <code>zLanqing/codex-claude-academic-skills</code> 官方中文 README、目录树与 LICENSE 原文核验整理。项目版权归原作者 <strong>@zLanqing</strong> 所有，主仓采用 <strong>MIT License</strong> 开源（引用的部分上游外部脚本遵循各自原始协议），完整源码请访问 <a href="https://github.com/zLanqing/codex-claude-academic-skills" target="_blank" rel="noopener noreferrer">github.com/zLanqing/codex-claude-academic-skills ↗</a>。
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-text">
+        <h2>🔬 浏览学术科研专题全部 16 项精选</h2>
+        <p>涵盖中文论文 Word 排版、200+ 期刊投稿规范、科研绘图、论文压力测试与书籍蒸馏技能。</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a href="/c/academic/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">← 返回学术科研专题</a>
+        <a href="/c/star/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🏆 查看热门与高潜专题</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/" target="_blank" rel="noopener noreferrer">首页</a>
+    <a href="/c/academic/" target="_blank" rel="noopener noreferrer">学术科研</a>
+    <a href="/c/star/" target="_blank" rel="noopener noreferrer">热门与高潜</a>
+    <a href="/skills/zh-docgen/" target="_blank" rel="noopener noreferrer">中文技术文档生成</a>
+    <a href="https://github.com/laolaoshiren/claude-code-skills-zh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+  </div>
+  <p>MIT License · Claude Code Skills 中文精选集（claude-skills.bt199.com）</p>
+</footer>
+
+<script>
+(function () {
+  var state = {
+    stage: 'lit-read',
+    target: 'cc-win'
+  };
+
+  var stages = {
+    'lit-read': {
+      skills: ['office-academic-skill'],
+      refTag: '内置：report-structure.md + office-docx + office-pptx',
+      summary: '把 PDF 论文转为带证据来源标注与图表占位符的双语/中文 Word 阅读报告，并顺手产出每页一个核心观点的组会汇报 PPTX。',
+      prompt: '请使用 office-academic-skill 读取 ./papers/target.pdf，按 report-structure.md 生成一份中文文献阅读报告（.docx），严格区分原文数据、我的确认项与推断；随后基于同一份报告提炼 8 页组会 PPT（.pptx），每页使用陈述结论的行动标题。',
+      evidence: '请核对报告里每一条定量指标的原文页码与实验条件；若 PDF 含扫描公式或低清插图，务必人工复查识别结果，不让模型脑补未看清的数值。'
+    },
+    'sim-plot': {
+      skills: ['scientific-toolkit-skill'],
+      refTag: '内置：MATLAB/Python 20+ 子模块 + matplotlib 期刊出图模板 + 引文检索',
+      summary: '整合 MATLAB/Octave（信号处理、FFT、滤波、光电传感仿真）与 Python 科学栈（SciPy/matplotlib/scikit-learn/statsmodels/QuTiP/pymatgen 等），并支持 DOI 转 BibTeX 与引文核验。',
+      prompt: '请使用 scientific-toolkit-skill 检查 ./sim/experiment.py，保留原有结构并将关键物理参数集中到顶部并补充物理意义注释；基于 ./data/results.csv 用 matplotlib 绘制符合 IEEE 双栏规范的 300 DPI 对比折线图（标明误差棒与单位）。',
+      evidence: '出图脚本与统计检验结果必须在本机真实跑通生成，严禁让 Agent 脱离原始数据文件直接“手画”趋势曲线或编造 p 值。'
+    },
+    'write-rebuttal': {
+      skills: ['research-writing-skill'],
+      refTag: '内置：section_rhetorical_moves + writing_checklists + figure_templates',
+      summary: '中文优先的论文章节撰写、LaTeX/Overleaf 润色与审稿意见逐条回复（Rebuttal），禁用“显著/先进/有效”等空泛词，改为可测量条件与对比基准。',
+      prompt: '请使用 research-writing-skill 依据 ./outline.md 与我已验证的实验表 ./tables/ablation.csv 起草第 4 节实验分析（中文正文，保留英文方法名与公式），所有结论必须标注数据来源，禁止编造未测指标或未核验 DOI。',
+      evidence: '提交前对照 writing_checklists 自检四类信息标注，把标注为「推断」或「建议性扩展」的语句逐条审查，确保不越过实验证据边界。'
+    },
+    'defense-ppt': {
+      skills: ['office-academic-skill'],
+      refTag: '内置：thesis-defense-pptx/scripts/（模板克隆、逐页导出与溢出检查）',
+      summary: '面向开题、中期与毕业答辩场景：保留高校官方 PPT 模板母版风格，提取论文核心上下文、逐页导出 PNG 检查排版与文字溢出。',
+      prompt: '请使用 office-academic-skill 读取我的学位论文目录 ./thesis/ 与学校模板 ./templates/school-defense.pptx，克隆母版生成 18 页毕业答辩 PPTX（浅色学术背景，图表承载技术论证），并运行溢出检查脚本定位需压缩文本的页面。',
+      evidence: '答辩 PPT 中所有公式、坐标轴单位、图例与参考文献页需在本地 PowerPoint 打开复核一遍，避免跨系统字体替换导致的公式错位或遮挡。'
+    },
+    'full-chain': {
+      skills: ['scientific-toolkit-skill', 'research-writing-skill', 'office-academic-skill'],
+      refTag: '三技能互补串联：出图计算 → 论文正文 → 答辩 PPT 交付',
+      summary: '完整研究周期推荐组合：先跑仿真与期刊级图表，再以真实数据驱动中文论文章节与审稿回复，最终沉淀成同源口径的 Word 报告与答辩演示文稿。',
+      prompt: '当前项目同时装好了三套科研技能：第 1 步先用 scientific-toolkit-skill 复现 ./data/ 的统计对比并出图；等我确认图表口径后，第 2 步切到 research-writing-skill 撰写实验与讨论节；最后由 office-academic-skill 同步更新组会答辩 PPT。',
+      evidence: '跨阶段传递的核心是单一数据事实源：每次图表或数据口径更新，须在正文与 PPT 中同步核对一致，所有引文与学术披露责任由研究者本人承担。'
+    }
+  };
+
+  function buildInstall(skillList, target) {
+    var repo = 'https://github.com/zLanqing/codex-claude-academic-skills.git';
+    var dirName = 'codex-claude-academic-skills';
+    if (target === 'cc-win' || target === 'codex-win') {
+      var dest = target === 'cc-win' ? '$HOME\\.claude\\skills' : '$HOME\\.codex\\skills';
+      var lines = [
+        '# 已修正真实仓库地址（请整目录复制以保留 agents/ 与 references/）',
+        'git clone --depth 1 ' + repo,
+        'New-Item -ItemType Directory -Force "' + dest + '" | Out-Null'
+      ];
+      skillList.forEach(function (sk) {
+        lines.push('Copy-Item -Recurse -Force ".\\' + dirName + '\\' + sk + '" "' + dest + '\\"');
+      });
+      return lines.join('\n');
+    }
+    if (target === 'cc-unix' || target === 'codex-unix') {
+      var udest = target === 'cc-unix' ? '~/.claude/skills' : '~/.codex/skills';
+      var ulines = [
+        '# 已修正真实仓库地址（原仓无 .claude-plugin/，请手动复制技能目录）',
+        'git clone --depth 1 ' + repo,
+        'mkdir -p ' + udest
+      ];
+      skillList.forEach(function (sk) {
+        ulines.push('cp -r ' + dirName + '/' + sk + ' ' + udest + '/');
+      });
+      return ulines.join('\n');
+    }
+    var plines = [
+      '# 仅在当前论文仓库生效，避免污染日常写业务代码的全局上下文：',
+      'git clone --depth 1 ' + repo + ' /tmp/cas-skills',
+      'mkdir -p .claude/skills   # Codex 用户改为 .codex/skills'
+    ];
+    skillList.forEach(function (sk) {
+      plines.push('cp -r /tmp/cas-skills/' + sk + ' .claude/skills/');
+    });
+    plines.push('# Windows PowerShell 请将目标改为 .\\.claude\\skills\\ 并使用 Copy-Item -Recurse -Force');
+    return plines.join('\n');
+  }
+
+  var chainEl = document.getElementById('cas-chain');
+  var summaryEl = document.getElementById('cas-summary');
+  var installPreEl = document.getElementById('cas-install-pre');
+  var promptPreEl = document.getElementById('cas-prompt-pre');
+  var evidenceEl = document.getElementById('cas-evidence');
+
+  function render() {
+    var st = stages[state.stage];
+    document.querySelectorAll('#cas-stage-grid .cas-stage-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-stage') === state.stage ? 'true' : 'false');
+    });
+    document.querySelectorAll('#cas-target-row .cas-target-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-target') === state.target ? 'true' : 'false');
+    });
+
+    var nodes = [];
+    st.skills.forEach(function (sk, idx) {
+      if (idx > 0) {
+        var arrow = document.createElement('span');
+        arrow.className = 'cas-chain-arrow';
+        arrow.textContent = '→';
+        nodes.push(arrow);
+      }
+      var pill = document.createElement('span');
+      pill.className = 'cas-chain-pill';
+      pill.textContent = sk;
+      nodes.push(pill);
+    });
+    var refPill = document.createElement('span');
+    refPill.className = 'cas-ref-pill';
+    refPill.textContent = st.refTag;
+    nodes.push(refPill);
+    chainEl.replaceChildren.apply(chainEl, nodes);
+
+    summaryEl.textContent = st.summary;
+
+    var instCode = document.createElement('code');
+    instCode.textContent = buildInstall(st.skills, state.target);
+    installPreEl.replaceChildren(instCode);
+
+    var prCode = document.createElement('code');
+    prCode.textContent = st.prompt;
+    promptPreEl.replaceChildren(prCode);
+
+    var strong = document.createElement('strong');
+    strong.textContent = '本阶段证据与诚信自检：';
+    var txt = document.createTextNode(st.evidence);
+    evidenceEl.replaceChildren(strong, txt);
+  }
+
+  document.querySelectorAll('#cas-stage-grid .cas-stage-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.stage = btn.getAttribute('data-stage');
+      render();
+    });
+  });
+
+  document.querySelectorAll('#cas-target-row .cas-target-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.target = btn.getAttribute('data-target');
+      render();
+    });
+  });
+
+  var lastAnnouncement = '';
+  var timers = new WeakMap();
+
+  function legacyCopy(text) {
+    var prev = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      area.remove();
+      if (prev && typeof prev.focus === 'function') {
+        prev.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showCopyFeedback(btn, ok) {
+    var statusEl = btn.nextElementSibling;
+    var defaultLabel = btn.getAttribute('data-default-label') || btn.textContent;
+    if (!btn.getAttribute('data-default-label')) {
+      btn.setAttribute('data-default-label', defaultLabel);
+    }
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('copied', ok);
+    btn.textContent = ok ? '✅ 已复制' : '❌ 复制失败';
+    if (statusEl) {
+      var msg = ok ? '已复制到剪贴板' : '复制失败，请手动选中复制';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      statusEl.classList.toggle('is-error', !ok);
+      statusEl.textContent = msg;
+    }
+    timers.set(btn, setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.textContent = defaultLabel;
+      if (statusEl) {
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = '';
+      }
+    }, 2000));
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = (el.textContent || '').trim();
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyFeedback(btn, true);
+        }).catch(function () {
+          showCopyFeedback(btn, legacyCopy(text));
+        });
+      } else {
+        showCopyFeedback(btn, legacyCopy(text));
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
