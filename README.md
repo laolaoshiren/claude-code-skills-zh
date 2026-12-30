@@ -763,6 +763,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 | [jeffallan-skills](https://github.com/Jeffallan/claude-skills) | 66 个全栈开发者专用技能，成为你的专家配对程序员（12.8K⭐）|
 | [daymade-skills](https://github.com/daymade/claude-code-skills) | 专业技能市场，生产就绪的高质量技能集（1.6K⭐）|
 | [pinme](https://github.com/glitternetwork/pinme) | 前端一键部署，Claude Code 技能驱动（3.8K⭐）|
+| [outprinted](https://github.com/outprinted/outprinted/tree/main/plugin/skills/outprinted) | 开源本地参数化 3D CAD 桌面应用与 Agent Skill / MCP 服务器：Agent 编写 build123d Python，视觉检查、FDM 可打印性验证、本地 MuJoCo 物理/FEA 仿真并用 OrcaSlicer 切片（20⭐） |
 | [playwright-skill](https://github.com/lackeyjb/playwright-skill) | Playwright 浏览器自动化，Claude 自主编写+执行测试（3.4K⭐）|
 | [android-reverse](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) | Android 应用逆向工程辅助（9K⭐）|
 | [skill-codex](https://github.com/skills-directory/skill-codex) | 将提示词委派给 Codex 执行（1.5K⭐）|
