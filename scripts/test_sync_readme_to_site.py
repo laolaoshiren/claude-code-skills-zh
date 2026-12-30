@@ -1635,6 +1635,26 @@ def test_checked_in_readme_category_counts_and_assets_are_consistent() -> None:
         assert root.tag.endswith("svg"), f"SVG 根节点异常: {rel_path}"
 
 
+def test_update_html_meta_refreshes_cmd_palette_placeholder() -> None:
+    html = (
+        '<meta name="description" content="old">'
+        '<meta property="og:description" content="old">'
+        '<meta name="twitter:description" content="old">'
+        '<input type="search" id="cmdInput" class="cmd-input" '
+        'placeholder="搜索 400+ 技能、49 篇中文详解、20 原创技能或 8 大专题…" autocomplete="off">'
+    )
+    updated = sync_readme_to_site.update_html_meta(html, 499, 24)
+    assert 'placeholder="搜索 499+ 技能、49 篇中文详解、24 原创技能或 8 大专题…"' in updated
+
+    checked_in_html = sync_readme_to_site.read_file(sync_readme_to_site.HTML_PATH)
+    live_readme = sync_readme_to_site.read_file(sync_readme_to_site.README_PATH)
+    parsed = sync_readme_to_site.parse_readme(live_readme)
+    total_skills = sync_readme_to_site.count_total_skills(parsed)
+    total_original = sync_readme_to_site.count_original_skills()
+    assert f'placeholder="搜索 {total_skills}+ 技能、' in checked_in_html
+    assert f'篇中文详解、{total_original} 原创技能或 8 大专题…"' in checked_in_html
+
+
 if __name__ == "__main__":
     test_dry_run_works_with_gbk_stdout()
     test_project_date_uses_asia_shanghai_boundary()
@@ -1686,4 +1706,5 @@ if __name__ == "__main__":
     test_update_readme_category_counts_syncs_and_fails_closed()
     test_readme_optional_original_count_anchors_sync_with_crlf()
     test_checked_in_readme_category_counts_and_assets_are_consistent()
+    test_update_html_meta_refreshes_cmd_palette_placeholder()
     print("PASS: sync_readme_to_site.py regression tests")

@@ -1324,6 +1324,11 @@ def update_html_meta(html: str, total_skills: int, total_original: int) -> str:
             lambda match: f"{match.group(1)}{total_original}{match.group(2)}",
             "HTML JSON-LD FAQ 原创数量",
         ),
+        (
+            r'(<input[^>]*id="cmdInput"[^>]*placeholder="搜索 )\d+(\+ 技能、\d+ 篇中文详解、)\d+( 原创技能或 8 大专题…")',
+            lambda match: f"{match.group(1)}{total_skills}{match.group(2)}{total_original}{match.group(3)}",
+            "HTML 全局检索弹窗占位文案",
+        ),
     ]
     for pattern, replacement, label in optional_faq_replacements:
         html = _replace_optional_unique(html, pattern, replacement, label)
