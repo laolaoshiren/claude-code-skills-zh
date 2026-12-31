@@ -5,7 +5,7 @@
 
 ## 1️⃣ V2EX 发帖
 
-**标题：** [分享] Claude Code Skills 中文精选集 — 499+ 精选技能 + 24 个原创可安装技能
+**标题：** [分享] Claude Code Skills 中文精选集 — 500+ 精选技能 + 24 个原创可安装技能
 
 **正文：**
 做了个 Claude Code Skills 的中文资源站，不只是 awesome 列表，还包含可直接安装的原创中文技能：
@@ -18,7 +18,7 @@
 - 安全审计、API 契约测试、重构顾问与目录地图（`security-audit` / `api-tester` / `refactor-advisor` / `ds-mapper`）
 ...
 
-还整理了 499+ 第三方精选资源，按场景分类，原生兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、GitHub Copilot、Codex 与 Gemini CLI 等热门 AI Harness，并提供 Windows/macOS/Linux 安装指引和跨工具路径速查，已同步到可搜索官网。
+还整理了 500+ 第三方精选资源，按场景分类，原生兼容 Claude Code、Antigravity（反重力）、DeepSeek Harness（DSH）、WorkBuddy、Grok Build（原 Cursor）、OpenClaw、OpenCode、Hermes Agent、Trae、Qoder、Kiro、GitHub Copilot、Codex 与 Gemini CLI 等热门 AI Harness，并提供 Windows/macOS/Linux 安装指引和跨工具路径速查，已同步到可搜索官网。
 
 链接：https://github.com/laolaoshiren/claude-code-skills-zh
 官网：https://claude-skills.bt199.com
@@ -66,7 +66,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 
 🛠️ 做了个 Claude Code Skills 中文精选集！
 
-✅ 499+ 精选资源列表
+✅ 500+ 精选资源列表
 ✅ 24 个原创可安装技能
 ✅ 按场景分类，中文说明，官网支持实时搜索
 
@@ -85,7 +85,7 @@ Copy-Item -Recurse -Force ".\claude-code-skills-zh\skills\*" "$HOME\.claude\skil
 
 github.com/laolaoshiren/claude-code-skills-zh
 
-不只列出了 499+ 优质资源，还带了 24 个原创技能可以直接装：
+不只列出了 500+ 优质资源，还带了 24 个原创技能可以直接装：
 - `zh-concise-mode`：中文三档省 Token / 反废话输出模式，砍废话但不删命令与报错原文
 - `zh-anti-overengineering`：动手前亮假设、拒绝过度抽象、守住最小 Diff 边界
 - `skill-translator`：把海外高星英文 Skill 无损转为中文触发 + 安全/Windows 体检版
@@ -99,7 +99,7 @@ github.com/laolaoshiren/claude-code-skills-zh
 
 分享个资源，做了个 Claude Code Skills 的中文精选集 📋
 
-不只列了 499+ 好用的资源，还带了 24 个原创技能可以直接装：
+不只列了 500+ 好用的资源，还带了 24 个原创技能可以直接装：
 中文省 Token（zh-concise-mode）、防 AI 瞎改（zh-anti-overengineering）、英文 Skill 汉化体检（skill-translator）、中文代码审查、AI 视频流水线...
 
 一键安装 👇
